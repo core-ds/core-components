@@ -1,5 +1,47 @@
 # @alfalab/core-components-underlay
 
+## 3.2.1
+
+### Patch Changes
+
+<sup><time>30.10.2026</time></sup>
+
+#### [#2439](https://github.com/core-ds/core-components/pull/2439)
+
+##### ActionButton, Gallery, PureCell, Calendar, Underlay, BottomSheet
+
+- Цвета компонентов приведены в соответствие с дизайном
+
+## 3.2.0
+
+### Minor Changes
+
+<sup><time>02.10.2026</time></sup>
+
+#### [#2390](https://github.com/core-ds/core-components/pull/2390)
+
+##### Underlay
+
+- Добавлено значение `between` для `contentProps.justifyContent` (`justify-content: space-between`)
+
+## 3.1.0
+
+### Minor Changes
+
+<sup><time>25.09.2026</time></sup>
+
+#### [#2387](https://github.com/core-ds/core-components/pull/2387)
+
+##### Underlay, Types
+
+- Добавлена поддержка теней `superapp-shadow-default` и `superapp-shadow-promo`
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-types@2.1.0
+
 ## 3.0.2
 
 ### Patch Changes
