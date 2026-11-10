@@ -18,6 +18,7 @@ export const HeaderMobile = () => {
         getCurrentImageMeta,
         hideNavigation,
         customButton,
+        pagination,
     } = useContext(GalleryContext);
 
     const currentImage = getCurrentImage();
@@ -29,6 +30,7 @@ export const HeaderMobile = () => {
     const showDownloadButton = !meta?.broken && canDownload;
     const canShare = currentImage?.canShare ?? true;
     const showShareButton = !meta?.broken && canShare;
+    const showContent = !pagination.error;
 
     const handleShareClick = async () => {
         if (!currentImage || !navigator.share) {
@@ -88,31 +90,39 @@ export const HeaderMobile = () => {
         <div
             className={cn(styles.headerMobile, {
                 [styles.video]: isVideo(currentImage?.src),
-                [styles.hide]: hideNavigation,
+                [styles.hide]: hideNavigation || pagination.loadingDirection,
             })}
         >
             <Buttons.BackArrow onClick={onClose} />
-            <TypographyText
-                className={styles.description}
-                tag='div'
-                view='component-primary'
-                color='static-primary-light'
-            >
-                {description}
-            </TypographyText>
-            <div className={styles.rightButtons}>
-                {customButton && (
-                    <Buttons.CustomButton {...customButton} dataTestId={TestIds.CUSTOM_BUTTON} />
-                )}
-                {showDownloadButton && (
-                    <Buttons.Download
-                        href={currentImage?.src}
-                        download={currentImage?.name}
-                        dataTestId={TestIds.DOWNLOAD_BUTTON}
-                    />
-                )}
-                {showShareButton && <Buttons.Share onClick={handleShareClick} />}
-            </div>
+
+            {showContent && (
+                <TypographyText
+                    className={styles.description}
+                    tag='div'
+                    view='component-primary'
+                    color='static-primary-light'
+                >
+                    {description}
+                </TypographyText>
+            )}
+            {showContent && (
+                <div className={styles.rightButtons}>
+                    {customButton && (
+                        <Buttons.CustomButton
+                            {...customButton}
+                            dataTestId={TestIds.CUSTOM_BUTTON}
+                        />
+                    )}
+                    {showDownloadButton && (
+                        <Buttons.Download
+                            href={currentImage?.src}
+                            download={currentImage?.name}
+                            dataTestId={TestIds.DOWNLOAD_BUTTON}
+                        />
+                    )}
+                    {showShareButton && <Buttons.Share onClick={handleShareClick} />}
+                </div>
+            )}
         </div>
     );
 };

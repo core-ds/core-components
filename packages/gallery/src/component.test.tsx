@@ -317,6 +317,7 @@ describe('Gallery desktop', () => {
                 expect(onEdgeReached).toHaveBeenCalledWith('next');
                 expect(baseElement.querySelector('.paginationSpinner')).toBeInTheDocument();
                 expect(queryByTestId(TestIds.ACTIVE_IMAGE)).not.toBeInTheDocument();
+                expect(baseElement.querySelector('.header')).toHaveClass('hide');
                 expect(getByTestId(TestIds.NAVIGATION_BAR).closest('nav')).toHaveClass('hide');
                 expect(nextSlideButton).toHaveClass('arrowDisabled');
                 expect(getByTestId(TestIds.PREV_SLIDE_BUTTON)).not.toHaveClass('arrowDisabled');
@@ -382,6 +383,9 @@ describe('Gallery desktop', () => {
                 'Не удалось загрузить',
             );
             expect(queryByTestId(TestIds.NAVIGATION_BAR)).not.toBeInTheDocument();
+            expect(getByTestId(TestIds.CLOSE_BUTTON)).toBeInTheDocument();
+            expect(queryByTestId(TestIds.FULLSCREEN_BUTTON)).not.toBeInTheDocument();
+            expect(queryByTestId(TestIds.DOWNLOAD_BUTTON)).not.toBeInTheDocument();
 
             fireEvent.click(getByRole('button', { name: 'Попробовать ещё раз', hidden: true }));
 

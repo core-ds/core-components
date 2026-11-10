@@ -25,10 +25,15 @@
 .rightButtons {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .description {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    flex: 1;
+    min-width: 0;
+    padding: 0 var(--gap-8);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
 }

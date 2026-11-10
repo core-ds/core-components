@@ -1,4 +1,5 @@
 import React, { type FC, useContext, useEffect, useRef } from 'react';
+import cn from 'classnames';
 
 import { GalleryContext } from '../../context';
 import { isSmallImage, isVideo, TestIds } from '../../utils';
@@ -20,6 +21,7 @@ export const Header: FC = () => {
         mutedVideo,
         setMutedVideo,
         customButton,
+        pagination,
     } = useContext(GalleryContext);
 
     const currentImage = getCurrentImage();
@@ -57,8 +59,9 @@ export const Header: FC = () => {
     const description =
         singleSlide || !images.length ? '' : `${currentSlideIndex + 1} из ${images.length}`;
 
-    const showFullScreenButton = !isSmallImage(meta) && !meta?.broken;
-    const showDownloadButton = !meta?.broken && canDownload;
+    const showContent = !pagination.error;
+    const showFullScreenButton = !isSmallImage(meta) && !meta?.broken && showContent;
+    const showDownloadButton = !meta?.broken && canDownload && showContent;
 
     const renderToggleFullScreenButton = () =>
         fullScreen ? (
@@ -83,11 +86,15 @@ export const Header: FC = () => {
         );
 
     return (
-        <div className={styles.header}>
-            <HeaderInfoBlock filename={filename} description={description} />
+        <div
+            className={cn(styles.header, {
+                [styles.hide]: !!pagination.loadingDirection,
+            })}
+        >
+            {showContent && <HeaderInfoBlock filename={filename} description={description} />}
 
             <div className={styles.buttons}>
-                {isVideo(currentImage?.src) && renderToggleMuteVideo()}
+                {showContent && isVideo(currentImage?.src) && renderToggleMuteVideo()}
                 {showFullScreenButton && renderToggleFullScreenButton()}
 
                 {showDownloadButton && (
@@ -98,7 +105,7 @@ export const Header: FC = () => {
                     />
                 )}
 
-                {customButton && (
+                {showContent && customButton && (
                     <Buttons.CustomButton {...customButton} dataTestId={TestIds.CUSTOM_BUTTON} />
                 )}
 

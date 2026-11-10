@@ -12,8 +12,14 @@ import { formatDate } from './utils';
 import styles from './index.module.css';
 
 export const InfoBar = () => {
-    const { getCurrentImage, mutedVideo, setMutedVideo, playingVideo, setPlayingVideo } =
-        useContext(GalleryContext);
+    const {
+        getCurrentImage,
+        mutedVideo,
+        setMutedVideo,
+        playingVideo,
+        setPlayingVideo,
+        pagination,
+    } = useContext(GalleryContext);
 
     const image = getCurrentImage();
     const createdAt = formatDate(image?.createdAt);
@@ -32,6 +38,10 @@ export const InfoBar = () => {
     const handlePlayVideo = useCallback(() => {
         setPlayingVideo(!playingVideo);
     }, [playingVideo, setPlayingVideo]);
+
+    if (pagination.error) {
+        return null;
+    }
 
     return isVideo(image?.src) ? (
         <section className={cn(styles.infoWrapper, styles.video)}>
