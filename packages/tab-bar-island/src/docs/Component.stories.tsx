@@ -23,6 +23,7 @@ export const button: Story = {
         const iconAnimation = boolean('iconAnimation', true);
         const showSkeleton = boolean('showSkeleton', false);
         const trailingAddon = boolean('trailingAddon', true);
+        const gradient = boolean('gradient', true);
 
         return (
             <TabBarIsland
@@ -52,6 +53,7 @@ export const button: Story = {
                         />
                     )
                 }
+                gradient={gradient}
             />
         );
     },
