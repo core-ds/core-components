@@ -1,14 +1,20 @@
 ## Примеры
 
-```jsx live mobileOnly mobileHeight={198}
+```jsx live mobileOnly mobileHeight={242}
 render(() => {
     const [tabCount, setTabCount] = React.useState(2);
     const handleTabCountChange = (_, payload) => {
         setTabCount(payload.value);
     };
+    const [gradient, setGradient] = React.useState(true);
+    const handleGradientChange = (_, payload) => {
+        setGradient(payload.checked);
+    };
 
     return (
         <React.Fragment>
+            <Switch label='Градиент' checked={gradient} onChange={handleGradientChange} />
+            <Gap size={16} />
             <RadioGroupMobile
                 label='Количество табов'
                 type='tag'
@@ -39,6 +45,7 @@ render(() => {
                             i % 2 === 0 ? <DiamondsLine24Icon /> : <NavigationPaymentLine24Icon />,
                         label: 'Label',
                     }))}
+                    gradient={gradient}
                 />
             </div>
         </React.Fragment>
@@ -196,61 +203,6 @@ render(() => {
                             </TabBarIslandTrailingButton>
                         ) : null
                     }
-                />
-            </div>
-        </React.Fragment>
-    );
-});
-```
-
-## Градиент
-
-```jsx live mobileOnly mobileHeight={242}
-render(() => {
-    const [tabCount, setTabCount] = React.useState(2);
-    const handleTabCountChange = (_, payload) => {
-        setTabCount(payload.value);
-    };
-    const [gradient, setGradient] = React.useState(true);
-    const handleGradientChange = (_, payload) => {
-        setGradient(payload.checked);
-    };
-
-    return (
-        <React.Fragment>
-            <Switch label='Градиент' checked={gradient} onChange={handleGradientChange} />
-            <Gap size={16} />
-            <RadioGroupMobile
-                label='Количество табов'
-                type='tag'
-                direction='horizontal'
-                value={tabCount}
-                onChange={handleTabCountChange}
-                name='tabCount'
-            >
-                {[2, 3, 4, 5].map((count, index, arr) => (
-                    <TagMobile view='filled' shape='rectangular' size={32} value={count}>
-                        {`${count}`}
-                    </TagMobile>
-                ))}
-            </RadioGroupMobile>
-            <Gap size={32} />
-            <div
-                style={{
-                    margin: '0 -20px -20px',
-                    paddingTop: 6,
-                    background: 'url("./images/gorgeous-garden.png")',
-                }}
-            >
-                <TabBarIsland
-                    key={tabCount}
-                    items={Array.from({ length: tabCount }).map((_, i) => ({
-                        key: i,
-                        icon:
-                            i % 2 === 0 ? <DiamondsLine24Icon /> : <NavigationPaymentLine24Icon />,
-                        label: 'Label',
-                    }))}
-                    gradient={gradient}
                 />
             </div>
         </React.Fragment>
