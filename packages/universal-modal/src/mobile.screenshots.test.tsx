@@ -2,9 +2,7 @@ import {
     setupScreenshotTesting,
     generateTestCases,
     customSnapshotIdentifier,
-    createStorybookUrl,
 } from '@alfalab/core-components-screenshot-utils';
-import { Page } from 'playwright';
 
 const screenshotTesting = setupScreenshotTesting({
     it,
@@ -12,6 +10,8 @@ const screenshotTesting = setupScreenshotTesting({
     afterAll,
     expect,
 });
+
+import { Page } from 'playwright';
 
 describe(
     'Mobile | show more',
@@ -26,7 +26,6 @@ describe(
                     header: true,
                     'footer.sticky': true,
                     showMore: [false, true],
-                    'header.title': 'Заголовок',
                 },
             }),
         ],
@@ -54,91 +53,47 @@ describe(
                     header: true,
                     'footer.sticky': true,
                     'footer.layout': ['column'],
-                    'header.title': 'Заголовок',
                 },
             }),
         ],
         screenshotOpts: {
-            fullPage: false,
-        },
-        viewport: {
-            width: 1024,
-            height: 768,
+            fullPage: true,
         },
     }),
 );
 
-describe('Mobile | title alignment', () => {
-    return screenshotTesting({
+describe(
+    'Mobile | title alignment',
+    screenshotTesting({
         cases: [
-            [
-                'hasBackButton | hasCloser | headerMode=relative',
-                createStorybookUrl({
-                    componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
-                    testStory: false,
-                    knobs: {
-                        open: true,
-                        header: true,
-                        showMore: true,
-                        'header.hasBackButton': true,
-                        'header.hasCloser': true,
-                        'header.headerMode': 'relative',
-                        'header.title': 'Заголовок',
-                    },
-                }),
-            ],
-            [
-                'hasBackButton | hasCloser | headerMode=absolute',
-                createStorybookUrl({
-                    componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
-                    testStory: false,
-                    knobs: {
-                        open: true,
-                        header: true,
-                        showMore: true,
-                        'header.hasBackButton': true,
-                        'header.hasCloser': true,
-                        'header.headerMode': 'absolute',
-                        'header.title': 'Заголовок',
-                    },
-                }),
-            ],
-            [
-                'hasCloser | headerMode=relative',
-                createStorybookUrl({
-                    componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
-                    testStory: false,
-                    knobs: {
-                        open: true,
-                        header: true,
-                        showMore: true,
-                        'header.hasBackButton': false,
-                        'header.hasCloser': true,
-                        'header.headerMode': 'relative',
-                        'header.title': 'Заголовок',
-                    },
-                }),
-            ],
-            [
-                'hasCloser | headerMode=absolute',
-                createStorybookUrl({
-                    componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
-                    testStory: false,
-                    knobs: {
-                        open: true,
-                        header: true,
-                        showMore: true,
-                        'header.hasBackButton': false,
-                        'header.hasCloser': true,
-                        'header.headerMode': 'absolute',
-                        'header.title': 'Заголовок',
-                    },
-                }),
-            ],
+            ...generateTestCases({
+                componentName: 'UniversalModal',
+                subComponentName: 'Mobile',
+                testStory: false,
+                knobs: {
+                    open: true,
+                    header: true,
+                    showMore: true,
+                    'header.hasBackButton': true,
+                    'header.hasCloser': true,
+                    'header.sticky': [true, false],
+                    'header.align': ['left', 'center'],
+                },
+            }),
+            ...generateTestCases({
+                componentName: 'UniversalModal',
+                subComponentName: 'Mobile',
+                testStory: false,
+                knobs: {
+                    open: true,
+                    header: true,
+                    showMore: true,
+                    'header.sticky': true,
+                    'header.hasBackButton': false,
+                    'header.hasCloser': true,
+                    'header.align': ['left', 'center'],
+                },
+            }),
         ],
         viewport: {
             width: 320,
@@ -147,64 +102,26 @@ describe('Mobile | title alignment', () => {
         screenshotOpts: {
             fullPage: true,
         },
-    })();
-});
+    }),
+);
 
-describe('Mobile | animated title alignment', () => {
-    return screenshotTesting({
-        cases: [
-            [
-                'hasBackButton=true | hasCloser=true | headerMode=relative',
-                createStorybookUrl({
-                    componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
-                    testStory: false,
-                    knobs: {
-                        open: true,
-                        header: true,
-                        showMore: true,
-                        'header.hasBackButton': true,
-                        'header.hasCloser': true,
-                        'header.headerMode': 'relative',
-                        'header.title': 'Заголовок',
-                    },
-                }),
-            ],
-            [
-                'hasBackButton=true | hasCloser=true | headerMode=absolute',
-                createStorybookUrl({
-                    componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
-                    testStory: false,
-                    knobs: {
-                        open: true,
-                        header: true,
-                        showMore: true,
-                        'header.hasBackButton': true,
-                        'header.hasCloser': true,
-                        'header.headerMode': 'absolute',
-                        'header.title': 'Заголовок',
-                    },
-                }),
-            ],
-            [
-                'hasBackButton=true | hasCloser=false | headerMode=left',
-                createStorybookUrl({
-                    componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
-                    testStory: false,
-                    knobs: {
-                        open: true,
-                        header: true,
-                        showMore: true,
-                        'header.hasBackButton': true,
-                        'header.hasCloser': false,
-                        'header.headerMode': 'left',
-                        'header.title': 'Заголовок',
-                    },
-                }),
-            ],
-        ],
+describe(
+    'Mobile | animated title alignment',
+    screenshotTesting({
+        cases: generateTestCases({
+            componentName: 'UniversalModal',
+            subComponentName: 'Mobile',
+            testStory: false,
+            knobs: {
+                open: true,
+                header: true,
+                showMore: true,
+                'header.sticky': true,
+                'header.hasBackButton': true,
+                'header.hasCloser': true,
+                'header.align': ['left', 'center'],
+            },
+        }),
         viewport: {
             width: 320,
             height: 600,
@@ -219,8 +136,8 @@ describe('Mobile | animated title alignment', () => {
             });
             await page.waitForTimeout(500);
         },
-    })();
-});
+    }),
+);
 
 describe('Mobile | trim title', () => {
     const testCase = (theme: string) =>
@@ -252,7 +169,7 @@ describe('Mobile | trim title', () => {
                         'header.subtitle': [
                             'Очень длинный заголовок Очень длинный заголовок Очень длинный заголовок Очень длинный заголовок Очень длинный заголовок Очень длинный заголовок',
                         ],
-                        'header.headerMode': 'relative',
+                        titleSize: 'compact',
                     },
                 }),
             ],
@@ -287,7 +204,7 @@ describe('Mobile | sticky header', () => {
                         open: true,
                         showMore: true,
                         header: true,
-                        'header.title': 'Заголовок',
+                        'header.sticky': [false, true],
                     },
                 }),
             ],
