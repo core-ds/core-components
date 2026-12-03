@@ -2,7 +2,6 @@ import React, { type ButtonHTMLAttributes, type ElementType, type FC } from 'rea
 import cn from 'classnames';
 
 import { IconButton, type IconButtonProps } from '@alfalab/core-components-icon-button';
-import { CrossHeavyMIcon } from '@alfalab/icons-glyph/CrossHeavyMIcon';
 import { CrossMIcon } from '@alfalab/icons-glyph/CrossMIcon';
 
 import defaultColors from './default.module.css';
@@ -16,9 +15,9 @@ const colorStyles = {
 
 export interface CloserProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     /**
-     * Вид компонента
+     * Вид компонента для совместимости с прежними вызовами
      */
-    view: 'desktop' | 'mobile';
+    view?: 'desktop' | 'mobile';
 
     /**
      * Дополнительный класс
@@ -47,7 +46,7 @@ export interface CloserProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
     /**
      * Размер компонента
-     * @default 48 для desktop, 32 для mobile
+     * @default 32
      */
     size?: IconButtonProps['size'];
 
@@ -76,8 +75,8 @@ export const Closer: FC<CloserProps> = ({
     className,
     buttonClassName,
     sticky,
-    icon = view === 'desktop' ? CrossHeavyMIcon : CrossMIcon,
-    size = view === 'desktop' ? 48 : 32,
+    icon = CrossMIcon,
+    size = 32,
     colors = 'default',
     dataTestId,
     onClose,
@@ -95,9 +94,12 @@ export const Closer: FC<CloserProps> = ({
         >
             <IconButton
                 size={size}
-                className={cn(styles.button, colorStyles[colors].button, buttonClassName, {
-                    [colorStyles[colors].mobile]: view === 'mobile',
-                })}
+                className={cn(
+                    styles.button,
+                    colorStyles[colors].button,
+                    buttonClassName,
+                    colorStyles[colors].mobile,
+                )}
                 aria-label='закрыть'
                 onClick={handleClick}
                 icon={icon}

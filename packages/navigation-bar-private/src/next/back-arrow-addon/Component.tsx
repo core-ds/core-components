@@ -3,7 +3,6 @@ import cn from 'classnames';
 
 import { ButtonDesktop, type ButtonDesktopProps } from '@alfalab/core-components-button/desktop';
 import { TypographyText } from '@alfalab/core-components-typography';
-import { ArrowLeftMediumMIcon } from '@alfalab/icons-glyph/ArrowLeftMediumMIcon';
 import { ArrowLeftMIcon } from '@alfalab/icons-glyph/ArrowLeftMIcon';
 
 import defaultColors from './default.module.css';
@@ -30,18 +29,13 @@ export interface BackArrowAddonProps extends React.HTMLAttributes<HTMLButtonElem
     className?: string;
 
     /**
-     * Вид компонента
-     */
-    view: 'mobile' | 'desktop';
-
-    /**
      * Прозрачность текста
      */
     textOpacity?: number;
 
     /**
      * Размер компонента
-     * @default 48 для desktop, 32 для mobile
+     * @default 32
      */
     size?: ButtonDesktopProps['size'];
 
@@ -72,15 +66,12 @@ export const BackArrowAddon: React.FC<BackArrowAddonProps> = ({
     onClick,
     className,
     textOpacity = 1,
-    view,
-    size = view === 'desktop' ? 48 : 32,
+    size = 32,
     colors = 'default',
-    icon: Icon = view === 'desktop' ? ArrowLeftMediumMIcon : ArrowLeftMIcon,
+    icon: Icon = ArrowLeftMIcon,
     iconWrapperClassName,
     ...htmlAttributes
 }) => {
-    const isMobileView = view === 'mobile';
-
     return (
         <ButtonDesktop
             view='text'
@@ -90,24 +81,26 @@ export const BackArrowAddon: React.FC<BackArrowAddonProps> = ({
             className={cn(
                 styles.component,
                 colorStyles[colors].component,
-                { [styles.mobileComponent]: isMobileView },
+                styles.mobileComponent,
                 className,
             )}
             {...htmlAttributes}
         >
             <div className={styles.flex}>
                 <div
-                    className={cn(styles.iconWrapper, iconWrapperClassName, {
-                        [styles.mobileWrapper]: isMobileView,
-                        [colorStyles[colors].mobileWrapper]: isMobileView,
-                    })}
+                    className={cn(
+                        styles.iconWrapper,
+                        iconWrapperClassName,
+                        styles.mobileWrapper,
+                        colorStyles[colors].mobileWrapper,
+                    )}
                 >
                     <Icon />
                 </div>
                 {textOpacity > 0 && text && (
                     <TypographyText
                         className={cn(styles.text, colorStyles[colors].text)}
-                        view={view === 'desktop' ? 'primary-large' : 'component-primary'}
+                        view='component-primary'
                         weight='medium'
                         style={{ opacity: textOpacity }}
                     >

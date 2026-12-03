@@ -1,5 +1,7 @@
+import { type HeaderMode } from './types';
+
 export type TitleMarginParams = {
-    headerMode: 'left' | 'relative' | 'absolute';
+    headerMode: HeaderMode;
     hasBackButton: boolean;
     hasCloser: boolean;
     hasLeftAddons: boolean;
@@ -16,6 +18,60 @@ export type TitleMarginResult = {
 /** Фиксированная ширина одного control-элемента (closer/back button), см. их CSS. */
 const CONTROL_WIDTH = 48;
 
+type Side = 'left' | 'right';
+
+const getMissingControlSide = ({
+    hasBackButton,
+    hasCloser,
+}: Pick<TitleMarginParams, 'hasBackButton' | 'hasCloser'>): Side | undefined => {
+    if (hasBackButton === hasCloser) {
+        return undefined;
+    }
+
+    return hasBackButton ? 'right' : 'left';
+};
+
+const getMainLineMargin = (side: Side | undefined) => {
+    const margin: NonNullable<TitleMarginResult['mainLineMargin']> = {};
+
+    if (side) {
+        margin[side] = CONTROL_WIDTH;
+    }
+
+    return margin;
+};
+
+const getAbsoluteTitleMargin = (missingControlSide: Side | undefined): TitleMarginResult => ({
+    contentMargin: { left: 0, right: 0 },
+    mainLineMargin: getMainLineMargin(missingControlSide),
+});
+
+const getRelativeTitleMargin = (
+    { hasLeftAddons, hasRightAddons, leftAddonsWidth, rightAddonsWidth }: TitleMarginParams,
+    missingControlSide: Side | undefined,
+): TitleMarginResult => {
+    const hasAddonOnMissingSide =
+        (missingControlSide === 'left' && hasLeftAddons) ||
+        (missingControlSide === 'right' && hasRightAddons);
+    const mainLineMargin = getMainLineMargin(
+        hasAddonOnMissingSide ? missingControlSide : undefined,
+    );
+
+    if (missingControlSide && hasLeftAddons && hasRightAddons) {
+        return { contentMargin: { left: 0, right: 0 }, mainLineMargin };
+    }
+
+    const widthDifference = rightAddonsWidth - leftAddonsWidth;
+    const marginSize = Math.abs(widthDifference) + (hasAddonOnMissingSide ? CONTROL_WIDTH : 0);
+    const shouldAddLeftMargin =
+        widthDifference > 0 || (missingControlSide === 'right' && hasAddonOnMissingSide);
+    const contentMargin = shouldAddLeftMargin
+        ? { left: marginSize, right: 0 }
+        : { left: 0, right: marginSize };
+
+    return { contentMargin, mainLineMargin };
+};
+
 /**
  * Компенсирует смещение заголовка шапки, когда левый блок (кнопка "назад" +
  * leftAddons) и правый блок (rightAddons + closer) не симметричны по ширине.
@@ -25,7 +81,7 @@ const CONTROL_WIDTH = 48;
  * - `mainLineMargin` — фиксированный отступ 48px у всей строки шапки
  *   целиком, для случаев, где одной компенсации заголовка недостаточно.
  *
- * ## Заглушка (`headerMode === 'left'`)
+ * ## Левое выравнивание (`headerMode === 'left'`)
  *
  * Не производит никаких вычислений — всегда возвращает нулевой
  * `contentMargin` и пустой `mainLineMargin`, независимо от наличия
@@ -87,59 +143,14 @@ const CONTROL_WIDTH = 48;
  * Строки #7 и #10 — случай п.2: contentMargin и mainLineMargin применяются
  * одновременно.
  */
-// eslint-disable-next-line complexity
-export const getUniversalModalTitleMargin = ({
-    headerMode,
-    hasBackButton,
-    hasCloser,
-    hasLeftAddons,
-    hasRightAddons,
-    leftAddonsWidth,
-    rightAddonsWidth,
-}: TitleMarginParams): TitleMarginResult => {
-    if (headerMode === 'left') {
+export const getUniversalModalTitleMargin = (params: TitleMarginParams): TitleMarginResult => {
+    if (params.headerMode === 'left') {
         return { contentMargin: { left: 0, right: 0 }, mainLineMargin: {} };
     }
 
-    const hasOnlyBackButton = hasBackButton && !hasCloser;
-    const hasOnlyCloser = hasCloser && !hasBackButton;
+    const missingControlSide = getMissingControlSide(params);
 
-    if (headerMode === 'absolute') {
-        return {
-            contentMargin: { left: 0, right: 0 },
-            mainLineMargin: {
-                ...(hasOnlyBackButton && { right: 48 }),
-                ...(hasOnlyCloser && { left: 48 }),
-            },
-        };
-    }
-
-    const mainLineMargin = {
-        ...(hasOnlyBackButton && hasRightAddons && { right: 48 }),
-        ...(hasOnlyCloser && hasLeftAddons && { left: 48 }),
-    };
-
-    const hasBothAddons = hasLeftAddons && hasRightAddons;
-
-    if (hasBothAddons && (hasOnlyBackButton || hasOnlyCloser)) {
-        return { contentMargin: { left: 0, right: 0 }, mainLineMargin };
-    }
-
-    let marginSize = Math.abs(rightAddonsWidth - leftAddonsWidth);
-    let shouldAddLeftMargin = rightAddonsWidth - leftAddonsWidth > 0;
-
-    if (hasOnlyCloser && hasLeftAddons && !hasRightAddons) {
-        marginSize += CONTROL_WIDTH;
-    }
-
-    if (hasOnlyBackButton && hasRightAddons && !hasLeftAddons) {
-        marginSize += CONTROL_WIDTH;
-        shouldAddLeftMargin = true;
-    }
-
-    const contentMargin = shouldAddLeftMargin
-        ? { left: marginSize, right: 0 }
-        : { left: 0, right: marginSize };
-
-    return { contentMargin, mainLineMargin };
+    return params.headerMode === 'absolute'
+        ? getAbsoluteTitleMargin(missingControlSide)
+        : getRelativeTitleMargin(params, missingControlSide);
 };

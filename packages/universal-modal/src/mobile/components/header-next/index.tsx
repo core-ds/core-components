@@ -16,7 +16,6 @@ import styles from './base-header-next/index.module.css';
 export type HeaderMobileNextProps = Omit<
     NavigationBarPrivateNextProps,
     | 'size'
-    | 'view'
     | 'parentRef'
     | 'closerProps'
     | 'backButtonProps'
@@ -61,7 +60,6 @@ export const HeaderMobileNext: FC<HeaderMobileNextProps> = (props) => {
     return (
         <NavigationBarPrivateNext
             {...restProps}
-            view='mobile'
             dataTestId={getDataTestId(dataTestId, 'header')}
             title={title}
             className={cn(styles.header, styles.sticky, className, {

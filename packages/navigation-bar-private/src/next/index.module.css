@@ -204,10 +204,6 @@
             word-break: break-all;
         }
     }
-
-    &.contentOnBotDesktop.contentOnBotDesktop {
-        padding-top: var(--gap-12);
-    }
 }
 
 .title {

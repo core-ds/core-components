@@ -1,10 +1,14 @@
+import { type CSSProperties, type RefObject } from 'react';
+
 import { type NavigationBarPrivateProps } from '../types';
+
+export type HeaderMode = 'left' | 'relative' | 'absolute';
 
 // TODO ограничить доступ ко всем типам за исключением стилеобразующих
 // todo убрать типизицаю NavigationBarPrivateProps
 export type NavigationBarPrivateNextProps = Omit<
     NavigationBarPrivateProps,
-    'align' | 'titleSize' | 'sticky' | 'imageUrl'
+    'align' | 'titleSize' | 'sticky' | 'imageUrl' | 'view'
 > & {
     headerBackgroundClassName?: string;
 
@@ -35,5 +39,61 @@ export type NavigationBarPrivateNextProps = Omit<
      * - `left` — заглушка без какой-либо компенсации отступов.
      * @default relative
      */
-    headerMode?: 'left' | 'relative' | 'absolute';
+    headerMode?: HeaderMode;
+};
+
+export type HeaderImage = NonNullable<NavigationBarPrivateNextProps['image']>;
+
+export type NavigationRowBaseProps = Pick<
+    NavigationBarPrivateNextProps,
+    | 'addonClassName'
+    | 'backButtonClassName'
+    | 'backButtonProps'
+    | 'closerClassName'
+    | 'closerIcon'
+    | 'closerProps'
+    | 'colors'
+    | 'dataTestId'
+    | 'hasBackButton'
+    | 'hasCloser'
+    | 'leftAddons'
+    | 'onBack'
+    | 'onClose'
+    | 'rightAddons'
+> & {
+    headerMode: HeaderMode;
+};
+
+export type NavigationContentBaseProps = Pick<
+    NavigationBarPrivateNextProps,
+    | 'children'
+    | 'contentClassName'
+    | 'dataTestId'
+    | 'subtitle'
+    | 'subtitleClassName'
+    | 'title'
+    | 'titleClassName'
+    | 'titleRef'
+    | 'trim'
+>;
+
+export type NavigationContentAppearance = {
+    extraClassName?: string;
+    hidden?: boolean;
+    style?: CSSProperties;
+    wrapperRef?: RefObject<HTMLDivElement>;
+};
+
+export type TitleSlots = {
+    mainContent?: NavigationContentAppearance;
+    compactContent?: NavigationContentAppearance;
+    bottomContent?: NavigationContentAppearance;
+};
+
+export type NavigationBarLayoutProps = Pick<
+    NavigationBarPrivateNextProps,
+    'bottomAddons' | 'bottomAddonsClassName' | 'className' | 'dataName' | 'scrollableParentRef'
+> & {
+    rowProps: NavigationRowBaseProps;
+    contentProps: NavigationContentBaseProps;
 };
