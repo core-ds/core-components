@@ -448,7 +448,7 @@ describe('Mobile demos', () => {
         }) => {
             const pageUrl = createStorybookUrl({
                 componentName: 'UniversalModal',
-                subComponentName: 'Mobile',
+                subComponentName: 'MobileNext',
                 testStory: false,
                 knobs: {
                     open: true,

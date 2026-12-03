@@ -17,7 +17,7 @@ describe('Header presets', () => {
                 '001 without header',
                 createStorybookUrl({
                     componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
+                    subComponentName: 'MobileNext',
                     testStory: false,
                     knobs: {
                         open: true,
@@ -29,7 +29,7 @@ describe('Header presets', () => {
                 '002 only close',
                 createStorybookUrl({
                     componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
+                    subComponentName: 'MobileNext',
                     testStory: false,
                     knobs: {
                         open: true,
@@ -43,7 +43,7 @@ describe('Header presets', () => {
                 '003 only back',
                 createStorybookUrl({
                     componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
+                    subComponentName: 'MobileNext',
                     testStory: false,
                     knobs: {
                         open: true,
@@ -57,7 +57,7 @@ describe('Header presets', () => {
                 '004 close | back',
                 createStorybookUrl({
                     componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
+                    subComponentName: 'MobileNext',
                     testStory: false,
                     knobs: {
                         open: true,
@@ -72,7 +72,7 @@ describe('Header presets', () => {
                 '005 title | close',
                 createStorybookUrl({
                     componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
+                    subComponentName: 'MobileNext',
                     testStory: false,
                     knobs: {
                         open: true,
@@ -88,7 +88,7 @@ describe('Header presets', () => {
                 '006 title | subtitle | close',
                 createStorybookUrl({
                     componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
+                    subComponentName: 'MobileNext',
                     testStory: false,
                     knobs: {
                         open: true,
@@ -105,7 +105,7 @@ describe('Header presets', () => {
                 '007 title | back',
                 createStorybookUrl({
                     componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
+                    subComponentName: 'MobileNext',
                     testStory: false,
                     knobs: {
                         open: true,
@@ -121,7 +121,7 @@ describe('Header presets', () => {
                 '008 title | subtitle | back',
                 createStorybookUrl({
                     componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
+                    subComponentName: 'MobileNext',
                     testStory: false,
                     knobs: {
                         open: true,
@@ -138,7 +138,7 @@ describe('Header presets', () => {
                 '009 title | back | close',
                 createStorybookUrl({
                     componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
+                    subComponentName: 'MobileNext',
                     testStory: false,
                     knobs: {
                         open: true,
@@ -155,7 +155,7 @@ describe('Header presets', () => {
                 '010 title | subtitle | back | close',
                 createStorybookUrl({
                     componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
+                    subComponentName: 'MobileNext',
                     testStory: false,
                     knobs: {
                         open: true,
@@ -173,7 +173,7 @@ describe('Header presets', () => {
                 '011 relative | title | close',
                 createStorybookUrl({
                     componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
+                    subComponentName: 'MobileNext',
                     testStory: false,
                     knobs: {
                         open: true,
@@ -189,7 +189,7 @@ describe('Header presets', () => {
                 '012 relative | title | subtitle | close',
                 createStorybookUrl({
                     componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
+                    subComponentName: 'MobileNext',
                     testStory: false,
                     knobs: {
                         open: true,
@@ -206,7 +206,7 @@ describe('Header presets', () => {
                 '013 relative | title | back',
                 createStorybookUrl({
                     componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
+                    subComponentName: 'MobileNext',
                     testStory: false,
                     knobs: {
                         open: true,
@@ -222,7 +222,7 @@ describe('Header presets', () => {
                 '014 relative | title | subtitle | back',
                 createStorybookUrl({
                     componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
+                    subComponentName: 'MobileNext',
                     testStory: false,
                     knobs: {
                         open: true,
@@ -239,7 +239,7 @@ describe('Header presets', () => {
                 '015 relative | title | back | close',
                 createStorybookUrl({
                     componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
+                    subComponentName: 'MobileNext',
                     testStory: false,
                     knobs: {
                         open: true,
@@ -256,7 +256,7 @@ describe('Header presets', () => {
                 '016 relative | title | subtitle | back | close',
                 createStorybookUrl({
                     componentName: 'UniversalModal',
-                    subComponentName: 'Mobile',
+                    subComponentName: 'MobileNext',
                     testStory: false,
                     knobs: {
                         open: true,

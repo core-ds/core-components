@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { object, boolean, number, select, text } from '@storybook/addon-knobs';
 import { Button } from '@alfalab/core-components-button';
@@ -6,7 +6,7 @@ import { ButtonDesktop } from '@alfalab/core-components-button/desktop';
 import { ButtonMobile } from '@alfalab/core-components-button/mobile';
 
 import { UniversalModalDesktop } from '../desktop';
-import { UniversalModalMobile } from '../mobile';
+import { HeaderMobileNext, UniversalModalMobile } from '../mobile';
 import { UniversalModal } from '../responsive';
 import DiamondsMIcon from '@alfalab/icons-glyph/DiamondsMIcon';
 
@@ -215,6 +215,74 @@ export const mobile: Story = {
     render: () => {
         const [isOpen, setOpen] = useState(false);
 
+        const header = boolean('header', false);
+        const headerTitle = text('header.title', 'Заголовок');
+        const titleSize = select('titleSize', ['default', 'compact'], 'default');
+        const headerAlign = select('header.align', ['left', 'center'], 'left');
+        const stickyHeader = boolean('header.sticky', false);
+        const stickyFooter = boolean('footer.sticky', false);
+        const footerLayout = select(
+            'footer.layout',
+            ['start', 'center', 'space-between', 'column'],
+            'start',
+        );
+        const open = boolean('open', false);
+        const appearance = select('appearance', ['bottom', 'right'], 'bottom');
+        const hasCloser = boolean('header.hasCloser', false);
+        const hasBackButton = boolean('header.hasBackButton', false);
+        const trim = boolean('trim', true);
+        const bottomAddons = text('header.bottomAddons', '');
+
+        return (
+            <div style={{ display: 'inline-block', background: 'transparent' }}>
+                <Button type='button' size={40} onClick={() => setOpen(true)}>
+                    Открыть
+                </Button>
+                <UniversalModalMobile
+                    open={isOpen || open}
+                    appearance={appearance}
+                    onClose={() => setOpen(false)}
+                >
+                    {header && (
+                        <UniversalModalMobile.Header
+                            sticky={stickyHeader}
+                            title={headerTitle}
+                            {...(titleSize === 'compact' && {
+                                subtitle: text('header.subtitle', ''),
+                            })}
+                            titleSize={titleSize}
+                            align={headerAlign}
+                            hasCloser={hasCloser}
+                            hasBackButton={hasBackButton}
+                            trim={trim}
+                            bottomAddons={bottomAddons}
+                        />
+                    )}
+                    <UniversalModalMobile.Content>
+                        <Content />
+                    </UniversalModalMobile.Content>
+
+                    {stickyFooter && (
+                        <UniversalModalMobile.Footer sticky={stickyFooter} layout={footerLayout}>
+                            <ButtonMobile size={56} view='primary'>
+                                Сохранить
+                            </ButtonMobile>
+                            <ButtonMobile size={56} view='secondary'>
+                                Отмена
+                            </ButtonMobile>
+                        </UniversalModalMobile.Footer>
+                    )}
+                </UniversalModalMobile>
+            </div>
+        );
+    },
+};
+
+export const mobile_next: Story = {
+    name: 'MobileNext',
+    render: () => {
+        const [isOpen, setOpen] = useState(false);
+
         const open = boolean('open', false);
         const header = boolean('header', false);
         const headerTitle = text('header.title', '');
@@ -246,7 +314,7 @@ export const mobile: Story = {
                     onClose={() => setOpen(false)}
                 >
                     {header && (
-                        <UniversalModalMobile.Header
+                        <HeaderMobileNext
                             title={headerTitle}
                             subtitle={text('header.subtitle', '')}
                             headerMode={headerMode}
@@ -290,7 +358,7 @@ export const mobile: Story = {
                             })}
                         >
                             {headerChildren}
-                        </UniversalModalMobile.Header>
+                        </HeaderMobileNext>
                     )}
                     <UniversalModalMobile.Content>
                         <Content />
