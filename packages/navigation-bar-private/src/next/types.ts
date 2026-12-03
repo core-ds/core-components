@@ -1,6 +1,7 @@
 import { type NavigationBarPrivateProps } from '../types';
 
 // TODO ограничить доступ ко всем типам за исключением стилеобразующих
+// todo убрать типизицаю NavigationBarPrivateProps
 export type NavigationBarPrivateNextProps = Omit<
     NavigationBarPrivateProps,
     'align' | 'titleSize' | 'sticky' | 'imageUrl'
