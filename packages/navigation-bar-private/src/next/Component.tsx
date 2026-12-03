@@ -109,6 +109,12 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
             headerMode === 'left' &&
             hasLeftPart &&
             hasCustomContent;
+        const withScrollingImage =
+            isMobile &&
+            withImageCollapse &&
+            !isContentUnderImage &&
+            (!hasCustomContent || withScrollingCustomContent);
+        const withFadingHeaderBackground = withScrollingImage && Boolean(title);
         const withAnimation = Boolean(
             isMobile && hasLeftPart && headerMode === 'left' && !withImageCollapse,
         );
@@ -124,6 +130,7 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
                 !withScrollingCustomContent &&
                 (withImageCollapse || !hasLeftPart),
         );
+        const withScrollingClipContent = withClipCollapse && withScrollingImage;
         const withStickyImageCollapse = withImageCollapse && !withClipCollapse;
         const isClipContentGone =
             withClipCollapse && clipExitDistance > 0 && scrollTop >= clipExitDistance;
@@ -163,27 +170,36 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
             : titleScrollTop - centeredFadeStart;
         const showCenteredContent = withClipCollapse ? isClipContentGone : showAnimatedContentOnTop;
         const clipDistance = Math.max(0, clipHeaderExcess - centeredContentExtra);
+        const compactHeaderHeight = Math.max(
+            0,
+            scrollingImageHeight - (withClipCollapse ? clipDistance : stickyImageDistance),
+        );
+        const headerBackgroundOpacity =
+            scrollingImageHeight > 0 ? Math.min(1, scrollTop / scrollingImageHeight) : 0;
         const headerPaddingTop = mainLinePaddingTopRef.current;
-        let imageFadeDistance = collapseDistance;
+        let fadeDistance = collapseDistance;
 
         if (isContentUnderImage) {
-            imageFadeDistance = navReachScrollTop;
+            fadeDistance = navReachScrollTop;
         } else if (withClipCollapse) {
-            imageFadeDistance = clipDistance;
+            fadeDistance = clipDistance;
         }
 
-        const imageOpacity =
-            withImageCollapse && imageFadeDistance > 0
-                ? Math.max(0, 1 - scrollTop / imageFadeDistance)
-                : 1;
+        const collapseOpacity =
+            withImageCollapse && fadeDistance > 0 ? Math.max(0, 1 - scrollTop / fadeDistance) : 1;
         const collapsingStyle =
-            withImageCollapse && !isContentUnderImage ? { opacity: imageOpacity } : undefined;
-        const customContentHidden = withScrollingCustomContent && imageOpacity === 0;
+            withImageCollapse && !isContentUnderImage ? { opacity: collapseOpacity } : undefined;
+        const customContentHidden = withScrollingCustomContent && collapseOpacity === 0;
         const clipContentParams: ContentParams = withClipCollapse
             ? { wrapperRef: clipContentRef, hidden: isClipContentGone }
             : {};
         const clipContentStyle = withClipCollapse
-            ? { transform: `translateY(${-Math.min(scrollTop, clipExitDistance)}px)` }
+            ? {
+                  transform: withScrollingClipContent
+                      ? 'translate3d(0, var(--navigation-bar-title-offset, 0px), 0)'
+                      : `translateY(${-Math.min(scrollTop, clipExitDistance)}px)`,
+                  willChange: withScrollingClipContent ? 'transform' : undefined,
+              }
             : undefined;
         const isNavigationFilled =
             isContentUnderImage &&
@@ -236,7 +252,7 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
 
                 const headerHeight = header.offsetHeight;
 
-                if (withScrollingCustomContent) setScrollingImageHeight(headerHeight);
+                if (withScrollingImage) setScrollingImageHeight(headerHeight);
                 setCollapseDistance(Math.max(0, headerHeight - navigationBottom));
                 setNavReachScrollTop(
                     imageUnder
@@ -263,6 +279,7 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
             isContentUnderImage,
             withStickyBottomAddons,
             withScrollingCustomContent,
+            withScrollingImage,
         ]);
 
         useLayoutEffect_SAFE_FOR_SSR(() => {
@@ -352,10 +369,23 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
                 maxScrollTop = Math.max(collapseDistance, titleCollapseEnd);
             }
 
-            const handleScroll = (ev: Event) => {
-                const divElement = ev.target as HTMLDivElement;
+            if (withFadingHeaderBackground) {
+                maxScrollTop = Math.max(maxScrollTop, scrollingImageHeight);
+            }
 
-                setScrollTop(Math.min(Math.max(divElement.scrollTop, 0), maxScrollTop));
+            const handleScroll = () => {
+                if (!parent) return;
+
+                const nextScrollTop = Math.min(Math.max(parent.scrollTop, 0), maxScrollTop);
+
+                if (withScrollingClipContent) {
+                    clipContentRef.current?.style.setProperty(
+                        '--navigation-bar-title-offset',
+                        `${-Math.min(nextScrollTop, clipExitDistance)}px`,
+                    );
+                }
+
+                setScrollTop(nextScrollTop);
             };
 
             if (withAnimation && headerRef.current) {
@@ -363,8 +393,8 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
             }
 
             if ((withAnimation || withImageCollapse || withClipCollapse) && parent) {
-                if (withTitleCollapse || withStickyBottomAddons || withScrollingCustomContent) {
-                    setScrollTop(Math.min(Math.max(parent.scrollTop, 0), maxScrollTop));
+                if (withTitleCollapse || withStickyBottomAddons || withScrollingImage) {
+                    handleScroll();
                 }
                 parent.addEventListener('scroll', handleScroll);
             }
@@ -376,7 +406,10 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
             withImageCollapse,
             withTitleCollapse,
             withStickyBottomAddons,
-            withScrollingCustomContent,
+            withScrollingImage,
+            withScrollingClipContent,
+            withFadingHeaderBackground,
+            scrollingImageHeight,
             withClipCollapse,
             collapseDistance,
             titleCollapseStart,
@@ -573,7 +606,7 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
                 style={{
                     ...(!isContentUnderImage && getImageSizeStyle(image)),
                     ...(withStickyImageCollapse && { top: -stickyImageDistance }),
-                    ...(withScrollingCustomContent && { backgroundColor: 'transparent' }),
+                    ...(withScrollingImage && { backgroundColor: 'transparent' }),
                     ...(customContentHidden && { pointerEvents: 'none' }),
                     ...(withClipCollapse &&
                         clipDistance > 0 && {
@@ -583,10 +616,18 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
                 }}
                 data-name={dataName}
             >
-                {image && !isContentUnderImage && !withScrollingCustomContent && (
+                {withFadingHeaderBackground && (
+                    <div className={styles.headerBackgroundAnchor} aria-hidden={true}>
+                        <div
+                            className={styles.scrollingHeaderBackground}
+                            style={{ height: compactHeaderHeight, opacity: headerBackgroundOpacity }}
+                        />
+                    </div>
+                )}
+                {image && !isContentUnderImage && !withScrollingImage && (
                     <div
                         className={styles.image}
-                        style={{ backgroundImage: `url(${image.src})`, opacity: imageOpacity }}
+                        style={{ backgroundImage: `url(${image.src})`, opacity: collapseOpacity }}
                         aria-hidden={true}
                     />
                 )}
@@ -606,7 +647,7 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
                         style={{
                             ...getImageSizeStyle(image),
                             backgroundImage: `url(${image.src})`,
-                            opacity: withTitleCollapse ? undefined : imageOpacity,
+                            opacity: withTitleCollapse ? undefined : collapseOpacity,
                         }}
                         aria-hidden={true}
                     />
@@ -643,24 +684,16 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
 
         return (
             <React.Fragment>
-                {withScrollingCustomContent && image && (
-                    <div
-                        className={styles.scrollingImageViewport}
-                        style={{
-                            height: scrollingImageHeight,
-                            marginBottom: -scrollingImageHeight,
-                        }}
-                        aria-hidden={true}
-                    >
-                        <div className={styles.scrollingImageAnchor}>
-                            <div
-                                className={styles.image}
-                                style={{
-                                    height: scrollingImageHeight,
-                                    backgroundImage: `url(${image.src})`,
-                                }}
-                            />
-                        </div>
+                {withScrollingImage && image && (
+                    <div className={styles.scrollingImageAnchor} aria-hidden={true}>
+                        <div
+                            className={styles.image}
+                            style={{
+                                ...getImageSizeStyle(image),
+                                height: scrollingImageHeight || undefined,
+                                backgroundImage: `url(${image.src})`,
+                            }}
+                        />
                     </div>
                 )}
                 {header}

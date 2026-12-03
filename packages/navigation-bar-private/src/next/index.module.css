@@ -40,6 +40,15 @@
 
     &.withClipCollapse {
         overflow: hidden;
+
+        & .headerBackgroundAnchor {
+            position: absolute;
+            inset: 0 0 auto;
+        }
+
+        & .scrollingHeaderBackground {
+            inset: 0 0 auto;
+        }
     }
 
     &.withContentUnderImage {
@@ -64,6 +73,7 @@
     }
 
     padding: var(--gap-4) var(--gap-12) var(--gap-8);
+    min-height: 60px;
 
     & .closeButtonWrapperClassName {
         & .closeButtonClassName {
@@ -85,6 +95,20 @@
     }
 }
 
+.headerBackgroundAnchor {
+    position: sticky;
+    top: var(--gap-4);
+    z-index: -1;
+    height: 0;
+    pointer-events: none;
+}
+
+.scrollingHeaderBackground {
+    position: absolute;
+    inset: calc(-1 * var(--gap-4)) calc(-1 * var(--gap-12)) auto;
+    background-color: var(--navigation-bar-header-background, var(--color-light-modal-bg-primary));
+}
+
 .image {
     position: absolute;
     top: 0;
@@ -98,18 +122,17 @@
     pointer-events: none;
 }
 
-.scrollingImageViewport {
-    width: 100%;
-    flex-shrink: 0;
-    overflow: clip;
-    pointer-events: none;
-}
-
-/* The zero-height anchor stays sticky until the bottom of the image scrolls past it. */
 .scrollingImageAnchor {
-    position: sticky;
-    top: 0;
+    position: relative;
+    isolation: isolate;
+    width: 100%;
     height: 0;
+    flex-shrink: 0;
+    pointer-events: none;
+
+    & .image {
+        bottom: auto;
+    }
 }
 
 .imageUnder {
