@@ -1,4 +1,4 @@
-import { measureText, mergeRects } from './particle-utils';
+import { measureText, mergeRects } from './geometry';
 
 describe('Геометрия Spoiler', () => {
     afterEach(() => jest.restoreAllMocks());

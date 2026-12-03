@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { boolean, select, text } from '@storybook/addon-knobs';
 import { type Meta, type StoryObj } from '@storybook/react';
+import cn from 'classnames';
 
 import { Spoiler } from '@alfalab/core-components-spoiler';
 import { Switch } from '@alfalab/core-components-switch';
@@ -31,14 +32,14 @@ const REPEL_PARTICLES_LABEL = 'Отталкивать частицы от кур
 const AmountExample = ({
     expandOnHover,
     repelParticlesOnHover,
-    particleColor,
 }: {
     expandOnHover: boolean;
     repelParticlesOnHover: boolean;
-    particleColor: string;
 }) => {
     const [hide, setHide] = useState(false);
     const [valueIndex, setValueIndex] = useState(0);
+    const amount = AMOUNT_VALUES[valueIndex];
+    const toggleMask = () => setHide((current) => !current);
 
     useEffect(() => {
         if (!hide) return undefined;
@@ -52,27 +53,24 @@ const AmountExample = ({
 
     return (
         <div className={styles.demo}>
-            <Typography.Title
-                tag='div'
-                view='medium'
-                font='system'
-                style={{ fontVariantNumeric: 'tabular-nums' }}
-            >
-                <Spoiler
-                    hide={hide}
-                    onHideChange={setHide}
-                    expandOnHover={expandOnHover}
-                    repelParticlesOnHover={repelParticlesOnHover}
-                    style={{ '--spoiler-color': particleColor } as React.CSSProperties}
+            <Typography.Title tag='div' view='medium' font='system' className={styles.amount}>
+                <button
+                    type='button'
+                    className={styles.amountButton}
+                    aria-expanded={!hide}
+                    aria-label={hide ? 'Показать сумму' : `Скрыть сумму ${amount}`}
+                    onClick={toggleMask}
                 >
-                    {AMOUNT_VALUES[valueIndex]}
-                </Spoiler>
+                    <Spoiler
+                        in={hide}
+                        expandOnHover={expandOnHover}
+                        repelParticlesOnHover={repelParticlesOnHover}
+                    >
+                        {amount}
+                    </Spoiler>
+                </button>
             </Typography.Title>
-            <Switch
-                checked={hide}
-                label='Скрыть содержимое'
-                onChange={() => setHide((current) => !current)}
-            />
+            <Switch checked={hide} label='Скрыть содержимое' onChange={toggleMask} />
         </div>
     );
 };
@@ -81,51 +79,24 @@ export const spoiler: Story = {
     name: 'Spoiler',
     render: () => {
         const colors = select('colors', ['default', 'inverted'], 'default');
-        const defaultHide = boolean('defaultHide', true);
-        const revealOnce = boolean('revealOnce', false);
 
         return (
-            <div
-                style={{
-                    width: 150,
-                    height: 150,
-                    padding: 'var(--gap-40)',
-                    backgroundColor:
-                        colors === 'inverted'
-                            ? 'var(--color-light-base-bg-primary-inverted)'
-                            : 'transparent',
-                }}
-            >
+            <div className={cn(styles.imageFrame, { [styles.inverted]: colors === 'inverted' })}>
                 <Spoiler
-                    key={`${defaultHide}-${revealOnce}`}
                     mode='element'
-                    defaultHide={defaultHide}
-                    revealOnce={revealOnce}
+                    in={boolean('in', true)}
                     expandOnHover={boolean(EXPAND_ON_HOVER_LABEL, true)}
                     repelParticlesOnHover={boolean(REPEL_PARTICLES_LABEL, true)}
                     colors={colors}
-                    className={text('className', '')}
+                    className={cn(styles.rounded, text('className', ''))}
                     dataTestId={text('dataTestId', '')}
-                    style={
-                        {
-                            borderRadius: text('borderRadius', 'var(--border-radius-8)'),
-                            '--spoiler-color': text(
-                                '--spoiler-color',
-                                'var(--color-light-neutral-translucent-1300)',
-                            ),
-                            '--spoiler-color-inverted': text(
-                                '--spoiler-color-inverted',
-                                'var(--color-light-neutral-translucent-1300-inverted)',
-                            ),
-                        } as React.CSSProperties
-                    }
                 >
                     <img
                         src='./images/gorgeous-garden.png'
                         alt='Пейзаж'
                         width={150}
                         height={150}
-                        style={{ display: 'block', objectFit: 'cover' }}
+                        className={styles.image}
                     />
                 </Spoiler>
             </div>
@@ -133,13 +104,12 @@ export const spoiler: Story = {
     },
 };
 
-export const spoiler_text: Story = {
+export const spoilerText: Story = {
     name: 'SpoilerText',
     render: () => (
         <AmountExample
             expandOnHover={boolean(EXPAND_ON_HOVER_LABEL, true)}
             repelParticlesOnHover={boolean(REPEL_PARTICLES_LABEL, true)}
-            particleColor={text('--spoiler-color', 'var(--color-light-neutral-translucent-1300)')}
         />
     ),
 };

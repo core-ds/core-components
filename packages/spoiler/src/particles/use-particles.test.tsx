@@ -1,8 +1,9 @@
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
-import { Spoiler } from '../Component';
-import { measureText } from '../particle-utils';
+import { Spoiler } from '../component/Component';
+
+import { measureText } from './geometry';
 
 const mockEngine = {
     configure: jest.fn(),
@@ -15,14 +16,15 @@ const mockEngine = {
     setPointer: jest.fn(),
     clearPointer: jest.fn(),
     destroy: jest.fn(),
+    whenSettled: jest.fn(),
 };
 const mockResizeCallbacks: ResizeObserverCallback[] = [];
 const mockDisconnect = jest.fn();
 
-jest.mock('../particle-engine', () => ({
+jest.mock('./engine', () => ({
     ParticleEngine: jest.fn().mockImplementation(() => mockEngine),
 }));
-jest.mock('../particle-utils', () => ({ measureText: jest.fn() }));
+jest.mock('./geometry', () => ({ measureText: jest.fn() }));
 jest.mock('@juggle/resize-observer', () => ({
     ResizeObserver: jest.fn().mockImplementation((callback: ResizeObserverCallback) => {
         mockResizeCallbacks.push(callback);
@@ -71,7 +73,7 @@ describe('Связь DOM и анимации Spoiler', () => {
         const Example = ({ prefix }: { prefix: string }) => (
             <p>
                 {prefix}
-                <Spoiler>Длинный текст</Spoiler>
+                <Spoiler in>Длинный текст</Spoiler>
             </p>
         );
         const { container, rerender } = render(<Example prefix='9 ₽' />);
@@ -94,14 +96,14 @@ describe('Связь DOM и анимации Spoiler', () => {
     });
 
     it('не пересобирает облако при переключении, ready и внутренних записях canvas', async () => {
-        const { container, rerender } = render(<Spoiler hide>Секрет</Spoiler>);
+        const { container, rerender } = render(<Spoiler in>Секрет</Spoiler>);
         await flushMutations();
         mockEngine.layout.mockClear();
 
-        rerender(<Spoiler hide={false}>Секрет</Spoiler>);
+        rerender(<Spoiler in={false}>Секрет</Spoiler>);
         await flushMutations();
         expect(mockEngine.setOpen).toHaveBeenLastCalledWith(true);
-        rerender(<Spoiler hide>Секрет</Spoiler>);
+        rerender(<Spoiler in>Секрет</Spoiler>);
         container.querySelector('canvas')!.style.width = '120px';
         await flushMutations();
 
@@ -110,24 +112,24 @@ describe('Связь DOM и анимации Spoiler', () => {
     });
 
     it('перемеряет текст при изменении внешнего оформления', async () => {
-        const { rerender } = render(<Spoiler>Секрет</Spoiler>);
+        const { rerender } = render(<Spoiler in>Секрет</Spoiler>);
         await flushMutations();
         mockEngine.layout.mockClear();
 
         rerender(
-            <Spoiler className='large' style={{ fontSize: 30, borderTopLeftRadius: 8 }}>
+            <Spoiler in className='large' style={{ fontSize: 30, borderTopLeftRadius: 8 }}>
                 Секрет
             </Spoiler>,
         );
         await flushMutations();
 
-        expect(mockEngine.configure).toHaveBeenLastCalledWith(8, 30, 320);
+        expect(mockEngine.configure).toHaveBeenLastCalledWith(8, 30);
         expect(mockEngine.layout).toHaveBeenCalledTimes(1);
     });
 
     it('для элемента исключает прозрачный запас hover из размера исходной маски', () => {
         render(
-            <Spoiler mode='element'>
+            <Spoiler in mode='element'>
                 <img src='/image.png' alt='Сад' />
             </Spoiler>,
         );
@@ -144,7 +146,11 @@ describe('Связь DOM и анимации Spoiler', () => {
     });
 
     it('не меняет прямоугольную геометрию элемента при смене скруглений', async () => {
-        const { rerender } = render(<Spoiler mode='element'>Секрет</Spoiler>);
+        const { rerender } = render(
+            <Spoiler in mode='element'>
+                Секрет
+            </Spoiler>,
+        );
         act(() =>
             mockResizeCallbacks[0](
                 [{ contentRect: { width: 158, height: 158 } } as ResizeObserverEntry],
@@ -155,6 +161,7 @@ describe('Связь DOM и анимации Spoiler', () => {
 
         rerender(
             <Spoiler
+                in
                 mode='element'
                 style={{
                     borderTopLeftRadius: '50%',
@@ -171,12 +178,12 @@ describe('Связь DOM и анимации Spoiler', () => {
         expect(mockEngine.layout).toHaveBeenLastCalledWith([
             { x: 0, y: 0, width: 150, height: 150 },
         ]);
-        expect(mockEngine.configure).toHaveBeenLastCalledWith(0, expect.any(Number), 320);
+        expect(mockEngine.configure).toHaveBeenLastCalledWith(0, expect.any(Number));
     });
 
     it('учитывает reduced motion при монтировании и изменении настройки', () => {
         Object.assign(media, { matches: true });
-        render(<Spoiler>Секрет</Spoiler>);
+        render(<Spoiler in>Секрет</Spoiler>);
         expect(mockEngine.setPlaying).toHaveBeenLastCalledWith(false);
 
         act(() => {
@@ -191,8 +198,24 @@ describe('Связь DOM и анимации Spoiler', () => {
         expect(mockEngine.setPlaying).toHaveBeenLastCalledWith(false);
     });
 
+    it('останавливает частицы перед раскрытием, если reduced motion включён, но change ещё не доставлен', () => {
+        const { rerender } = render(<Spoiler in>Секрет</Spoiler>);
+        expect(mockEngine.setPlaying).toHaveBeenLastCalledWith(true);
+        mockEngine.setPlaying.mockClear();
+        mockEngine.setOpen.mockClear();
+
+        Object.assign(media, { matches: true });
+        rerender(<Spoiler in={false}>Секрет</Spoiler>);
+
+        expect(mockEngine.setPlaying).toHaveBeenCalledWith(false);
+        expect(mockEngine.setOpen).toHaveBeenCalledWith(true);
+        expect(mockEngine.setPlaying.mock.invocationCallOrder[0]).toBeLessThan(
+            mockEngine.setOpen.mock.invocationCallOrder[0],
+        );
+    });
+
     it('приостанавливает движение вне экрана и возобновляет при возвращении', () => {
-        render(<Spoiler>Секрет</Spoiler>);
+        render(<Spoiler in>Секрет</Spoiler>);
         act(() =>
             intersect(
                 [{ isIntersecting: false } as IntersectionObserverEntry],
@@ -210,56 +233,53 @@ describe('Связь DOM и анимации Spoiler', () => {
     });
 
     it('синхронизирует цвет без пересборки геометрии', async () => {
-        const { rerender } = render(<Spoiler>Секрет</Spoiler>);
+        const { rerender } = render(<Spoiler in>Секрет</Spoiler>);
         await flushMutations();
         mockEngine.layout.mockClear();
         mockEngine.syncColor.mockReturnValueOnce(true);
         mockEngine.redraw.mockClear();
 
-        rerender(<Spoiler colors='inverted'>Секрет</Spoiler>);
+        rerender(
+            <Spoiler in colors='inverted'>
+                Секрет
+            </Spoiler>,
+        );
         await flushMutations();
 
         expect(mockEngine.redraw).toHaveBeenCalled();
         expect(mockEngine.layout).not.toHaveBeenCalled();
     });
 
-    it.each(['--spoiler-color', '--spoiler-color-inverted'])(
-        'обновляет статичное облако при смене %s без перезапуска анимации',
-        async (variable) => {
-            Object.assign(media, { matches: true });
-            const style = { [variable]: 'var(--color-light-neutral-translucent-1300)' };
-            const { rerender } = render(<Spoiler style={style}>Секрет</Spoiler>);
-            await flushMutations();
-            const geometry = mockEngine.layout.mock.calls.at(-1)?.[0];
-            mockEngine.layout.mockClear();
-            mockEngine.setPlaying.mockClear();
-            mockEngine.destroy.mockClear();
+    it('обновляет цвета статичной темы без перезапуска анимации', async () => {
+        Object.assign(media, { matches: true });
+        const { rerender } = render(<Spoiler in>Секрет</Spoiler>);
+        await flushMutations();
+        jest.clearAllMocks();
+        mockEngine.syncColor.mockReturnValueOnce(true);
 
-            rerender(
-                <Spoiler style={{ [variable]: 'var(--color-light-neutral-translucent-700)' }}>
-                    Секрет
-                </Spoiler>,
-            );
-            await flushMutations();
+        rerender(
+            <Spoiler in colors='inverted'>
+                Секрет
+            </Spoiler>,
+        );
+        await flushMutations();
 
-            expect(mockEngine.layout).toHaveBeenCalledTimes(1);
-            expect(mockEngine.layout).toHaveBeenLastCalledWith(geometry);
-            expect(mockEngine.setPlaying).not.toHaveBeenCalled();
-            expect(mockEngine.destroy).not.toHaveBeenCalled();
-        },
-    );
+        expect(mockEngine.redraw).toHaveBeenCalled();
+        expect(mockEngine.layout).not.toHaveBeenCalled();
+        expect(mockEngine.setPlaying).not.toHaveBeenCalled();
+        expect(mockEngine.destroy).not.toHaveBeenCalled();
+    });
 
     it.each(['text', 'element'] as const)(
         'в режиме %s передаёт движение мыши без пересборки облака и раскрытия содержимого',
         async (mode) => {
-            const onHideChange = jest.fn();
             render(
-                <Spoiler mode={mode} onHideChange={onHideChange}>
+                <Spoiler in mode={mode} dataTestId='root'>
                     Секрет
                 </Spoiler>,
             );
             await flushMutations();
-            const root = screen.getByRole('button').closest('[data-state]')!;
+            const root = screen.getByTestId('root');
             jest.clearAllMocks();
 
             fireEvent.pointerEnter(root);
@@ -281,14 +301,17 @@ describe('Связь DOM и анимации Spoiler', () => {
             expect(mockEngine.layout).not.toHaveBeenCalled();
             expect(mockEngine.configure).not.toHaveBeenCalled();
             expect(mockEngine.setOpen).not.toHaveBeenCalled();
-            expect(onHideChange).not.toHaveBeenCalled();
             expect(root).toHaveAttribute('data-state', 'hidden');
         },
     );
 
     it('не реагирует на touch и очищает наведение при прокрутке и потере фокуса окна', () => {
-        render(<Spoiler>Секрет</Spoiler>);
-        const root = screen.getByRole('button').closest('[data-state]')!;
+        render(
+            <Spoiler in dataTestId='root'>
+                Секрет
+            </Spoiler>,
+        );
+        const root = screen.getByTestId('root');
 
         fireEvent(root, Object.assign(new Event('pointermove'), { pointerType: 'touch' }));
         expect(mockEngine.setPointer).not.toHaveBeenCalled();
@@ -300,13 +323,19 @@ describe('Связь DOM и анимации Spoiler', () => {
     it.each(['text', 'element'] as const)(
         'в режиме %s отключает обе реакции на мышь, сохраняя движение и раскрытие',
         async (mode) => {
-            render(
-                <Spoiler mode={mode} expandOnHover={false} repelParticlesOnHover={false}>
+            const { rerender } = render(
+                <Spoiler
+                    in
+                    mode={mode}
+                    dataTestId='root'
+                    expandOnHover={false}
+                    repelParticlesOnHover={false}
+                >
                     Секрет
                 </Spoiler>,
             );
             await flushMutations();
-            const root = screen.getByRole('button').closest('[data-state]')!;
+            const root = screen.getByTestId('root');
 
             expect(mockEngine.setPlaying).toHaveBeenLastCalledWith(true);
             expect(root).not.toHaveAttribute('expandonhover');
@@ -327,7 +356,17 @@ describe('Связь DOM и анимации Spoiler', () => {
             expect(mockEngine.clearPointer).not.toHaveBeenCalled();
             expect(mockEngine.layout).not.toHaveBeenCalled();
 
-            fireEvent.click(root);
+            rerender(
+                <Spoiler
+                    in={false}
+                    mode={mode}
+                    dataTestId='root'
+                    expandOnHover={false}
+                    repelParticlesOnHover={false}
+                >
+                    Секрет
+                </Spoiler>,
+            );
             expect(root).toHaveAttribute('data-state', 'revealed');
             expect(mockEngine.setOpen).toHaveBeenLastCalledWith(true);
         },
@@ -336,10 +375,14 @@ describe('Связь DOM и анимации Spoiler', () => {
     it.each(['text', 'element'] as const)(
         'в режиме %s меняет эффекты независимо, не сбрасывая курсор и облако',
         async (mode) => {
-            const { rerender } = render(<Spoiler mode={mode}>Секрет</Spoiler>);
+            const { rerender } = render(
+                <Spoiler in mode={mode} dataTestId='root'>
+                    Секрет
+                </Spoiler>,
+            );
             await flushMutations();
             expect(mockEngine.setInteraction).toHaveBeenLastCalledWith(true, true);
-            const root = screen.getByRole('button').closest('[data-state]')!;
+            const root = screen.getByTestId('root');
             jest.clearAllMocks();
 
             for (const [expandOnHover, repelParticlesOnHover] of [
@@ -348,6 +391,7 @@ describe('Связь DOM и анимации Spoiler', () => {
             ]) {
                 rerender(
                     <Spoiler
+                        in
                         mode={mode}
                         expandOnHover={expandOnHover}
                         repelParticlesOnHover={repelParticlesOnHover}
@@ -384,9 +428,13 @@ describe('Связь DOM и анимации Spoiler', () => {
     it.each(['text', 'element'] as const)(
         'в режиме %s включает и отключает hover без пересоздания частиц и сброса состояния',
         async (mode) => {
-            const { rerender } = render(<Spoiler mode={mode}>Секрет</Spoiler>);
+            const { rerender } = render(
+                <Spoiler in mode={mode} dataTestId='root'>
+                    Секрет
+                </Spoiler>,
+            );
             await flushMutations();
-            const root = screen.getByRole('button').closest('[data-state]')!;
+            const root = screen.getByTestId('root');
             const movePointer = () =>
                 fireEvent(
                     root,
@@ -401,7 +449,7 @@ describe('Связь DOM и анимации Spoiler', () => {
             jest.clearAllMocks();
 
             rerender(
-                <Spoiler mode={mode} expandOnHover={false} repelParticlesOnHover={false}>
+                <Spoiler in mode={mode} expandOnHover={false} repelParticlesOnHover={false}>
                     Секрет
                 </Spoiler>,
             );
@@ -411,7 +459,7 @@ describe('Связь DOM и анимации Spoiler', () => {
             expect(mockEngine.setPointer).not.toHaveBeenCalled();
 
             rerender(
-                <Spoiler mode={mode} expandOnHover repelParticlesOnHover>
+                <Spoiler in mode={mode} expandOnHover repelParticlesOnHover>
                     Секрет
                 </Spoiler>,
             );
@@ -428,8 +476,12 @@ describe('Связь DOM и анимации Spoiler', () => {
     );
 
     it('после размонтирования прекращает обработку геометрии и изменений среды', async () => {
-        const { unmount } = render(<Spoiler>Секрет</Spoiler>);
-        const root = screen.getByRole('button').closest('[data-state]')!;
+        const { unmount } = render(
+            <Spoiler in dataTestId='root'>
+                Секрет
+            </Spoiler>,
+        );
+        const root = screen.getByTestId('root');
         await flushMutations();
         unmount();
         mockEngine.layout.mockClear();
@@ -458,10 +510,43 @@ describe('Связь DOM и анимации Spoiler', () => {
 
     it('при недоступном canvas сохраняет скрытие и раскрытие', () => {
         jest.mocked(HTMLCanvasElement.prototype.getContext).mockReturnValue(null);
-        const { container } = render(<Spoiler>Секрет</Spoiler>);
+        const { container, rerender } = render(<Spoiler in>Секрет</Spoiler>);
         expect(container.querySelector('[data-spoiler-content]')).toHaveAttribute('inert');
-        fireEvent.click(screen.getByRole('button'));
+        rerender(<Spoiler in={false}>Секрет</Spoiler>);
         expect(container.querySelector('[data-spoiler-content]')).not.toHaveAttribute('inert');
         expect(mockEngine.layout).not.toHaveBeenCalled();
+    });
+
+    it('сообщает о завершении только после CSS-перехода и последнего кадра частиц', async () => {
+        jest.useFakeTimers();
+        try {
+            let finishParticles: () => void;
+            mockEngine.whenSettled.mockImplementationOnce((finish: () => void) => {
+                finishParticles = finish;
+                return () => undefined;
+            });
+            const onEnd = jest.fn();
+            const { rerender } = render(
+                <Spoiler in onTransitionEnd={onEnd}>
+                    Секрет
+                </Spoiler>,
+            );
+            rerender(
+                <Spoiler in={false} onTransitionEnd={onEnd}>
+                    Секрет
+                </Spoiler>,
+            );
+
+            await act(async () => {
+                jest.advanceTimersByTime(1000);
+            });
+            expect(onEnd).not.toHaveBeenCalled();
+            await act(async () => {
+                finishParticles();
+            });
+            expect(onEnd.mock.calls).toEqual([[false]]);
+        } finally {
+            jest.useRealTimers();
+        }
     });
 });

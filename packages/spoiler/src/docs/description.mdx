@@ -1,18 +1,21 @@
+import styles from './demo.module.css';
+
 ## Поведение
 
 Spoiler скрывает текст, изображения и другой контент облаком частиц, сохраняя их место в разметке.
 Содержимое плавно появляется и исчезает. При наведении облако расширяется, а частицы отталкиваются
 от курсора, не раскрывая содержимое. Эти эффекты отключаются независимо через `expandOnHover`
 и `repelParticlesOnHover`. При настройке «Уменьшить движение» частицы статичны, а переключение
-происходит мгновенно.
+происходит мгновенно. В примере сумма и переключатель управляют одной маской.
 
-```jsx live
+```jsx live scope={{ styles }}
 render(() => {
     const [hide, setHide] = React.useState(false);
     const [expandOnHover, setExpandOnHover] = React.useState(true);
     const [repelParticlesOnHover, setRepelParticlesOnHover] = React.useState(true);
     const [valueIndex, setValueIndex] = React.useState(0);
     const values = ['−4 940 ₽', '−5 186 ₽'];
+    const toggleMask = () => setHide((current) => !current);
 
     React.useEffect(() => {
         if (!hide) return undefined;
@@ -26,36 +29,26 @@ render(() => {
 
     return (
         <>
-            <Typography.Title
-                tag='div'
-                view='medium'
-                font='system'
-                style={{ fontVariantNumeric: 'tabular-nums' }}
-            >
-                <Spoiler
-                    hide={hide}
-                    onHideChange={setHide}
-                    revealOn='click'
-                    expandOnHover={expandOnHover}
-                    repelParticlesOnHover={repelParticlesOnHover}
+            <Typography.Title tag='div' view='medium' font='system' className={styles.amount}>
+                <button
+                    type='button'
+                    className={styles.amountButton}
+                    aria-expanded={!hide}
+                    aria-label={hide ? 'Показать сумму' : 'Скрыть сумму ' + values[valueIndex]}
+                    onClick={toggleMask}
                 >
-                    {values[valueIndex]}
-                </Spoiler>
+                    <Spoiler
+                        in={hide}
+                        expandOnHover={expandOnHover}
+                        repelParticlesOnHover={repelParticlesOnHover}
+                    >
+                        {values[valueIndex]}
+                    </Spoiler>
+                </button>
             </Typography.Title>
             <Gap size={24} />
-            <div
-                style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'flex-start',
-                    gap: 'var(--gap-8)',
-                }}
-            >
-                <Switch
-                    checked={hide}
-                    label='Скрыть содержимое'
-                    onChange={() => setHide((current) => !current)}
-                />
+            <div className={styles.controls}>
+                <Switch checked={hide} label='Скрыть содержимое' onChange={toggleMask} />
                 <Switch
                     checked={expandOnHover}
                     label='Расширять облако при наведении'
@@ -78,19 +71,18 @@ render(() => {
 Спойлер можно поставить внутри текстового слоя: частицы повторяют строки и сохраняют переносы.
 Вложенное выделение текста также поддерживается.
 
-```jsx live
+```jsx live scope={{ styles }}
 render(() => {
     const [hide, setHide] = React.useState(true);
     const [expandOnHover, setExpandOnHover] = React.useState(true);
     const [repelParticlesOnHover, setRepelParticlesOnHover] = React.useState(true);
 
     return (
-        <div style={{ maxWidth: 360 }}>
+        <div className={styles.paragraph}>
             <Typography.Text view='primary-medium'>
                 Доставка ожидается{' '}
                 <Spoiler
-                    hide={hide}
-                    onHideChange={setHide}
+                    in={hide}
                     expandOnHover={expandOnHover}
                     repelParticlesOnHover={repelParticlesOnHover}
                 >
@@ -99,14 +91,7 @@ render(() => {
                 Мы заранее отправим уведомление.
             </Typography.Text>
             <Gap size={24} />
-            <div
-                style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'flex-start',
-                    gap: 'var(--gap-8)',
-                }}
-            >
+            <div className={styles.controls}>
                 <Switch
                     checked={hide}
                     label='Скрыть содержимое'
@@ -132,9 +117,10 @@ render(() => {
 
 В `mode='element'` частицы закрывают всю площадь контейнера с изображением или любым другим
 контентом, сохраняя исходные размеры элемента при скрытии и раскрытии. Маска частиц всегда
-прямоугольная, независимо от скруглений содержимого.
+прямоугольная, независимо от скруглений содержимого. Изображение в примере — ссылка:
+переключатель управляет маской, а после раскрытия ссылка снова доступна с клавиатуры.
 
-```jsx live
+```jsx live scope={{ styles }}
 render(() => {
     const [hide, setHide] = React.useState(true);
     const [expandOnHover, setExpandOnHover] = React.useState(true);
@@ -144,29 +130,23 @@ render(() => {
         <>
             <Spoiler
                 mode='element'
-                hide={hide}
-                onHideChange={setHide}
+                in={hide}
                 expandOnHover={expandOnHover}
                 repelParticlesOnHover={repelParticlesOnHover}
-                style={{ borderRadius: 'var(--border-radius-8)' }}
+                className={styles.rounded}
             >
-                <img
-                    src='./images/gorgeous-garden.png'
-                    alt='Пейзаж'
-                    width={150}
-                    height={150}
-                    style={{ display: 'block', objectFit: 'cover' }}
-                />
+                <a href='./images/gorgeous-garden.png'>
+                    <img
+                        src='./images/gorgeous-garden.png'
+                        alt='Открыть фотографию сада'
+                        width={150}
+                        height={150}
+                        className={styles.image}
+                    />
+                </a>
             </Spoiler>
             <Gap size={24} />
-            <div
-                style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'flex-start',
-                    gap: 'var(--gap-8)',
-                }}
-            >
+            <div className={styles.controls}>
                 <Switch
                     checked={hide}
                     label='Скрыть содержимое'

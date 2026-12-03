@@ -1,22 +1,21 @@
-import { subscribeAnimationFrame } from './animation';
+import { subscribeAnimationFrame } from '../animation';
+
 import {
     CANVAS,
     COLOR_SYNC_INTERVAL,
     DEFAULT_TRANSITION_MS,
-    DISSOLVE,
     FONT,
     FULL_CIRCLE,
     MILLISECONDS_PER_SECOND,
     PARTICLES,
     POINTER,
 } from './constants';
-import { displaceWithinBounds, type Point, updatePointerOffset } from './particle-interaction';
-import { createParticleGroups, type Particle } from './particle-model';
-import { type Rect } from './particle-utils';
+import { projectGroup, type StepOffset } from './frame';
+import { type Rect } from './geometry';
+import { type Point, updatePointerOffset } from './interaction';
+import { createParticleGroups, type Particle } from './model';
 
 type Mode = 'text' | 'element';
-
-const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 
 /** Контур строки со скруглениями; arcTo поддерживается и в iOS 14. */
 const createParticleMask = (rect: Rect, borderRadius: number, edgeSpread: number): Path2D => {
@@ -80,6 +79,8 @@ export class ParticleEngine {
 
     private pointerSettling = false;
 
+    private pointerResponse = 0;
+
     private hoverExpansion = 0;
 
     private expandOnHover = true;
@@ -92,7 +93,7 @@ export class ParticleEngine {
 
     private transitionUpdatedAt = 0;
 
-    private duration = DEFAULT_TRANSITION_MS / MILLISECONDS_PER_SECOND;
+    private settledCallback?: () => void;
 
     private get edgeSpread() {
         return this.mode === 'text' ? PARTICLES.textEdgeSpread : 0;
@@ -113,14 +114,9 @@ export class ParticleEngine {
     }
 
     /** Получает оформление из хука; чтения DOM в цикле движения нет. */
-    configure(
-        borderRadius: number,
-        fontSize: number = FONT.base,
-        durationMs = DEFAULT_TRANSITION_MS,
-    ) {
+    configure(borderRadius: number, fontSize: number = FONT.base) {
         this.fontSize = fontSize;
         this.borderRadius = this.mode === 'text' ? Math.max(0, borderRadius) : 0;
-        this.duration = Math.max(0, durationMs) / MILLISECONDS_PER_SECOND;
     }
 
     /** Обновляет цвет без неявной отрисовки. */
@@ -135,7 +131,20 @@ export class ParticleEngine {
     }
 
     redraw() {
-        this.paint();
+        this.composeFrame();
+    }
+
+    /** Дожидается последнего нарисованного кадра текущего перехода, а не времени таймера. */
+    whenSettled(callback: () => void) {
+        if (this.progress === this.target || !this.rects.length) {
+            callback();
+        } else {
+            this.settledCallback = callback;
+        }
+
+        return () => {
+            if (this.settledCallback === callback) this.settledCallback = undefined;
+        };
     }
 
     /** Меняет реакции на мышь независимо, сохраняя узор и плавный возврат частиц. */
@@ -178,7 +187,7 @@ export class ParticleEngine {
 
         // Замена текста без изменения геометрии не сбрасывает движение и реакцию на курсор.
         if (layoutKey === this.layoutKey) {
-            if (this.syncColor()) this.paint();
+            if (this.syncColor()) this.redraw();
 
             return;
         }
@@ -191,8 +200,8 @@ export class ParticleEngine {
         );
         if (!rects.length) {
             this.particles = [];
+            this.redraw();
             this.updateSubscription();
-            this.paint();
 
             return;
         }
@@ -230,7 +239,7 @@ export class ParticleEngine {
         this.particles = createParticleGroups(rects, this.fontSize, this.edgeSpread, this.mode);
         this.syncColor();
         // Изменение размера очищает буфер: рисуем сразу, даже когда следующий тик ещё не наступил.
-        this.paint();
+        this.redraw();
         this.updateSubscription();
     }
 
@@ -240,26 +249,44 @@ export class ParticleEngine {
 
         if (open) this.clearPointer();
         if (this.target !== target) {
+            this.settledCallback = undefined;
             this.target = target;
             this.transitionUpdatedAt =
                 this.canvas.ownerDocument.defaultView?.performance.now() || 0;
         }
-        if (!this.playing || !this.duration) this.progress = this.target;
-        this.paint();
+        if (!this.playing) this.progress = this.target;
+        this.redraw();
         this.updateSubscription();
     }
 
     /** Вне экрана и при reduced motion фиксирует конечное состояние без фонового цикла. */
     setPlaying(playing: boolean) {
+        if (!playing) {
+            this.clearPointer();
+            this.progress = this.target;
+            if (this.playing) {
+                this.hoverExpansion = 0;
+                this.pointerSettling = false;
+                for (const group of this.particles) {
+                    for (const point of group) {
+                        point.pointerX = 0;
+                        point.pointerY = 0;
+                    }
+                }
+            }
+        }
         this.playing = playing;
-        if (!playing) this.clearPointer();
-        if (!playing) this.progress = this.target;
         this.syncColor();
-        this.paint();
+        this.redraw();
         this.updateSubscription();
     }
 
     destroy() {
+        this.settledCallback = undefined;
+        this.stopTicker();
+    }
+
+    private stopTicker() {
         this.unsubscribe?.();
         this.unsubscribe = undefined;
     }
@@ -271,9 +298,15 @@ export class ParticleEngine {
             (this.target === 0 || this.progress !== this.target);
 
         if (!needed) {
-            this.destroy();
+            this.stopTicker();
         } else if (!this.unsubscribe) {
             this.unsubscribe = subscribeAnimationFrame(this.tick, this.needsFullRate);
+        }
+        if (this.settledCallback && (this.progress === this.target || !this.rects.length)) {
+            const callback = this.settledCallback;
+
+            this.settledCallback = undefined;
+            callback();
         }
     }
 
@@ -295,7 +328,7 @@ export class ParticleEngine {
             seconds,
             Math.max(0, (timestamp - this.transitionUpdatedAt) / MILLISECONDS_PER_SECOND),
         );
-        const step = this.duration ? transitionSeconds / this.duration : 1;
+        const step = (transitionSeconds * MILLISECONDS_PER_SECOND) / DEFAULT_TRANSITION_MS;
 
         this.transitionUpdatedAt = timestamp;
 
@@ -303,91 +336,40 @@ export class ParticleEngine {
             this.progress = Math.min(this.target, this.progress + step);
         if (this.progress > this.target)
             this.progress = Math.max(this.target, this.progress - step);
-        this.paint(seconds);
+        this.advanceHover(seconds);
+        this.composeFrame(this.stepPointer);
         this.updateSubscription();
     };
 
-    private paintParticle(
-        particle: Particle,
-        rect: Rect,
-        progress: number,
-        response: number,
-        hoverScaleX: number,
-        hoverScaleY: number,
-    ) {
-        const { context } = this;
-        const { cloudX, cloudY, radius, phase, speed } = particle;
-        const offsetX =
-            (Math.sin(this.elapsed * speed + phase) - Math.sin(phase)) * particle.wobbleX;
-        const offsetY =
-            (Math.cos(this.elapsed * speed * PARTICLES.verticalSpeedRatio + phase) -
-                Math.cos(phase)) *
-            particle.wobbleY;
-        const baseX = rect.x + cloudX + offsetX;
-        const baseY = rect.y + cloudY + offsetY;
-        const delay = (particle.opacityPhase / FULL_CIRCLE) * DISSOLVE.stagger;
-        const localProgress = Math.max(0, Math.min(1, (progress - delay) / (1 - DISSOLVE.stagger)));
-        // Сглаживаем появление и затухание каждой точки после индивидуальной задержки.
-        const dissolve = localProgress * localProgress * (3 - 2 * localProgress);
-        const opacityProgress =
-            (Math.sin(this.elapsed * particle.opacitySpeed + particle.opacityPhase) + 1) / 2;
-        // Яркость и размер растут вместе: мягкое мерцание без размытия и дополнительных слоёв.
-        const radiusScale =
-            PARTICLES.twinkleRadiusMin + opacityProgress * (1 - PARTICLES.twinkleRadiusMin);
-        const currentRadius = radius * radiusScale;
-        const centerX = rect.x + rect.width / 2;
-        const centerY = rect.y + rect.height / 2;
-        const minX = rect.x - this.edgeSpread + radius;
-        const maxX = rect.x + rect.width + this.edgeSpread - radius;
-        const minY = rect.y + radius;
-        const maxY = rect.y + rect.height - radius;
-        const startX = clamp(baseX, minX, maxX);
-        const startY = clamp(baseY, minY, maxY);
-        const settling = updatePointerOffset(
-            particle,
-            this.pointer && this.repelParticlesOnHover ? this.localPointer : undefined,
-            startX,
-            startY,
-            response,
-        );
+    private stepPointer: StepOffset = (particle, pointer, startX, startY) => {
+        if (updatePointerOffset(particle, pointer, startX, startY, this.pointerResponse)) {
+            this.pointerSettling = true;
+        }
+    };
 
-        this.pointerSettling ||= settling;
+    private paintParticle = (x: number, y: number, radius: number, opacity: number) => {
+        this.context.globalAlpha = opacity;
+        this.context.beginPath();
+        this.context.arc(x, y, radius, 0, FULL_CIRCLE);
+        this.context.fill();
+    };
 
-        context.globalAlpha =
-            particle.opacity *
-            (PARTICLES.opacity.multiplierMin +
-                opacityProgress *
-                    (PARTICLES.opacity.multiplierMax - PARTICLES.opacity.multiplierMin)) *
-            (1 - dissolve);
-        const x = displaceWithinBounds(startX, particle.pointerX * (1 - dissolve), minX, maxX);
-        const y = displaceWithinBounds(startY, particle.pointerY * (1 - dissolve), minY, maxY);
-
-        context.beginPath();
-        context.arc(
-            centerX + (x - centerX) * hoverScaleX,
-            centerY + (y - centerY) * hoverScaleY,
-            currentRadius,
-            0,
-            FULL_CIRCLE,
-        );
-        context.fill();
-    }
-
-    private paint(seconds = 0) {
-        const { context } = this;
-        const response = this.playing ? 1 - Math.exp(-seconds / POINTER.responseSeconds) : 1;
+    private advanceHover(seconds: number) {
+        this.pointerSettling = false;
+        this.pointerResponse = 1 - Math.exp(-seconds / POINTER.responseSeconds);
         const targetExpansion = this.pointer && this.expandOnHover ? POINTER.expansion : 0;
 
-        this.hoverExpansion += (targetExpansion - this.hoverExpansion) * response;
-        if (Math.abs(targetExpansion - this.hoverExpansion) < POINTER.precision && response > 0)
+        this.hoverExpansion += (targetExpansion - this.hoverExpansion) * this.pointerResponse;
+        if (Math.abs(targetExpansion - this.hoverExpansion) < POINTER.precision)
             this.hoverExpansion = targetExpansion;
+    }
 
+    private composeFrame(stepOffset?: StepOffset) {
+        const { context } = this;
         // Мягкий разгон и торможение оболочки, без изменения отклика отдельных частиц.
         const hoverProgress = this.hoverExpansion / POINTER.expansion;
         const expansion =
             POINTER.expansion * hoverProgress * hoverProgress * (3 - 2 * hoverProgress);
-
-        this.pointerSettling = false;
 
         context.setTransform(1, 0, 0, 1, 0, 0);
         context.clearRect(0, 0, this.canvas.width, this.canvas.height);
@@ -400,9 +382,11 @@ export class ParticleEngine {
             const centerX = rect.x + rect.width / 2;
             const centerY = rect.y + rect.height / 2;
 
-            if (this.pointer && this.repelParticlesOnHover) {
-                this.localPointer.x = centerX + (this.pointer.x - centerX) / hoverScaleX;
-                this.localPointer.y = centerY + (this.pointer.y - centerY) / hoverScaleY;
+            const pointer = stepOffset && this.repelParticlesOnHover ? this.pointer : undefined;
+
+            if (pointer) {
+                this.localPointer.x = centerX + (pointer.x - centerX) / hoverScaleX;
+                this.localPointer.y = centerY + (pointer.y - centerY) / hoverScaleY;
             }
             context.save();
             // Маску растягиваем вокруг центра каждой строки, но сами круги не масштабируем.
@@ -423,15 +407,17 @@ export class ParticleEngine {
                 -this.left * this.scaleX,
                 -this.top * this.scaleY,
             );
-            this.particles[index].forEach((particle) =>
-                this.paintParticle(
-                    particle,
-                    rect,
-                    this.progress,
-                    response,
-                    hoverScaleX,
-                    hoverScaleY,
-                ),
+            projectGroup(
+                this.particles[index],
+                rect,
+                this.edgeSpread,
+                this.elapsed,
+                this.progress,
+                hoverScaleX,
+                hoverScaleY,
+                pointer ? this.localPointer : undefined,
+                stepOffset,
+                this.paintParticle,
             );
             context.restore();
         });

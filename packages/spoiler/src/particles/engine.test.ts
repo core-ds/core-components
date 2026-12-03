@@ -1,4 +1,4 @@
-import { ParticleEngine } from './particle-engine';
+import { ParticleEngine } from './engine';
 
 const line = { x: 0, y: 0, width: 100, height: 20 };
 
@@ -134,6 +134,13 @@ describe('Отрисовка частиц Spoiler', () => {
             engine.layout([{ ...line }]);
             engine.redraw();
 
+            expect(context.arc.mock.calls).toEqual(before);
+            expect(opacity).toEqual(beforeOpacity);
+            engine.setPointer(84, 16);
+            reference.setPointer(84, 16);
+            context.arc.mockClear();
+            opacity.length = 0;
+            engine.redraw();
             expect(context.arc.mock.calls).toEqual(before);
             expect(opacity).toEqual(beforeOpacity);
             context.arc.mockClear();
@@ -599,6 +606,46 @@ describe('Отрисовка частиц Spoiler', () => {
             }
         },
     );
+
+    it('сообщает о завершении только последней цели после её отрисовки', () => {
+        engine.layout([line]);
+        engine.setPlaying(true);
+        const cancelled = jest.fn();
+        const done = jest.fn(() => expect(context.fill).toHaveBeenCalled());
+        engine.setOpen(true);
+        engine.whenSettled(cancelled);
+        frame(120);
+        engine.setOpen(false);
+        engine.whenSettled(done);
+        frame(200);
+        expect(done).not.toHaveBeenCalled();
+        context.fill.mockClear();
+        frame(240);
+        frame(320);
+
+        expect(done).toHaveBeenCalledTimes(1);
+        expect(cancelled).not.toHaveBeenCalled();
+    });
+
+    it('завершает ожидание без кадров при паузе или пустом содержимом и допускает отписку', () => {
+        engine.layout([line]);
+        engine.setPlaying(true);
+        const cancelled = jest.fn();
+        const done = jest.fn();
+        engine.setOpen(true);
+        engine.whenSettled(cancelled)();
+        engine.whenSettled(done);
+        engine.setPlaying(false);
+        expect(cancelled).not.toHaveBeenCalled();
+        expect(done).toHaveBeenCalledTimes(1);
+
+        engine.setPlaying(true);
+        engine.setOpen(false);
+        engine.whenSettled(done);
+        engine.layout([]);
+        engine.whenSettled(done);
+        expect(done).toHaveBeenCalledTimes(3);
+    });
 
     it('при обратном переключении продолжает из текущего положения без скачка', () => {
         const opacity: number[] = [];

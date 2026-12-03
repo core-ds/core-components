@@ -12,3 +12,53 @@
     gap: var(--gap-24);
     padding: var(--gap-24);
 }
+
+.amount {
+    font-variant-numeric: tabular-nums;
+}
+
+.amountButton {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+
+    &:focus-visible {
+        @mixin focus-outline;
+    }
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-8);
+}
+
+.paragraph {
+    max-width: 360px;
+}
+
+.imageFrame {
+    width: 150px;
+    height: 150px;
+    padding: var(--gap-40);
+}
+
+.inverted {
+    background-color: var(--color-light-base-bg-primary-inverted);
+}
+
+.rounded {
+    border-radius: var(--border-radius-8);
+}
+
+.image {
+    display: block;
+    object-fit: cover;
+}

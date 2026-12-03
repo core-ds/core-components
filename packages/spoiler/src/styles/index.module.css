@@ -1,18 +1,11 @@
-@import './vars.css';
+@import '@alfalab/core-components-vars/src/index.css';
+
+$duration: 320ms;
 
 .component {
     position: relative;
     border-radius: var(--border-radius-2);
     box-decoration-break: clone;
-
-    &[data-focused='true'] {
-        @mixin focus-outline;
-    }
-}
-
-/* Отдельный триггер не оборачивает содержимое и не перекрывает вложенные контролы. */
-.trigger {
-    @mixin visually-hidden;
 }
 
 .element {
@@ -37,20 +30,15 @@
     }
 }
 
-.component[data-interactive='true'] {
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-}
-
 .content {
     opacity: 1;
     visibility: visible;
     filter: none;
     transform-origin: center;
     transition:
-        opacity var(--spoiler-transition-duration) ease-out,
-        transform var(--spoiler-transition-duration) ease-out,
-        filter var(--spoiler-transition-duration) ease-out,
+        opacity $duration ease-out,
+        transform $duration ease-out,
+        filter $duration ease-out,
         visibility 0s;
 }
 
@@ -62,10 +50,10 @@
         user-select: none;
         pointer-events: none;
         transition:
-            opacity var(--spoiler-transition-duration) ease-out,
-            transform var(--spoiler-transition-duration) ease-out,
-            filter var(--spoiler-transition-duration) ease-out,
-            visibility 0s var(--spoiler-transition-duration);
+            opacity $duration ease-out,
+            transform $duration ease-out,
+            filter $duration ease-out,
+            visibility 0s $duration;
     }
 }
 
@@ -95,8 +83,8 @@
     pointer-events: none;
     transform-origin: center;
     transition:
-        transform var(--spoiler-transition-duration) ease-out,
-        filter var(--spoiler-transition-duration) ease-out;
+        transform $duration ease-out,
+        filter $duration ease-out;
 }
 
 /* Масштабируется готовый слой, без пересчёта траекторий и раскладки частиц. */

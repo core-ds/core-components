@@ -1,5 +1,5 @@
 import { FONT, FULL_CIRCLE, getCloudHeight, PARTICLES } from './constants';
-import { type Rect } from './particle-utils';
+import { type Rect } from './geometry';
 
 const RANDOM_MODULUS = 2147483647;
 const RANDOM_MULTIPLIER = 16807;

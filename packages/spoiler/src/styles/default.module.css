@@ -1,7 +1,7 @@
-@import './vars.css';
+@import '@alfalab/core-components-vars/src/index.css';
 
 .canvas {
-    color: var(--spoiler-color);
+    color: var(--color-light-neutral-translucent-1300);
 }
 
 .fallback[data-colors='default'][data-state='hidden'][data-ready='false'] {

@@ -1,5 +1,5 @@
 import { POINTER } from './constants';
-import { type Particle } from './particle-model';
+import { type Particle } from './model';
 
 export type Point = { x: number; y: number };
 

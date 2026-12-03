@@ -1,4 +1,4 @@
-import { createParticleGroups, type Particle } from './particle-model';
+import { createParticleGroups, type Particle } from './model';
 
 describe('Плотность частиц Spoiler', () => {
     it.each([

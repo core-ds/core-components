@@ -3,10 +3,11 @@ import { ResizeObserver as ResizeObserverPolyfill } from '@juggle/resize-observe
 
 import { useLayoutEffect_SAFE_FOR_SSR } from '@alfalab/hooks';
 
-import { DEFAULT_TRANSITION_MS, FONT, MILLISECONDS_PER_SECOND, POINTER } from '../constants';
-import { ParticleEngine } from '../particle-engine';
-import { measureText, type Rect } from '../particle-utils';
 import { type SpoilerProps } from '../types';
+
+import { FONT, POINTER } from './constants';
+import { ParticleEngine } from './engine';
+import { measureText, type Rect } from './geometry';
 
 type Options = {
     mode: NonNullable<SpoilerProps['mode']>;
@@ -14,15 +15,6 @@ type Options = {
     colors: NonNullable<SpoilerProps['colors']>;
     expandOnHover: boolean;
     repelParticlesOnHover: boolean;
-};
-
-const getDuration = (style: CSSStyleDeclaration) => {
-    const value = style.getPropertyValue('--spoiler-transition-duration').trim();
-    const duration = parseFloat(value);
-
-    return Number.isFinite(duration)
-        ? duration * (value.endsWith('ms') ? 1 : MILLISECONDS_PER_SECOND)
-        : DEFAULT_TRANSITION_MS;
 };
 
 /** Обновляет геометрию по DOM, состояние — по пропсам, движение — по видимости и reduced motion. */
@@ -76,7 +68,6 @@ export const useParticles = ({
             engine.configure(
                 mode === 'text' ? parseFloat(style.borderTopLeftRadius) || 0 : 0,
                 parseFloat(style.fontSize) || FONT.base,
-                getDuration(style),
             );
             const rects = mode === 'text' && anchor ? measureText(content, anchor) : elementRects;
 
@@ -155,7 +146,14 @@ export const useParticles = ({
     }, [mode]);
 
     useLayoutEffect_SAFE_FOR_SSR(() => {
-        engineRef.current?.setOpen(open);
+        const engine = engineRef.current;
+        const view = canvasRef.current?.ownerDocument.defaultView;
+
+        // Запрос уже может совпадать, пока браузер ещё не доставил событие change.
+        if (view?.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+            engine?.setPlaying(false);
+        }
+        engine?.setOpen(open);
     }, [open, mode]);
 
     useLayoutEffect_SAFE_FOR_SSR(() => {
@@ -197,5 +195,5 @@ export const useParticles = ({
         };
     }, [trackPointer, mode]);
 
-    return { rootRef, contentRef, anchorRef, canvasRef, ready };
+    return { rootRef, contentRef, anchorRef, canvasRef, engineRef, ready };
 };
