@@ -32,11 +32,13 @@ render(() => {
                 onChange={() => setHasBackButton((prev) => !prev)}
             />
             <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
-                <UniversalModalMobile.Header
-                    hasCloser={hasCloser}
-                    hasBackButton={hasBackButton}
-                    onBack={() => setOpen(false)}
-                />
+                {hasCloser && hasBackButton && (
+                    <UniversalModalMobile.Header
+                        hasCloser={hasCloser}
+                        hasBackButton={hasBackButton}
+                        onBack={() => setOpen(false)}
+                    />
+                )}
                 <UniversalModalMobile.Content>
                     {Array.from({ length: 12 }, (_, index) => (
                         <div
