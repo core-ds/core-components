@@ -130,7 +130,7 @@ render(() => {
             />
             <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
                 {preset !== '1' && (
-                    <UniversalModalMobile.Header {...headerProps} onBack={() => setOpen(false)} />
+                    <HeaderMobileNext {...headerProps} onBack={() => setOpen(false)} />
                 )}
                 <UniversalModal.Content>
                     <Typography.Text tag='p'>
