@@ -5,6 +5,8 @@ export type NavigationBarPrivateNextProps = Omit<
     NavigationBarPrivateProps,
     'align' | 'titleSize' | 'sticky' | 'imageUrl'
 > & {
+    headerBackgroundClassName?: string;
+
     /**
      * Фоновое изображение шапки
      *

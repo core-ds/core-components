@@ -38,6 +38,7 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
             className,
             contentClassName,
             closerClassName,
+            headerBackgroundClassName,
             leftAddons,
             rightAddons,
             bottomAddons,
@@ -196,7 +197,7 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
         const clipContentStyle = withClipCollapse
             ? {
                   transform: withScrollingClipContent
-                      ? 'translate3d(0, var(--navigation-bar-title-offset, 0px), 0)'
+                      ? 'translate3d(0, 0, 0)'
                       : `translateY(${-Math.min(scrollTop, clipExitDistance)}px)`,
                   willChange: withScrollingClipContent ? 'transform' : undefined,
               }
@@ -377,12 +378,12 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
                 if (!parent) return;
 
                 const nextScrollTop = Math.min(Math.max(parent.scrollTop, 0), maxScrollTop);
+                const clipContent = clipContentRef.current;
 
-                if (withScrollingClipContent) {
-                    clipContentRef.current?.style.setProperty(
-                        '--navigation-bar-title-offset',
-                        `${-Math.min(nextScrollTop, clipExitDistance)}px`,
-                    );
+                if (withScrollingClipContent && clipContent) {
+                    const titleOffset = -Math.min(nextScrollTop, clipExitDistance);
+
+                    clipContent.style.transform = `translate3d(0, ${titleOffset}px, 0)`;
                 }
 
                 setScrollTop(nextScrollTop);
@@ -619,7 +620,10 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
                 {withFadingHeaderBackground && (
                     <div className={styles.headerBackgroundAnchor} aria-hidden={true}>
                         <div
-                            className={styles.scrollingHeaderBackground}
+                            className={cn(
+                                styles.scrollingHeaderBackground,
+                                headerBackgroundClassName || styles.defaultHeaderBackground,
+                            )}
                             style={{ height: compactHeaderHeight, opacity: headerBackgroundOpacity }}
                         />
                     </div>

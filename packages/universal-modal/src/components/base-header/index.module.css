@@ -14,8 +14,6 @@
     }
 
     &.sticky {
-        --navigation-bar-header-background: var(--universal-modal-header-background);
-
         position: sticky;
         top: var(--gap-0);
         z-index: 1;
@@ -24,4 +22,8 @@
             background-color: var(--universal-modal-header-background);
         }
     }
+}
+
+.headerBackground {
+    background-color: var(--universal-modal-header-background);
 }

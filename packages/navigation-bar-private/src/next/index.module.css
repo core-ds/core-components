@@ -106,7 +106,10 @@
 .scrollingHeaderBackground {
     position: absolute;
     inset: calc(-1 * var(--gap-4)) calc(-1 * var(--gap-12)) auto;
-    background-color: var(--navigation-bar-header-background, var(--color-light-modal-bg-primary));
+}
+
+.defaultHeaderBackground {
+    background-color: var(--color-light-modal-bg-primary);
 }
 
 .image {

@@ -15,7 +15,13 @@ import styles from '../../../components/base-header/index.module.css';
 
 export type HeaderMobileNextProps = Omit<
     NavigationBarPrivateNextProps,
-    'size' | 'view' | 'parentRef' | 'closerProps' | 'backButtonProps' | 'sticky'
+    | 'size'
+    | 'view'
+    | 'parentRef'
+    | 'closerProps'
+    | 'backButtonProps'
+    | 'sticky'
+    | 'headerBackgroundClassName'
 > &
     BaseHeaderNextProps;
 
@@ -53,6 +59,7 @@ export const HeaderMobileNext: FC<HeaderMobileNextProps> = (props) => {
             className={cn(styles.header, styles.sticky, className, {
                 [styles.hasContent]: hasContent,
             })}
+            headerBackgroundClassName={styles.headerBackground}
             contentClassName={cn(contentClassName)}
             bottomAddonsClassName={cn(bottomAddonsClassName)}
             scrollableParentRef={componentRef}
