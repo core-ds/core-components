@@ -5,7 +5,7 @@ import fs from 'node:fs/promises';
 
 describe('themes', () => {
     const files = globSync('*.css', {
-        ignore: '**/dark.css',
+        ignore: '**/*dark.css',
         cwd: path.resolve(__dirname, '..', 'dist'),
         absolute: true,
     }).map((file) => path.parse(file));
@@ -25,11 +25,11 @@ describe('themes', () => {
         const root = postcss.parse(content, { from: file });
 
         root.walkDecls((decl) => {
-            // RegExp is based on https://github.com/csstools/postcss-export-custom-variables/blob/ce15caa33e52cca56b0b95cebfc9f32f3a8e6923/index.js#L8
-            const match = decl.value.match(/^var\((--[_a-zA-Z]+[_a-zA-Z0-9-]*)\)$/);
-
-            if (match) {
-                const [, name] = match;
+            // TODO use postcssCollectCustomProperties
+            for (const [, name] of decl.value.matchAll(
+                // RegExp is based on https://github.com/csstools/postcss-export-custom-variables/blob/ce15caa33e52cca56b0b95cebfc9f32f3a8e6923/index.js#L8
+                /var\(\s*(--[_a-zA-Z]+[_a-zA-Z0-9-]*)(\s*,\s*.+?)?\s*\)/g,
+            )) {
                 const callback = jest.fn();
 
                 root.walkDecls(name, callback);
