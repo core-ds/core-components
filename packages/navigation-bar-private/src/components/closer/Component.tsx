@@ -26,11 +26,6 @@ export interface CloserProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     className?: string;
 
     /**
-     * Дополнительный класс для внутреннего компонента кнопки
-     */
-    buttonClassName?: string;
-
-    /**
      * Позиция крестика
      */
     align?: 'left' | 'right';
@@ -44,12 +39,6 @@ export interface CloserProps extends ButtonHTMLAttributes<HTMLButtonElement> {
      * Иконка
      */
     icon?: ElementType;
-
-    /**
-     * Размер компонента
-     * @default 48 для desktop, 32 для mobile
-     */
-    size?: IconButtonProps['size'];
 
     /**
      * Набор цветов для компонента
@@ -70,14 +59,11 @@ export interface CloserProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     ) => void;
 }
 
-// TODO для next шапки сделать новые кнопки
 export const Closer: FC<CloserProps> = ({
     view,
     className,
-    buttonClassName,
     sticky,
     icon = view === 'desktop' ? CrossHeavyMIcon : CrossMIcon,
-    size = view === 'desktop' ? 48 : 32,
     colors = 'default',
     dataTestId,
     onClose,
@@ -94,8 +80,8 @@ export const Closer: FC<CloserProps> = ({
             })}
         >
             <IconButton
-                size={size}
-                className={cn(styles.button, colorStyles[colors].button, buttonClassName, {
+                size={view === 'desktop' ? 48 : 32}
+                className={cn(styles.button, colorStyles[colors].button, {
                     [colorStyles[colors].mobile]: view === 'mobile',
                 })}
                 aria-label='закрыть'

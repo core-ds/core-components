@@ -7,8 +7,8 @@ import { getDataTestId } from '@alfalab/core-components-shared';
 import { useLayoutEffect_SAFE_FOR_SSR } from '@alfalab/hooks';
 import { ChevronLeftLine24Icon } from '@alfalab/icons-glyph-26/ChevronLeftLine24Icon';
 
-import { BackArrowAddon } from '../components/back-arrow-addon';
-import { Closer } from '../components/closer';
+import { BackArrowAddon } from './back-arrow-addon';
+import { Closer } from './closer';
 import { type ContentParams } from '../types';
 
 import { getUniversalModalTitleMargin } from './get-title-margin';
@@ -624,7 +624,10 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
                                 styles.scrollingHeaderBackground,
                                 headerBackgroundClassName || styles.defaultHeaderBackground,
                             )}
-                            style={{ height: compactHeaderHeight, opacity: headerBackgroundOpacity }}
+                            style={{
+                                height: compactHeaderHeight,
+                                opacity: headerBackgroundOpacity,
+                            }}
                         />
                     </div>
                 )}
