@@ -7,7 +7,6 @@ import {
 } from '@alfalab/core-components-navigation-bar-private';
 import { getDataTestId } from '@alfalab/core-components-shared';
 
-import { type BaseHeaderNextProps } from '../../../components/base-header/types';
 import { useBaseHeader } from '../../../components/base-header/useBaseHeader';
 
 import styles from '../../../components/base-header/index.module.css';
@@ -15,16 +14,9 @@ import desktopStyles from './desktop.module.css';
 
 export interface HeaderDesktopProps
     extends Omit<
-            NavigationBarPrivateProps,
-            | 'size'
-            | 'view'
-            | 'parentRef'
-            | 'titleSize'
-            | 'subtitle'
-            | 'closerProps'
-            | 'backButtonProps'
-        >,
-        BaseHeaderNextProps {
+        NavigationBarPrivateProps,
+        'size' | 'view' | 'parentRef' | 'titleSize' | 'subtitle'
+    > {
     /**
      * Заголовок в шапке крупного размера
      * @default false

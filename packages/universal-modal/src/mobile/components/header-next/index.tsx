@@ -8,11 +8,11 @@ import {
 import { getDataTestId } from '@alfalab/core-components-shared';
 import { CrossLine24Icon } from '@alfalab/icons-glyph-26/CrossLine24Icon';
 
-import { type BaseHeaderNextProps } from '../../../components/base-header/types';
-import { useBaseHeader } from '../../../components/base-header/useBaseHeader';
+import { useBaseHeader } from './base-header-next/useBaseHeader';
 
-import styles from '../../../components/base-header/index.module.css';
+import styles from './base-header-next/index.module.css';
 
+// todo максимально закрыть типизацию
 export type HeaderMobileNextProps = Omit<
     NavigationBarPrivateNextProps,
     | 'size'
@@ -22,8 +22,16 @@ export type HeaderMobileNextProps = Omit<
     | 'backButtonProps'
     | 'sticky'
     | 'headerBackgroundClassName'
-> &
-    BaseHeaderNextProps;
+> & {
+    closerProps?: Omit<
+        NonNullable<NavigationBarPrivateNextProps['closerProps']>,
+        'size' | 'buttonClassName'
+    >;
+    backButtonProps?: Omit<
+        NonNullable<NavigationBarPrivateNextProps['backButtonProps']>,
+        'icon' | 'size' | 'iconWrapperClassName'
+    >;
+};
 
 export const HeaderMobileNext: FC<HeaderMobileNextProps> = (props) => {
     const {

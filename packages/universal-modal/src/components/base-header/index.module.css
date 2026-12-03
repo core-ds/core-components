@@ -19,11 +19,7 @@
         z-index: 1;
 
         &.hasContent {
-            background-color: var(--universal-modal-header-background);
+            background: var(--universal-modal-header-background);
         }
     }
-}
-
-.headerBackground {
-    background-color: var(--universal-modal-header-background);
 }
