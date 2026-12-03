@@ -32,7 +32,7 @@ render(() => {
                 }
             `}</style>
             <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
-                <UniversalModalMobile.Header
+                <HeaderMobileNext
                     className='custom-header-text-top'
                     headerMode='relative'
                     hasBackButton={true}
@@ -45,7 +45,7 @@ render(() => {
                     onBack={() => setOpen(false)}
                 >
                     TEXT
-                </UniversalModalMobile.Header>
+                </HeaderMobileNext>
                 <UniversalModalMobile.Content>
                     {Array.from({ length: 12 }, (_, index) => (
                         <div

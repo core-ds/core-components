@@ -32,7 +32,7 @@ render(() => {
                 }
             `}</style>
             <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
-                <UniversalModalMobile.Header
+                <HeaderMobileNext
                     className='custom-header-image-text-top'
                     headerMode='relative'
                     image={{
@@ -49,7 +49,7 @@ render(() => {
                     onBack={() => setOpen(false)}
                 >
                     TEXT
-                </UniversalModalMobile.Header>
+                </HeaderMobileNext>
                 <UniversalModalMobile.Content>
                     {Array.from({ length: 12 }, (_, index) => (
                         <div

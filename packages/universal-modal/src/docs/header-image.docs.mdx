@@ -33,7 +33,7 @@ render(() => {
             />
             <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
                 {hasCloser && hasBackButton && (
-                    <UniversalModalMobile.Header
+                    <HeaderMobileNext
                         hasCloser={hasCloser}
                         hasBackButton={hasBackButton}
                         onBack={() => setOpen(false)}
