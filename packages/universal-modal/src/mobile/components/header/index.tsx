@@ -2,30 +2,26 @@ import React, { type FC } from 'react';
 import cn from 'classnames';
 
 import {
-    NavigationBarPrivateNext,
-    type NavigationBarPrivateNextProps,
-} from '@alfalab/core-components-navigation-bar-private/next';
+    NavigationBarPrivate,
+    type NavigationBarPrivateProps,
+} from '@alfalab/core-components-navigation-bar-private';
 import { getDataTestId } from '@alfalab/core-components-shared';
-import { CrossLine24Icon } from '@alfalab/icons-glyph-26/CrossLine24Icon';
+import ChevronLeftMIcon from '@alfalab/icons-glyph/ChevronLeftMIcon';
 
-import { type BaseHeaderNextProps } from '../../../components/base-header/types';
 import { useBaseHeader } from '../../../components/base-header/useBaseHeader';
 
 import styles from '../../../components/base-header/index.module.css';
+import mobileStyles from './index.module.css';
 
-export type HeaderMobileProps = Omit<
-    NavigationBarPrivateNextProps,
-    'size' | 'view' | 'parentRef' | 'closerProps' | 'backButtonProps' | 'sticky'
-> &
-    BaseHeaderNextProps;
+export type HeaderMobileProps = Omit<NavigationBarPrivateProps, 'size' | 'view' | 'parentRef'>;
 
-// TODO новый компонет шапки (вернуть код шапки из мастера)
 export const HeaderMobile: FC<HeaderMobileProps> = (props) => {
     const {
         className,
         children,
         contentClassName,
         title,
+        sticky,
         dataTestId,
         bottomAddonsClassName,
         backButtonProps,
@@ -36,9 +32,9 @@ export const HeaderMobile: FC<HeaderMobileProps> = (props) => {
         ...restProps
     } = props;
 
-    const { bottomAddons, closerIcon } = restProps;
+    const { bottomAddons } = restProps;
 
-    const { hasContent, componentRef, titleRef, handleClose } = useBaseHeader({
+    const { headerHighlighted, hasContent, componentRef, titleRef, handleClose } = useBaseHeader({
         title,
         children,
         bottomAddons,
@@ -46,22 +42,36 @@ export const HeaderMobile: FC<HeaderMobileProps> = (props) => {
     });
 
     return (
-        <NavigationBarPrivateNext
+        <NavigationBarPrivate
             {...restProps}
             view='mobile'
             dataTestId={getDataTestId(dataTestId, 'header')}
+            sticky={sticky}
             title={title}
-            className={cn(styles.header, styles.sticky, className, {
+            className={cn(styles.header, mobileStyles.header, className, {
+                [styles.highlighted]: sticky && headerHighlighted && hasContent,
+                [styles.sticky]: sticky,
                 [styles.hasContent]: hasContent,
             })}
-            contentClassName={cn(contentClassName)}
-            bottomAddonsClassName={cn(bottomAddonsClassName)}
+            backButtonProps={{
+                ...backButtonProps,
+                text: backButtonProps?.text ?? null,
+            }}
+            backButtonIcon={ChevronLeftMIcon}
+            backButtonClassName={cn(mobileStyles.addon, backButtonClassName)}
+            closerClassName={cn(mobileStyles.addon, closerClassName)}
+            closerProps={{
+                ...closerProps,
+                className: cn(mobileStyles.closer, closerProps?.className),
+            }}
+            scrollThreshold={40}
+            contentClassName={cn(mobileStyles.content, contentClassName)}
+            bottomAddonsClassName={cn(mobileStyles.bottomAddons, bottomAddonsClassName)}
             scrollableParentRef={componentRef}
             titleRef={titleRef}
             onClose={handleClose}
-            closerIcon={closerIcon ?? CrossLine24Icon}
         >
             {children}
-        </NavigationBarPrivateNext>
+        </NavigationBarPrivate>
     );
 };
