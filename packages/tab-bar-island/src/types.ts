@@ -116,6 +116,15 @@ export interface TabBarIslandProps {
      * Идентификатор для систем автоматизированного тестирования
      */
     dataTestId?: string;
+
+    /**
+     * Отображать градиент
+     * `true` - отображается
+     * `false` - не отображается
+     *
+     * @default true
+     */
+    gradient?: boolean;
 }
 
 export interface TabBarIslandTrailingIconButtonProps
