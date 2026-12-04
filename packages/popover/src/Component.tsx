@@ -182,7 +182,7 @@ const CSS_TRANSITION_CLASS_NAMES = {
     exitActive: styles.exitActive,
 };
 
-const DEFAULT_OFFSET = [0, 0];
+const DEFAULT_OFFSET: PopoverProps['offset'] = [0, 0];
 
 function createGetArrowPadding(minDistanceToEdge: number) {
     return function getArrowPadding({
@@ -209,6 +209,30 @@ function createGetArrowPadding(minDistanceToEdge: number) {
         }
 
         return 0;
+    };
+}
+
+function createGetOffset([skidding, distance]: [number, number], minDistanceToEdge: number) {
+    return function getOffset({
+        placement,
+        reference,
+    }: {
+        reference: { height: number; width: number };
+        placement: Position;
+    }) {
+        // top-start => [top, start]
+        const [basePlacement, variation] = placement.split('-');
+
+        if (!variation) {
+            return [skidding, distance];
+        }
+
+        const referenceSize = ['top', 'bottom'].includes(basePlacement)
+            ? reference.width
+            : reference.height;
+        const shift = Math.max(minDistanceToEdge - referenceSize / 2, 0);
+
+        return [variation === 'start' ? skidding - shift : skidding + shift, distance];
     };
 }
 
@@ -254,7 +278,16 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
         const innerRef = useRef<HTMLDivElement>(null);
 
         const popperModifiers = useMemo(() => {
-            const modifiers: PopperModifier[] = [{ name: 'offset', options: { offset } }];
+            const modifiers: PopperModifier[] = [
+                {
+                    name: 'offset',
+                    options: {
+                        offset: withArrow
+                            ? createGetOffset(offset, arrowToEdgeMinDistance)
+                            : offset,
+                    },
+                },
+            ];
 
             if (withArrow) {
                 modifiers.push({
