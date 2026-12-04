@@ -1,5 +1,17 @@
 # @alfalab/core-components-amount-input
 
+## 9.4.6
+
+### Patch Changes
+
+<sup><time>04.12.2026</time></sup>
+
+#### [#2485](https://github.com/core-ds/core-components/pull/2485)
+
+##### AmountInput
+
+- Токены `AmountInput` вынесены в `src/vars.css`
+
 ## 9.4.5
 
 ### Patch Changes

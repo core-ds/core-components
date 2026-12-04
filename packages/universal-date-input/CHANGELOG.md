@@ -1,5 +1,13 @@
 # @alfalab/core-components-universal-date-input
 
+## 4.0.28
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-popover@8.1.7
+
 ## 4.0.27
 
 ### Patch Changes

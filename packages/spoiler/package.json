@@ -1,6 +1,6 @@
 {
     "name": "@alfalab/core-components-spoiler",
-    "version": "0.0.0",
+    "version": "1.0.0",
     "description": "Spoiler component",
     "keywords": [],
     "license": "MIT",
@@ -27,6 +27,6 @@
         "access": "public",
         "directory": "dist"
     },
-    "themesVersion": "15.2.1",
-    "varsVersion": "11.4.1"
+    "themesVersion": "15.2.2",
+    "varsVersion": "11.6.1"
 }

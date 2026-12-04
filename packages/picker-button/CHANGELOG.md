@@ -1,5 +1,14 @@
 # @alfalab/core-components-picker-button
 
+## 13.1.15
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-popover@8.1.7
+- @alfalab/core-components-select@19.2.19
+
 ## 13.1.14
 
 ### Patch Changes
