@@ -263,6 +263,8 @@
             "@alfalab/core-components-universal-modal/*": ["../universal-modal/src/*"],
             "@alfalab/core-components-vars": ["../vars/src"],
             "@alfalab/core-components-vars/*": ["../vars/src/*"],
+            "@alfalab/core-components-video": ["../video/src"],
+            "@alfalab/core-components-video/*": ["../video/src/*"],
             "@alfalab/core-components-with-suffix": ["../with-suffix/src"],
             "@alfalab/core-components-with-suffix/*": ["../with-suffix/src/*"]
         }
@@ -392,6 +394,7 @@
         { "path": "../universal-date-input/tsconfig.build.json" },
         { "path": "../universal-modal/tsconfig.build.json" },
         { "path": "../vars/tsconfig.build.json" },
+        { "path": "../video/tsconfig.build.json" },
         { "path": "../with-suffix/tsconfig.build.json" }
     ]
 }

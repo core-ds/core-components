@@ -1,0 +1,38 @@
+@import '../../vars.css';
+
+.controls {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px;
+
+    .play_button {
+
+    }
+
+    .slider {
+        --slider-progress-color: var(--video-player-controls-color);
+        --slider-progress-m-height: 8px;
+        --slider-progress-hover-color: var(--video-player-progress-line-hover);
+        --slider-thumb-color: var(--video-player-controls-color);
+        --slider-thumb-hover-color: var(--video-player-controls-color);
+        --slider-thumb-active-color: var(--video-player-controls-color);
+
+        --video-buffer-track: linear-gradient(
+                to right,
+                var(--color-static-monochrome-white-64) 0%,
+                var(--color-static-monochrome-white-64) var(--video-buffered),
+                var(--video-player-progress-line-background) var(--video-buffered),
+                var(--video-player-progress-line-background) 100%
+        );
+
+        --slider-progress-background: var(--video-buffer-track);
+        --slider-progress-hover-background: var(--video-buffer-track);
+    }
+}
+
+.controls svg {
+    color: var(--video-player-controls-color);
+}

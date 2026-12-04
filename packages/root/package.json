@@ -135,6 +135,7 @@
         "@alfalab/core-components-universal-date-input": "^4.0.26",
         "@alfalab/core-components-universal-modal": "^3.2.12",
         "@alfalab/core-components-vars": "^11.6.1",
+        "@alfalab/core-components-video": "^0.0.0",
         "@alfalab/core-components-with-suffix": "^6.0.19"
     },
     "peerDependencies": {

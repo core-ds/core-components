@@ -845,7 +845,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-icon-button@npm:^8.0.15, @alfalab/core-components-icon-button@workspace:packages/icon-button":
+"@alfalab/core-components-icon-button@npm:8.0.15, @alfalab/core-components-icon-button@npm:^8.0.15, @alfalab/core-components-icon-button@workspace:packages/icon-button":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-icon-button@workspace:packages/icon-button"
   dependencies:
@@ -1824,7 +1824,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-slider@npm:^6.1.1, @alfalab/core-components-slider@workspace:packages/slider":
+"@alfalab/core-components-slider@npm:6.1.1, @alfalab/core-components-slider@npm:^6.1.1, @alfalab/core-components-slider@workspace:packages/slider":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-slider@workspace:packages/slider"
   dependencies:
@@ -2297,6 +2297,21 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@alfalab/core-components-video@npm:^0.0.0, @alfalab/core-components-video@workspace:packages/video":
+  version: 0.0.0-use.local
+  resolution: "@alfalab/core-components-video@workspace:packages/video"
+  dependencies:
+    "@alfalab/core-components-icon-button": "npm:8.0.15"
+    "@alfalab/core-components-slider": "npm:6.1.1"
+    classnames: "npm:^2.5.1"
+    hls.js: "npm:^1.7.4"
+    tslib: "npm:^2.4.0"
+  peerDependencies:
+    react: ^16.9.0 || ^17.0.1 || ^18.0.0 || ^19.0.0
+    react-dom: ^16.9.0 || ^17.0.1 || ^18.0.0 || ^19.0.0
+  languageName: unknown
+  linkType: soft
+
 "@alfalab/core-components-with-suffix@npm:^6.0.19, @alfalab/core-components-with-suffix@workspace:packages/with-suffix":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-with-suffix@workspace:packages/with-suffix"
@@ -2439,6 +2454,7 @@ __metadata:
     "@alfalab/core-components-universal-date-input": "npm:^4.0.26"
     "@alfalab/core-components-universal-modal": "npm:^3.2.12"
     "@alfalab/core-components-vars": "npm:^11.6.1"
+    "@alfalab/core-components-video": "npm:^0.0.0"
     "@alfalab/core-components-with-suffix": "npm:^6.0.19"
   peerDependencies:
     "@alfalab/core-components-config": ^1.1.0
@@ -20208,6 +20224,13 @@ __metadata:
   version: 1.5.13
   resolution: "hls.js@npm:1.5.13"
   checksum: 10c0/58f5b9dda5c0faca72059be51f88180a8cff49bf1011f50c9d6f30cdb21b44ab9f9493f18443bf6861ee68f262adb0e43bbba8dea668108816adff738e2a3f7e
+  languageName: node
+  linkType: hard
+
+"hls.js@npm:^1.7.4":
+  version: 1.7.4
+  resolution: "hls.js@npm:1.7.4"
+  checksum: 10c0/7c7534bddb262ad4067661f1db9120d7fb76626fd7f9de12d8cb1f5dddf5792a5fe9e7b1031351711d2657456a3e2b687ce3f95e332a24ebdbb56465a942f28a
   languageName: node
   linkType: hard
 
