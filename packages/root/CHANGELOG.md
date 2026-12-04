@@ -1,5 +1,80 @@
 # @alfalab/core-components
 
+## 50.45.0
+
+### Minor Changes
+
+<sup><time>04.12.2026</time></sup>
+
+#### [#2418](https://github.com/core-ds/core-components/pull/2418)
+
+##### Spoiler
+
+- Добавлен новый компонент `Spoiler`
+
+### Patch Changes
+
+<sup><time>04.12.2026</time></sup>
+
+#### [#2485](https://github.com/core-ds/core-components/pull/2485)
+
+##### AmountInput
+
+- Токены `AmountInput` вынесены в `src/vars.css`
+
+<sup><time>04.12.2026</time></sup>
+
+#### [#2483](https://github.com/core-ds/core-components/pull/2483)
+
+##### Notification
+
+- Исправлено направление анимации появления уведомления с `position="bottom"` на мобильных устройствах
+
+<sup><time>04.12.2026</time></sup>
+
+#### [#2482](https://github.com/core-ds/core-components/pull/2482)
+
+##### Popover
+
+- Исправлено положение стрелки при выравнивании поповера по краю маленького якоря
+
+<sup><time>04.12.2026</time></sup>
+
+#### [#2479](https://github.com/core-ds/core-components/pull/2479)
+
+##### BottomSheet
+
+- Исправлен скачок при появлении `magneticAreas` у открытой шторки с высотой по контенту. Исправление заменяет #2058
+- При замене `magneticAreas` шторка сохраняет индекс активной зоны. Если в новом массиве такого индекса нет, шторка переходит в последнюю зону
+- Исправлена ошибка, из-за которой начальное смещение шторки могло принимать значение `NaN`
+- Исправлен расчёт смещения для зон высотой `0`
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-amount-input@9.4.6
+- @alfalab/core-components-notification@9.0.18
+- @alfalab/core-components-popover@8.1.7
+- @alfalab/core-components-spoiler@1.0.0
+- @alfalab/core-components-bottom-sheet@8.1.24
+- @alfalab/core-components-notification-manager@7.0.18
+- @alfalab/core-components-calendar-input@12.0.28
+- @alfalab/core-components-date-range-input@5.0.28
+- @alfalab/core-components-date-time-input@6.0.28
+- @alfalab/core-components-input-autocomplete@14.0.37
+- @alfalab/core-components-picker-button@13.1.15
+- @alfalab/core-components-select@19.2.19
+- @alfalab/core-components-select-with-tags@10.1.32
+- @alfalab/core-components-toast@8.0.20
+- @alfalab/core-components-tooltip@9.0.30
+- @alfalab/core-components-universal-date-input@4.0.28
+- @alfalab/core-components-calendar-range@9.1.14
+- @alfalab/core-components-international-phone-input@4.0.37
+- @alfalab/core-components-intl-phone-input@11.0.37
+- @alfalab/core-components-custom-picker-button@4.1.32
+- @alfalab/core-components-tabs@10.1.12
+- @alfalab/core-components-table@4.0.38
+- @alfalab/core-components-gallery@7.4.12
+
 ## 50.44.0
 
 ### Minor Changes

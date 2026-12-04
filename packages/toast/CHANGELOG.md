@@ -1,5 +1,13 @@
 # @alfalab/core-components-toast
 
+## 8.0.20
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-popover@8.1.7
+
 ## 8.0.19
 
 ### Patch Changes

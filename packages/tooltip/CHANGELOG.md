@@ -1,5 +1,14 @@
 # @alfalab/core-components-tooltip
 
+## 9.0.30
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-popover@8.1.7
+- @alfalab/core-components-bottom-sheet@8.1.24
+
 ## 9.0.29
 
 ### Patch Changes

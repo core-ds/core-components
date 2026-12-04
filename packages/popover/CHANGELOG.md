@@ -1,5 +1,17 @@
 # @alfalab/core-components-popover
 
+## 8.1.7
+
+### Patch Changes
+
+<sup><time>04.12.2026</time></sup>
+
+#### [#2482](https://github.com/core-ds/core-components/pull/2482)
+
+##### Popover
+
+- Исправлено положение стрелки при выравнивании поповера по краю маленького якоря
+
 ## 8.1.6
 
 ### Patch Changes

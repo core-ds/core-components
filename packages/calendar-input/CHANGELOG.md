@@ -1,5 +1,13 @@
 # @alfalab/core-components-calendar-input
 
+## 12.0.28
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-popover@8.1.7
+
 ## 12.0.27
 
 ### Patch Changes
