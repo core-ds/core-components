@@ -1,0 +1,6 @@
+@import '@alfalab/core-components-themes/src/dark.css';
+@import '@alfalab/core-components-tab-bar-island/src/dark.css';
+
+:root {
+    @mixin tab-bar-island-dark;
+}
