@@ -57,6 +57,17 @@ export const HapticA = forwardRef<ComponentRef<'a'>, HapticAProps>(
              */
         };
 
+        const handleLabelClick: MouseEventHandler<HTMLLabelElement> = (event) => {
+            event.stopPropagation();
+        };
+        const handleInputClick: MouseEventHandler<HTMLInputElement> = (event) => {
+            event.stopPropagation();
+            nodeRef.current?.focus({ preventScroll: true });
+            nodeRef.current?.dispatchEvent(
+                new MouseEvent('click', { bubbles: true, cancelable: true }),
+            );
+        };
+
         return (
             <Component
                 {...restProps}
@@ -66,7 +77,7 @@ export const HapticA = forwardRef<ComponentRef<'a'>, HapticAProps>(
                 onClick={handleClick}
             >
                 {children}
-                <HapticFallback nodeRef={nodeRef} />
+                <HapticFallback onLabelClick={handleLabelClick} onInputClick={handleInputClick} />
             </Component>
         );
     },

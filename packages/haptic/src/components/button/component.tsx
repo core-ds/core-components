@@ -4,9 +4,7 @@ import React, {
     type ElementType,
     forwardRef,
     type MouseEventHandler,
-    useRef,
 } from 'react';
-import mergeRefs from 'react-merge-refs';
 import cn from 'classnames';
 
 import { HapticFallback } from '@alfalab/core-components-haptic/components/haptic-fallback';
@@ -41,7 +39,6 @@ export const HapticButton = forwardRef<ComponentRef<'button'>, HapticButtonProps
         },
         ref,
     ) => {
-        const nodeRef = useRef<HTMLButtonElement>(null);
         /*
          * const { disabled } = haptics ?? {};
          * const mergedDisabled = disabled || restProps.disabled;
@@ -54,17 +51,20 @@ export const HapticButton = forwardRef<ComponentRef<'button'>, HapticButtonProps
              * }
              */
         };
+        const handleInputClick: MouseEventHandler<HTMLInputElement> = (event) => {
+            event.stopPropagation();
+        };
 
         return (
             <Component
                 {...restProps}
                 {...passCustomProps(customProps)}
                 className={cn(className, styles.component)}
-                ref={mergeRefs([ref, nodeRef])}
+                ref={ref}
                 onClick={handleClick}
             >
                 {children}
-                <HapticFallback nodeRef={nodeRef} />
+                <HapticFallback onInputClick={handleInputClick} />
             </Component>
         );
     },

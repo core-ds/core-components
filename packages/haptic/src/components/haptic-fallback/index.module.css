@@ -12,6 +12,6 @@
 }
 
 .input {
-    position: relative;
-    z-index: -1;
+    /* intentionally breaking click events */
+    visibility: hidden;
 }
