@@ -16,14 +16,7 @@ track
 submit
 ```
 
-При нажатии на "Haptic button" вывод в консоли отличается - submit отрабатывает дважды:
-
-```
-focus
-track
-submit
-submit
-```
+При нажатии на "Haptic button" вывод в консоли НЕ отличается
 
 ```jsx live mobileHeight={500}
 render(() => {
@@ -94,6 +87,7 @@ render(() => {
                 <ButtonDesktop disabled={disabled} view='primary' href='https://google.com'>
                     Primary
                 </ButtonDesktop>
+                <a href='https://google.com'>Google</a>
                 <ButtonDesktop disabled={disabled} view='secondary'>
                     Secondary
                 </ButtonDesktop>
@@ -138,6 +132,7 @@ render(() => {
             <ButtonMobile block={true} disabled={disabled} view='primary' href='https://google.com'>
                 Primary
             </ButtonMobile>
+            <a href='https://google.com'>Google</a>
             <Gap size={20} />
             <ButtonMobile block={true} disabled={disabled} view='secondary'>
                 Secondary
