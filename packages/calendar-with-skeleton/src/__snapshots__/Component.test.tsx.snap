@@ -45,17 +45,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                 </svg>
               </span>
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             class="component hug size-40 component component component text text text size-40 button filled button year component"
@@ -85,17 +74,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                 </svg>
               </span>
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
         </div>
       </div>
@@ -175,17 +153,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
             </tr>
@@ -213,17 +180,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -249,17 +205,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -285,17 +230,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -321,17 +255,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -357,17 +280,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -393,17 +305,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -429,17 +330,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
             </tr>
@@ -467,17 +357,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -503,17 +382,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -539,17 +407,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -575,17 +432,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -611,17 +457,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -647,17 +482,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -683,17 +507,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
             </tr>
@@ -721,17 +534,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -757,17 +559,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -793,17 +584,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -829,17 +609,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -865,17 +634,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -901,17 +659,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -937,17 +684,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
             </tr>
@@ -975,17 +711,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -1011,17 +736,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -1047,17 +761,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -1083,17 +786,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -1119,17 +811,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -1155,17 +836,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td
@@ -1191,17 +861,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
             </tr>
@@ -1229,17 +888,6 @@ exports[`Calendar Render tests should render calendar when calendarVisible=\`tru
                       class="addons selected"
                     />
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </td>
               <td />

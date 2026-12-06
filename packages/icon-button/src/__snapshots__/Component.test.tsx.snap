@@ -28,17 +28,6 @@ exports[`IconButton Href tests should set \`href\` attribute and be link 1`] = `
             />
           </svg>
         </span>
-        <label
-          class="component"
-          tabindex="-1"
-        >
-          <input
-            class="input"
-            switch=""
-            tabindex="-1"
-            type="checkbox"
-          />
-        </label>
       </a>
     </div>
   </body>,
@@ -66,17 +55,6 @@ exports[`IconButton Href tests should set \`href\` attribute and be link 1`] = `
           />
         </svg>
       </span>
-      <label
-        class="component"
-        tabindex="-1"
-      >
-        <input
-          class="input"
-          switch=""
-          tabindex="-1"
-          type="checkbox"
-        />
-      </label>
     </a>
   </div>,
   "debug": [Function],
@@ -159,17 +137,6 @@ exports[`IconButton Snapshots tests should match snapshot 1`] = `
             />
           </svg>
         </span>
-        <label
-          class="component"
-          tabindex="-1"
-        >
-          <input
-            class="input"
-            switch=""
-            tabindex="-1"
-            type="checkbox"
-          />
-        </label>
       </button>
     </div>
   </body>,
@@ -195,17 +162,6 @@ exports[`IconButton Snapshots tests should match snapshot 1`] = `
           />
         </svg>
       </span>
-      <label
-        class="component"
-        tabindex="-1"
-      >
-        <input
-          class="input"
-          switch=""
-          tabindex="-1"
-          type="checkbox"
-        />
-      </label>
     </button>
   </div>,
   "debug": [Function],

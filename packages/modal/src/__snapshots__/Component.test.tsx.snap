@@ -60,17 +60,6 @@ exports[`ModalDesktop snapshots tests should match snapshot 1`] = `
                     </span>
                   </div>
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </div>
           </div>
@@ -105,17 +94,6 @@ exports[`ModalDesktop snapshots tests should match snapshot 1`] = `
                       />
                     </svg>
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </div>
             </div>
@@ -216,17 +194,6 @@ exports[`ModalMobile snapshots tests should match snapshot 1`] = `
                     </span>
                   </div>
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </div>
           </div>
@@ -261,17 +228,6 @@ exports[`ModalMobile snapshots tests should match snapshot 1`] = `
                       />
                     </svg>
                   </span>
-                  <label
-                    class="component"
-                    tabindex="-1"
-                  >
-                    <input
-                      class="input"
-                      switch=""
-                      tabindex="-1"
-                      type="checkbox"
-                    />
-                  </label>
                 </button>
               </div>
             </div>

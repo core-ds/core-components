@@ -12,6 +12,7 @@
     },
     "dependencies": {
         "@alfalab/core-components-polymorphic": "^0.1.0",
+        "@alfalab/core-components-shared": "^2.4.0",
         "@haptics/react": "^2.1.1",
         "classnames": "^2.5.1",
         "react-merge-refs": "^1.1.0",

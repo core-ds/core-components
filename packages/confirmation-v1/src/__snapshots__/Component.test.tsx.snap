@@ -144,17 +144,6 @@ exports[`Confirmation Snapshot tests should match snapshot with fatal error 1`] 
         >
           Понятно
         </span>
-        <label
-          class="component"
-          tabindex="-1"
-        >
-          <input
-            class="input"
-            switch=""
-            tabindex="-1"
-            type="checkbox"
-          />
-        </label>
       </button>
     </div>
   </div>

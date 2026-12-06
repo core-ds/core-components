@@ -31,17 +31,6 @@ exports[`PeriodSlider empty PeriodSlider empty PeriodSlider default title snapsh
           />
         </svg>
       </span>
-      <label
-        class="component"
-        tabindex="-1"
-      >
-        <input
-          class="input"
-          switch=""
-          tabindex="-1"
-          type="checkbox"
-        />
-      </label>
     </button>
     <span
       class="period empty"
@@ -72,17 +61,6 @@ exports[`PeriodSlider empty PeriodSlider empty PeriodSlider default title snapsh
           />
         </svg>
       </span>
-      <label
-        class="component"
-        tabindex="-1"
-      >
-        <input
-          class="input"
-          switch=""
-          tabindex="-1"
-          type="checkbox"
-        />
-      </label>
     </button>
   </div>
 </div>
@@ -119,17 +97,6 @@ exports[`PeriodSlider empty PeriodSlider empty PeriodSlider specific title snaps
           />
         </svg>
       </span>
-      <label
-        class="component"
-        tabindex="-1"
-      >
-        <input
-          class="input"
-          switch=""
-          tabindex="-1"
-          type="checkbox"
-        />
-      </label>
     </button>
     <span
       class="period empty"
@@ -160,17 +127,6 @@ exports[`PeriodSlider empty PeriodSlider empty PeriodSlider specific title snaps
           />
         </svg>
       </span>
-      <label
-        class="component"
-        tabindex="-1"
-      >
-        <input
-          class="input"
-          switch=""
-          tabindex="-1"
-          type="checkbox"
-        />
-      </label>
     </button>
   </div>
 </div>

@@ -14,6 +14,7 @@ import {
     passCustomProps,
     type PolymorphicComponentProps,
 } from '@alfalab/core-components-polymorphic';
+import { isIOS } from '@alfalab/core-components-shared';
 
 import styles from './index.module.css';
 
@@ -64,7 +65,7 @@ export const HapticButton = forwardRef<ComponentRef<'button'>, HapticButtonProps
                 onClick={handleClick}
             >
                 {children}
-                <HapticFallback onInputClick={handleInputClick} />
+                {isIOS() && <HapticFallback onInputClick={handleInputClick} />}
             </Component>
         );
     },

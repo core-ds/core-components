@@ -8,38 +8,14 @@ exports[`Button Snapshots tests should match snapshot 1`] = `
       <button
         class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56 component"
         type="button"
-      >
-        <label
-          class="component"
-          tabindex="-1"
-        >
-          <input
-            class="input"
-            switch=""
-            tabindex="-1"
-            type="checkbox"
-          />
-        </label>
-      </button>
+      />
     </div>
   </body>,
   "container": <div>
     <button
       class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56 component"
       type="button"
-    >
-      <label
-        class="component"
-        tabindex="-1"
-      >
-        <input
-          class="input"
-          switch=""
-          tabindex="-1"
-          type="checkbox"
-        />
-      </label>
-    </button>
+    />
   </div>,
   "debug": [Function],
   "findAllByAltText": [Function],
@@ -104,19 +80,7 @@ exports[`Button Snapshots tests should render anchor if href pass 1`] = `
         aria-disabled="false"
         class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56 component"
         href="https://some-url"
-      >
-        <label
-          class="component"
-          tabindex="-1"
-        >
-          <input
-            class="input"
-            switch=""
-            tabindex="-1"
-            type="checkbox"
-          />
-        </label>
-      </a>
+      />
     </div>
   </body>,
   "container": <div>
@@ -124,19 +88,7 @@ exports[`Button Snapshots tests should render anchor if href pass 1`] = `
       aria-disabled="false"
       class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56 component"
       href="https://some-url"
-    >
-      <label
-        class="component"
-        tabindex="-1"
-      >
-        <input
-          class="input"
-          switch=""
-          tabindex="-1"
-          type="checkbox"
-        />
-      </label>
-    </a>
+    />
   </div>,
   "debug": [Function],
   "findAllByAltText": [Function],
@@ -200,38 +152,14 @@ exports[`Button Snapshots tests should render button by default 1`] = `
       <button
         class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56 component"
         type="button"
-      >
-        <label
-          class="component"
-          tabindex="-1"
-        >
-          <input
-            class="input"
-            switch=""
-            tabindex="-1"
-            type="checkbox"
-          />
-        </label>
-      </button>
+      />
     </div>
   </body>,
   "container": <div>
     <button
       class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56 component"
       type="button"
-    >
-      <label
-        class="component"
-        tabindex="-1"
-      >
-        <input
-          class="input"
-          switch=""
-          tabindex="-1"
-          type="checkbox"
-        />
-      </label>
-    </button>
+    />
   </div>,
   "debug": [Function],
   "findAllByAltText": [Function],
@@ -303,17 +231,6 @@ exports[`Button Snapshots tests should render left addons 1`] = `
             Left addons
           </div>
         </span>
-        <label
-          class="component"
-          tabindex="-1"
-        >
-          <input
-            class="input"
-            switch=""
-            tabindex="-1"
-            type="checkbox"
-          />
-        </label>
       </button>
     </div>
   </body>,
@@ -329,17 +246,6 @@ exports[`Button Snapshots tests should render left addons 1`] = `
           Left addons
         </div>
       </span>
-      <label
-        class="component"
-        tabindex="-1"
-      >
-        <input
-          class="input"
-          switch=""
-          tabindex="-1"
-          type="checkbox"
-        />
-      </label>
     </button>
   </div>,
   "debug": [Function],
@@ -442,17 +348,6 @@ exports[`Button Snapshots tests should render loader if loading & href pass 1`] 
             />
           </foreignobject>
         </svg>
-        <label
-          class="component"
-          tabindex="-1"
-        >
-          <input
-            class="input"
-            switch=""
-            tabindex="-1"
-            type="checkbox"
-          />
-        </label>
       </a>
     </div>
   </body>,
@@ -498,17 +393,6 @@ exports[`Button Snapshots tests should render loader if loading & href pass 1`] 
           />
         </foreignobject>
       </svg>
-      <label
-        class="component"
-        tabindex="-1"
-      >
-        <input
-          class="input"
-          switch=""
-          tabindex="-1"
-          type="checkbox"
-        />
-      </label>
     </a>
   </div>,
   "debug": [Function],
@@ -611,17 +495,6 @@ exports[`Button Snapshots tests should render loader if loading pass 1`] = `
             />
           </foreignobject>
         </svg>
-        <label
-          class="component"
-          tabindex="-1"
-        >
-          <input
-            class="input"
-            switch=""
-            tabindex="-1"
-            type="checkbox"
-          />
-        </label>
       </button>
     </div>
   </body>,
@@ -667,17 +540,6 @@ exports[`Button Snapshots tests should render loader if loading pass 1`] = `
           />
         </foreignobject>
       </svg>
-      <label
-        class="component"
-        tabindex="-1"
-      >
-        <input
-          class="input"
-          switch=""
-          tabindex="-1"
-          type="checkbox"
-        />
-      </label>
     </button>
   </div>,
   "debug": [Function],
@@ -750,17 +612,6 @@ exports[`Button Snapshots tests should render right addons 1`] = `
             Right addons
           </div>
         </span>
-        <label
-          class="component"
-          tabindex="-1"
-        >
-          <input
-            class="input"
-            switch=""
-            tabindex="-1"
-            type="checkbox"
-          />
-        </label>
       </button>
     </div>
   </body>,
@@ -776,17 +627,6 @@ exports[`Button Snapshots tests should render right addons 1`] = `
           Right addons
         </div>
       </span>
-      <label
-        class="component"
-        tabindex="-1"
-      >
-        <input
-          class="input"
-          switch=""
-          tabindex="-1"
-          type="checkbox"
-        />
-      </label>
     </button>
   </div>,
   "debug": [Function],

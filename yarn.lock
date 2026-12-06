@@ -825,6 +825,7 @@ __metadata:
   resolution: "@alfalab/core-components-haptic@workspace:packages/haptic"
   dependencies:
     "@alfalab/core-components-polymorphic": "npm:^0.1.0"
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@haptics/react": "npm:^2.1.1"
     classnames: "npm:^2.5.1"
     react-merge-refs: "npm:^1.1.0"

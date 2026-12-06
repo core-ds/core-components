@@ -35,17 +35,6 @@ exports[`Attach Snapshots tests should match snapshot 1`] = `
           Выберите файл
         </span>
       </span>
-      <label
-        class="component"
-        tabindex="-1"
-      >
-        <input
-          class="input"
-          switch=""
-          tabindex="-1"
-          type="checkbox"
-        />
-      </label>
     </button>
     <label
       class="label"

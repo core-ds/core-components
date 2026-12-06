@@ -42,17 +42,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
               </svg>
             </span>
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
         <button
           class="component hug size-40 component component component text text text size-40 button filled button year component"
@@ -82,17 +71,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
               </svg>
             </span>
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
       </div>
     </div>
@@ -172,17 +150,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -210,17 +177,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -246,17 +202,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -282,17 +227,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -318,17 +252,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -354,17 +277,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -390,17 +302,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -426,17 +327,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -464,17 +354,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -500,17 +379,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -536,17 +404,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -572,17 +429,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -608,17 +454,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -644,17 +479,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -680,17 +504,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -718,17 +531,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -754,17 +556,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -790,17 +581,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -826,17 +606,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -862,17 +631,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -898,17 +656,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -934,17 +681,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -972,17 +708,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -1008,17 +733,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -1044,17 +758,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -1080,17 +783,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -1116,17 +808,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -1152,17 +833,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -1188,17 +858,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -1226,17 +885,6 @@ exports[`Calendar Display tests should match defaultView="days" snapshot 1`] = `
                     class="addons selected"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td />
@@ -1295,17 +943,6 @@ exports[`Calendar Display tests should match defaultView="months" snapshot 1`] =
               </svg>
             </span>
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
         <button
           class="component hug size-40 component component component text text text size-40 button filled button year component"
@@ -1335,17 +972,6 @@ exports[`Calendar Display tests should match defaultView="months" snapshot 1`] =
               </svg>
             </span>
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
       </div>
     </div>
@@ -1367,17 +993,6 @@ exports[`Calendar Display tests should match defaultView="months" snapshot 1`] =
           >
             Январь
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
         <button
           aria-selected="false"
@@ -1391,17 +1006,6 @@ exports[`Calendar Display tests should match defaultView="months" snapshot 1`] =
           >
             Февраль
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
         <button
           aria-selected="false"
@@ -1415,17 +1019,6 @@ exports[`Calendar Display tests should match defaultView="months" snapshot 1`] =
           >
             Март
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
         <button
           aria-selected="false"
@@ -1439,17 +1032,6 @@ exports[`Calendar Display tests should match defaultView="months" snapshot 1`] =
           >
             Апрель
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
         <button
           aria-selected="false"
@@ -1463,17 +1045,6 @@ exports[`Calendar Display tests should match defaultView="months" snapshot 1`] =
           >
             Май
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
         <button
           aria-selected="false"
@@ -1487,17 +1058,6 @@ exports[`Calendar Display tests should match defaultView="months" snapshot 1`] =
           >
             Июнь
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
         <button
           aria-selected="false"
@@ -1511,17 +1071,6 @@ exports[`Calendar Display tests should match defaultView="months" snapshot 1`] =
           >
             Июль
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
         <button
           aria-selected="false"
@@ -1535,17 +1084,6 @@ exports[`Calendar Display tests should match defaultView="months" snapshot 1`] =
           >
             Август
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
         <button
           aria-selected="false"
@@ -1559,17 +1097,6 @@ exports[`Calendar Display tests should match defaultView="months" snapshot 1`] =
           >
             Сентябрь
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
         <button
           aria-selected="false"
@@ -1583,17 +1110,6 @@ exports[`Calendar Display tests should match defaultView="months" snapshot 1`] =
           >
             Октябрь
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
         <button
           aria-selected="true"
@@ -1607,17 +1123,6 @@ exports[`Calendar Display tests should match defaultView="months" snapshot 1`] =
           >
             Ноябрь
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
         <button
           aria-selected="false"
@@ -1631,17 +1136,6 @@ exports[`Calendar Display tests should match defaultView="months" snapshot 1`] =
           >
             Декабрь
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
       </div>
     </div>
@@ -1691,17 +1185,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
               </svg>
             </span>
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
         <button
           class="component hug size-40 component component component text text text size-40 button filled button year component"
@@ -1731,17 +1214,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
               </svg>
             </span>
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
       </div>
     </div>
@@ -1766,17 +1238,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2020
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -1790,17 +1251,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2019
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -1814,17 +1264,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2018
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -1838,17 +1277,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2017
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -1862,17 +1290,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2016
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -1886,17 +1303,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2015
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -1910,17 +1316,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2014
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -1934,17 +1329,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2013
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -1958,17 +1342,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2012
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -1982,17 +1355,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2011
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2006,17 +1368,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2010
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2030,17 +1381,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2009
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2054,17 +1394,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2008
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2078,17 +1407,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2007
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2102,17 +1420,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2006
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2126,17 +1433,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2005
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2150,17 +1446,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2004
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2174,17 +1459,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2003
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2198,17 +1472,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2002
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2222,17 +1485,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2001
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2246,17 +1498,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               2000
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2270,17 +1511,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1999
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2294,17 +1524,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1998
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2318,17 +1537,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1997
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2342,17 +1550,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1996
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2366,17 +1563,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1995
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2390,17 +1576,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1994
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2414,17 +1589,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1993
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2438,17 +1602,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1992
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2462,17 +1615,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1991
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2486,17 +1628,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1990
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2510,17 +1641,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1989
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2534,17 +1654,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1988
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2558,17 +1667,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1987
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2582,17 +1680,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1986
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2606,17 +1693,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1985
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2630,17 +1706,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1984
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2654,17 +1719,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1983
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2678,17 +1732,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1982
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2702,17 +1745,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1981
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2726,17 +1758,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1980
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2750,17 +1771,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1979
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2774,17 +1784,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1978
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2798,17 +1797,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1977
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2822,17 +1810,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1976
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2846,17 +1823,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1975
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2870,17 +1836,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1974
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2894,17 +1849,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1973
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2918,17 +1862,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1972
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2942,17 +1875,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1971
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2966,17 +1888,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1970
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -2990,17 +1901,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1969
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3014,17 +1914,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1968
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3038,17 +1927,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1967
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3062,17 +1940,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1966
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3086,17 +1953,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1965
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3110,17 +1966,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1964
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3134,17 +1979,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1963
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3158,17 +1992,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1962
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3182,17 +2005,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1961
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3206,17 +2018,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1960
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3230,17 +2031,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1959
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3254,17 +2044,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1958
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3278,17 +2057,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1957
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3302,17 +2070,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1956
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3326,17 +2083,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1955
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3350,17 +2096,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1954
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3374,17 +2109,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1953
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3398,17 +2122,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1952
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3422,17 +2135,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1951
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3446,17 +2148,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1950
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3470,17 +2161,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1949
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3494,17 +2174,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1948
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3518,17 +2187,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1947
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3542,17 +2200,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1946
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3566,17 +2213,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1945
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3590,17 +2226,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1944
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3614,17 +2239,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1943
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3638,17 +2252,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1942
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3662,17 +2265,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1941
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3686,17 +2278,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1940
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3710,17 +2291,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1939
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3734,17 +2304,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1938
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3758,17 +2317,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1937
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3782,17 +2330,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1936
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3806,17 +2343,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1935
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3830,17 +2356,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1934
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3854,17 +2369,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1933
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3878,17 +2382,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1932
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3902,17 +2395,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1931
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3926,17 +2408,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1930
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3950,17 +2421,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1929
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3974,17 +2434,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1928
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -3998,17 +2447,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1927
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
           <button
             aria-selected="false"
@@ -4022,17 +2460,6 @@ exports[`Calendar Display tests should match defaultView="years" snapshot 1`] = 
             >
               1926
             </span>
-            <label
-              class="component"
-              tabindex="-1"
-            >
-              <input
-                class="input"
-                switch=""
-                tabindex="-1"
-                type="checkbox"
-              />
-            </label>
           </button>
         </div>
       </div>
@@ -4083,17 +2510,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
               </svg>
             </span>
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
         <button
           class="component hug size-40 component component component text text text size-40 button filled button year component"
@@ -4123,17 +2539,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
               </svg>
             </span>
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
       </div>
     </div>
@@ -4213,17 +2618,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -4251,17 +2645,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -4287,17 +2670,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -4323,17 +2695,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -4359,17 +2720,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -4395,17 +2745,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -4431,17 +2770,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -4467,17 +2795,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -4505,17 +2822,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -4541,17 +2847,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -4577,17 +2872,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -4613,17 +2897,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -4649,17 +2922,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -4685,17 +2947,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -4721,17 +2972,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -4759,17 +2999,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -4795,17 +3024,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -4831,17 +3049,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -4867,17 +3074,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -4903,17 +3099,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -4939,17 +3124,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -4975,17 +3149,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -5013,17 +3176,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -5049,17 +3201,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -5085,17 +3226,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -5121,17 +3251,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -5157,17 +3276,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -5193,17 +3301,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -5229,17 +3326,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -5267,17 +3353,6 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
                     class="addons selected"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td />
@@ -5332,17 +3407,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
               />
             </svg>
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
         <span
           class="period"
@@ -5372,17 +3436,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
               />
             </svg>
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
       </div>
     </div>
@@ -5462,17 +3515,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -5500,17 +3542,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -5536,17 +3567,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -5572,17 +3592,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -5608,17 +3617,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -5644,17 +3642,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -5680,17 +3667,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -5716,17 +3692,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -5754,17 +3719,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -5790,17 +3744,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -5826,17 +3769,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -5862,17 +3794,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -5898,17 +3819,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -5934,17 +3844,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -5970,17 +3869,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -6008,17 +3896,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -6044,17 +3921,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -6080,17 +3946,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -6116,17 +3971,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -6152,17 +3996,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -6188,17 +4021,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -6224,17 +4046,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -6262,17 +4073,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -6298,17 +4098,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -6334,17 +4123,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -6370,17 +4148,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -6406,17 +4173,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -6442,17 +4198,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -6478,17 +4223,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -6516,17 +4250,6 @@ exports[`Calendar Display tests should match selectorView="month-only" snapshot 
                     class="addons selected"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td />
@@ -6585,17 +4308,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
               </svg>
             </span>
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
         <button
           class="component hug size-40 component component component text text text size-40 button filled button year component"
@@ -6625,17 +4337,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
               </svg>
             </span>
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
       </div>
     </div>
@@ -6715,17 +4416,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -6753,17 +4443,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -6789,17 +4468,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -6825,17 +4493,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -6861,17 +4518,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -6897,17 +4543,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -6933,17 +4568,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -6969,17 +4593,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -7007,17 +4620,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -7043,17 +4645,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -7079,17 +4670,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -7115,17 +4695,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -7151,17 +4720,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -7187,17 +4745,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -7223,17 +4770,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -7261,17 +4797,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -7297,17 +4822,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -7333,17 +4847,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -7369,17 +4872,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -7405,17 +4897,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -7441,17 +4922,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -7477,17 +4947,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -7515,17 +4974,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -7551,17 +4999,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -7587,17 +5024,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -7623,17 +5049,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -7659,17 +5074,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -7695,17 +5099,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td
@@ -7731,17 +5124,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
           </tr>
@@ -7769,17 +5151,6 @@ exports[`Calendar Display tests should match snapshot 1`] = `
                     class="addons selected"
                   />
                 </span>
-                <label
-                  class="component"
-                  tabindex="-1"
-                >
-                  <input
-                    class="input"
-                    switch=""
-                    tabindex="-1"
-                    type="checkbox"
-                  />
-                </label>
               </button>
             </td>
             <td />

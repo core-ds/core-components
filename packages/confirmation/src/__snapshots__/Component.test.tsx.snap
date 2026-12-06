@@ -583,17 +583,6 @@ exports[`Confirmation Snapshot tests should match snapshot with FATAL_ERROR scre
         >
           Понятно
         </span>
-        <label
-          class="component"
-          tabindex="-1"
-        >
-          <input
-            class="input"
-            switch=""
-            tabindex="-1"
-            type="checkbox"
-          />
-        </label>
       </button>
     </div>
   </div>
@@ -674,17 +663,6 @@ exports[`Confirmation Snapshot tests should match snapshot with HINT screen 1`] 
         >
           Вернуться к вводу кода
         </span>
-        <label
-          class="component"
-          tabindex="-1"
-        >
-          <input
-            class="input"
-            switch=""
-            tabindex="-1"
-            type="checkbox"
-          />
-        </label>
       </button>
     </div>
   </div>
@@ -766,17 +744,6 @@ exports[`Confirmation Snapshot tests should match snapshot with TEMP_BLOCK_OVER 
         >
           Запросить новый код
         </span>
-        <label
-          class="component"
-          tabindex="-1"
-        >
-          <input
-            class="input"
-            switch=""
-            tabindex="-1"
-            type="checkbox"
-          />
-        </label>
       </button>
     </div>
   </div>

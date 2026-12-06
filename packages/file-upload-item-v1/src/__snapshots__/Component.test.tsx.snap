@@ -72,17 +72,6 @@ exports[`FileUploadItemV1 Snapshots tests should match snapshot 1`] = `
               />
             </svg>
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </a>
         <button
           aria-label="удалить"
@@ -106,17 +95,6 @@ exports[`FileUploadItemV1 Snapshots tests should match snapshot 1`] = `
               />
             </svg>
           </span>
-          <label
-            class="component"
-            tabindex="-1"
-          >
-            <input
-              class="input"
-              switch=""
-              tabindex="-1"
-              type="checkbox"
-            />
-          </label>
         </button>
       </div>
     </div>
@@ -189,17 +167,6 @@ exports[`FileUploadItemV1 Snapshots tests should match snapshot 1`] = `
             />
           </svg>
         </span>
-        <label
-          class="component"
-          tabindex="-1"
-        >
-          <input
-            class="input"
-            switch=""
-            tabindex="-1"
-            type="checkbox"
-          />
-        </label>
       </a>
       <button
         aria-label="удалить"
@@ -223,17 +190,6 @@ exports[`FileUploadItemV1 Snapshots tests should match snapshot 1`] = `
             />
           </svg>
         </span>
-        <label
-          class="component"
-          tabindex="-1"
-        >
-          <input
-            class="input"
-            switch=""
-            tabindex="-1"
-            type="checkbox"
-          />
-        </label>
       </button>
     </div>
   </div>,

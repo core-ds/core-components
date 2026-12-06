@@ -165,17 +165,6 @@ exports[`InputAutocompleteMobile Snapshots tests should match snapshot in open s
                                     />
                                   </svg>
                                 </span>
-                                <label
-                                  class="component"
-                                  tabindex="-1"
-                                >
-                                  <input
-                                    class="input"
-                                    switch=""
-                                    tabindex="-1"
-                                    type="checkbox"
-                                  />
-                                </label>
                               </button>
                             </div>
                           </div>
@@ -318,17 +307,6 @@ exports[`InputAutocompleteMobile Snapshots tests should match snapshot in open s
                                 >
                                   Отмена
                                 </span>
-                                <label
-                                  class="component"
-                                  tabindex="-1"
-                                >
-                                  <input
-                                    class="input"
-                                    switch=""
-                                    tabindex="-1"
-                                    type="checkbox"
-                                  />
-                                </label>
                               </button>
                               <button
                                 class="component hug size-56 defaultPaddings defaultWidth minHeight component component component primary primary primary size-56 button component"
@@ -339,17 +317,6 @@ exports[`InputAutocompleteMobile Snapshots tests should match snapshot in open s
                                 >
                                   Продолжить
                                 </span>
-                                <label
-                                  class="component"
-                                  tabindex="-1"
-                                >
-                                  <input
-                                    class="input"
-                                    switch=""
-                                    tabindex="-1"
-                                    type="checkbox"
-                                  />
-                                </label>
                               </button>
                             </div>
                           </div>
