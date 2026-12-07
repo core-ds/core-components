@@ -9,8 +9,11 @@ import { ChevronBackMIcon } from '@alfalab/icons-glyph/ChevronBackMIcon';
 
 import { monthName } from '../../utils';
 
+import { ComponentTransition } from './component-transition';
+import { usePeriodTransition } from './usePeriodTransition';
 import { formatPeriod, getYearSelectorValue, shiftValues } from './utils';
 
+import transitionStyles from './component-transition.module.css';
 import styles from './index.module.css';
 
 export type PeriodType = 'range' | 'day' | 'week' | 'month' | 'quarter' | 'year';
@@ -157,6 +160,13 @@ export const PeriodSlider: FC<PeriodSliderProps> = ({
         [showCurrentYearSelector, valueFrom],
     );
 
+    const {
+        key: transitionKey,
+        nodeRef,
+        setNodeRef,
+        direction: periodDirection,
+    } = usePeriodTransition(periodType, valueFrom, valueTo);
+
     const showArrow = (direction: 'prev' | 'next') => {
         if (hideDisabledArrows) {
             const disabled = direction === 'prev' ? prevArrowDisabled : nextArrowDisabled;
@@ -220,28 +230,37 @@ export const PeriodSlider: FC<PeriodSliderProps> = ({
 
         if (onPeriodClick) {
             return (
-                // eslint-disable-next-line jsx-a11y/click-events-have-key-events
-                <a
-                    role='button'
-                    tabIndex={0}
-                    onClick={onPeriodClick}
-                    className={cn(styles.period, styles.clicablePeriod)}
-                >
-                    {periodFormatter(valueFrom, valueTo, periodType, showCurrentYearSelector)}
-                </a>
+                <ComponentTransition transitionKey={transitionKey} nodeRef={nodeRef}>
+                    {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events */}
+                    <a
+                        ref={setNodeRef}
+                        role='button'
+                        tabIndex={0}
+                        onClick={onPeriodClick}
+                        className={cn(styles.period, styles.clicablePeriod)}
+                    >
+                        {periodFormatter(valueFrom, valueTo, periodType, showCurrentYearSelector)}
+                    </a>
+                </ComponentTransition>
             );
         }
 
         return (
-            <span className={styles.period}>
-                {periodFormatter(valueFrom, valueTo, periodType, showCurrentYearSelector)}
-            </span>
+            <ComponentTransition transitionKey={transitionKey} nodeRef={nodeRef}>
+                <span ref={setNodeRef} className={styles.period}>
+                    {periodFormatter(valueFrom, valueTo, periodType, showCurrentYearSelector)}
+                </span>
+            </ComponentTransition>
         );
     };
 
     return (
         <div
-            className={cn(styles.component, className)}
+            className={cn(
+                styles.component,
+                periodDirection && transitionStyles[periodDirection],
+                className,
+            )}
             aria-live='polite'
             data-test-id={dataTestId}
         >
