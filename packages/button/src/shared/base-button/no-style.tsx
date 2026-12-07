@@ -7,8 +7,11 @@ import {
     type ButtonProps,
 } from '@alfalab/core-components-button/shared/base-button/pure-types';
 import { type NoStyleButtonProps } from '@alfalab/core-components-button/shared/base-button/types';
-import { HapticA, HapticButton } from '@alfalab/core-components-haptic';
-import { passCustomProps } from '@alfalab/core-components-polymorphic';
+import {
+    passCustomProps,
+    PolymorphicA,
+    PolymorphicButton,
+} from '@alfalab/core-components-polymorphic';
 
 function isAnchorProps(props: NoStyleButtonProps): props is AnchorProps {
     return Boolean(props.href);
@@ -53,7 +56,7 @@ export const NoStyleButton = forwardRef<HTMLElement, NoStyleButtonProps>((props,
                 : { to: href };
 
         return (
-            <HapticA
+            <PolymorphicA
                 {...sharedProps}
                 {...restAnchorProps}
                 {...hrefProps}
@@ -62,7 +65,7 @@ export const NoStyleButton = forwardRef<HTMLElement, NoStyleButtonProps>((props,
                     // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
                     RenderComponent as Extract<
                         typeof RenderComponent,
-                        ComponentProps<typeof HapticA>['as']
+                        ComponentProps<typeof PolymorphicA>['as']
                     >
                 }
                 ref={mergeRefs([ref])}
@@ -86,7 +89,7 @@ export const NoStyleButton = forwardRef<HTMLElement, NoStyleButtonProps>((props,
     };
 
     return (
-        <HapticButton
+        <PolymorphicButton
             {...sharedProps}
             {...restButtonProps}
             {...passCustomProps(customProps)}
@@ -94,7 +97,7 @@ export const NoStyleButton = forwardRef<HTMLElement, NoStyleButtonProps>((props,
                 // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
                 RenderComponent as Extract<
                     typeof RenderComponent,
-                    ComponentProps<typeof HapticButton>['as']
+                    ComponentProps<typeof PolymorphicButton>['as']
                 >
             }
             ref={mergeRefs([ref])}

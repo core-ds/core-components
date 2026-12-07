@@ -9,7 +9,7 @@ exports[`PeriodSlider empty PeriodSlider empty PeriodSlider default title snapsh
   >
     <button
       aria-label="Предыдущий период"
-      class="cc-icon-button component primary size-32 arrow component"
+      class="cc-icon-button component primary size-32 arrow"
       data-test-id="period-slider-btn-previous-day"
       disabled=""
       type="button"
@@ -39,7 +39,7 @@ exports[`PeriodSlider empty PeriodSlider empty PeriodSlider default title snapsh
     </span>
     <button
       aria-label="Следующий период"
-      class="cc-icon-button component primary size-32 arrow component"
+      class="cc-icon-button component primary size-32 arrow"
       data-test-id="period-slider-btn-next-day"
       disabled=""
       type="button"
@@ -75,7 +75,7 @@ exports[`PeriodSlider empty PeriodSlider empty PeriodSlider specific title snaps
   >
     <button
       aria-label="Предыдущий период"
-      class="cc-icon-button component primary size-32 arrow component"
+      class="cc-icon-button component primary size-32 arrow"
       data-test-id="period-slider-btn-previous-day"
       disabled=""
       type="button"
@@ -105,7 +105,7 @@ exports[`PeriodSlider empty PeriodSlider empty PeriodSlider specific title snaps
     </span>
     <button
       aria-label="Следующий период"
-      class="cc-icon-button component primary size-32 arrow component"
+      class="cc-icon-button component primary size-32 arrow"
       data-test-id="period-slider-btn-next-day"
       disabled=""
       type="button"

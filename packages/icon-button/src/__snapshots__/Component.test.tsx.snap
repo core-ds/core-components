@@ -7,7 +7,7 @@ exports[`IconButton Href tests should set \`href\` attribute and be link 1`] = `
     <div>
       <a
         aria-disabled="false"
-        class="cc-icon-button component primary size-48 component"
+        class="cc-icon-button component primary size-48"
         data-test-id="test-id"
         href="http://example.com"
       >
@@ -34,7 +34,7 @@ exports[`IconButton Href tests should set \`href\` attribute and be link 1`] = `
   "container": <div>
     <a
       aria-disabled="false"
-      class="cc-icon-button component primary size-48 component"
+      class="cc-icon-button component primary size-48"
       data-test-id="test-id"
       href="http://example.com"
     >
@@ -117,7 +117,7 @@ exports[`IconButton Snapshots tests should match snapshot 1`] = `
   "baseElement": <body>
     <div>
       <button
-        class="cc-icon-button component primary size-48 component"
+        class="cc-icon-button component primary size-48"
         type="button"
       >
         <span
@@ -142,7 +142,7 @@ exports[`IconButton Snapshots tests should match snapshot 1`] = `
   </body>,
   "container": <div>
     <button
-      class="cc-icon-button component primary size-48 component"
+      class="cc-icon-button component primary size-48"
       type="button"
     >
       <span

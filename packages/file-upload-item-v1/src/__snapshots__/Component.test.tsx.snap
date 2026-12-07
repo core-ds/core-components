@@ -51,7 +51,7 @@ exports[`FileUploadItemV1 Snapshots tests should match snapshot 1`] = `
         <a
           aria-disabled="false"
           aria-label="скачать"
-          class="cc-icon-button component primary size-24 download component"
+          class="cc-icon-button component primary size-24 download"
           download="новое_название_файла"
           href="/link"
         >
@@ -75,7 +75,7 @@ exports[`FileUploadItemV1 Snapshots tests should match snapshot 1`] = `
         </a>
         <button
           aria-label="удалить"
-          class="cc-icon-button component primary size-24 delete component"
+          class="cc-icon-button component primary size-24 delete"
           type="button"
         >
           <span
@@ -146,7 +146,7 @@ exports[`FileUploadItemV1 Snapshots tests should match snapshot 1`] = `
       <a
         aria-disabled="false"
         aria-label="скачать"
-        class="cc-icon-button component primary size-24 download component"
+        class="cc-icon-button component primary size-24 download"
         download="новое_название_файла"
         href="/link"
       >
@@ -170,7 +170,7 @@ exports[`FileUploadItemV1 Snapshots tests should match snapshot 1`] = `
       </a>
       <button
         aria-label="удалить"
-        class="cc-icon-button component primary size-24 delete component"
+        class="cc-icon-button component primary size-24 delete"
         type="button"
       >
         <span

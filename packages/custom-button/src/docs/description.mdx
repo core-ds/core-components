@@ -35,6 +35,7 @@ const VARIANTS = {
 };
 render(() => {
     const [disabled, setDisabled] = React.useState(false);
+    const isMobile = document.body.clientWidth < 450;
     return (
         <React.Fragment>
             <div>
@@ -43,7 +44,7 @@ render(() => {
                         borderRadius: '20px',
                         backgroundColor: 'var(--color-light-neutral-100)',
                         padding: '20px',
-                        width: isMobile() ? undefined : 670,
+                        width: 670,
                         boxSizing: 'border-box',
                         color: 'var(--color-light-text-primary)',
                     }}
@@ -55,7 +56,7 @@ render(() => {
                             <CustomButton
                                 {...VARIANTS[title]}
                                 disabled={disabled}
-                                block={isMobile()}
+                                block={isMobile}
                                 key={title}
                                 hint={VARIANTS[title].hint}
                                 disableType='default'
@@ -85,7 +86,7 @@ render(() => {
                             <CustomButton
                                 {...VARIANTS[title]}
                                 disabled={disabled}
-                                block={isMobile()}
+                                block={isMobile}
                                 key={title}
                                 hint={VARIANTS[title].hint}
                                 disableType='static'

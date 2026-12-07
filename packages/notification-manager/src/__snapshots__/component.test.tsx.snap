@@ -57,7 +57,7 @@ exports[`NotificationManager Snapshots tests should match snapshot 1`] = `
             >
               <button
                 aria-label="закрыть"
-                class="cc-icon-button component secondary size-48 closeButton closeButton component"
+                class="cc-icon-button component secondary size-48 closeButton closeButton"
                 type="button"
               >
                 <span
@@ -116,7 +116,7 @@ exports[`NotificationManager Snapshots tests should match snapshot 1`] = `
             >
               <button
                 aria-label="закрыть"
-                class="cc-icon-button component secondary size-48 closeButton closeButton component"
+                class="cc-icon-button component secondary size-48 closeButton closeButton"
                 type="button"
               >
                 <span
@@ -175,7 +175,7 @@ exports[`NotificationManager Snapshots tests should match snapshot 1`] = `
             >
               <button
                 aria-label="закрыть"
-                class="cc-icon-button component secondary size-48 closeButton closeButton component"
+                class="cc-icon-button component secondary size-48 closeButton closeButton"
                 type="button"
               >
                 <span

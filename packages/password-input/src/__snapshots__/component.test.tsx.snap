@@ -26,7 +26,7 @@ exports[`PasswordInput snapshots tests should match snapshot 1`] = `
           class="addons rightAddons rightAddons size-48"
         >
           <button
-            class="cc-icon-button component secondary size-24 eye component"
+            class="cc-icon-button component secondary size-24 eye"
             title="Показать"
             type="button"
           >

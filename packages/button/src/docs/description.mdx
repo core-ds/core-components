@@ -1,71 +1,3 @@
-## Тест инпута
-
-При нажатии на кнопку ожидаемый вывод в консоли:
-
-```
-focus
-track
-submit
-```
-
-При повторном нажатии на кнопку (эталон "Non-haptic button") ожидаемый вывод в консоли должен не меняться:
-
-```
-focus
-track
-submit
-```
-
-При нажатии на "Haptic button" вывод в консоли НЕ отличается
-
-```jsx live mobileHeight={500}
-render(() => {
-    const inputRef = React.useRef(null);
-    const id = React.useId();
-
-    return (
-        <div
-            onClick={() => {
-                console.log('track');
-            }}
-        >
-            <form
-                id={id}
-                onSubmit={(e) => {
-                    e.preventDefault();
-                    console.log('submit');
-                }}
-            >
-                <input ref={inputRef} />
-            </form>
-            <ButtonDesktop
-                form={id}
-                type='submit'
-                view='accent'
-                onClick={() => {
-                    console.log('focus');
-
-                    inputRef.current.focus();
-                }}
-            >
-                Haptic button
-            </ButtonDesktop>
-            <button
-                form={id}
-                type='submit'
-                onClick={() => {
-                    console.log('focus');
-
-                    inputRef.current.focus();
-                }}
-            >
-                Non-haptic button
-            </button>
-        </div>
-    );
-});
-```
-
 ## Виды кнопок
 
 ```jsx live mobileHeight={500}
@@ -75,19 +7,12 @@ render(() => {
     return (
         <>
             <Space direction='horizontal' align='center'>
-                <ButtonDesktop
-                    loading={disabled}
-                    view='accent'
-                    onClick={() => {
-                        console.log('accent');
-                    }}
-                >
+                <ButtonDesktop disabled={disabled} view='accent'>
                     Accent
                 </ButtonDesktop>
-                <ButtonDesktop disabled={disabled} view='primary' href='https://google.com'>
+                <ButtonDesktop disabled={disabled} view='primary'>
                     Primary
                 </ButtonDesktop>
-                <a href='https://google.com'>Google</a>
                 <ButtonDesktop disabled={disabled} view='secondary'>
                     Secondary
                 </ButtonDesktop>
@@ -118,21 +43,13 @@ render(() => {
 
     return (
         <>
-            <ButtonMobile
-                block={true}
-                disabled={disabled}
-                view='accent'
-                onClick={() => {
-                    console.log('accent');
-                }}
-            >
+            <ButtonMobile block={true} disabled={disabled} view='accent'>
                 Accent
             </ButtonMobile>
             <Gap size={20} />
-            <ButtonMobile block={true} disabled={disabled} view='primary' href='https://google.com'>
+            <ButtonMobile block={true} disabled={disabled} view='primary'>
                 Primary
             </ButtonMobile>
-            <a href='https://google.com'>Google</a>
             <Gap size={20} />
             <ButtonMobile block={true} disabled={disabled} view='secondary'>
                 Secondary

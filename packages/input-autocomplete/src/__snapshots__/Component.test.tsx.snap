@@ -145,7 +145,7 @@ exports[`InputAutocompleteMobile Snapshots tests should match snapshot in open s
                             >
                               <button
                                 aria-label="закрыть"
-                                class="cc-icon-button component primary size-32 button button mobile component"
+                                class="cc-icon-button component primary size-32 button button mobile"
                                 type="button"
                               >
                                 <span
@@ -299,7 +299,7 @@ exports[`InputAutocompleteMobile Snapshots tests should match snapshot in open s
                               tabindex="0"
                             >
                               <button
-                                class="component hug size-56 defaultPaddings defaultWidth minHeight component component component secondary secondary secondary size-56 button component"
+                                class="component hug size-56 defaultPaddings defaultWidth minHeight component component component secondary secondary secondary size-56 button"
                                 type="button"
                               >
                                 <span
@@ -309,7 +309,7 @@ exports[`InputAutocompleteMobile Snapshots tests should match snapshot in open s
                                 </span>
                               </button>
                               <button
-                                class="component hug size-56 defaultPaddings defaultWidth minHeight component component component primary primary primary size-56 button component"
+                                class="component hug size-56 defaultPaddings defaultWidth minHeight component component component primary primary primary size-56 button"
                                 type="button"
                               >
                                 <span

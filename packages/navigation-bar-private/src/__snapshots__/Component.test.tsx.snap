@@ -18,7 +18,7 @@ exports[`Navigation Bar Snapshots tests should match snapshot 1`] = `
           >
             <button
               aria-label="назад"
-              class="component hug size-48 component component component text text text size-48 component component component"
+              class="component hug size-48 component component component text text text size-48 component component"
               data-test-id="navigation-bar-dti-back-button"
               type="button"
             >
@@ -66,7 +66,7 @@ exports[`Navigation Bar Snapshots tests should match snapshot 1`] = `
             >
               <button
                 aria-label="закрыть"
-                class="cc-icon-button component primary size-48 button button component"
+                class="cc-icon-button component primary size-48 button button"
                 data-test-id="navigation-bar-dti-closer"
                 type="button"
               >

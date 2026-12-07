@@ -6,14 +6,14 @@ exports[`Button Snapshots tests should match snapshot 1`] = `
   "baseElement": <body>
     <div>
       <button
-        class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56 component"
+        class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56"
         type="button"
       />
     </div>
   </body>,
   "container": <div>
     <button
-      class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56 component"
+      class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56"
       type="button"
     />
   </div>,
@@ -78,7 +78,7 @@ exports[`Button Snapshots tests should render anchor if href pass 1`] = `
     <div>
       <a
         aria-disabled="false"
-        class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56 component"
+        class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56"
         href="https://some-url"
       />
     </div>
@@ -86,7 +86,7 @@ exports[`Button Snapshots tests should render anchor if href pass 1`] = `
   "container": <div>
     <a
       aria-disabled="false"
-      class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56 component"
+      class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56"
       href="https://some-url"
     />
   </div>,
@@ -150,14 +150,14 @@ exports[`Button Snapshots tests should render button by default 1`] = `
   "baseElement": <body>
     <div>
       <button
-        class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56 component"
+        class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56"
         type="button"
       />
     </div>
   </body>,
   "container": <div>
     <button
-      class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56 component"
+      class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56"
       type="button"
     />
   </div>,
@@ -221,7 +221,7 @@ exports[`Button Snapshots tests should render left addons 1`] = `
   "baseElement": <body>
     <div>
       <button
-        class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56 component"
+        class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56"
         type="button"
       >
         <span
@@ -236,7 +236,7 @@ exports[`Button Snapshots tests should render left addons 1`] = `
   </body>,
   "container": <div>
     <button
-      class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56 component"
+      class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56"
       type="button"
     >
       <span
@@ -309,7 +309,7 @@ exports[`Button Snapshots tests should render loader if loading & href pass 1`] 
     <div>
       <a
         aria-disabled="true"
-        class="component hug size-56 loading loading loading minWidth minHeight component component component secondary secondary secondary size-56 disabled disabled disabled component"
+        class="component hug size-56 loading loading loading minWidth minHeight component component component secondary secondary secondary size-56 disabled disabled disabled"
         href="https://some-url"
       >
         <svg
@@ -354,7 +354,7 @@ exports[`Button Snapshots tests should render loader if loading & href pass 1`] 
   "container": <div>
     <a
       aria-disabled="true"
-      class="component hug size-56 loading loading loading minWidth minHeight component component component secondary secondary secondary size-56 disabled disabled disabled component"
+      class="component hug size-56 loading loading loading minWidth minHeight component component component secondary secondary secondary size-56 disabled disabled disabled"
       href="https://some-url"
     >
       <svg
@@ -455,7 +455,7 @@ exports[`Button Snapshots tests should render loader if loading pass 1`] = `
   "baseElement": <body>
     <div>
       <button
-        class="component hug size-56 loading loading loading minWidth minHeight component component component secondary secondary secondary size-56 component"
+        class="component hug size-56 loading loading loading minWidth minHeight component component component secondary secondary secondary size-56"
         disabled=""
         type="button"
       >
@@ -500,7 +500,7 @@ exports[`Button Snapshots tests should render loader if loading pass 1`] = `
   </body>,
   "container": <div>
     <button
-      class="component hug size-56 loading loading loading minWidth minHeight component component component secondary secondary secondary size-56 component"
+      class="component hug size-56 loading loading loading minWidth minHeight component component component secondary secondary secondary size-56"
       disabled=""
       type="button"
     >
@@ -602,7 +602,7 @@ exports[`Button Snapshots tests should render right addons 1`] = `
   "baseElement": <body>
     <div>
       <button
-        class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56 component"
+        class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56"
         type="button"
       >
         <span
@@ -617,7 +617,7 @@ exports[`Button Snapshots tests should render right addons 1`] = `
   </body>,
   "container": <div>
     <button
-      class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56 component"
+      class="component hug size-56 minWidth minHeight component component component secondary secondary secondary size-56"
       type="button"
     >
       <span
