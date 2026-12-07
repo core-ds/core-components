@@ -3372,7 +3372,7 @@ exports[`Calendar Display tests should match selectorView="full" snapshot 1`] = 
 exports[`Calendar Display tests should match selectorView="month-only" snapshot 1`] = `
 <div>
   <div
-    class="cc-calendar component sixWeeks"
+    class="cc-calendar component sixWeeks monthOnly"
     tabindex="-1"
   >
     <div
