@@ -1,5 +1,33 @@
 # @alfalab/core-components-notification
 
+## 9.0.18
+
+### Patch Changes
+
+<sup><time>04.12.2026</time></sup>
+
+#### [#2483](https://github.com/core-ds/core-components/pull/2483)
+
+##### Notification
+
+- Исправлено направление анимации появления уведомления с `position="bottom"` на мобильных устройствах
+
+## 9.0.17
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-toast-plate@9.1.12
+
+## 9.0.16
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-toast-plate@9.1.11
+
 ## 9.0.15
 
 ### Patch Changes

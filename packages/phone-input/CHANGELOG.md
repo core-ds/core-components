@@ -1,5 +1,29 @@
 # @alfalab/core-components-phone-input
 
+## 9.0.21
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-masked-input@8.0.20
+
+## 9.0.20
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-masked-input@8.0.19
+
+## 9.0.19
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-masked-input@8.0.18
+
 ## 9.0.18
 
 ### Patch Changes

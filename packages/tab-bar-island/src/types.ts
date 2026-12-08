@@ -108,11 +108,23 @@ export interface TabBarIslandProps {
      * @default true
      */
     iconAnimation?: boolean;
-
     /**
      * Показать скелетон
      */
     showSkeleton?: boolean;
+    /**
+     * Идентификатор для систем автоматизированного тестирования
+     */
+    dataTestId?: string;
+
+    /**
+     * Отображать градиент
+     * `true` - отображается
+     * `false` - не отображается
+     *
+     * @default true
+     */
+    gradient?: boolean;
 }
 
 export interface TabBarIslandTrailingIconButtonProps

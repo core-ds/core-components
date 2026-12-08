@@ -4,5 +4,16 @@
     display: flex;
     justify-content: center;
     padding: 0 var(--gap-20) var(--gap-20);
+}
+
+.bypass {
+    pointer-events: none;
+
+    & > * {
+        pointer-events: auto;
+    }
+}
+
+.gradient {
     background: var(--tab-bar-island-gradient);
 }
