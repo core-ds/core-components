@@ -1,0 +1,22 @@
+@import '@alfalab/core-components-vars/src/index.css';
+
+.button {
+    @mixin reset-tap-highlight-color;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--border-radius-circle);
+    background-color: var(--color-light-neutral-translucent-100);
+    color: var(--color-light-neutral-translucent-1300);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+
+    &:focus-visible {
+        @mixin focus-outline;
+    }
+}

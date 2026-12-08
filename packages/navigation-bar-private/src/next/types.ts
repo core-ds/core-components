@@ -8,7 +8,13 @@ export type HeaderMode = 'left' | 'relative' | 'absolute';
 // todo убрать типизицаю NavigationBarPrivateProps
 export type NavigationBarPrivateNextProps = Omit<
     NavigationBarPrivateProps,
-    'align' | 'titleSize' | 'sticky' | 'imageUrl' | 'view'
+    | 'align'
+    | 'backButtonClassName'
+    | 'backButtonProps'
+    | 'titleSize'
+    | 'sticky'
+    | 'imageUrl'
+    | 'view'
 > & {
     headerBackgroundClassName?: string;
 
@@ -47,8 +53,6 @@ export type HeaderImage = NonNullable<NavigationBarPrivateNextProps['image']>;
 export type NavigationRowBaseProps = Pick<
     NavigationBarPrivateNextProps,
     | 'addonClassName'
-    | 'backButtonClassName'
-    | 'backButtonProps'
     | 'closerClassName'
     | 'closerIcon'
     | 'closerProps'

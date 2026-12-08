@@ -15,20 +15,11 @@ import styles from './base-header-next/index.module.css';
 // todo максимально закрыть типизацию
 export type HeaderMobileNextProps = Omit<
     NavigationBarPrivateNextProps,
-    | 'size'
-    | 'parentRef'
-    | 'closerProps'
-    | 'backButtonProps'
-    | 'sticky'
-    | 'headerBackgroundClassName'
+    'size' | 'parentRef' | 'closerProps' | 'sticky' | 'headerBackgroundClassName'
 > & {
     closerProps?: Omit<
         NonNullable<NavigationBarPrivateNextProps['closerProps']>,
         'size' | 'buttonClassName'
-    >;
-    backButtonProps?: Omit<
-        NonNullable<NavigationBarPrivateNextProps['backButtonProps']>,
-        'icon' | 'size' | 'iconWrapperClassName'
     >;
 };
 
@@ -40,8 +31,6 @@ export const HeaderMobileNext: FC<HeaderMobileNextProps> = (props) => {
         title,
         dataTestId,
         bottomAddonsClassName,
-        backButtonProps,
-        backButtonClassName,
         closerClassName,
         closerProps,
         onClose,

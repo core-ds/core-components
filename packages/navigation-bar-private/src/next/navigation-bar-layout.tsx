@@ -16,7 +16,6 @@ type NavigationBarViewProps = Omit<NavigationBarLayoutProps, 'scrollableParentRe
     mainLineRef: RefObject<HTMLDivElement>;
     layout: Pick<HeaderLayout, 'navigation' | 'title'>;
     titleSlots: TitleSlots;
-    backButtonTextOpacity?: number;
     headerClassName?: string;
     headerStyle?: CSSProperties;
     rowClassName?: string;
@@ -31,7 +30,6 @@ type NavigationBarViewProps = Omit<NavigationBarLayoutProps, 'scrollableParentRe
 export const NavigationBarLayout = forwardRef<HTMLDivElement, NavigationBarViewProps>(
     (
         {
-            backButtonTextOpacity = 1,
             background,
             bottomAddons,
             bottomAddonsClassName,
@@ -67,7 +65,6 @@ export const NavigationBarLayout = forwardRef<HTMLDivElement, NavigationBarViewP
         const navigation = (
             <NavigationRow
                 {...rowProps}
-                backButtonTextOpacity={backButtonTextOpacity}
                 className={cn(
                     {
                         [styles.mainLineClipCollapse]: clips,

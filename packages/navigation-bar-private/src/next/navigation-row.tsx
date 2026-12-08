@@ -15,7 +15,6 @@ import styles from './index.module.css';
 type RowContentAppearance = Omit<NavigationContentAppearance, 'extraClassName'>;
 
 type NavigationRowProps = NavigationRowBaseProps & {
-    backButtonTextOpacity: number;
     className?: string;
     compactContent?: RowContentAppearance;
     contentProps: NavigationContentBaseProps;
@@ -26,9 +25,6 @@ type NavigationRowProps = NavigationRowBaseProps & {
 
 export const NavigationRow = ({
     addonClassName,
-    backButtonClassName,
-    backButtonProps,
-    backButtonTextOpacity,
     className,
     closerClassName,
     closerIcon,
@@ -72,14 +68,7 @@ export const NavigationRow = ({
             {Boolean(leftAddons || hasBackButton) && (
                 <div className={styles.addonsWrapper} ref={leftAddonsRef}>
                     {hasBackButton && (
-                        <NavigationBackButton
-                            backButtonClassName={backButtonClassName}
-                            backButtonProps={backButtonProps}
-                            colors={colors}
-                            dataTestId={dataTestId}
-                            onBack={onBack}
-                            textOpacity={backButtonTextOpacity}
-                        />
+                        <NavigationBackButton dataTestId={dataTestId} onBack={onBack} />
                     )}
                     {leftAddons && (
                         <div className={cn(styles.addon, addonClassName)}>{leftAddons}</div>

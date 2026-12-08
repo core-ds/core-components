@@ -4,7 +4,7 @@ import { type PlainHeaderLayout } from './header-layout';
 import { NavigationBarLayout } from './navigation-bar-layout';
 import { getPlainScrollGeometry } from './plain-scroll-geometry';
 import { getTitleSlots } from './title-slots';
-import { ADDONS_HEIGHT, getHeaderClipPath, getScrollProgress } from './title-transition';
+import { getHeaderClipPath } from './title-transition';
 import { type NavigationBarLayoutProps } from './types';
 import { useContentCollapseMeasurements } from './use-content-collapse-measurements';
 import { useHeaderScroll } from './use-header-scroll';
@@ -42,11 +42,6 @@ export const NavigationBarWithoutImage = forwardRef<HTMLDivElement, NavigationBa
             titleFadeDistance,
             compactTop: headerPaddingTop,
         });
-        const backButtonFadeDistance =
-            title.position === 'none' ? ADDONS_HEIGHT / 2 : ADDONS_HEIGHT;
-        const backButtonTextOpacity = slides
-            ? 1 - getScrollProgress(scrollTop, backButtonFadeDistance)
-            : 1;
 
         return (
             <NavigationBarLayout
@@ -56,7 +51,6 @@ export const NavigationBarWithoutImage = forwardRef<HTMLDivElement, NavigationBa
                 mainLineRef={mainLineRef}
                 layout={layout}
                 titleSlots={titleSlots}
-                backButtonTextOpacity={backButtonTextOpacity}
                 headerStyle={{
                     clipPath:
                         navigation === 'clip'
