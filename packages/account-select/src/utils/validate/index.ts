@@ -1,4 +1,4 @@
-import { CARD_NUMBER_LENGTH } from '../../constants';
+import { CARD_NUMBER_LENGTH, EXPIRY_COMPLETE_REGEXP } from '../../constants';
 
 const isNumericString = (str: string) => /^\d+$/.test(str);
 
@@ -9,7 +9,7 @@ export const validateCardNumber = (value: string): boolean => {
 };
 
 export const validateExpiry = (value: string): boolean => {
-    if (value.length !== 5) return false;
+    if (!EXPIRY_COMPLETE_REGEXP.test(value)) return false;
 
     const [month, year] = value.split('/');
     const now = new Date();

@@ -1,11 +1,35 @@
 import React, { createRef } from 'react';
-import { fireEvent, render, waitFor } from '@testing-library/react';
+import { fireEvent, render, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { AccountSelectDesktop } from './desktop';
-import { ADD_CARD_KEY, ERRORS } from './constants';
-import { AccountSelect } from '.';
+import { ERRORS } from './constants';
+import { AccountSelect, ADD_CARD_KEY, type AccountSelectOption } from '.';
 import { AccountSelectMobile } from './mobile';
+
+const options = [
+    { id: 'card', type: 'card', text: 'Card', amount: 0 },
+] satisfies AccountSelectOption[];
+
+const originalMatchMedia = window.matchMedia;
+
+const mockMatchMedia = (matches: boolean) => {
+    window.matchMedia = jest.fn().mockImplementation((query) => ({
+        matches,
+        media: query,
+        onchange: null,
+        addListener: jest.fn(),
+        removeListener: jest.fn(),
+        addEventListener: jest.fn(),
+        removeEventListener: jest.fn(),
+        dispatchEvent: jest.fn(),
+    }));
+};
+
+beforeEach(() => mockMatchMedia(true));
+afterEach(() => {
+    window.matchMedia = originalMatchMedia;
+});
 
 it.each(['6212345678901234567', '5612345678901234567', '6759649826438453', '4111111111111111'])(
     'submits exactly the card number shown in the field: %s',
@@ -14,14 +38,13 @@ it.each(['6212345678901234567', '5612345678901234567', '6759649826438453', '4111
         const { getByPlaceholderText, getByText } = render(
             <AccountSelectDesktop
                 selected={ADD_CARD_KEY}
-                options={[{ key: 'card', content: 'Card', value: 'card' }]}
+                options={options}
                 cardAddingProps={{
-                    content: 'Add card',
+                    text: 'Add card',
                     onSubmit,
                     needCVC: false,
                     needExpiryDate: false,
                 }}
-                OptionsList={() => null}
             />,
         );
         const input = getByPlaceholderText('Карта') as HTMLInputElement;
@@ -41,9 +64,8 @@ it.each([AccountSelectDesktop, AccountSelectMobile])(
         const { getByPlaceholderText, queryAllByRole, getByRole } = render(
             <Component
                 selected={ADD_CARD_KEY}
-                options={[{ key: 'card', content: 'Card', value: 'card' }]}
-                cardAddingProps={{ content: 'Add card' }}
-                OptionsList={() => null}
+                options={options}
+                cardAddingProps={{ text: 'Add card' }}
             />,
         );
 
@@ -57,31 +79,11 @@ it.each([AccountSelectDesktop, AccountSelectMobile])(
 );
 
 it('does not pin the desktop version on a mobile viewport when client="desktop"', () => {
-    const originalMatchMedia = window.matchMedia;
+    mockMatchMedia(false);
 
-    Object.defineProperty(window, 'matchMedia', {
-        writable: true,
-        value: jest.fn().mockImplementation((query) => ({
-            matches: false,
-            media: query,
-            onchange: null,
-            addListener: jest.fn(),
-            removeListener: jest.fn(),
-            addEventListener: jest.fn(),
-            removeEventListener: jest.fn(),
-            dispatchEvent: jest.fn(),
-        })),
-    });
-
-    const { container } = render(
-        <AccountSelect
-            client='desktop'
-            options={[{ key: 'card', content: 'Card', value: 'card' }]}
-        />,
-    );
+    const { container } = render(<AccountSelect client='desktop' options={options} />);
 
     expect(container.querySelector('.accountSelect')).toBeNull();
-    window.matchMedia = originalMatchMedia;
 });
 
 it.each([AccountSelectDesktop, AccountSelectMobile])(
@@ -92,8 +94,8 @@ it.each([AccountSelectDesktop, AccountSelectMobile])(
                 <Component
                     error={undefined}
                     selected={ADD_CARD_KEY}
-                    options={[{ key: 'card', content: 'Card', value: 'card' }]}
-                    cardAddingProps={{ content: 'Add card' }}
+                    options={options}
+                    cardAddingProps={{ text: 'Add card' }}
                 />
                 <button type='button'>outside</button>
             </div>,
@@ -110,19 +112,96 @@ it.each([AccountSelectDesktop, AccountSelectMobile])(
 it.each([AccountSelect, AccountSelectDesktop, AccountSelectMobile])(
     'ref type matches the element it receives (%#)',
     (Component) => {
-        const originalMatchMedia = window.matchMedia;
-        window.matchMedia = jest.fn().mockImplementation((query) => ({
-            matches: true,
-            media: query,
-            addListener: jest.fn(),
-            removeListener: jest.fn(),
-        }));
         const ref = createRef<HTMLDivElement>();
 
-        render(<Component ref={ref} options={[{ key: 'card', content: 'Card', value: 'card' }]} />);
+        render(<Component ref={ref} options={options} />);
 
         expect(ref.current).toBeInstanceOf(HTMLDivElement);
-        window.matchMedia = originalMatchMedia;
+    },
+);
+
+describe.each([AccountSelectDesktop, AccountSelectMobile])(
+    'account selection (%#)',
+    (Component) => {
+        it('reports the selected ID for existing accounts and new cards', async () => {
+            const onChange = jest.fn();
+            const { getByText, getByRole, findByRole } = render(
+                <Component
+                    name='recipient'
+                    options={[{ id: 'account', type: 'account', text: 'Account', amount: 1200 }]}
+                    placeholder='Choose'
+                    cardAddingProps={{}}
+                    onChange={onChange}
+                />,
+            );
+
+            await userEvent.click(getByText('Choose'));
+            await userEvent.click(await findByRole('option', { name: /Account/ }));
+            expect(onChange).toHaveBeenLastCalledWith({ selected: 'account', name: 'recipient' });
+
+            await userEvent.click(within(getByRole('combobox')).getByText('Account'));
+            await userEvent.click(await findByRole('option', { name: 'Новая карта' }));
+            expect(onChange).toHaveBeenLastCalledWith({
+                selected: ADD_CARD_KEY,
+                name: 'recipient',
+            });
+            expect(await findByRole('textbox', { name: 'Номер карты' })).toBeVisible();
+        });
+
+        it('shows the external error first and restores the validation error when it clears', async () => {
+            const renderField = (error?: string | boolean) => (
+                <div>
+                    <Component
+                        error={error}
+                        selected={ADD_CARD_KEY}
+                        options={options}
+                        cardAddingProps={{}}
+                    />
+                    <button type='button'>Outside</button>
+                </div>
+            );
+            const { getByRole, getByText, queryByText, rerender } = render(
+                renderField('External error'),
+            );
+            const input = getByRole('textbox', { name: 'Номер карты' });
+
+            await userEvent.type(input, '1234');
+            await userEvent.click(getByRole('button', { name: 'Outside' }));
+            expect(getByText('External error')).toBeVisible();
+            expect(queryByText(ERRORS.CARD_NUMBER_ERROR)).not.toBeInTheDocument();
+
+            rerender(renderField(false));
+            expect(getByText(ERRORS.CARD_NUMBER_ERROR)).toBeVisible();
+        });
+
+        it.each(['4111111111110000', '4111111111110005', '9999999999999999'])(
+            'preserves the card suffix and the number sent to callbacks for %s',
+            async (number) => {
+                const onInput = jest.fn();
+                const onSubmit = jest.fn();
+                const { getByRole, getByText, queryByRole } = render(
+                    <Component
+                        options={options}
+                        selected={ADD_CARD_KEY}
+                        cardAddingProps={{
+                            placeholder: 'Введите номер',
+                            onInput,
+                            onSubmit,
+                            needCVC: false,
+                            needExpiryDate: false,
+                        }}
+                    />,
+                );
+                const input = getByRole('textbox', { name: 'Номер карты' });
+
+                expect(input).toHaveAttribute('placeholder', 'Введите номер');
+                await userEvent.type(input, number);
+                expect(queryByRole('option')).not.toBeInTheDocument();
+                expect(onInput).toHaveBeenLastCalledWith({ number });
+                expect(onSubmit).toHaveBeenLastCalledWith({ number });
+                expect(getByText(number.slice(-4))).toBeVisible();
+            },
+        );
     },
 );
 
@@ -134,9 +213,9 @@ it.each([AccountSelectDesktop, AccountSelectMobile])(
             <Component
                 disabled={true}
                 selected={ADD_CARD_KEY}
-                options={[{ key: 'card', content: 'Card', value: 'card' }]}
+                options={options}
                 cardAddingProps={{
-                    content: 'Add card',
+                    text: 'Add card',
                     onSubmit,
                     needCVC: false,
                     needExpiryDate: false,
@@ -157,9 +236,8 @@ describe('AccountSelectDesktop', () => {
         const { getByPlaceholderText } = render(
             <AccountSelectDesktop
                 selected={ADD_CARD_KEY}
-                options={[{ key: 'card', content: 'Card', value: 'card' }]}
-                cardAddingProps={{ content: 'Add card' }}
-                OptionsList={() => null}
+                options={options}
+                cardAddingProps={{ text: 'Add card' }}
             />,
         );
 
@@ -183,9 +261,8 @@ describe('AccountSelectDesktop', () => {
             <AccountSelectDesktop
                 dataTestId='account-select'
                 selected={ADD_CARD_KEY}
-                options={[{ key: 'card', content: 'Card', value: 'card' }]}
-                cardAddingProps={{ content: 'Add card' }}
-                OptionsList={() => null}
+                options={options}
+                cardAddingProps={{ text: 'Add card' }}
             />,
         );
 
@@ -214,9 +291,8 @@ describe('AccountSelectDesktop', () => {
             <AccountSelectDesktop
                 dataTestId='account-select'
                 selected={ADD_CARD_KEY}
-                options={[{ key: 'card', content: 'Card', value: 'card' }]}
-                cardAddingProps={{ content: 'Add card' }}
-                OptionsList={() => null}
+                options={options}
+                cardAddingProps={{ text: 'Add card' }}
             />,
         );
 
@@ -245,9 +321,8 @@ describe('AccountSelectDesktop', () => {
             <AccountSelectDesktop
                 dataTestId='account-select'
                 selected={ADD_CARD_KEY}
-                options={[{ key: 'card', content: 'Card', value: 'card' }]}
-                cardAddingProps={{ content: 'Add card' }}
-                OptionsList={() => null}
+                options={options}
+                cardAddingProps={{ text: 'Add card' }}
             />,
         );
 
@@ -278,9 +353,8 @@ describe('AccountSelectDesktop', () => {
             <div>
                 <AccountSelectDesktop
                     selected={ADD_CARD_KEY}
-                    options={[{ key: 'card', content: 'Card', value: 'card' }]}
-                    cardAddingProps={{ content: 'Add card' }}
-                    OptionsList={() => null}
+                    options={options}
+                    cardAddingProps={{ text: 'Add card' }}
                 />
                 <button type='button'>outside</button>
             </div>,
@@ -311,9 +385,8 @@ describe('AccountSelectDesktop', () => {
             <div>
                 <AccountSelectDesktop
                     selected={ADD_CARD_KEY}
-                    options={[{ key: 'card', content: 'Card', value: 'card' }]}
-                    cardAddingProps={{ content: 'Add card' }}
-                    OptionsList={() => null}
+                    options={options}
+                    cardAddingProps={{ text: 'Add card' }}
                 />
                 <button type='button'>outside</button>
             </div>,
@@ -337,9 +410,8 @@ describe('AccountSelectDesktop', () => {
             <div>
                 <AccountSelectDesktop
                     selected={ADD_CARD_KEY}
-                    options={[{ key: 'card', content: 'Card', value: 'card' }]}
-                    cardAddingProps={{ content: 'Add card' }}
-                    OptionsList={() => null}
+                    options={options}
+                    cardAddingProps={{ text: 'Add card' }}
                 />
                 <button type='button'>outside</button>
             </div>,
@@ -362,9 +434,8 @@ describe('AccountSelectDesktop', () => {
         const { getByPlaceholderText, queryByText } = render(
             <AccountSelectDesktop
                 selected={ADD_CARD_KEY}
-                options={[{ key: 'card', content: 'Card', value: 'card' }]}
-                cardAddingProps={{ content: 'Add card' }}
-                OptionsList={() => null}
+                options={options}
+                cardAddingProps={{ text: 'Add card' }}
             />,
         );
 
@@ -386,9 +457,8 @@ describe('AccountSelectDesktop', () => {
         const { getByPlaceholderText, rerender } = render(
             <AccountSelectDesktop
                 selected={ADD_CARD_KEY}
-                options={[{ key: 'card', content: 'Card', value: 'card' }]}
-                cardAddingProps={{ content: 'Add card' }}
-                OptionsList={() => null}
+                options={options}
+                cardAddingProps={{ text: 'Add card' }}
             />,
         );
 
@@ -401,18 +471,16 @@ describe('AccountSelectDesktop', () => {
         rerender(
             <AccountSelectDesktop
                 selected='card'
-                options={[{ key: 'card', content: 'Card', value: 'card' }]}
-                cardAddingProps={{ content: 'Add card' }}
-                OptionsList={() => null}
+                options={options}
+                cardAddingProps={{ text: 'Add card' }}
             />,
         );
 
         rerender(
             <AccountSelectDesktop
                 selected={ADD_CARD_KEY}
-                options={[{ key: 'card', content: 'Card', value: 'card' }]}
-                cardAddingProps={{ content: 'Add card' }}
-                OptionsList={() => null}
+                options={options}
+                cardAddingProps={{ text: 'Add card' }}
             />,
         );
 
@@ -428,14 +496,13 @@ describe('AccountSelectDesktop', () => {
         const { getByPlaceholderText } = render(
             <AccountSelectDesktop
                 selected={ADD_CARD_KEY}
-                options={[{ key: 'card', content: 'Card', value: 'card' }]}
+                options={options}
                 cardAddingProps={{
-                    content: 'Add card',
+                    text: 'Add card',
                     expiryAsDate: false,
                     onInput: handleInput,
                     onSubmit: handleSubmit,
                 }}
-                OptionsList={() => null}
             />,
         );
 
@@ -459,13 +526,12 @@ describe('AccountSelectDesktop', () => {
         const { getByPlaceholderText } = render(
             <AccountSelectDesktop
                 selected={ADD_CARD_KEY}
-                options={[{ key: 'card', content: 'Card', value: 'card' }]}
+                options={options}
                 cardAddingProps={{
-                    content: 'Add card',
+                    text: 'Add card',
                     expiryAsDate: false,
                     onSubmit: handleSubmit,
                 }}
-                OptionsList={() => null}
             />,
         );
 
@@ -490,9 +556,8 @@ describe('AccountSelectDesktop', () => {
         const { getByPlaceholderText } = render(
             <AccountSelectDesktop
                 selected={ADD_CARD_KEY}
-                options={[{ key: 'card', content: 'Card', value: 'card' }]}
-                cardAddingProps={{ content: 'Add card' }}
-                OptionsList={() => null}
+                options={options}
+                cardAddingProps={{ text: 'Add card' }}
             />,
         );
 

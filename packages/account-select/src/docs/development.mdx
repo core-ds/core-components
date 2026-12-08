@@ -10,6 +10,10 @@ import { AccountSelectDesktop } from '@alfalab/core-components/account-select/de
 import { AccountSelectMobile } from '@alfalab/core-components/account-select/mobile';
 ```
 
+Передайте счета и карты в `options` с уникальными `id`, типом `account` или `card`, названием `text` и суммой `amount` в минорных единицах. Чтобы добавить пункт «Новая карта», передайте `cardAddingProps`.
+
+Для управляемого выбора передайте `selected` и обновляйте его по значению `selected` из `onChange`. Компонент возвращает идентификатор варианта, `null` при отсутствии выбора или `ADD_CARD_KEY` для новой карты. `ADD_CARD_KEY` экспортируется из `@alfalab/core-components/account-select` и зарезервирован для этого пункта.
+
 ## Свойства
 
 <ArgsTabs

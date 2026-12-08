@@ -1,3 +1,5 @@
+import { EXPIRY_COMPLETE_REGEXP } from '../../constants';
+
 /**
  * Преобразует строку в формате "ММ/ГГ" в объект Date
  * @param expiryString - строка в формате "ММ/ГГ" (например, "12/25")
@@ -19,6 +21,10 @@ export const parseDate = (expiryString: string): Date => {
 
     if (year < 2000 || year > 2099) {
         throw new Error('Неверный год. Должен быть от 00 до 99');
+    }
+
+    if (!EXPIRY_COMPLETE_REGEXP.test(expiryString)) {
+        throw new Error('Неверный формат даты. Ожидается формат "ММ/ГГ"');
     }
 
     // Создаем дату на последний день указанного месяца

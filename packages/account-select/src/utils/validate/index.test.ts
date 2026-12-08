@@ -54,6 +54,7 @@ describe('validateExpiry', () => {
         expect(validateExpiry('123/24')).toBe(false);
         expect(validateExpiry('')).toBe(false);
         expect(validateExpiry('1224')).toBe(false);
+        expect(validateExpiry('1x/99')).toBe(false);
     });
 
     it('should return false for invalid month', () => {

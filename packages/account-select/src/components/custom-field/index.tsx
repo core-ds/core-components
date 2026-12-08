@@ -4,30 +4,28 @@ import cn from 'classnames';
 import { FormControlDesktop } from '@alfalab/core-components-form-control/desktop';
 import { FormControlMobile } from '@alfalab/core-components-form-control/mobile';
 import { ProductCover } from '@alfalab/core-components-product-cover';
-import { Field, type FieldProps, type OptionShape } from '@alfalab/core-components-select/shared';
+import { Field, type FieldProps } from '@alfalab/core-components-select/shared';
 
 import { ADD_CARD_KEY, CARD_NUMBER_LENGTH, PRODUCT_COVER_SIZE_MAPPER } from '../../constants';
 import { useAccountSelect, useError } from '../../context';
+import { renderAccountOption } from '../../options';
+import { type AccountSelectOption, type CardAddingProps } from '../../types';
 import { MultiStepCardInput } from '../multi-step-card-input';
 
 import styles from './index.module.css';
 
-export interface CustomFieldProps extends FieldProps {
+interface CustomFieldProps extends FieldProps {
+    accountOptions?: AccountSelectOption[];
+    cardAddingProps?: Omit<CardAddingProps, 'text'>;
     view?: 'desktop' | 'mobile';
 }
 
 export const CustomField = ({
     innerProps,
     selected,
-    onSubmit,
-    onInput,
-    needCVC,
-    needExpiryDate,
-    expiryAsDate,
+    accountOptions = [],
+    cardAddingProps,
     view = 'desktop',
-    cardImage,
-    leftAddons,
-    valueRenderer,
     placeholder,
     size,
     toggleMenu,
@@ -39,6 +37,9 @@ export const CustomField = ({
     const { cardNumber, resetCardData } = useAccountSelect();
     const { setError } = useError();
     const isAddCardSelected = selected?.key === ADD_CARD_KEY;
+    const { cardImage, ...cardInputProps } = cardAddingProps ?? {};
+    const selectedAccount = accountOptions.find((option) => option.id === selected?.key);
+    const coverSize = PRODUCT_COVER_SIZE_MAPPER[size];
 
     useEffect(() => {
         if (!isAddCardSelected) {
@@ -74,56 +75,45 @@ export const CustomField = ({
         };
     }, [innerProps, isAddCardSelected]);
 
-    const fieldRenderer = ({
-        selected: selectedOption,
-        selectedMultiple: selectedOptions,
-    }: {
-        selected?: OptionShape;
-        selectedMultiple: OptionShape[];
-    }) => {
-        if (selectedOption?.key === ADD_CARD_KEY) {
+    const fieldRenderer = () => {
+        if (isAddCardSelected) {
             return (
                 <MultiStepCardInput
+                    {...cardInputProps}
                     disabled={disabled}
                     open={open}
-                    placeholder={placeholder}
-                    onSubmit={onSubmit}
-                    onInput={onInput}
-                    needCVC={needCVC}
-                    needExpiryDate={needExpiryDate}
-                    expiryAsDate={expiryAsDate}
                     toggleMenu={toggleMenu}
                 />
             );
         }
 
-        return valueRenderer && selected
-            ? valueRenderer({ selected: selectedOption, selectedMultiple: selectedOptions })
-            : selectedOption?.content;
+        return selectedAccount && renderAccountOption(selectedAccount, coverSize);
     };
 
     const FormControlComponent = view === 'mobile' ? FormControlMobile : FormControlDesktop;
 
     const getLeftAddon = () => {
-        if (selected && selected.key === ADD_CARD_KEY) {
+        if (isAddCardSelected) {
             return (
                 <ProductCover.Single
+                    {...cardImage}
                     cardNumber={
                         cardNumber.length >= CARD_NUMBER_LENGTH
                             ? Number(`1${cardNumber.slice(-4)}`)
                             : undefined
                     }
-                    size={cardImage?.size ?? PRODUCT_COVER_SIZE_MAPPER[size]}
-                    className={cardImage?.className}
-                    {...cardImage}
+                    size={cardImage?.size ?? coverSize}
                 />
             );
         }
-        if (selected) {
-            return undefined;
+        if (
+            !selected &&
+            (cardAddingProps || accountOptions.some((option) => option.type === 'card'))
+        ) {
+            return <ProductCover.Single size={coverSize} />;
         }
 
-        return leftAddons;
+        return undefined;
     };
 
     return (

@@ -18,9 +18,10 @@ export interface CardAddingProps {
     dataTestId?: string;
 
     /**
-     * Контент для элемента добавления новой карты
+     * Название пункта добавления новой карты
+     * @default 'Новая карта'
      */
-    content: React.ReactNode;
+    text?: string;
 
     /**
      * Обработчик ввода для новой карты
@@ -35,7 +36,7 @@ export interface CardAddingProps {
     /**
      * Данные карты для отображения
      */
-    cardImage?: SingleProps;
+    cardImage?: Omit<SingleProps, 'cardNumber'>;
 
     /**
      * Нужно ли отображать поле для ввода CVC
@@ -53,11 +54,45 @@ export interface CardAddingProps {
     expiryAsDate?: boolean;
 }
 
+export interface AccountSelectOption {
+    /** Уникальный идентификатор счёта или карты */
+    id: string;
+    type: 'account' | 'card';
+    text: string;
+    /** Сумма в минорных единицах */
+    amount: number;
+    disabled?: boolean;
+}
+
 export interface AccountSelectProps
-    extends Omit<
+    extends Pick<
         BaseSelectProps,
-        'autocomplete' | 'Field' | 'nativeSelect' | 'searchProps' | 'showSearch' | 'Search'
+        | 'id'
+        | 'name'
+        | 'dataTestId'
+        | 'className'
+        | 'disabled'
+        | 'size'
+        | 'block'
+        | 'label'
+        | 'placeholder'
+        | 'hint'
+        | 'error'
+        | 'open'
+        | 'defaultOpen'
+        | 'onOpen'
     > {
+    options: AccountSelectOption[];
+
+    /**
+     * Идентификатор выбранного счёта или карты. Для новой карты используется ADD_CARD_KEY.
+     * null означает отсутствие выбора.
+     */
+    selected?: string | null;
+
+    /** Обработчик изменения выбора */
+    onChange?: (payload: { selected: string | null; name?: string }) => void;
+
     /**
      * Пропсы для добавления новой карты
      */

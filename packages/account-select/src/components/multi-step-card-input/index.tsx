@@ -16,7 +16,13 @@ import styles from './index.module.css';
 
 type MultiStepCardInputProps = Pick<
     CardAddingProps,
-    'onSubmit' | 'onInput' | 'needCVC' | 'needExpiryDate' | 'expiryAsDate' | 'placeholder'
+    | 'onSubmit'
+    | 'onInput'
+    | 'needCVC'
+    | 'needExpiryDate'
+    | 'expiryAsDate'
+    | 'placeholder'
+    | 'dataTestId'
 > & { open?: boolean | undefined; disabled?: boolean; toggleMenu: () => void };
 
 const getInputSize = (value: string, placeholder: string) =>
@@ -30,6 +36,7 @@ export const MultiStepCardInput: React.FC<MultiStepCardInputProps> = memo(
         needExpiryDate = true,
         expiryAsDate = true,
         placeholder,
+        dataTestId,
         open,
         disabled,
         toggleMenu,
@@ -305,7 +312,11 @@ export const MultiStepCardInput: React.FC<MultiStepCardInputProps> = memo(
         const displayCardCvc = cardCvc || '';
 
         return (
-            <div className={styles.multistepCardInputWrapper} onBlur={handleWrapperBlur}>
+            <div
+                className={styles.multistepCardInputWrapper}
+                data-test-id={dataTestId}
+                onBlur={handleWrapperBlur}
+            >
                 <div className={styles.inputs}>
                     <input
                         ref={numberRefCallback}
