@@ -1,0 +1,717 @@
+import { Meta } from '@storybook/addon-docs';
+import { ComponentHeader } from 'storybook/blocks';
+import * as Stories from './Component.stories';
+
+export function MobileHeaderNextContent() {
+    return (
+        <>
+            {Array.from({ length: 12 }, (_, index) => (
+                <div
+                    key={index}
+                    style={{
+                        height: 80,
+                        textAlign: 'center',
+                        lineHeight: '80px',
+                        fontSize: 40,
+                        fontWeight: 700,
+                        color: 'var(--color-light-text-tertiary)',
+                        background:
+                            index % 2 === 0
+                                ? 'var(--color-light-neutral-200)'
+                                : 'var(--color-light-base-bg-secondary)',
+                    }}
+                >
+                    {index + 1}
+                </div>
+            ))}
+        </>
+    );
+}
+
+<Meta of={Stories} name='MobileHeaderNext' />
+
+<ComponentHeader name='MobileHeaderNext' children='Шапка мобильной UniversalModal' />
+
+## Примеры
+
+Без текста.
+
+```jsx live scope={{ MobileHeaderNextContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+    const [hasCloser, setHasCloser] = React.useState(true);
+    const [hasBackButton, setHasBackButton] = React.useState(false);
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <Gap size={20} />
+            <Divider />
+            <Gap size={20} />
+            <Switch
+                label='Крестик'
+                checked={hasCloser}
+                onChange={() => setHasCloser((prev) => !prev)}
+            />
+            <Gap size={12} />
+            <Switch
+                label='Стрелка назад'
+                checked={hasBackButton}
+                onChange={() => setHasBackButton((prev) => !prev)}
+            />
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                {(hasCloser || hasBackButton) && (
+                    <HeaderMobileNext
+                        hasCloser={hasCloser}
+                        hasBackButton={hasBackButton}
+                        onBack={() => setOpen(false)}
+                    />
+                )}
+                <UniversalModalMobile.Content>
+                    <MobileHeaderNextContent />
+                </UniversalModalMobile.Content>
+                <UniversalModalMobile.Footer sticky={true}>
+                    <ButtonMobile view='primary' block={true} onClick={() => setOpen(false)}>
+                        Закрыть
+                    </ButtonMobile>
+                </UniversalModalMobile.Footer>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+С левым выравниванием заголовка.
+
+```jsx live scope={{ MobileHeaderNextContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+    const [hasCloser, setHasCloser] = React.useState(true);
+    const [hasBackButton, setHasBackButton] = React.useState(false);
+    const [longTitle, setLongTitle] = React.useState(false);
+    const [hasSubtitle, setHasSubtitle] = React.useState(false);
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <Gap size={20} />
+            <Divider />
+            <Gap size={20} />
+            <Switch
+                label='Крестик'
+                checked={hasCloser}
+                onChange={() => setHasCloser((prev) => !prev)}
+            />
+            <Gap size={12} />
+            <Switch
+                label='Стрелка назад'
+                checked={hasBackButton}
+                onChange={() => setHasBackButton((prev) => !prev)}
+            />
+            <Gap size={12} />
+            <Switch
+                label='Длинный заголовок'
+                checked={longTitle}
+                onChange={() => setLongTitle((prev) => !prev)}
+            />
+            <Gap size={12} />
+            <Switch
+                label='Подпись'
+                checked={hasSubtitle}
+                onChange={() => setHasSubtitle((prev) => !prev)}
+            />
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext
+                    headerMode='left'
+                    hasCloser={hasCloser}
+                    hasBackButton={hasBackButton}
+                    trim={!longTitle}
+                    title={
+                        longTitle
+                            ? 'Несколько тысяч солнечных систем заявило о намерении выйти из состава республики'
+                            : 'Пример'
+                    }
+                    subtitle={
+                        hasSubtitle
+                            ? longTitle
+                                ? 'Это сепаратистское движение, возглавляемое таинственным графом Дуку, сильно осложняет немногочисленным силам рыцарей Джедаев попытки сохранить мир и порядок в галактике'
+                                : 'Подпись'
+                            : undefined
+                    }
+                    onBack={() => setOpen(false)}
+                />
+                <UniversalModalMobile.Content>
+                    <MobileHeaderNextContent />
+                </UniversalModalMobile.Content>
+                <UniversalModalMobile.Footer sticky={true}>
+                    <ButtonMobile view='primary' block={true} onClick={() => setOpen(false)}>
+                        Закрыть
+                    </ButtonMobile>
+                </UniversalModalMobile.Footer>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+С центральным выравниванием заголовка.
+
+```jsx live scope={{ MobileHeaderNextContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+    const [hasCloser, setHasCloser] = React.useState(true);
+    const [hasBackButton, setHasBackButton] = React.useState(false);
+    const [hasSubtitle, setHasSubtitle] = React.useState(false);
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <Gap size={20} />
+            <Divider />
+            <Gap size={20} />
+            <Switch
+                label='Крестик'
+                checked={hasCloser}
+                onChange={() => setHasCloser((prev) => !prev)}
+            />
+            <Gap size={12} />
+            <Switch
+                label='Стрелка назад'
+                checked={hasBackButton}
+                onChange={() => setHasBackButton((prev) => !prev)}
+            />
+            <Gap size={12} />
+            <Switch
+                label='Подпись'
+                checked={hasSubtitle}
+                onChange={() => setHasSubtitle((prev) => !prev)}
+            />
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext
+                    headerMode='relative'
+                    hasCloser={hasCloser}
+                    hasBackButton={hasBackButton}
+                    title='Пример'
+                    subtitle={hasSubtitle ? 'С подписью' : undefined}
+                    onBack={() => setOpen(false)}
+                />
+                <UniversalModalMobile.Content>
+                    <MobileHeaderNextContent />
+                </UniversalModalMobile.Content>
+                <UniversalModalMobile.Footer sticky={true}>
+                    <ButtonMobile view='primary' block={true} onClick={() => setOpen(false)}>
+                        Закрыть
+                    </ButtonMobile>
+                </UniversalModalMobile.Footer>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+С картинкой.
+
+```jsx live scope={{ MobileHeaderNextContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+    const [hasCloser, setHasCloser] = React.useState(true);
+    const [hasBackButton, setHasBackButton] = React.useState(false);
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <Gap size={20} />
+            <Divider />
+            <Gap size={20} />
+            <Switch
+                label='Крестик'
+                checked={hasCloser}
+                onChange={() => setHasCloser((prev) => !prev)}
+            />
+            <Gap size={12} />
+            <Switch
+                label='Стрелка назад'
+                checked={hasBackButton}
+                onChange={() => setHasBackButton((prev) => !prev)}
+            />
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext
+                    hasCloser={hasCloser}
+                    hasBackButton={hasBackButton}
+                    image={{
+                        src: './images/universal-modal_header-image.png',
+                        aspectRatio: 360 / 180,
+                    }}
+                    onBack={() => setOpen(false)}
+                />
+                <UniversalModalMobile.Content>
+                    <MobileHeaderNextContent />
+                </UniversalModalMobile.Content>
+                <UniversalModalMobile.Footer sticky={true}>
+                    <ButtonMobile view='primary' block={true} onClick={() => setOpen(false)}>
+                        Закрыть
+                    </ButtonMobile>
+                </UniversalModalMobile.Footer>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+С картинкой и внутренним расположением заголовка.
+
+```jsx live scope={{ MobileHeaderNextContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+    const [hasCloser, setHasCloser] = React.useState(true);
+    const [hasBackButton, setHasBackButton] = React.useState(false);
+    const [longTitle, setLongTitle] = React.useState(false);
+    const [hasSubtitle, setHasSubtitle] = React.useState(false);
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <Gap size={20} />
+            <Divider />
+            <Gap size={20} />
+            <Switch
+                label='Крестик'
+                checked={hasCloser}
+                onChange={() => setHasCloser((prev) => !prev)}
+            />
+            <Gap size={12} />
+            <Switch
+                label='Стрелка назад'
+                checked={hasBackButton}
+                onChange={() => setHasBackButton((prev) => !prev)}
+            />
+            <Gap size={12} />
+            <Switch
+                label='Длинный заголовок'
+                checked={longTitle}
+                onChange={() => setLongTitle((prev) => !prev)}
+            />
+            <Gap size={12} />
+            <Switch
+                label='Подпись'
+                checked={hasSubtitle}
+                onChange={() => setHasSubtitle((prev) => !prev)}
+            />
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext
+                    headerMode='left'
+                    hasCloser={hasCloser}
+                    hasBackButton={hasBackButton}
+                    trim={!longTitle}
+                    image={{
+                        src: './images/universal-modal_header-image.png',
+                        aspectRatio: longTitle ? 360 / 263 : 360 / 216,
+                    }}
+                    title={
+                        longTitle
+                            ? 'Несколько тысяч солнечных систем заявило о намерении выйти из состава республики'
+                            : 'Пример'
+                    }
+                    subtitle={
+                        hasSubtitle
+                            ? longTitle
+                                ? 'Это сепаратистское движение, возглавляемое таинственным графом Дуку, сильно осложняет немногочисленным силам рыцарей Джедаев попытки сохранить мир и порядок в галактике'
+                                : 'Подпись'
+                            : undefined
+                    }
+                    onBack={() => setOpen(false)}
+                />
+                <UniversalModalMobile.Content>
+                    <MobileHeaderNextContent />
+                </UniversalModalMobile.Content>
+                <UniversalModalMobile.Footer sticky={true}>
+                    <ButtonMobile view='primary' block={true} onClick={() => setOpen(false)}>
+                        Закрыть
+                    </ButtonMobile>
+                </UniversalModalMobile.Footer>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+С картинкой и центральным расположением заголовка.
+
+```jsx live scope={{ MobileHeaderNextContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+    const [hasCloser, setHasCloser] = React.useState(true);
+    const [hasBackButton, setHasBackButton] = React.useState(false);
+    const [longTitle, setLongTitle] = React.useState(false);
+    const [hasSubtitle, setHasSubtitle] = React.useState(false);
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <Gap size={20} />
+            <Divider />
+            <Gap size={20} />
+            <Switch
+                label='Крестик'
+                checked={hasCloser}
+                onChange={() => setHasCloser((prev) => !prev)}
+            />
+            <Gap size={12} />
+            <Switch
+                label='Стрелка назад'
+                checked={hasBackButton}
+                onChange={() => setHasBackButton((prev) => !prev)}
+            />
+            <Gap size={12} />
+            <Switch
+                label='Длинный заголовок'
+                checked={longTitle}
+                onChange={() => setLongTitle((prev) => !prev)}
+            />
+            <Gap size={12} />
+            <Switch
+                label='Подпись'
+                checked={hasSubtitle}
+                onChange={() => setHasSubtitle((prev) => !prev)}
+            />
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext
+                    headerMode='relative'
+                    hasCloser={hasCloser}
+                    hasBackButton={hasBackButton}
+                    trim={!longTitle}
+                    image={{
+                        src: './images/universal-modal_header-image.png',
+                        aspectRatio: longTitle ? 360 / 263 : 360 / 216,
+                    }}
+                    title={
+                        longTitle
+                            ? 'Несколько тысяч солнечных систем заявило о намерении выйти из состава республики'
+                            : 'Пример'
+                    }
+                    subtitle={
+                        hasSubtitle
+                            ? longTitle
+                                ? 'Это сепаратистское движение, возглавляемое таинственным графом Дуку, сильно осложняет немногочисленным силам рыцарей Джедаев попытки сохранить мир и порядок в галактике'
+                                : 'Подпись'
+                            : undefined
+                    }
+                    onBack={() => setOpen(false)}
+                />
+                <UniversalModalMobile.Content>
+                    <MobileHeaderNextContent />
+                </UniversalModalMobile.Content>
+                <UniversalModalMobile.Footer sticky={true}>
+                    <ButtonMobile view='primary' block={true} onClick={() => setOpen(false)}>
+                        Закрыть
+                    </ButtonMobile>
+                </UniversalModalMobile.Footer>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+С картинкой и внешним расположением заголовка.
+
+```jsx live scope={{ MobileHeaderNextContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+    const [hasCloser, setHasCloser] = React.useState(true);
+    const [hasBackButton, setHasBackButton] = React.useState(false);
+    const [longTitle, setLongTitle] = React.useState(false);
+    const [hasSubtitle, setHasSubtitle] = React.useState(false);
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <Gap size={20} />
+            <Divider />
+            <Gap size={20} />
+            <Switch
+                label='Крестик'
+                checked={hasCloser}
+                onChange={() => setHasCloser((prev) => !prev)}
+            />
+            <Gap size={12} />
+            <Switch
+                label='Стрелка назад'
+                checked={hasBackButton}
+                onChange={() => setHasBackButton((prev) => !prev)}
+            />
+            <Gap size={12} />
+            <Switch
+                label='Длинный заголовок'
+                checked={longTitle}
+                onChange={() => setLongTitle((prev) => !prev)}
+            />
+            <Gap size={12} />
+            <Switch
+                label='Подпись'
+                checked={hasSubtitle}
+                onChange={() => setHasSubtitle((prev) => !prev)}
+            />
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext
+                    headerMode='left'
+                    hasCloser={hasCloser}
+                    hasBackButton={hasBackButton}
+                    trim={!longTitle}
+                    image={{
+                        src: './images/universal-modal_header-image.png',
+                        aspectRatio: 360 / 180,
+                        contentPlacement: 'under',
+                    }}
+                    title={
+                        longTitle
+                            ? 'Несколько тысяч солнечных систем заявило о намерении выйти из состава республики'
+                            : 'Пример'
+                    }
+                    subtitle={
+                        hasSubtitle
+                            ? longTitle
+                                ? 'Это сепаратистское движение, возглавляемое таинственным графом Дуку, сильно осложняет немногочисленным силам рыцарей Джедаев попытки сохранить мир и порядок в галактике'
+                                : 'Подпись'
+                            : undefined
+                    }
+                    onBack={() => setOpen(false)}
+                />
+                <UniversalModalMobile.Content>
+                    <MobileHeaderNextContent />
+                </UniversalModalMobile.Content>
+                <UniversalModalMobile.Footer sticky={true}>
+                    <ButtonMobile view='primary' block={true} onClick={() => setOpen(false)}>
+                        Закрыть
+                    </ButtonMobile>
+                </UniversalModalMobile.Footer>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+## Примеры
+
+Кастом с текстом сверху.
+
+```jsx live scope={{ MobileHeaderNextContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen(true)}>Показать модалку</Button>
+            <style>{`
+                .custom-header-text-top .demo-slot {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    box-sizing: border-box;
+                    min-width: 48px;
+                    height: 48px;
+                    border: 1px dashed #F859C5;
+                    border-radius: 8px;
+                    background-color: #FCEAFA;
+                    color: #F859C5;
+                    font-size: 18px;
+                    font-weight: 500;
+                }
+            `}</style>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext
+                    className='custom-header-text-top'
+                    headerMode='relative'
+                    hasBackButton={true}
+                    hasCloser={true}
+                    leftAddons={<div className='demo-slot'>LA</div>}
+                    rightAddons={<div className='demo-slot'>RA</div>}
+                    contentClassName='demo-slot'
+                    bottomAddonsClassName='demo-slot'
+                    bottomAddons='BOTTOM'
+                    onBack={() => setOpen(false)}
+                >
+                    TEXT
+                </HeaderMobileNext>
+                <UniversalModalMobile.Content>
+                    <MobileHeaderNextContent />
+                </UniversalModalMobile.Content>
+                <UniversalModalMobile.Footer sticky={true}>
+                    <ButtonMobile view='primary' block={true} onClick={() => setOpen(false)}>
+                        Закрыть
+                    </ButtonMobile>
+                </UniversalModalMobile.Footer>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+Кастом с текстом снизу.
+
+```jsx live scope={{ MobileHeaderNextContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen(true)}>Показать модалку</Button>
+            <style>{`
+                .custom-header-text-bottom .demo-slot {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    box-sizing: border-box;
+                    min-width: 48px;
+                    height: 48px;
+                    border: 1px dashed #F859C5;
+                    border-radius: 8px;
+                    background-color: #FCEAFA;
+                    color: #F859C5;
+                    font-size: 18px;
+                    font-weight: 500;
+                }
+            `}</style>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext
+                    className='custom-header-text-bottom'
+                    headerMode='left'
+                    hasBackButton={true}
+                    hasCloser={true}
+                    leftAddons={<div className='demo-slot'>LA</div>}
+                    rightAddons={<div className='demo-slot'>RA</div>}
+                    contentClassName='demo-slot'
+                    bottomAddonsClassName='demo-slot'
+                    bottomAddons='BOTTOM'
+                    onBack={() => setOpen(false)}
+                >
+                    TEXT
+                </HeaderMobileNext>
+                <UniversalModalMobile.Content>
+                    <MobileHeaderNextContent />
+                </UniversalModalMobile.Content>
+                <UniversalModalMobile.Footer sticky={true}>
+                    <ButtonMobile view='primary' block={true} onClick={() => setOpen(false)}>
+                        Закрыть
+                    </ButtonMobile>
+                </UniversalModalMobile.Footer>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+Кастом с картинкой и текстом сверху.
+
+```jsx live scope={{ MobileHeaderNextContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen(true)}>Показать модалку</Button>
+            <style>{`
+                .custom-header-image-text-top .demo-slot {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    box-sizing: border-box;
+                    min-width: 48px;
+                    height: 48px;
+                    border: 1px dashed #F859C5;
+                    border-radius: 8px;
+                    background-color: #FCEAFA;
+                    color: #F859C5;
+                    font-size: 18px;
+                    font-weight: 500;
+                }
+            `}</style>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext
+                    className='custom-header-image-text-top'
+                    headerMode='relative'
+                    image={{
+                        src: './images/universal-modal_header-image.png',
+                        aspectRatio: 360 / 216,
+                    }}
+                    hasBackButton={true}
+                    hasCloser={true}
+                    leftAddons={<div className='demo-slot'>LA</div>}
+                    rightAddons={<div className='demo-slot'>RA</div>}
+                    contentClassName='demo-slot'
+                    bottomAddonsClassName='demo-slot'
+                    bottomAddons='BOTTOM'
+                    onBack={() => setOpen(false)}
+                >
+                    TEXT
+                </HeaderMobileNext>
+                <UniversalModalMobile.Content>
+                    <MobileHeaderNextContent />
+                </UniversalModalMobile.Content>
+                <UniversalModalMobile.Footer sticky={true}>
+                    <ButtonMobile view='primary' block={true} onClick={() => setOpen(false)}>
+                        Закрыть
+                    </ButtonMobile>
+                </UniversalModalMobile.Footer>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+Кастом с картинкой и текстом снизу.
+
+```jsx live scope={{ MobileHeaderNextContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen(true)}>Показать модалку</Button>
+            <style>{`
+                .custom-header-image-text-bottom .demo-slot {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    box-sizing: border-box;
+                    min-width: 48px;
+                    height: 48px;
+                    border: 1px dashed #F859C5;
+                    border-radius: 8px;
+                    background-color: #FCEAFA;
+                    color: #F859C5;
+                    font-size: 18px;
+                    font-weight: 500;
+                }
+            `}</style>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext
+                    className='custom-header-image-text-bottom'
+                    headerMode='left'
+                    image={{
+                        src: './images/universal-modal_header-image.png',
+                        aspectRatio: 360 / 216,
+                    }}
+                    hasBackButton={true}
+                    hasCloser={true}
+                    leftAddons={<div className='demo-slot'>LA</div>}
+                    rightAddons={<div className='demo-slot'>RA</div>}
+                    contentClassName='demo-slot'
+                    bottomAddonsClassName='demo-slot'
+                    bottomAddons='BOTTOM'
+                    onBack={() => setOpen(false)}
+                >
+                    TEXT
+                </HeaderMobileNext>
+                <UniversalModalMobile.Content>
+                    <MobileHeaderNextContent />
+                </UniversalModalMobile.Content>
+                <UniversalModalMobile.Footer sticky={true}>
+                    <ButtonMobile view='primary' block={true} onClick={() => setOpen(false)}>
+                        Закрыть
+                    </ButtonMobile>
+                </UniversalModalMobile.Footer>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
