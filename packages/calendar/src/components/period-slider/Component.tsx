@@ -8,12 +8,12 @@ import { getDataTestId } from '@alfalab/core-components-shared';
 import { ChevronBackMIcon } from '@alfalab/icons-glyph/ChevronBackMIcon';
 
 import { monthName } from '../../utils';
+import { Transition } from '../transition';
 
-import { ComponentTransition } from './component-transition';
 import { usePeriodTransition } from './usePeriodTransition';
 import { formatPeriod, getYearSelectorValue, shiftValues } from './utils';
 
-import transitionStyles from './component-transition.module.css';
+import transitionStyles from '../transition/index.module.css';
 import styles from './index.module.css';
 
 export type PeriodType = 'range' | 'day' | 'week' | 'month' | 'quarter' | 'year';
@@ -230,7 +230,7 @@ export const PeriodSlider: FC<PeriodSliderProps> = ({
 
         if (onPeriodClick) {
             return (
-                <ComponentTransition transitionKey={transitionKey} nodeRef={nodeRef}>
+                <Transition transitionKey={transitionKey} nodeRef={nodeRef}>
                     {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events */}
                     <a
                         ref={setNodeRef}
@@ -241,16 +241,16 @@ export const PeriodSlider: FC<PeriodSliderProps> = ({
                     >
                         {periodFormatter(valueFrom, valueTo, periodType, showCurrentYearSelector)}
                     </a>
-                </ComponentTransition>
+                </Transition>
             );
         }
 
         return (
-            <ComponentTransition transitionKey={transitionKey} nodeRef={nodeRef}>
+            <Transition transitionKey={transitionKey} nodeRef={nodeRef}>
                 <span ref={setNodeRef} className={styles.period}>
                     {periodFormatter(valueFrom, valueTo, periodType, showCurrentYearSelector)}
                 </span>
-            </ComponentTransition>
+            </Transition>
         );
     };
 

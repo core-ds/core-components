@@ -15,11 +15,11 @@ import { usePrevious } from '@alfalab/hooks';
 
 import { type Day, type DayAddons } from '../../typings';
 import { getSelectionRange, russianWeekDay, WEEKDAYS } from '../../utils';
-import { ComponentTransition } from '../period-slider/component-transition';
+import { Transition } from '../transition';
 
 import { useNodeRef } from './useNodeRef';
 
-import transitionStyles from '../period-slider/component-transition.module.css';
+import transitionStyles from '../transition/index.module.css';
 import styles from './index.module.css';
 
 export type DaysTableProps = {
@@ -255,13 +255,13 @@ export const DaysTable: FC<DaysTableProps> = ({
                 </thead>
             )}
             {withTransition ? (
-                <ComponentTransition
+                <Transition
                     transitionKey={activeMonthTime.toString()}
                     nodeRef={getNodeRef(activeMonthTime)}
                     exitClassName={styles.daysExit}
                 >
                     {renderMonth()}
-                </ComponentTransition>
+                </Transition>
             ) : (
                 renderMonth()
             )}

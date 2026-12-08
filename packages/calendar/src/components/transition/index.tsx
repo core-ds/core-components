@@ -2,9 +2,9 @@ import React, { type FC, type ReactElement } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import cn from 'classnames';
 
-import { type usePeriodTransition } from './usePeriodTransition';
+import { type usePeriodTransition } from '../period-slider/usePeriodTransition';
 
-import styles from './component-transition.module.css';
+import styles from './index.module.css';
 
 type Props = {
     transitionKey: string;
@@ -13,7 +13,7 @@ type Props = {
     children: ReactElement;
 };
 
-export const ComponentTransition: FC<Props> = (props) => {
+export const Transition: FC<Props> = (props) => {
     const { transitionKey, nodeRef, exitClassName, children } = props;
 
     return (
@@ -22,10 +22,10 @@ export const ComponentTransition: FC<Props> = (props) => {
                 key={transitionKey}
                 timeout={300}
                 classNames={{
-                    enter: styles.daysEnter,
-                    enterActive: styles.daysEnterActive,
-                    exit: cn(styles.daysExit, exitClassName),
-                    exitActive: styles.daysExitActive,
+                    enter: styles.enter,
+                    enterActive: styles.enterActive,
+                    exit: cn(styles.exit, exitClassName),
+                    exitActive: styles.exitActive,
                 }}
                 nodeRef={nodeRef}
             >

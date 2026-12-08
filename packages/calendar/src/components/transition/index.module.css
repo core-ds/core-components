@@ -1,9 +1,9 @@
-.daysEnter {
+.enter {
     opacity: 0;
     filter: blur(4px);
 }
 
-.daysEnterActive {
+.enterActive {
     opacity: 1;
     filter: blur(0);
     transition:
@@ -12,7 +12,7 @@
         filter 300ms cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
-.daysExit {
+.exit {
     opacity: 1;
     filter: blur(0);
     position: absolute;
@@ -20,7 +20,7 @@
     right: 0;
 }
 
-.daysExitActive {
+.exitActive {
     opacity: 0;
     filter: blur(4px);
     transition:
@@ -30,37 +30,37 @@
 }
 
 .left {
-    & .daysEnter {
+    & .enter {
         transform: translateX(50px);
     }
 
-    & .daysEnterActive {
+    & .enterActive {
         transform: translateX(0);
     }
 
-    & .daysExit {
+    & .exit {
         transform: translateX(0);
     }
 
-    & .daysExitActive {
+    & .exitActive {
         transform: translateX(-50px);
     }
 }
 
 .right {
-    & .daysEnter {
+    & .enter {
         transform: translateX(-50px);
     }
 
-    & .daysEnterActive {
+    & .enterActive {
         transform: translateX(0);
     }
 
-    & .daysExit {
+    & .exit {
         transform: translateX(0);
     }
 
-    & .daysExitActive {
+    & .exitActive {
         transform: translateX(50px);
     }
 }
