@@ -2,7 +2,7 @@ import React, { type ReactNode } from 'react';
 
 import { NoStyleButton } from '@alfalab/core-components-button/shared';
 
-import styles from './index.module.css';
+import styles from '../navigation-button.module.css';
 
 type BackButtonProps = {
     children: ReactNode;

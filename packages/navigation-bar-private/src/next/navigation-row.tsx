@@ -2,7 +2,7 @@ import React, { type CSSProperties, type RefObject } from 'react';
 import cn from 'classnames';
 
 import { NavigationContent } from './navigation-content';
-import { NavigationBackButton, NavigationCloser } from './navigation-controls';
+import { NavigationBackButton, NavigationCloseButton } from './navigation-controls';
 import {
     type NavigationContentAppearance,
     type NavigationContentBaseProps,
@@ -26,10 +26,6 @@ type NavigationRowProps = NavigationRowBaseProps & {
 export const NavigationRow = ({
     addonClassName,
     className,
-    closerClassName,
-    closerIcon,
-    closerProps,
-    colors,
     compactContent,
     contentProps,
     dataTestId,
@@ -111,14 +107,7 @@ export const NavigationRow = ({
                         <div className={cn(styles.addon, addonClassName)}>{rightAddons}</div>
                     )}
                     {hasCloser && (
-                        <NavigationCloser
-                            closerClassName={closerClassName}
-                            closerIcon={closerIcon}
-                            closerProps={closerProps}
-                            colors={colors}
-                            dataTestId={dataTestId}
-                            onClose={onClose}
-                        />
+                        <NavigationCloseButton dataTestId={dataTestId} onClose={onClose} />
                     )}
                 </div>
             )}

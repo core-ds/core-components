@@ -1,4 +1,4 @@
-import { type CSSProperties, type RefObject } from 'react';
+import { type CSSProperties, type MouseEventHandler, type RefObject } from 'react';
 
 import { type NavigationBarPrivateProps } from '../types';
 
@@ -11,12 +11,22 @@ export type NavigationBarPrivateNextProps = Omit<
     | 'align'
     | 'backButtonClassName'
     | 'backButtonProps'
+    | 'closerClassName'
+    | 'closerIcon'
+    | 'closerProps'
+    | 'colors'
+    | 'onClose'
     | 'titleSize'
     | 'sticky'
     | 'imageUrl'
     | 'view'
 > & {
     headerBackgroundClassName?: string;
+
+    /**
+     * Обработчик клика по кнопке закрытия
+     */
+    onClose?: MouseEventHandler<HTMLButtonElement>;
 
     /**
      * Фоновое изображение шапки
@@ -53,10 +63,6 @@ export type HeaderImage = NonNullable<NavigationBarPrivateNextProps['image']>;
 export type NavigationRowBaseProps = Pick<
     NavigationBarPrivateNextProps,
     | 'addonClassName'
-    | 'closerClassName'
-    | 'closerIcon'
-    | 'closerProps'
-    | 'colors'
     | 'dataTestId'
     | 'hasBackButton'
     | 'hasCloser'

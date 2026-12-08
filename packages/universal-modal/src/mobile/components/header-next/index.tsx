@@ -6,7 +6,6 @@ import {
     type NavigationBarPrivateNextProps,
 } from '@alfalab/core-components-navigation-bar-private/next';
 import { getDataTestId } from '@alfalab/core-components-shared';
-import { CrossLine24Icon } from '@alfalab/icons-glyph-26/CrossLine24Icon';
 
 import { useBaseHeader } from './base-header-next/useBaseHeader';
 
@@ -15,13 +14,8 @@ import styles from './base-header-next/index.module.css';
 // todo максимально закрыть типизацию
 export type HeaderMobileNextProps = Omit<
     NavigationBarPrivateNextProps,
-    'size' | 'parentRef' | 'closerProps' | 'sticky' | 'headerBackgroundClassName'
-> & {
-    closerProps?: Omit<
-        NonNullable<NavigationBarPrivateNextProps['closerProps']>,
-        'size' | 'buttonClassName'
-    >;
-};
+    'size' | 'parentRef' | 'sticky' | 'headerBackgroundClassName'
+>;
 
 export const HeaderMobileNext: FC<HeaderMobileNextProps> = (props) => {
     const {
@@ -31,13 +25,11 @@ export const HeaderMobileNext: FC<HeaderMobileNextProps> = (props) => {
         title,
         dataTestId,
         bottomAddonsClassName,
-        closerClassName,
-        closerProps,
         onClose,
         ...restProps
     } = props;
 
-    const { bottomAddons, closerIcon } = restProps;
+    const { bottomAddons } = restProps;
 
     const { hasContent, componentRef, titleRef, handleClose } = useBaseHeader({
         title,
@@ -60,7 +52,6 @@ export const HeaderMobileNext: FC<HeaderMobileNextProps> = (props) => {
             scrollableParentRef={componentRef}
             titleRef={titleRef}
             onClose={handleClose}
-            closerIcon={closerIcon ?? CrossLine24Icon}
         >
             {children}
         </NavigationBarPrivateNext>

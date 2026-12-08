@@ -16,7 +16,6 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
             bottomAddonsClassName,
             children,
             className,
-            colors = 'default',
             contentClassName,
             dataName,
             dataTestId,
@@ -61,7 +60,6 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
             dataName,
             rowProps: {
                 ...rowProps,
-                colors,
                 dataTestId,
                 headerMode,
             },

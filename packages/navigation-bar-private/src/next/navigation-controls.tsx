@@ -3,9 +3,10 @@ import cn from 'classnames';
 
 import { getDataTestId } from '@alfalab/core-components-shared';
 import { ChevronLeftLine24Icon } from '@alfalab/icons-glyph-26/ChevronLeftLine24Icon';
+import { CrossLine24Icon } from '@alfalab/icons-glyph-26/CrossLine24Icon';
 
 import { BackButton } from './back-button';
-import { Closer } from './closer';
+import { CloseButton } from './close-button';
 import { type NavigationRowBaseProps } from './types';
 
 import styles from './index.module.css';
@@ -20,29 +21,12 @@ export const NavigationBackButton = ({ dataTestId, onBack }: NavigationBackButto
     </div>
 );
 
-type NavigationCloserProps = Pick<
-    NavigationRowBaseProps,
-    'closerClassName' | 'closerIcon' | 'closerProps' | 'colors' | 'dataTestId' | 'onClose'
->;
+type NavigationCloseButtonProps = Pick<NavigationRowBaseProps, 'dataTestId' | 'onClose'>;
 
-export const NavigationCloser = ({
-    closerClassName,
-    closerIcon,
-    closerProps = {},
-    colors,
-    dataTestId,
-    onClose,
-}: NavigationCloserProps) => (
-    <div className={cn(styles.addon, styles.closer, closerClassName)}>
-        <Closer
-            icon={closerIcon}
-            colors={colors}
-            dataTestId={getDataTestId(dataTestId, 'closer')}
-            onClose={onClose}
-            {...closerProps}
-            className={cn(styles.closeButtonWrapperClassName, closerProps.className)}
-            size={40}
-            buttonClassName={styles.closeButtonClassName}
-        />
+export const NavigationCloseButton = ({ dataTestId, onClose }: NavigationCloseButtonProps) => (
+    <div className={cn(styles.addon, styles.closer)}>
+        <CloseButton dataTestId={getDataTestId(dataTestId, 'closer')} onClick={onClose}>
+            <CrossLine24Icon />
+        </CloseButton>
     </div>
 );

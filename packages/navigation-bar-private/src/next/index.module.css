@@ -74,12 +74,6 @@
 
     padding: var(--gap-4) var(--gap-12) var(--gap-8);
     min-height: 60px;
-
-    & .closeButtonWrapperClassName {
-        & .closeButtonClassName {
-            color: var(--color-light-neutral-translucent-1300);
-        }
-    }
 }
 
 .headerBackgroundAnchor {

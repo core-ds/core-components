@@ -1,10 +1,13 @@
 import { useContext, useEffect, useRef } from 'react';
 
-import { type NavigationBarPrivateProps } from '@alfalab/core-components-navigation-bar-private';
+import { type NavigationBarPrivateNextProps } from '@alfalab/core-components-navigation-bar-private/next';
 
 import { ModalContext } from '../../../../Context';
 
-type Params = Pick<NavigationBarPrivateProps, 'title' | 'children' | 'bottomAddons' | 'onClose'>;
+type Params = Pick<
+    NavigationBarPrivateNextProps,
+    'title' | 'children' | 'bottomAddons' | 'onClose'
+>;
 
 // todo избавиться от хука (используется в единственном экземпляре)
 export const useBaseHeader = (params: Params) => {
@@ -21,13 +24,7 @@ export const useBaseHeader = (params: Params) => {
 
     const hasContent = Boolean(title || children || bottomAddons);
 
-    const handleClose: NavigationBarPrivateProps['onClose'] = (...args) => {
-        if (onClose) {
-            return onClose(...args);
-        }
-
-        return handleCloseByContext(...args);
-    };
+    const handleClose: NonNullable<Params['onClose']> = onClose ?? handleCloseByContext;
 
     useEffect(() => {
         setHasHeader(true);
