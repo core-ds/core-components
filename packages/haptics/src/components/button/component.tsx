@@ -8,8 +8,8 @@ import React, {
 import cn from 'classnames';
 import { useWebHaptics } from 'web-haptics/react';
 
-import { HapticFallback } from '@alfalab/core-components-haptic/components/haptic-fallback';
-import { type HapticProps } from '@alfalab/core-components-haptic/types';
+import { HapticFallback } from '@alfalab/core-components-haptics/components/haptic-fallback';
+import { type HapticProps } from '@alfalab/core-components-haptics/types';
 import {
     type ComposedPolymorphicProps,
     passCustomProps,

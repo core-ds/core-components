@@ -1,9 +1,9 @@
 import React, { type ComponentRef, forwardRef } from 'react';
 
 import { ButtonMobile, type ButtonMobileProps } from '@alfalab/core-components-button/mobile';
-import { PolymorphicA } from '@alfalab/core-components-haptic/components/a';
-import { PolymorphicButton } from '@alfalab/core-components-haptic/components/button';
-import { type WithHaptics } from '@alfalab/core-components-haptic/types';
+import { PolymorphicA } from '@alfalab/core-components-haptics/components/a';
+import { PolymorphicButton } from '@alfalab/core-components-haptics/components/button';
+import { type WithHaptics } from '@alfalab/core-components-haptics/types';
 
 export const HapticButtonMobile = forwardRef<
     ComponentRef<typeof ButtonMobile>,

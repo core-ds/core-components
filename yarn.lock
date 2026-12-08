@@ -240,7 +240,6 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-button@workspace:packages/button"
   dependencies:
-    "@alfalab/core-components-haptic": "npm:^0.0.0"
     "@alfalab/core-components-mq": "npm:^6.0.10"
     "@alfalab/core-components-polymorphic": "npm:^0.1.0"
     "@alfalab/core-components-shared": "npm:^2.4.0"
@@ -410,6 +409,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-checkbox@workspace:packages/checkbox"
   dependencies:
+    "@alfalab/core-components-polymorphic": "npm:^0.1.0"
     "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/hooks": "npm:^1.17.0"
     classnames: "npm:^2.5.1"
@@ -820,13 +820,15 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-haptic@npm:^0.0.0, @alfalab/core-components-haptic@workspace:packages/haptic":
+"@alfalab/core-components-haptics@workspace:packages/haptics":
   version: 0.0.0-use.local
-  resolution: "@alfalab/core-components-haptic@workspace:packages/haptic"
+  resolution: "@alfalab/core-components-haptics@workspace:packages/haptics"
   dependencies:
+    "@alfalab/core-components-button": "npm:^13.3.1"
+    "@alfalab/core-components-checkbox": "npm:^6.3.4"
     "@alfalab/core-components-polymorphic": "npm:^0.1.0"
     "@alfalab/core-components-shared": "npm:^2.4.0"
-    "@haptics/react": "npm:^2.1.1"
+    "@alfalab/core-components-switch": "npm:^6.2.5"
     classnames: "npm:^2.5.1"
     react-merge-refs: "npm:^1.1.0"
     tslib: "npm:^2.4.0"
@@ -2015,6 +2017,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-switch@workspace:packages/switch"
   dependencies:
+    "@alfalab/core-components-polymorphic": "npm:^0.1.0"
     "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-skeleton": "npm:^7.0.6"
     "@alfalab/hooks": "npm:^1.17.0"
@@ -7331,25 +7334,6 @@ __metadata:
   peerDependencies:
     postcss: ^8.0.0
   checksum: 10c0/4b31c89f2c873b260f12efe92ee1b40634919f3a81f18461d8ec3499aa36e91e61f9b3d6f401bd7e67af942456b9b7f456d6307e7114321ea84e3e63bf90e12c
-  languageName: node
-  linkType: hard
-
-"@haptics/core@npm:^2.1.0":
-  version: 2.1.0
-  resolution: "@haptics/core@npm:2.1.0"
-  checksum: 10c0/392530714b353d68dd666ffeec3968fa4ef7226a0a3f8b880f356c4cb4da936567a9c2ce3d228681d5b3e2be9effbb70ec77c1c72ec4478fbda52079a77989d5
-  languageName: node
-  linkType: hard
-
-"@haptics/react@npm:^2.1.1":
-  version: 2.1.1
-  resolution: "@haptics/react@npm:2.1.1"
-  dependencies:
-    "@haptics/core": "npm:^2.1.0"
-  peerDependencies:
-    react: ">=18"
-    react-dom: ">=18"
-  checksum: 10c0/72fe847c7c289ceaf21013548b587d07292020e5baa0d5b29272413efa7ba59dded9dc6923ae0024317469c104b94749d032a0282a4e29c8423858bfd48e7306
   languageName: node
   linkType: hard
 
