@@ -1,6 +1,5 @@
 /* eslint-disable complexity */
 import React, { type FC, type RefCallback, useCallback, useRef } from 'react';
-import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import cn from 'classnames';
 import {
     isEqual,
@@ -16,9 +15,11 @@ import { usePrevious } from '@alfalab/hooks';
 
 import { type Day, type DayAddons } from '../../typings';
 import { getSelectionRange, russianWeekDay, WEEKDAYS } from '../../utils';
+import { ComponentTransition } from '../period-slider/component-transition';
 
 import { useNodeRef } from './useNodeRef';
 
+import transitionStyles from '../period-slider/component-transition.module.css';
 import styles from './index.module.css';
 
 export type DaysTableProps = {
@@ -240,9 +241,13 @@ export const DaysTable: FC<DaysTableProps> = ({
 
     return (
         <table
-            className={cn(styles.daysTable, directionRef.current && styles[directionRef.current], {
-                [styles.responsive]: responsive,
-            })}
+            className={cn(
+                styles.daysTable,
+                directionRef.current && transitionStyles[directionRef.current],
+                {
+                    [styles.responsive]: responsive,
+                },
+            )}
         >
             {hasHeader && (
                 <thead>
@@ -250,21 +255,13 @@ export const DaysTable: FC<DaysTableProps> = ({
                 </thead>
             )}
             {withTransition ? (
-                <TransitionGroup component={null}>
-                    <CSSTransition
-                        key={activeMonthTime}
-                        timeout={300}
-                        classNames={{
-                            enter: styles.daysEnter,
-                            enterActive: styles.daysEnterActive,
-                            exit: styles.daysExit,
-                            exitActive: styles.daysExitActive,
-                        }}
-                        nodeRef={getNodeRef(activeMonthTime)}
-                    >
-                        {renderMonth()}
-                    </CSSTransition>
-                </TransitionGroup>
+                <ComponentTransition
+                    transitionKey={activeMonthTime.toString()}
+                    nodeRef={getNodeRef(activeMonthTime)}
+                    exitClassName={styles.daysExit}
+                >
+                    {renderMonth()}
+                </ComponentTransition>
             ) : (
                 renderMonth()
             )}
