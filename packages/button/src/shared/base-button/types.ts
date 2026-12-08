@@ -1,8 +1,10 @@
-import { type ComponentProps, type ElementType, type ReactNode } from 'react';
+import { type ComponentProps, type ComponentType, type ElementType, type ReactNode } from 'react';
 
 import { type ButtonComponentProps } from '@alfalab/core-components-button/shared/base-button/pure-types';
 import {
     type ComposedPolymorphicProps,
+    type PolymorphicAProps,
+    type PolymorphicButtonProps,
     type PolymorphicComponentProps,
 } from '@alfalab/core-components-polymorphic';
 
@@ -117,11 +119,23 @@ export type BaseButtonProps = BaseButtonCustomProps &
         | ElementType<ComposedPolymorphicProps<ComponentProps<'a'>>, 'a'>
         | ElementType<ComposedPolymorphicProps<ComponentProps<'button'>>, 'button'>
     > &
-    ButtonComponentProps;
+    ButtonComponentProps &
+    InternalButtonProps;
 
 export type NoStyleButtonProps = NoStyleButtonCustomProps &
     PolymorphicComponentProps<
         | ElementType<ComposedPolymorphicProps<ComponentProps<'a'>>, 'a'>
         | ElementType<ComposedPolymorphicProps<ComponentProps<'button'>>, 'button'>
     > &
-    ButtonComponentProps;
+    ButtonComponentProps &
+    InternalButtonProps;
+
+/**
+ * @internal
+ */
+export interface InternalButtonProps {
+    /**
+     * Polymorphic component
+     */
+    PComponent?: ComponentType<PolymorphicButtonProps> | ComponentType<PolymorphicAProps>;
+}

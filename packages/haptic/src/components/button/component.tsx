@@ -6,6 +6,7 @@ import React, {
     type MouseEventHandler,
 } from 'react';
 import cn from 'classnames';
+import { useWebHaptics } from 'web-haptics/react';
 
 import { HapticFallback } from '@alfalab/core-components-haptic/components/haptic-fallback';
 import { type HapticProps } from '@alfalab/core-components-haptic/types';
@@ -18,39 +19,34 @@ import { isIOS } from '@alfalab/core-components-shared';
 
 import styles from './index.module.css';
 
-export interface HapticButtonProps
+export interface PolymorphicButtonProps
     extends ComponentProps<'button'>,
         PolymorphicComponentProps<
             ElementType<ComposedPolymorphicProps<ComponentProps<'button'>>, 'button'>,
             ComposedPolymorphicProps<{ haptics?: HapticProps }>
         > {}
 
-export const HapticButton = forwardRef<ComponentRef<'button'>, HapticButtonProps>(
+export const PolymorphicButton = forwardRef<ComponentRef<'button'>, PolymorphicButtonProps>(
     (
         {
             className,
             onClick,
             children,
             as: Component = 'button',
-            customProps: {
-                // haptics,
-                customProps,
-            } = {},
+            customProps: { customProps, haptics } = {},
             ...restProps
         },
         ref,
     ) => {
-        /*
-         * const { disabled } = haptics ?? {};
-         * const mergedDisabled = disabled || restProps.disabled;
-         */
+        const { trigger } = useWebHaptics();
         const handleClick: MouseEventHandler<HTMLButtonElement> = (event) => {
             onClick?.(event);
 
-            /*
-             * if (mergedDisabled || event.defaultPrevented) {
-             * }
-             */
+            if (event.defaultPrevented || haptics?.disabled || isIOS()) {
+                return;
+            }
+
+            trigger(haptics?.pattern);
         };
         const handleInputClick: MouseEventHandler<HTMLInputElement> = (event) => {
             event.stopPropagation();
@@ -65,10 +61,8 @@ export const HapticButton = forwardRef<ComponentRef<'button'>, HapticButtonProps
                 onClick={handleClick}
             >
                 {children}
-                {isIOS() && <HapticFallback onInputClick={handleInputClick} />}
+                <HapticFallback disabled={haptics?.disabled} onInputClick={handleInputClick} />
             </Component>
         );
     },
 );
-
-HapticButton.displayName = 'HapticButton';

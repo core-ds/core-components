@@ -8,7 +8,7 @@
     cursor: inherit;
     border-radius: inherit;
     opacity: 0;
-    z-index: 99;
+    z-index: 99999;
 }
 
 .input {

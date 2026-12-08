@@ -8,6 +8,7 @@ import React, {
 } from 'react';
 import mergeRefs from 'react-merge-refs';
 import cn from 'classnames';
+import { useWebHaptics } from 'web-haptics/react';
 
 import { HapticFallback } from '@alfalab/core-components-haptic/components/haptic-fallback';
 import { type HapticProps } from '@alfalab/core-components-haptic/types';
@@ -20,51 +21,44 @@ import { isIOS } from '@alfalab/core-components-shared';
 
 import styles from './index.module.css';
 
-export interface HapticAProps
+export interface PolymorphicAProps
     extends ComponentProps<'a'>,
         PolymorphicComponentProps<
             ElementType<ComposedPolymorphicProps<ComponentProps<'a'>>, 'a'>,
             ComposedPolymorphicProps<{ haptics?: HapticProps }>
         > {}
 
-export const HapticA = forwardRef<ComponentRef<'a'>, HapticAProps>(
+export const PolymorphicA = forwardRef<ComponentRef<'a'>, PolymorphicAProps>(
     (
         {
             className,
             onClick,
             children,
-            as: Component = 'button',
-            customProps: {
-                //  haptics,
-                customProps,
-            } = {},
+            as: Component = 'a',
+            customProps: { customProps, haptics } = {},
             ...restProps
         },
         ref,
     ) => {
-        const nodeRef = useRef<HTMLAnchorElement>(null);
-        /*
-         * const { disabled } = haptics ?? {};
-         * const ariaDisabled = restProps['aria-disabled'];
-         * const mergedDisabled =
-         *     disabled || (typeof ariaDisabled === 'string' ? ariaDisabled === 'true' : ariaDisabled);
-         */
+        const anchorRef = useRef<HTMLAnchorElement>(null);
+        const { trigger } = useWebHaptics();
+
         const handleClick: MouseEventHandler<HTMLAnchorElement> = (event) => {
             onClick?.(event);
 
-            /*
-             * if (mergedDisabled || event.defaultPrevented) {
-             * }
-             */
-        };
+            if (event.defaultPrevented || haptics?.disabled || isIOS()) {
+                return;
+            }
 
+            trigger(haptics?.pattern);
+        };
         const handleLabelClick: MouseEventHandler<HTMLLabelElement> = (event) => {
             event.stopPropagation();
         };
         const handleInputClick: MouseEventHandler<HTMLInputElement> = (event) => {
             event.stopPropagation();
-            nodeRef.current?.focus({ preventScroll: true });
-            nodeRef.current?.dispatchEvent(
+            anchorRef.current?.focus({ preventScroll: true });
+            anchorRef.current?.dispatchEvent(
                 new MouseEvent('click', { bubbles: true, cancelable: true }),
             );
         };
@@ -73,20 +67,17 @@ export const HapticA = forwardRef<ComponentRef<'a'>, HapticAProps>(
             <Component
                 {...restProps}
                 {...passCustomProps(customProps)}
-                ref={mergeRefs([ref, nodeRef])}
+                ref={mergeRefs([ref, anchorRef])}
                 className={cn(className, styles.component)}
                 onClick={handleClick}
             >
                 {children}
-                {isIOS() && (
-                    <HapticFallback
-                        onLabelClick={handleLabelClick}
-                        onInputClick={handleInputClick}
-                    />
-                )}
+                <HapticFallback
+                    disabled={haptics?.disabled}
+                    onLabelClick={handleLabelClick}
+                    onInputClick={handleInputClick}
+                />
             </Component>
         );
     },
 );
-
-HapticA.displayName = 'HapticA';
