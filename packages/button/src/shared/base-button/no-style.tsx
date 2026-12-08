@@ -24,7 +24,7 @@ export const NoStyleButton = forwardRef<HTMLElement, NoStyleButtonProps>((props,
         Component = props.href ? 'a' : 'button',
         dataTestId,
         disabled,
-        PComponent: polyComponent,
+        PComponent,
         ...restProps
     } = props;
     const RenderComponent =
@@ -57,7 +57,7 @@ export const NoStyleButton = forwardRef<HTMLElement, NoStyleButtonProps>((props,
                 : { to: href };
 
         // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
-        const Anchor = (polyComponent as typeof PolymorphicA) ?? PolymorphicA;
+        const Anchor = (PComponent as typeof PolymorphicA) ?? PolymorphicA;
 
         return (
             <Anchor
@@ -93,7 +93,7 @@ export const NoStyleButton = forwardRef<HTMLElement, NoStyleButtonProps>((props,
     };
 
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
-    const Button = (polyComponent as typeof PolymorphicButton) ?? PolymorphicButton;
+    const Button = (PComponent as typeof PolymorphicButton) ?? PolymorphicButton;
 
     return (
         <Button
