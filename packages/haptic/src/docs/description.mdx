@@ -3,7 +3,7 @@
 ```jsx live mobileOnly mobileHeight={500}
 render(() => {
     const [switchChecked, setSwitchChecked] = React.useState(false);
-    const [value, setValue] = React.useState({ one: false, two: false, three: false });
+    const [value, setValue] = React.useState({ first: false, second: false });
     const onChange = (_, payload) => {
         setValue({ ...value, [payload.name]: payload.checked });
     };
