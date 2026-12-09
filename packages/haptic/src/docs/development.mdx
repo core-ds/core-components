@@ -1,0 +1,50 @@
+import { ArgsTabs } from 'storybook/blocks';
+import { HapticButtonMobile, HapticCheckbox, HapticSwitch } from '@alfalab/core-components-haptic';
+
+## Подключение
+
+Пакет `@alfalab/core-components-haptic` предоставляет `drop-in replacement`-ы для следующих компонентов:
+
+- `ButtonMobile` -> `HapticButtonMobile`
+- `Checkbox` -> `HapticCheckbox`
+- `Switch` -> `HapticSwitch`
+
+Пример подключения `HapticButtonMobile`
+
+```diff
+- import { ButtonMobile } from '@alfalab/core-components/button/mobile';
++ import { HapticButtonMobile } from '@alfalab/core-components-haptic';
+
+- <ButtonMobile>
++ <HapticButtonMobile
++    haptic={{ pattern: "success" }}
++ >
+- </ButtonMobile>
++ </HapticButtonMobile>
+```
+
+Пример подключения `HapticCheckbox`
+
+```diff
+- import { Checkbox } from '@alfalab/core-components/checkbox';
++ import { HapticCheckbox } from '@alfalab/core-components-haptic';
+
+- <Checkbox
++ <HapticCheckbox
++    haptic={{ pattern: "success" }}
+```
+
+Пример подключения `HapticSwitch`
+
+```diff
+- import { Switch } from '@alfalab/core-components/switch';
++ import { HapticSwitch } from '@alfalab/core-components-haptic';
+
+- <Checkbox
++ <HapticSwitch
++    haptic={{ pattern: "success" }}
+```
+
+## Свойства
+
+<ArgsTabs components={{ HapticButtonMobile, HapticCheckbox, HapticSwitch }} />

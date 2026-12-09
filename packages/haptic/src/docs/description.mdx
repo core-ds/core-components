@@ -1,0 +1,38 @@
+## Взаимодействие
+
+Дополняют визуальный опыт и делают его более ощутимым.
+
+```jsx live mobileOnly mobileHeight={500}
+render(() => {
+    const [checkboxChecked, setCheckboxChecked] = React.useState(false);
+    const [switchChecked, setSwitchChecked] = React.useState(false);
+
+    return (
+        <>
+            <HapticButton block={true} view='accent'>
+                Кнопка
+            </HapticButton>
+            <Gap size={24} />
+            <HapticButton block={true} view='primary' href='https://google.com'>
+                Ссылка как кнопка
+            </HapticButton>
+            <Gap size={24} />
+            <HapticCheckbox
+                checked={checkboxChecked}
+                onChange={(_, payload) => setCheckboxChecked(payload.checked)}
+                label='Чекбокс'
+                hint='Текст подсказки, чтобы быть больше размером'
+                block={true}
+            />
+            <Gap size={24} />
+            <HapticSwitch
+                checked={switchChecked}
+                onChange={(_, payload) => setSwitchChecked(payload.checked)}
+                label='Свитч'
+                hint='Текст подсказки, чтобы быть больше размером'
+                block={true}
+            />
+        </>
+    );
+});
+```
