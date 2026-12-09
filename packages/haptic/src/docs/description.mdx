@@ -1,0 +1,29 @@
+## Примеры
+
+```jsx live mobileOnly mobileHeight={500}
+render(() => {
+    const [switchChecked, setSwitchChecked] = React.useState(false);
+    const [value, setValue] = React.useState({ first: false, second: false });
+    const onChange = (_, payload) => {
+        setValue({ ...value, [payload.name]: payload.checked });
+    };
+
+    return (
+        <>
+            <HapticButtonMobile block={true}>Кнопка</HapticButtonMobile>
+            <Gap size={48} />
+            <CheckboxGroupMobile label='Чекбоксы' direction='vertical' onChange={onChange}>
+                <HapticCheckbox checked={value.first} label='Чекбокс 1' name='first' size={24} />
+                <HapticCheckbox checked={value.second} label='Чекбокс 2' name='second' size={24} />
+            </CheckboxGroupMobile>
+            <Gap size={48} />
+            <HapticSwitch
+                checked={switchChecked}
+                onChange={(_, payload) => setSwitchChecked(payload.checked)}
+                label='Свитч'
+                block={true}
+            />
+        </>
+    );
+});
+```
