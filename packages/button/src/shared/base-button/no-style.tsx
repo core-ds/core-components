@@ -24,6 +24,7 @@ export const NoStyleButton = forwardRef<HTMLElement, NoStyleButtonProps>((props,
         Component = props.href ? 'a' : 'button',
         dataTestId,
         disabled,
+        PComponent,
         ...restProps
     } = props;
     const RenderComponent =
@@ -55,8 +56,11 @@ export const NoStyleButton = forwardRef<HTMLElement, NoStyleButtonProps>((props,
                 ? { href }
                 : { to: href };
 
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
+        const Anchor = (PComponent as typeof PolymorphicA) ?? PolymorphicA;
+
         return (
-            <PolymorphicA
+            <Anchor
                 {...sharedProps}
                 {...restAnchorProps}
                 {...hrefProps}
@@ -65,7 +69,7 @@ export const NoStyleButton = forwardRef<HTMLElement, NoStyleButtonProps>((props,
                     // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
                     RenderComponent as Extract<
                         typeof RenderComponent,
-                        ComponentProps<typeof PolymorphicA>['as']
+                        ComponentProps<typeof Anchor>['as']
                     >
                 }
                 ref={mergeRefs([ref])}
@@ -88,8 +92,11 @@ export const NoStyleButton = forwardRef<HTMLElement, NoStyleButtonProps>((props,
         }
     };
 
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
+    const Button = (PComponent as typeof PolymorphicButton) ?? PolymorphicButton;
+
     return (
-        <PolymorphicButton
+        <Button
             {...sharedProps}
             {...restButtonProps}
             {...passCustomProps(customProps)}
@@ -97,7 +104,7 @@ export const NoStyleButton = forwardRef<HTMLElement, NoStyleButtonProps>((props,
                 // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
                 RenderComponent as Extract<
                     typeof RenderComponent,
-                    ComponentProps<typeof PolymorphicButton>['as']
+                    ComponentProps<typeof Button>['as']
                 >
             }
             ref={mergeRefs([ref])}

@@ -1,0 +1,32 @@
+{
+    "name": "@alfalab/core-components-haptic",
+    "version": "0.0.0",
+    "license": "MIT",
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "main": "index.js",
+    "module": "./esm/index.js",
+    "scripts": {
+        "build": "rollup -c ../../tools/rollup/rollup.config.mjs --silent"
+    },
+    "dependencies": {
+        "@alfalab/core-components-button": "^13.3.1",
+        "@alfalab/core-components-checkbox": "^6.3.4",
+        "@alfalab/core-components-polymorphic": "^0.1.0",
+        "@alfalab/core-components-shared": "^2.4.0",
+        "@alfalab/core-components-switch": "^6.2.5",
+        "classnames": "^2.5.1",
+        "react-merge-refs": "^1.1.0",
+        "tslib": "^2.4.0",
+        "web-haptics": "^0.0.6"
+    },
+    "peerDependencies": {
+        "react": "^16.9.0 || ^17.0.1 || ^18.0.0 || ^19.0.0",
+        "react-dom": "^16.9.0 || ^17.0.1 || ^18.0.0 || ^19.0.0"
+    },
+    "publishConfig": {
+        "access": "public",
+        "directory": "dist"
+    }
+}
