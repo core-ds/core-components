@@ -2,4 +2,7 @@
 
 .component {
     position: relative;
+
+    /* limits HapticFallback z-index */
+    transform: translateZ(0);
 }
