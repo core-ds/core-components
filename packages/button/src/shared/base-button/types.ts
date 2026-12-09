@@ -130,12 +130,11 @@ export type NoStyleButtonProps = NoStyleButtonCustomProps &
     ButtonComponentProps &
     InternalButtonProps;
 
-/**
- * @internal
- */
 export interface InternalButtonProps {
     /**
      * Polymorphic component
+     *
+     * @internal
      */
     PComponent?: ComponentType<PolymorphicButtonProps> | ComponentType<PolymorphicAProps>;
 }
