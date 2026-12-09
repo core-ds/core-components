@@ -19,7 +19,7 @@ export interface PolymorphicInputProps
     extends ComponentProps<'input'>,
         PolymorphicComponentProps<
             ElementType<ComposedPolymorphicProps<ComponentProps<'input'>>, 'input'>,
-            ComposedPolymorphicProps<{ haptics?: HapticProps }>
+            ComposedPolymorphicProps<{ haptic?: HapticProps }>
         > {}
 
 export const PolymorphicInput = forwardRef<ComponentRef<'input'>, PolymorphicInputProps>(
@@ -27,7 +27,7 @@ export const PolymorphicInput = forwardRef<ComponentRef<'input'>, PolymorphicInp
         {
             children,
             as: Component = 'input',
-            customProps: { customProps, haptics } = {},
+            customProps: { customProps, haptic: haptics } = {},
             onClick,
             ...restProps
         },

@@ -23,7 +23,7 @@ export interface PolymorphicButtonProps
     extends ComponentProps<'button'>,
         PolymorphicComponentProps<
             ElementType<ComposedPolymorphicProps<ComponentProps<'button'>>, 'button'>,
-            ComposedPolymorphicProps<{ haptics?: HapticProps }>
+            ComposedPolymorphicProps<{ haptic?: HapticProps }>
         > {}
 
 export const PolymorphicButton = forwardRef<ComponentRef<'button'>, PolymorphicButtonProps>(
@@ -33,7 +33,7 @@ export const PolymorphicButton = forwardRef<ComponentRef<'button'>, PolymorphicB
             onClick,
             children,
             as: Component = 'button',
-            customProps: { customProps, haptics } = {},
+            customProps: { customProps, haptic } = {},
             ...restProps
         },
         ref,
@@ -42,11 +42,11 @@ export const PolymorphicButton = forwardRef<ComponentRef<'button'>, PolymorphicB
         const handleClick: MouseEventHandler<HTMLButtonElement> = (event) => {
             onClick?.(event);
 
-            if (event.defaultPrevented || haptics?.disabled || isIOS()) {
+            if (event.defaultPrevented || haptic?.disabled || isIOS()) {
                 return;
             }
 
-            trigger(haptics?.pattern);
+            trigger(haptic?.pattern);
         };
         const handleInputClick: MouseEventHandler<HTMLInputElement> = (event) => {
             event.stopPropagation();
@@ -61,7 +61,7 @@ export const PolymorphicButton = forwardRef<ComponentRef<'button'>, PolymorphicB
                 onClick={handleClick}
             >
                 {children}
-                <HapticFallback disabled={haptics?.disabled} onInputClick={handleInputClick} />
+                <HapticFallback disabled={haptic?.disabled} onInputClick={handleInputClick} />
             </Component>
         );
     },

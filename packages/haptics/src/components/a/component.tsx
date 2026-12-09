@@ -25,7 +25,7 @@ export interface PolymorphicAProps
     extends ComponentProps<'a'>,
         PolymorphicComponentProps<
             ElementType<ComposedPolymorphicProps<ComponentProps<'a'>>, 'a'>,
-            ComposedPolymorphicProps<{ haptics?: HapticProps }>
+            ComposedPolymorphicProps<{ haptic?: HapticProps }>
         > {}
 
 export const PolymorphicA = forwardRef<ComponentRef<'a'>, PolymorphicAProps>(
@@ -35,7 +35,7 @@ export const PolymorphicA = forwardRef<ComponentRef<'a'>, PolymorphicAProps>(
             onClick,
             children,
             as: Component = 'a',
-            customProps: { customProps, haptics } = {},
+            customProps: { customProps, haptic } = {},
             ...restProps
         },
         ref,
@@ -46,11 +46,11 @@ export const PolymorphicA = forwardRef<ComponentRef<'a'>, PolymorphicAProps>(
         const handleClick: MouseEventHandler<HTMLAnchorElement> = (event) => {
             onClick?.(event);
 
-            if (event.defaultPrevented || haptics?.disabled || isIOS()) {
+            if (event.defaultPrevented || haptic?.disabled || isIOS()) {
                 return;
             }
 
-            trigger(haptics?.pattern);
+            trigger(haptic?.pattern);
         };
         const handleLabelClick: MouseEventHandler<HTMLLabelElement> = (event) => {
             event.stopPropagation();
@@ -73,7 +73,7 @@ export const PolymorphicA = forwardRef<ComponentRef<'a'>, PolymorphicAProps>(
             >
                 {children}
                 <HapticFallback
-                    disabled={haptics?.disabled}
+                    disabled={haptic?.disabled}
                     onLabelClick={handleLabelClick}
                     onInputClick={handleInputClick}
                 />
