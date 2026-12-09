@@ -1,13 +1,13 @@
 import React, { type ComponentRef, forwardRef } from 'react';
 
-import { Checkbox, type CheckboxProps } from '@alfalab/core-components-checkbox';
-import { PolymorphicInput } from '@alfalab/core-components-haptics/components/input';
-import { type HapticProps, type WithHaptic } from '@alfalab/core-components-haptics/types';
+import { PolymorphicInput } from '@alfalab/core-components-haptic/components/input';
+import { type HapticProps, type WithHaptic } from '@alfalab/core-components-haptic/types';
 import { type UnknownCustomProps } from '@alfalab/core-components-polymorphic/types';
+import { Switch, type SwitchProps } from '@alfalab/core-components-switch';
 
-export const HapticCheckbox = forwardRef<ComponentRef<typeof Checkbox>, CheckboxProps & WithHaptic>(
+export const HapticSwitch = forwardRef<ComponentRef<typeof Switch>, SwitchProps & WithHaptic>(
     ({ customProps, haptic, ...restProps }, ref) => (
-        <Checkbox
+        <Switch
             {...restProps}
             ref={ref}
             as={PolymorphicInput}

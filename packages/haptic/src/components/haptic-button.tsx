@@ -1,9 +1,9 @@
 import React, { type ComponentRef, forwardRef } from 'react';
 
 import { Button, type ButtonProps } from '@alfalab/core-components-button';
-import { PolymorphicA } from '@alfalab/core-components-haptics/components/a';
-import { PolymorphicButton } from '@alfalab/core-components-haptics/components/button';
-import { type HapticProps, type WithHaptic } from '@alfalab/core-components-haptics/types';
+import { PolymorphicA } from '@alfalab/core-components-haptic/components/a';
+import { PolymorphicButton } from '@alfalab/core-components-haptic/components/button';
+import { type HapticProps, type WithHaptic } from '@alfalab/core-components-haptic/types';
 import { type UnknownCustomProps } from '@alfalab/core-components-polymorphic/types';
 
 export const HapticButton = forwardRef<ComponentRef<typeof Button>, ButtonProps & WithHaptic>(

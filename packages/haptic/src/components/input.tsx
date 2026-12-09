@@ -7,7 +7,7 @@ import React, {
 } from 'react';
 import { useWebHaptics } from 'web-haptics/react';
 
-import { type HapticProps } from '@alfalab/core-components-haptics/types';
+import { type HapticProps } from '@alfalab/core-components-haptic/types';
 import { passCustomProps } from '@alfalab/core-components-polymorphic';
 import {
     type ComposedPolymorphicProps,

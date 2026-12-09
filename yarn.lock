@@ -820,9 +820,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-haptics@workspace:packages/haptics":
+"@alfalab/core-components-haptic@workspace:packages/haptic":
   version: 0.0.0-use.local
-  resolution: "@alfalab/core-components-haptics@workspace:packages/haptics"
+  resolution: "@alfalab/core-components-haptic@workspace:packages/haptic"
   dependencies:
     "@alfalab/core-components-button": "npm:^13.3.1"
     "@alfalab/core-components-checkbox": "npm:^6.3.4"

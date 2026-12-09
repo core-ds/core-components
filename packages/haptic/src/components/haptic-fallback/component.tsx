@@ -3,7 +3,7 @@ import React, { type ComponentProps, type FC } from 'react';
 import {
     PolymorphicInput,
     type PolymorphicInputProps,
-} from '@alfalab/core-components-haptics/components/input';
+} from '@alfalab/core-components-haptic/components/input';
 import { isIOS } from '@alfalab/core-components-shared';
 
 import styles from './index.module.css';
