@@ -4,21 +4,23 @@ import { ButtonMobile, type ButtonMobileProps } from '@alfalab/core-components-b
 import { PolymorphicA } from '@alfalab/core-components-haptic/components/a';
 import { PolymorphicButton } from '@alfalab/core-components-haptic/components/button';
 import { type HapticProps, type WithHaptic } from '@alfalab/core-components-haptic/types';
-import { type UnknownCustomProps } from '@alfalab/core-components-polymorphic/types';
+import { type ComposedPolymorphicProps } from '@alfalab/core-components-polymorphic/types';
 
 export const HapticButtonMobile = forwardRef<
     ComponentRef<typeof ButtonMobile>,
     ButtonMobileProps & WithHaptic
->(({ customProps, haptic, ...restProps }, ref) => (
-    <ButtonMobile
-        {...restProps}
-        ref={ref}
-        PComponent={restProps.href ? PolymorphicA : PolymorphicButton}
-        customProps={
-            { customProps, haptic } satisfies {
-                customProps?: UnknownCustomProps;
-                haptic?: HapticProps;
-            }
-        }
-    />
-));
+>(({ customProps, haptic, ...restProps }, ref) => {
+    const nextCustomProps: ComposedPolymorphicProps<{ haptic?: HapticProps }> = {
+        customProps,
+        haptic,
+    };
+
+    return (
+        <ButtonMobile
+            {...restProps}
+            ref={ref}
+            PComponent={restProps.href ? PolymorphicA : PolymorphicButton}
+            customProps={nextCustomProps}
+        />
+    );
+});
