@@ -1,0 +1,238 @@
+## Выбор счёта
+
+```jsx live mobileHeight={640}
+render(() => {
+    const DATA = [
+        { text: 'Основной счёт ··1234', amount: 100000099, id: '1', type: 'account' },
+        { text: 'Экспресс-счёт ··0909', amount: 100000099, id: '2', type: 'account' },
+        { text: 'Депозитный счёт ··4567', amount: 0, id: '3', type: 'account' },
+    ];
+    return (
+        <div style={{ width: 456 }}>
+            <AccountSelectDesktop size={56} placeholder='Куда' options={DATA} />
+        </div>
+    );
+});
+//MOBILE
+render(() => {
+    const DATA = [
+        { text: 'Основной счёт ··1234', amount: 100000099, id: '1', type: 'account' },
+        { text: 'Экспресс-счёт ··0909', amount: 100000099, id: '2', type: 'account' },
+        { text: 'Депозитный счёт ··4567', amount: 0, id: '3', type: 'account' },
+    ];
+    return <AccountSelectMobile size={56} placeholder='Куда' options={DATA} />;
+});
+```
+
+## Выбор карты
+
+```jsx live mobileHeight={640}
+render(() => {
+    const DATA = [
+        { text: 'Карта с преимуществами', amount: 100000099, id: '1', type: 'card' },
+        { text: 'Карта с кредитным лимитом', amount: 999999, id: '2', type: 'card' },
+        { text: 'Карта с вашим дизайном', amount: 0, id: '3', type: 'card' },
+    ];
+    return (
+        <div style={{ width: 456 }}>
+            <AccountSelectDesktop size={56} placeholder='Карта получателя' options={DATA} />
+        </div>
+    );
+});
+//MOBILE
+render(() => {
+    const DATA = [
+        { text: 'Карта с преимуществами', amount: 100000099, id: '1', type: 'card' },
+        { text: 'Карта с кредитным лимитом', amount: 999999, id: '2', type: 'card' },
+        { text: 'Карта с вашим дизайном', amount: 0, id: '3', type: 'card' },
+    ];
+    return <AccountSelectMobile size={56} placeholder='Карта получателя' options={DATA} />;
+});
+```
+
+## Добавление новой карты отправителя
+
+Для карты отправителя можно использовать механику с запросом CVC или без него.
+После ввода 6-го символа определяется банк и платёжная система. При необходимости, можно настроить отображение различных рубашек карт для банков РФ. В примере для карты начинающейся с номера 1234 56 будет определён банк и изменится рубашка.
+
+```jsx live mobileHeight={640}
+render(() => {
+    const DATA = [
+        { text: 'Карта с преимуществами', amount: 100000099, id: '1', type: 'card' },
+        { text: 'Карта с кредитным лимитом', amount: 2500000, id: '2', type: 'card' },
+    ];
+    const [valueRadio, setValueRadio] = React.useState('1');
+
+    const onChange = (_, payload) => {
+        setValueRadio(payload.value);
+    };
+    const [cardImage, setCardImage] = React.useState(undefined);
+    const handleInput = (data) => {
+        if (data.number.startsWith('123456')) {
+            setCardImage({
+                baseUrl: process.env.CORE_COMPONENTS_CARD_IMAGE_BASE_URL,
+                layers: 'BACKGROUND,LOGO,PAYMENT_SYSTEM',
+                cardId: 'RM',
+            });
+        } else {
+            setCardImage(undefined);
+        }
+    };
+
+    return (
+        <div style={{ width: 456 }}>
+            <AccountSelectDesktop
+                size={56}
+                placeholder='Карта отправителя'
+                options={DATA}
+                cardAddingProps={{
+                    needCVC: valueRadio === '1',
+                    needExpiryDate: true,
+                    onInput: handleInput,
+                    cardImage,
+                }}
+            />
+            <div style={{ margin: '20px 0' }}>
+                <Divider />
+            </div>
+            <RadioGroup
+                direction='horizontal'
+                name='radioGroup'
+                onChange={onChange}
+                hint='Выберите один из вариантов'
+                value={valueRadio}
+            >
+                <Radio label='Дата + CVC' value='1' size={24} />
+                <Radio label='Только дата' value='2' size={24} />
+            </RadioGroup>
+        </div>
+    );
+});
+//MOBILE
+render(() => {
+    const DATA = [
+        { text: 'Карта с преимуществами', amount: 100000099, id: '1', type: 'card' },
+        { text: 'Карта с кредитным лимитом', amount: 2500000, id: '2', type: 'card' },
+    ];
+    const [valueRadio, setValueRadio] = React.useState('1');
+
+    const onChange = (_, payload) => {
+        setValueRadio(payload.value);
+    };
+    const [cardImage, setCardImage] = React.useState(undefined);
+    const handleInput = (data) => {
+        if (data.number.startsWith('123456')) {
+            setCardImage({
+                baseUrl: process.env.CORE_COMPONENTS_CARD_IMAGE_BASE_URL,
+                layers: 'BACKGROUND,LOGO,PAYMENT_SYSTEM',
+                cardId: 'RM',
+            });
+        } else {
+            setCardImage(undefined);
+        }
+    };
+
+    return (
+        <div style={{ width: '100%' }}>
+            <AccountSelectMobile
+                size={56}
+                placeholder='Карта отправителя'
+                options={DATA}
+                cardAddingProps={{
+                    needCVC: valueRadio === '1',
+                    needExpiryDate: true,
+                    onInput: handleInput,
+                    cardImage,
+                }}
+            />
+            <div style={{ margin: '20px 0' }}>
+                <Divider />
+            </div>
+            <RadioGroup
+                direction='horizontal'
+                name='radioGroup'
+                onChange={onChange}
+                hint='Выберите один из вариантов'
+                value={valueRadio}
+            >
+                <Radio label='Дата + CVC' value='1' size={24} />
+                <Radio label='Только дата' value='2' size={24} />
+            </RadioGroup>
+        </div>
+    );
+});
+```
+
+## Добавление новой карты получателя
+
+```jsx live mobileHeight={640}
+render(() => {
+    const DATA = [
+        { text: 'Карта с преимуществами', amount: 100000099, id: '1', type: 'card' },
+        { text: 'Карта с кредитным лимитом', amount: 100099, id: '2', type: 'card' },
+    ];
+    const [cardImage, setCardImage] = React.useState(undefined);
+    const handleInput = (data) => {
+        if (data.number.startsWith('123456')) {
+            setCardImage({
+                baseUrl: process.env.CORE_COMPONENTS_CARD_IMAGE_BASE_URL,
+                layers: 'BACKGROUND,LOGO,PAYMENT_SYSTEM',
+                cardId: 'RM',
+            });
+        } else {
+            setCardImage(undefined);
+        }
+    };
+
+    return (
+        <div style={{ width: 456 }}>
+            <AccountSelectDesktop
+                size={56}
+                placeholder='Карта получателя'
+                options={DATA}
+                cardAddingProps={{
+                    needCVC: false,
+                    needExpiryDate: false,
+                    onInput: handleInput,
+                    cardImage,
+                }}
+            />
+        </div>
+    );
+});
+//MOBILE
+render(() => {
+    const DATA = [
+        { text: 'Карта с преимуществами', amount: 100000099, id: '1', type: 'card' },
+        { text: 'Карта с кредитным лимитом', amount: 100099, id: '2', type: 'card' },
+    ];
+    const [cardImage, setCardImage] = React.useState(undefined);
+    const handleInput = (data) => {
+        if (data.number.startsWith('123456')) {
+            setCardImage({
+                baseUrl: process.env.CORE_COMPONENTS_CARD_IMAGE_BASE_URL,
+                layers: 'BACKGROUND,LOGO,PAYMENT_SYSTEM',
+                cardId: 'RM',
+            });
+        } else {
+            setCardImage(undefined);
+        }
+    };
+
+    return (
+        <div style={{ width: '100%' }}>
+            <AccountSelectMobile
+                size={56}
+                placeholder='Карта получателя'
+                options={DATA}
+                cardAddingProps={{
+                    needCVC: false,
+                    needExpiryDate: false,
+                    onInput: handleInput,
+                    cardImage,
+                }}
+            />
+        </div>
+    );
+});
+```
