@@ -5,10 +5,6 @@ import { NavigationBarWithImage } from './navigation-bar-with-image';
 import { NavigationBarWithoutImage } from './navigation-bar-without-image';
 import { type NavigationBarLayoutProps, type NavigationBarPrivateNextProps } from './types';
 
-/*
- * TODO выделить общее ядро с NavigationBarPrivate
- * TODO максимально закрыть типизацию
- */
 export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBarPrivateNextProps>(
     (
         {
@@ -17,17 +13,13 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
             children,
             className,
             contentClassName,
-            dataName,
             dataTestId,
             headerBackgroundClassName,
             headerMode = 'relative',
             image,
             scrollableParentRef,
             subtitle,
-            subtitleClassName,
             title,
-            titleClassName,
-            titleRef,
             trim = true,
             ...rowProps
         },
@@ -51,13 +43,9 @@ export const NavigationBarPrivateNext = forwardRef<HTMLDivElement, NavigationBar
                 contentClassName,
                 dataTestId,
                 subtitle,
-                subtitleClassName,
                 title,
-                titleClassName,
-                titleRef,
                 trim,
             },
-            dataName,
             rowProps: {
                 ...rowProps,
                 dataTestId,

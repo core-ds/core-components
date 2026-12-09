@@ -36,7 +36,6 @@ export const NavigationBarLayout = forwardRef<HTMLDivElement, NavigationBarViewP
             bottomAddonsStyle,
             className,
             contentProps,
-            dataName,
             headerClassName,
             headerRef,
             headerStyle,
@@ -93,7 +92,6 @@ export const NavigationBarLayout = forwardRef<HTMLDivElement, NavigationBarViewP
                     )}
                     data-test-id={getDataTestId(rowProps.dataTestId)}
                     style={headerStyle}
-                    data-name={dataName}
                 >
                     {background}
                     {stickyGroup ? (

@@ -24,7 +24,6 @@ type NavigationRowProps = NavigationRowBaseProps & {
 };
 
 export const NavigationRow = ({
-    addonClassName,
     className,
     compactContent,
     contentProps,
@@ -66,9 +65,7 @@ export const NavigationRow = ({
                     {hasBackButton && (
                         <NavigationBackButton dataTestId={dataTestId} onBack={onBack} />
                     )}
-                    {leftAddons && (
-                        <div className={cn(styles.addon, addonClassName)}>{leftAddons}</div>
-                    )}
+                    {leftAddons && <div className={styles.addon}>{leftAddons}</div>}
                 </div>
             )}
 
@@ -103,9 +100,7 @@ export const NavigationRow = ({
 
             {Boolean(rightAddons || hasCloser) && (
                 <div className={cn(styles.addonsWrapper, styles.rightAddons)} ref={rightAddonsRef}>
-                    {rightAddons && (
-                        <div className={cn(styles.addon, addonClassName)}>{rightAddons}</div>
-                    )}
+                    {rightAddons && <div className={styles.addon}>{rightAddons}</div>}
                     {hasCloser && (
                         <NavigationCloseButton dataTestId={dataTestId} onClose={onClose} />
                     )}

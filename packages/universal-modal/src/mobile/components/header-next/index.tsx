@@ -1,4 +1,4 @@
-import React, { type FC } from 'react';
+import React, { type FC, useContext, useEffect } from 'react';
 import cn from 'classnames';
 
 import {
@@ -7,53 +7,54 @@ import {
 } from '@alfalab/core-components-navigation-bar-private/next';
 import { getDataTestId } from '@alfalab/core-components-shared';
 
-import { useBaseHeader } from './base-header-next/useBaseHeader';
+import { ModalContext } from '../../../Context';
 
 import styles from './base-header-next/index.module.css';
 
-// todo максимально закрыть типизацию
-export type HeaderMobileNextProps = Omit<
+export type HeaderMobileNextProps = Pick<
     NavigationBarPrivateNextProps,
-    'size' | 'parentRef' | 'sticky' | 'headerBackgroundClassName'
+    | 'bottomAddons'
+    | 'bottomAddonsClassName'
+    | 'children'
+    | 'className'
+    | 'contentClassName'
+    | 'dataTestId'
+    | 'hasBackButton'
+    | 'hasCloser'
+    | 'headerMode'
+    | 'image'
+    | 'leftAddons'
+    | 'onBack'
+    | 'rightAddons'
+    | 'subtitle'
+    | 'title'
+    | 'trim'
 >;
 
 export const HeaderMobileNext: FC<HeaderMobileNextProps> = (props) => {
-    const {
-        className,
-        children,
-        contentClassName,
-        title,
-        dataTestId,
-        bottomAddonsClassName,
-        onClose,
-        ...restProps
-    } = props;
+    const { className, dataTestId, ...restProps } = props;
 
-    const { bottomAddons } = restProps;
+    const { componentRef, onClose, setHasHeader } = useContext(ModalContext);
+    const hasContent = Boolean(restProps.title || restProps.children || restProps.bottomAddons);
 
-    const { hasContent, componentRef, titleRef, handleClose } = useBaseHeader({
-        title,
-        children,
-        bottomAddons,
-        onClose,
-    });
+    useEffect(() => {
+        setHasHeader(true);
+
+        return () => {
+            setHasHeader(false);
+        };
+    }, [setHasHeader]);
 
     return (
         <NavigationBarPrivateNext
             {...restProps}
             dataTestId={getDataTestId(dataTestId, 'header')}
-            title={title}
             className={cn(styles.header, styles.sticky, className, {
                 [styles.hasContent]: hasContent,
             })}
             headerBackgroundClassName={styles.headerBackground}
-            contentClassName={cn(contentClassName)}
-            bottomAddonsClassName={cn(bottomAddonsClassName)}
             scrollableParentRef={componentRef}
-            titleRef={titleRef}
-            onClose={handleClose}
-        >
-            {children}
-        </NavigationBarPrivateNext>
+            onClose={onClose}
+        />
     );
 };

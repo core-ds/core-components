@@ -21,10 +21,7 @@ export const NavigationContent = ({
     hidden,
     style,
     subtitle,
-    subtitleClassName,
     title,
-    titleClassName,
-    titleRef,
     trim,
     wrapperRef,
 }: NavigationContentProps) => (
@@ -39,18 +36,14 @@ export const NavigationContent = ({
         {children && <div className={styles.children}>{children}</div>}
         {title && (
             <div
-                className={cn(styles.title, titleClassName)}
+                className={styles.title}
                 data-test-id={hidden ? undefined : getDataTestId(dataTestId, 'title')}
-                ref={titleRef}
             >
                 <div className={styles.titleTextContent}>{title}</div>
             </div>
         )}
         {subtitle && (
-            <div
-                className={cn(styles.subtitle, subtitleClassName)}
-                data-test-id={getDataTestId(dataTestId, 'subtitle')}
-            >
+            <div className={styles.subtitle} data-test-id={getDataTestId(dataTestId, 'subtitle')}>
                 {subtitle}
             </div>
         )}
