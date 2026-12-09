@@ -1,5 +1,13 @@
 # @alfalab/core-components-input
 
+## 17.3.1
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-button@13.4.0
+
 ## 17.3.0
 
 ### Minor Changes

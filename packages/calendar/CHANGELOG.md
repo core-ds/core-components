@@ -1,5 +1,15 @@
 # @alfalab/core-components-calendar
 
+## 9.1.22
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-button@13.4.0
+- @alfalab/core-components-icon-button@8.0.17
+- @alfalab/core-components-modal@11.0.25
+
 ## 9.1.21
 
 ### Patch Changes

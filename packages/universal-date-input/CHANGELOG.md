@@ -1,5 +1,14 @@
 # @alfalab/core-components-universal-date-input
 
+## 4.0.29
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.1.22
+- @alfalab/core-components-input@17.3.1
+
 ## 4.0.28
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @alfalab/core-components-confirmation
 
+## 15.3.4
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-button@13.4.0
+
 ## 15.3.3
 
 ### Patch Changes

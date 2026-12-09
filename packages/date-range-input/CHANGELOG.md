@@ -1,5 +1,15 @@
 # @alfalab/core-components-date-range-input
 
+## 5.0.29
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.1.22
+- @alfalab/core-components-icon-button@8.0.17
+- @alfalab/core-components-input@17.3.1
+
 ## 5.0.28
 
 ### Patch Changes

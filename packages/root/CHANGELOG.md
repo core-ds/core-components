@@ -1,5 +1,99 @@
 # @alfalab/core-components
 
+## 50.46.0
+
+### Minor Changes
+
+<sup><time>09.12.2026</time></sup>
+
+#### [#2477](https://github.com/core-ds/core-components/pull/2477)
+
+##### Checkbox, Switch
+
+- Добавлена возможность использовать кастомные компоненты поля ввода через проп `as`
+
+<sup><time>09.12.2026</time></sup>
+
+#### [#2477](https://github.com/core-ds/core-components/pull/2477)
+
+##### Button
+
+- Добавлен проп `PComponent` для внутреннего использования
+
+### Patch Changes
+
+<sup><time>09.12.2026</time></sup>
+
+#### [#2477](https://github.com/core-ds/core-components/pull/2477)
+
+##### Checkbox
+
+- Исправлено изменение фона при нажатии на лэйбл в Safari
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-checkbox@6.4.0
+- @alfalab/core-components-switch@6.3.0
+- @alfalab/core-components-button@13.4.0
+- @alfalab/core-components-select@19.2.20
+- @alfalab/core-components-action-button@3.0.14
+- @alfalab/core-components-attach@8.0.16
+- @alfalab/core-components-calendar@9.1.22
+- @alfalab/core-components-calendar-with-skeleton@7.0.26
+- @alfalab/core-components-confirmation@15.3.4
+- @alfalab/core-components-confirmation-v1@3.0.16
+- @alfalab/core-components-custom-button@5.1.2
+- @alfalab/core-components-gallery@7.4.13
+- @alfalab/core-components-icon-button@8.0.17
+- @alfalab/core-components-input@17.3.1
+- @alfalab/core-components-navigation-bar@3.0.20
+- @alfalab/core-components-navigation-bar-private@2.0.22
+- @alfalab/core-components-pass-code@4.0.18
+- @alfalab/core-components-pass-code-v1@3.0.16
+- @alfalab/core-components-pattern-lock@4.0.16
+- @alfalab/core-components-pattern-lock-v1@3.0.16
+- @alfalab/core-components-picker-button@13.1.16
+- @alfalab/core-components-plate@9.0.18
+- @alfalab/core-components-product-cover@3.3.5
+- @alfalab/core-components-pure-cell@6.1.6
+- @alfalab/core-components-table@4.0.39
+- @alfalab/core-components-tooltip@9.0.31
+- @alfalab/core-components-custom-picker-button@4.1.33
+- @alfalab/core-components-input-autocomplete@14.0.38
+- @alfalab/core-components-international-phone-input@4.0.38
+- @alfalab/core-components-intl-phone-input@11.0.38
+- @alfalab/core-components-select-with-tags@10.1.33
+- @alfalab/core-components-calendar-input@12.0.29
+- @alfalab/core-components-calendar-range@9.1.15
+- @alfalab/core-components-date-range-input@5.0.29
+- @alfalab/core-components-date-time-input@6.0.29
+- @alfalab/core-components-universal-date-input@4.0.29
+- @alfalab/core-components-file-upload-item@8.2.10
+- @alfalab/core-components-file-upload-item-v1@3.0.17
+- @alfalab/core-components-number-input@4.0.21
+- @alfalab/core-components-password-input@7.0.21
+- @alfalab/core-components-steps@3.1.4
+- @alfalab/core-components-tabs@10.1.13
+- @alfalab/core-components-toast-plate@9.1.13
+- @alfalab/core-components-amount-input@9.4.7
+- @alfalab/core-components-date-input@6.0.20
+- @alfalab/core-components-masked-input@8.0.21
+- @alfalab/core-components-slider-input@11.1.15
+- @alfalab/core-components-textarea@10.2.3
+- @alfalab/core-components-time-input@4.0.20
+- @alfalab/core-components-with-suffix@6.1.1
+- @alfalab/core-components-bottom-sheet@8.1.25
+- @alfalab/core-components-modal@11.0.25
+- @alfalab/core-components-popup-sheet@3.0.25
+- @alfalab/core-components-side-panel@7.1.10
+- @alfalab/core-components-universal-modal@3.2.14
+- @alfalab/core-components-alert@6.0.18
+- @alfalab/core-components-notification@9.0.19
+- @alfalab/core-components-toast@8.0.21
+- @alfalab/core-components-bank-card@7.0.22
+- @alfalab/core-components-phone-input@9.0.22
+- @alfalab/core-components-notification-manager@7.0.19
+
 ## 50.45.0
 
 ### Minor Changes

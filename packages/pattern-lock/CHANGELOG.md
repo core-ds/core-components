@@ -1,5 +1,13 @@
 # @alfalab/core-components-pattern-lock
 
+## 4.0.16
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-button@13.4.0
+
 ## 4.0.15
 
 ### Patch Changes

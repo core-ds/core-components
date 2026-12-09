@@ -1,5 +1,17 @@
 # @alfalab/core-components-button
 
+## 13.4.0
+
+### Minor Changes
+
+<sup><time>09.12.2026</time></sup>
+
+#### [#2477](https://github.com/core-ds/core-components/pull/2477)
+
+##### Button
+
+- Добавлен проп `PComponent` для внутреннего использования
+
 ## 13.3.1
 
 ### Patch Changes
