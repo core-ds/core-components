@@ -1,5 +1,13 @@
 # @alfalab/core-components-steps
 
+## 3.1.4
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-icon-button@8.0.17
+
 ## 3.1.3
 
 ### Patch Changes

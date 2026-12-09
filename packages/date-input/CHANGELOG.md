@@ -1,5 +1,13 @@
 # @alfalab/core-components-date-input
 
+## 6.0.20
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.3.1
+
 ## 6.0.19
 
 ### Patch Changes

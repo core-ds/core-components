@@ -1,5 +1,13 @@
 # @alfalab/core-components-product-cover
 
+## 3.3.5
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-button@13.4.0
+
 ## 3.3.4
 
 ### Patch Changes

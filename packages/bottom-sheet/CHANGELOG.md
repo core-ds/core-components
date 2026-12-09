@@ -1,5 +1,13 @@
 # @alfalab/core-components-bottom-sheet
 
+## 8.1.25
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-navigation-bar-private@2.0.22
+
 ## 8.1.24
 
 ### Patch Changes

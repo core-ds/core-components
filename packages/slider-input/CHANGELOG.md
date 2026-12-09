@@ -1,5 +1,13 @@
 # @alfalab/core-components-slider-input
 
+## 11.1.15
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.3.1
+
 ## 11.1.14
 
 ### Patch Changes
