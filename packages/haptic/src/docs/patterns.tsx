@@ -6,27 +6,19 @@ import { isIOS } from '@alfalab/core-components-shared';
 
 import styles from './examples.module.css';
 
-type Pattern = keyof typeof defaultPatterns;
-
 const groups = {
-    light: 'Касание',
-    medium: 'Касание',
-    heavy: 'Касание',
-    soft: 'Касание',
-    rigid: 'Касание',
-    selection: 'Выбор и внимание',
-    nudge: 'Выбор и внимание',
-    buzz: 'Выбор и внимание',
-    success: 'Результат действия',
-    warning: 'Результат действия',
-    error: 'Результат действия',
-} satisfies Record<Pattern, string>;
-
-export const patternNames = Object.keys(groups) as Pattern[];
-const groupNames = [...new Set(Object.values(groups))];
+    Длительность: [
+        { pattern: 'heavy', label: 'Короткий (35 мс)' },
+        { pattern: 'buzz', label: 'Длинный (1 с)' },
+    ],
+    Ритм: [
+        { pattern: 'warning', label: 'Два импульса' },
+        { pattern: 'error', label: 'Три импульса' },
+    ],
+} as const;
 
 export function PatternButtons() {
-    const [lastPressed, setLastPressed] = useState<Pattern>();
+    const [lastPressed, setLastPressed] = useState<keyof typeof defaultPatterns>();
 
     if (isIOS()) {
         return (
@@ -39,28 +31,25 @@ export function PatternButtons() {
     return (
         <div className='sb-unstyled'>
             <p className={styles.intro}>
-                Коротко нажмите buzz, чтобы почувствовать секундную вибрацию. Затем сравните с light
-                (одно короткое касание) и error (три импульса). Близкие паттерны на одном телефоне
-                могут ощущаться одинаково. В беззвучном режиме вибрация может быть отключена.
+                Нажимайте кнопки коротким касанием. Дождитесь конца вибрации перед следующим
+                нажатием. В беззвучном режиме отклик может быть отключён.
             </p>
             <div className={styles.groups}>
-                {groupNames.map((group) => (
+                {Object.entries(groups).map(([group, examples]) => (
                     <fieldset key={group} className={styles.group}>
                         <legend className={styles.legend}>{group}</legend>
                         <div className={styles.patterns}>
-                            {patternNames
-                                .filter((name) => groups[name] === group)
-                                .map((name) => (
-                                    <HapticButtonMobile
-                                        key={name}
-                                        size={40}
-                                        view={lastPressed === name ? 'primary' : 'secondary'}
-                                        haptic={{ pattern: name }}
-                                        onClick={() => setLastPressed(name)}
-                                    >
-                                        {name}
-                                    </HapticButtonMobile>
-                                ))}
+                            {examples.map(({ pattern, label }) => (
+                                <HapticButtonMobile
+                                    key={pattern}
+                                    size={40}
+                                    view={lastPressed === pattern ? 'primary' : 'secondary'}
+                                    haptic={{ pattern }}
+                                    onClick={() => setLastPressed(pattern)}
+                                >
+                                    {label}
+                                </HapticButtonMobile>
+                            ))}
                         </div>
                     </fieldset>
                 ))}

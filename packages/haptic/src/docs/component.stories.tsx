@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { boolean, select, text } from '@storybook/addon-knobs';
+import { defaultPatterns } from 'web-haptics';
 
 import { HapticButtonMobile, HapticCheckbox, HapticSwitch } from '@alfalab/core-components-haptic';
 
-import { patternNames } from './patterns';
 import { TravelBannerExample } from './travel-banner';
 
 const meta = {
@@ -12,6 +12,8 @@ const meta = {
     id: 'Haptic',
     component: HapticButtonMobile,
 } satisfies Meta<typeof HapticButtonMobile>;
+
+const patternNames = Object.keys(defaultPatterns) as Array<keyof typeof defaultPatterns>;
 
 function hapticSettings() {
     const pattern = select('haptic pattern', [undefined, ...patternNames], undefined);
