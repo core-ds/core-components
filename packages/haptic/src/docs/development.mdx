@@ -21,7 +21,7 @@ import { HapticButton, HapticCheckbox, HapticSwitch } from '@alfalab/core-compon
 
 ### Кнопка и ссылка
 
-Передайте `onClick` для действия или `href` для перехода. Во втором случае корневым элементом будет ссылка. Так можно добавить отклик, например, на кнопку, ведущую к деталям платежа. <a href='./?path=/story/haptic--haptic-link' target='_top'>Попробовать кнопку-ссылку</a>.
+Передайте `onClick` для действия или `href` для перехода. С `href` компонент рендерит ссылку. Для кнопок и ссылок со своим оформлением используйте `view='text'` и задайте стили через `className`, как в примере с карточкой «Альфа-Тревел». <a href='./?path=/story/haptic--haptic-link' target='_top'>Посмотреть пример</a>.
 
 ```tsx
 <HapticButton onClick={saveSettings} haptic={{ disabled: !feedbackEnabled }}>

@@ -1,0 +1,107 @@
+@import '@alfalab/core-components-vars/src/index.css';
+
+.intro {
+    @mixin paragraph_primary_medium;
+    margin: 0 0 var(--gap-16);
+}
+
+.groups {
+    display: grid;
+    gap: var(--gap-16);
+}
+
+.group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.legend {
+    @mixin action_component_secondary;
+    padding: 0;
+    margin-bottom: var(--gap-8);
+}
+
+.patterns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-8);
+}
+
+.bannerButton {
+    border-radius: var(--border-radius-24);
+}
+
+.banner {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-2);
+    width: 160px;
+    height: 156px;
+    padding: var(--gap-16);
+    border-radius: var(--border-radius-24);
+    background: var(--color-light-base-bg-secondary) url('./alfa-travel.png') no-repeat 0
+        var(--gap-8) / 100% 100%;
+    text-align: left;
+}
+
+/* Keep the highlight below the text and above the illustration. */
+.banner:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-static-neutral-0);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease-out;
+}
+
+@media (hover: hover) {
+    .bannerButton:hover .banner:before {
+        opacity: 0.12;
+    }
+
+    .bannerButton:hover .bannerSubtitle {
+        color: var(--color-light-text-secondary-hover);
+    }
+}
+
+.bannerButton:active .banner:before {
+    opacity: 0.22;
+    transition-duration: 80ms;
+}
+
+.bannerButton:active .bannerSubtitle {
+    color: var(--color-light-text-secondary-press);
+}
+
+.bannerTitle {
+    @mixin action_component_primary;
+    position: relative;
+    color: var(--color-light-text-primary);
+    font-family: var(--font-family-alfasans);
+    font-size: 17px;
+    line-height: 22px;
+    letter-spacing: 0.1px;
+}
+
+.bannerSubtitle {
+    @mixin paragraph_component_secondary;
+    position: relative;
+    color: var(--color-light-text-secondary);
+    font-family: var(--font-family-alfasans);
+    letter-spacing: -0.08px;
+    transition: color 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner:before,
+    .bannerSubtitle {
+        transition: none;
+    }
+}

@@ -4,6 +4,9 @@ import { boolean, select, text } from '@storybook/addon-knobs';
 
 import { HapticButtonMobile, HapticCheckbox, HapticSwitch } from '@alfalab/core-components-haptic';
 
+import { patternNames } from './patterns';
+import { TravelBannerExample } from './travel-banner';
+
 const meta = {
     title: 'Components/Haptic',
     id: 'Haptic',
@@ -11,24 +14,7 @@ const meta = {
 } satisfies Meta<typeof HapticButtonMobile>;
 
 function hapticSettings() {
-    const pattern = select(
-        'haptic pattern',
-        [
-            undefined,
-            'buzz',
-            'error',
-            'heavy',
-            'light',
-            'medium',
-            'nudge',
-            'rigid',
-            'selection',
-            'soft',
-            'success',
-            'warning',
-        ],
-        undefined,
-    );
+    const pattern = select('haptic pattern', [undefined, ...patternNames], undefined);
 
     return { disabled: boolean('disable haptic', false), pattern: pattern || undefined };
 }
@@ -43,17 +29,8 @@ export const hapticButtonMobile: StoryObj<typeof HapticButtonMobile> = {
 };
 
 export const hapticLink: StoryObj<typeof HapticButtonMobile> = {
-    name: 'Кнопка-ссылка',
-    render: () => (
-        <HapticButtonMobile
-            href='https://webkit.org/blog/15054/an-html-switch-control/'
-            target='_blank'
-            rel='noopener noreferrer'
-            haptic={hapticSettings()}
-        >
-            Как устроен переключатель в Safari
-        </HapticButtonMobile>
-    ),
+    name: 'Кнопки и ссылки со своим оформлением',
+    render: () => <TravelBannerExample />,
 };
 
 export const hapticCheckbox: StoryObj<typeof HapticCheckbox> = {
@@ -66,7 +43,7 @@ export const hapticCheckbox: StoryObj<typeof HapticCheckbox> = {
                 haptic={hapticSettings()}
                 checked={checked}
                 onChange={(_, payload) => setChecked(payload.checked)}
-                label={text('label', 'Ознакомился')}
+                label={text('label', 'Использовать баллы')}
             />
         );
     },
@@ -82,7 +59,7 @@ export const hapticSwitch: StoryObj<typeof HapticSwitch> = {
                 haptic={hapticSettings()}
                 checked={checked}
                 onChange={(_, payload) => setChecked(payload.checked)}
-                label={text('label', 'Включить')}
+                label={text('label', 'Показывать баланс')}
             />
         );
     },

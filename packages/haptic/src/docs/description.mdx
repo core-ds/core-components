@@ -1,80 +1,42 @@
-## Попробуйте на телефоне
+import { Gap } from '@alfalab/core-components-gap';
+import { PatternButtons } from './patterns';
+import { TravelBannerExample } from './travel-banner';
 
-Выберите паттерн и нажмите «Проверить отклик». В Chrome на Android меняются ритм и длительность вибрации. В Safari на iPhone все три варианта дают один системный отклик. Счётчик нажатий работает и при выключенной вибрации.
+## Кнопка
 
-```jsx live mobileOnly mobileHeight={300}
+На Android паттерны различаются ритмом и длительностью вибрации. В Safari на iPhone доступен один системный отклик нативного переключателя. Его задаёт iOS, поэтому на iPhone в примере одна кнопка без выбора паттерна.
+
+<PatternButtons />
+
+## Чекбокс и свитч
+
+Поставьте или снимите отметку, затем переключите свитч. Оба элемента дают отклик при изменении своего состояния.
+
+```jsx live
 render(() => {
-    const [pattern, setPattern] = React.useState('default');
-    const [enabled, setEnabled] = React.useState(true);
-    const [presses, setPresses] = React.useState(0);
+    const [usePoints, setUsePoints] = React.useState(false);
+    const [showBalance, setShowBalance] = React.useState(false);
 
     return (
-        <Space direction='vertical' size={16} fullWidth>
-            <SegmentedControl selectedId={pattern} onChange={setPattern}>
-                <Segment id='default' title='Обычный' />
-                <Segment id='success' title='Двойной' />
-                <Segment id='buzz' title='Длинный' />
-            </SegmentedControl>
-            <Switch
-                label='Тактильный отклик'
-                checked={enabled}
-                onChange={(_, { checked }) => setEnabled(checked)}
-            />
-            <HapticButtonMobile
-                block
-                view='accent'
-                haptic={{ disabled: !enabled, pattern: pattern === 'default' ? undefined : pattern }}
-                onClick={() => setPresses((count) => count + 1)}
-            >
-                Проверить отклик
-            </HapticButtonMobile>
-            <output>Нажатий: {presses}</output>
-        </Space>
-    );
-});
-```
-
-Если отклик трудно почувствовать, выберите «Длинный». На Android это секундная вибрация. Для проверки включите режим звонка, поскольку Chrome на Android может подавлять вибрацию в беззвучном режиме.
-
-## Настройки уведомлений
-
-Хаптик помогает почувствовать момент выбора. Свитч включает напоминания, чекбокс добавляет отправку на почту, а кнопка сохраняет настройки. В примере текст кнопки подтверждает сохранение независимо от вибрации.
-
-```jsx live mobileOnly mobileHeight={280}
-render(() => {
-    const [reminders, setReminders] = React.useState(true);
-    const [email, setEmail] = React.useState(false);
-    const [saved, setSaved] = React.useState(false);
-
-    return (
-        <Space direction='vertical' size={20} fullWidth>
-            <HapticSwitch
-                label='Напоминать о платежах'
-                checked={reminders}
-                onChange={(_, { checked }) => {
-                    setReminders(checked);
-                    setSaved(false);
-                }}
-            />
+        <Space direction='vertical' size={16}>
             <HapticCheckbox
-                label='Дублировать напоминания на почту'
-                disabled={!reminders}
-                checked={email}
-                onChange={(_, { checked }) => {
-                    setEmail(checked);
-                    setSaved(false);
-                }}
+                label='Использовать баллы'
+                checked={usePoints}
+                onChange={(_, { checked }) => setUsePoints(checked)}
             />
-            <HapticButtonMobile block onClick={() => setSaved(true)}>
-                {saved ? 'Настройки сохранены' : 'Сохранить настройки'}
-            </HapticButtonMobile>
+            <HapticSwitch
+                label='Показывать баланс'
+                checked={showBalance}
+                onChange={(_, { checked }) => setShowBalance(checked)}
+            />
         </Space>
     );
 });
 ```
 
-## Переход по ссылке
+## Кнопки и ссылки со своим оформлением
 
-На кнопке «К деталям платежа» или на кликабельном баннере отклик подтверждает касание перед переходом. Для этого у хаптической кнопки есть `href`. На iPhone у такой ссылки недоступно меню долгого нажатия. Если пользователям важно скопировать адрес или открыть предпросмотр, оставьте обычную ссылку.
+Баннер для примера. Нажмите на него, чтобы почувствовать отклик.
 
-<a href='./?path=/story/haptic--haptic-link' target='_top'>Открыть пример кнопки-ссылки</a>
+<Gap size={24} />
+<TravelBannerExample />
