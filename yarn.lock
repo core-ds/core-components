@@ -829,6 +829,7 @@ __metadata:
     "@alfalab/core-components-polymorphic": "npm:^0.1.0"
     "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-switch": "npm:^6.3.0"
+    "@alfalab/core-components-typography": "npm:^6.0.15"
     classnames: "npm:^2.5.1"
     react-merge-refs: "npm:^1.1.0"
     tslib: "npm:^2.4.0"
