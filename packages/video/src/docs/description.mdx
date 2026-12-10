@@ -1,0 +1,41 @@
+## Примеры
+
+### Нативное видео
+
+```jsx live
+render(() => (
+    <div style={{ width: '100%', maxWidth: 640, height: 500 }}>
+        <Video
+            src='https://developer.mozilla.org/shared-assets/videos/flower.mp4'
+            autoplay
+            muted
+            loop
+        />
+    </div>
+));
+```
+
+### Горизонтальное HLS
+
+```jsx live
+render(() => (
+    <div style={{ width: '100%', maxWidth: 640, height: 500 }}>
+        <Video src='https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8' autoplay muted loop />
+    </div>
+));
+```
+
+### Вертикальное HLS
+
+```jsx live
+render(() => (
+    <div style={{ width: '100%', maxWidth: 280, height: 500 }}>
+        <Video
+            src='https://stream.mux.com/r701jhU7Qt9eUrTTaj8ednmhsDmAAQ402NeNh8i00BUYz8.m3u8'
+            autoplay
+            muted
+            loop
+        />
+    </div>
+));
+```

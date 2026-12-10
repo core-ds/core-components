@@ -1867,7 +1867,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-spinner@npm:^6.0.10, @alfalab/core-components-spinner@workspace:packages/spinner":
+"@alfalab/core-components-spinner@npm:6.0.10, @alfalab/core-components-spinner@npm:^6.0.10, @alfalab/core-components-spinner@workspace:packages/spinner":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-spinner@workspace:packages/spinner"
   dependencies:
@@ -2303,6 +2303,7 @@ __metadata:
   dependencies:
     "@alfalab/core-components-icon-button": "npm:8.0.15"
     "@alfalab/core-components-slider": "npm:6.1.1"
+    "@alfalab/core-components-spinner": "npm:6.0.10"
     classnames: "npm:^2.5.1"
     hls.js: "npm:^1.7.4"
     tslib: "npm:^2.4.0"

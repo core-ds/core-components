@@ -15,6 +15,7 @@
     "dependencies": {
         "@alfalab/core-components-icon-button": "8.0.15",
         "@alfalab/core-components-slider": "6.1.1",
+        "@alfalab/core-components-spinner": "6.0.10",
         "classnames": "^2.5.1",
         "hls.js": "^1.7.4",
         "tslib": "^2.4.0"

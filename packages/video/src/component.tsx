@@ -1,11 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react';
-import HLS from 'hls.js';
+import React, { useRef, useState } from 'react';
+import cn from 'classnames';
 
-import { Controls } from '@alfalab/core-components-video/components/layers/controls';
+import { Spinner } from '@alfalab/core-components-spinner';
+import { Controls } from '@alfalab/core-components-video/components/controls/controls';
+import { useVideoFullscreen } from '@alfalab/core-components-video/hooks/use-video-fullscreen';
+import { useVideoProgress } from '@alfalab/core-components-video/hooks/use-video-progress';
+import { useVideoSource } from '@alfalab/core-components-video/hooks/use-video-source';
+import { useVideoVolume } from '@alfalab/core-components-video/hooks/use-video-volume';
+import { VideoErrorIcon } from '@alfalab/core-components-video/icons/video-error-icon';
+import { type FullscreenVideo } from '@alfalab/core-components-video/types';
 
 import styles from './index.module.css';
-
-const HLS_MIME_TYPES = ['application/vnd.apple.mpegURL', 'audio/mpegurl'];
 
 export interface VideoProps {
     /**
@@ -15,105 +20,139 @@ export interface VideoProps {
     /**
      * Название видео
      */
-    videoName?: string;
+    // videoName?: string;
     /**
      * Автовоспроизведение
      */
     autoplay?: boolean;
     /**
-     * Зацикленность
+     * Зацикленное воспроизведение
      */
     loop?: boolean;
     /**
      * Полноэкранный режим
      */
-    fullScreen?: boolean;
+    // fullScreen?: boolean;
+    /**
+     * С какого времени начать воспроизведение видео
+     */
+    startFromTime?: number;
+    /**
+     * Воспроизведение со звуком. Если true, то autoplay будет игнорироваться. Ограничения браузера.
+     */
+    defaultMuted?: boolean;
+    /**
+     * Тип источника воспроизводимого видео native/hls
+     */
+    sourceType?: 'native' | 'hls';
 }
 
 export const Video = (props: VideoProps) => {
-    const { src, videoName = '', autoplay = false, loop = false, fullScreen = false } = props;
-    const videoRef = useRef<HTMLVideoElement>(null);
-    const hlsRef = useRef<HLS | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
-    const [playing, setPlaying] = useState(false);
-    const [buffer, setBuffer] = useState(0);
-    const [duration, setDuration] = useState(0);
+    const {
+        src,
+        // videoName = '',
+        autoplay = false,
+        loop = false,
+        // fullScreen = false,
+        startFromTime = 0,
+        defaultMuted,
+        sourceType,
+    } = props;
+    const videoRef = useRef<FullscreenVideo>(null);
+    const [isPlaying, setIsPlaying] = useState(false);
+    const playerRef = useRef<HTMLDivElement>(null);
 
-    const handleWaiting = () => setIsLoading(false);
-    const handleCanplay = () => setIsLoading(true);
+    const { isFullscreen, handleFullscreenToggle } = useVideoFullscreen({ playerRef, videoRef });
 
-    const handleSetPlaying = (value: boolean) => {
+    const {
+        handleVideoVolumeChange,
+        handleVolumeControlChange,
+        handleMuteChange,
+        isMuted,
+        volume,
+    } = useVideoVolume({ videoRef, defaultMuted });
+
+    const { isError, isLoading, handleWaiting, handleCanPlay, handleError } = useVideoSource({
+        videoRef,
+        sourceType,
+        src,
+    });
+
+    const {
+        duration,
+        buffer,
+        currentTime,
+        handleSeek,
+        handleProgress,
+        handleCurrentTimeUpdate,
+        handleDurationChange,
+        handleLoadedMetadata,
+        handleEmptied,
+    } = useVideoProgress({
+        videoRef,
+        startFromTime,
+    });
+
+    const handlePlaybackChange = (value: boolean) => {
         if (value) {
-            setPlaying(value);
-            videoRef.current?.play();
+            videoRef.current?.play().catch();
 
             return;
         }
         videoRef.current?.pause();
-        setPlaying(false);
     };
 
-    const handleUpdateBuffer = () => {
-        const videoEL = videoRef.current;
-
-        if (!videoEL?.buffered.length) {
-            setBuffer(0);
-
-            return;
-        }
-
-        const bufferedEnd = videoEL.buffered.end(videoEL.buffered.length - 1);
-
-        setBuffer(bufferedEnd);
+    const handleVideoEmptied = () => {
+        handleEmptied();
+        setIsPlaying(false);
     };
-
-    useEffect(() => {
-        const videoEl = videoRef.current;
-
-        if (!videoEl) return undefined;
-        console.log(videoEl.duration);
-
-        if (HLS.isSupported()) {
-            const hls: HLS = new HLS({
-                enableWorker: true,
-                lowLatencyMode: true,
-                backBufferLength: 30,
-            });
-
-            hls.loadSource(src);
-            hls.attachMedia(videoEl);
-
-            hlsRef.current = hls;
-        } else if (HLS_MIME_TYPES.some((type) => videoEl.canPlayType(type))) {
-            videoEl.src = src;
-        }
-
-        return () => {
-            if (hlsRef.current) hlsRef.current.destroy();
-        };
-    }, [src]);
 
     return (
-        <div className={styles.player}>
+        <div
+            className={cn(styles.player, { [styles.loading]: isLoading, [styles.error]: isError })}
+            ref={playerRef}
+        >
+            <div className={styles.unloadWrapper}>
+                {isError && <VideoErrorIcon />}
+                {isLoading && <Spinner visible={true} preset={24} colors='inverted' />}
+            </div>
             {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
             <video
                 ref={videoRef}
                 onWaiting={handleWaiting}
-                onCanPlay={handleCanplay}
+                onCanPlay={handleCanPlay}
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
+                onEnded={() => setIsPlaying(false)}
+                onError={handleError}
+                muted={isMuted}
                 autoPlay={autoplay}
                 className={styles.video}
-                onProgress={handleUpdateBuffer}
-                onDurationChange={(event) => {
-                    setDuration(event.currentTarget.duration);
-                }}
+                onProgress={handleProgress}
+                onDurationChange={handleDurationChange}
+                onTimeUpdate={handleCurrentTimeUpdate}
+                loop={loop}
+                onVolumeChange={handleVideoVolumeChange}
+                onLoadedMetadata={handleLoadedMetadata}
+                onEmptied={handleVideoEmptied}
             />
-            <Controls
-                isPlaying={playing}
-                setPlaying={handleSetPlaying}
-                className={styles.controls}
-                buffer={buffer}
-                duration={duration}
-            />
+            {!isError && (
+                <Controls
+                    isPlaying={isPlaying}
+                    onPlaybackChange={handlePlaybackChange}
+                    className={styles.controls}
+                    buffer={buffer}
+                    duration={duration}
+                    currentTime={currentTime}
+                    updateCurrentTime={handleSeek}
+                    fullScreen={isFullscreen}
+                    onFullScreenClick={handleFullscreenToggle}
+                    onVolumeChange={handleVolumeControlChange}
+                    volume={isMuted ? 0 : volume}
+                    muted={isMuted}
+                    onMuteChange={handleMuteChange}
+                />
+            )}
         </div>
     );
 };

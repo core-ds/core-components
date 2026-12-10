@@ -1,70 +1,39 @@
-import React, { type ChangeEvent } from 'react';
+import React from 'react';
+
+import { MediaSlider } from '../media-slider/component';
 
 import styles from './index.module.css';
 
-type VideoSliderProps = {
-    min?: number;
-    max: number;
-    value: number;
+interface VideoProgressSliderProps {
+    duration: number;
+    currentPosition: number;
     buffer?: number;
     disabled?: boolean;
-    /*
-     * onStart?: () => void;
-     * onCommit?: () => void;
-     * onInput?: (value: number) => void;
-     */
-};
+    updateCurrentTime?: (value: number) => void;
+}
 
-export const VideoProgressSlider: React.FC<VideoSliderProps> = ({
-    min = 0,
-    max,
-    value,
+export const VideoProgressSlider: React.FC<VideoProgressSliderProps> = ({
+    duration,
+    currentPosition,
     buffer = 0,
     disabled,
-    /*
-     * onCommit,
-     * onInput,
-     * onStart,
-     */
+    updateCurrentTime,
 }) => {
-    /*
-     * const handleCommit = () => {
-     *     onCommit?.();
-     * };
-     *
-     * const handleStartInternal = () => {
-     *     onStart?.();
-     * };
-     *
-     * const handleInput = (e: ChangeEvent<HTMLInputElement>) => {
-     *     const newValue = Number(e.target.value);
-     *
-     *     onInput?.(newValue);
-     * };
-     */
-
-    const bufferPercent = Math.min(100, (buffer / max) * 100);
-    const valuePercent = Math.min(100, (value / max) * 100);
+    const bufferPercent =
+        Number.isFinite(duration) && duration > 0
+            ? Math.max(0, Math.min(100, (buffer / duration) * 100))
+            : 0;
 
     return (
         <div className={styles.wrapper}>
             <div className={styles.buffer} style={{ width: `${bufferPercent}%` }} />
-            <div className={styles.progress} style={{ width: `${valuePercent}%` }} />
-            <input
-                type='range'
-                step={0.01}
-                min={min}
-                max={max}
-                value={value}
-                disabled={disabled}
+            <MediaSlider
+                aria-label='Прогресс видео'
                 className={styles.slider}
-                /*
-                 * onChange={handleInput}
-                 * onMouseDown={handleStartInternal}
-                 * onTouchStart={handleStartInternal}
-                 * onMouseUp={handleCommit}
-                 * onTouchEnd={handleCommit}
-                 */
+                max={duration}
+                value={currentPosition}
+                disabled={disabled}
+                onChange={updateCurrentTime}
             />
         </div>
     );

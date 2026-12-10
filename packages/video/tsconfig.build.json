@@ -11,12 +11,12 @@
             "@alfalab/core-components-icon-button/*": ["../icon-button/src/*"],
             "@alfalab/core-components-video": ["./src"],
             "@alfalab/core-components-video/*": ["./src/*"],
-            "@alfalab/core-components-slider": ["../slider/src"],
-            "@alfalab/core-components-slider/*": ["../slider/src/*"]
+            "@alfalab/core-components-spinner": ["../spinner/src"],
+            "@alfalab/core-components-spinner/*": ["../spinner/src/*"]
         }
     },
     "references": [
         { "path": "../icon-button/tsconfig.build.json" },
-        { "path": "../slider/tsconfig.build.json" }
+        { "path": "../spinner/tsconfig.build.json" }
     ]
 }

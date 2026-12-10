@@ -1,24 +1,28 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { object, boolean, select, text } from '@storybook/addon-knobs';
 import { Video } from '@alfalab/core-components-video';
 
 const meta: Meta<typeof Video> = {
     title: 'Components/Video',
     component: Video,
-    id: 'UniversalModal',
+    id: 'Video',
+    args: {
+        autoplay: true,
+        loop: true,
+    },
+    render: (args) => (
+        <div style={{ height: 500, width: '30%' }}>
+            <Video {...args} />
+        </div>
+    ),
 };
 
 type Story = StoryObj<typeof Video>;
 
 export const video: Story = {
     name: 'Video',
-    render: () => {
-        return (
-            <div style={{ height: '70%', width: '70%' }}>
-                <Video src='https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8' />
-            </div>
-        );
+    args: {
+        src: 'https://stream.mux.com/r701jhU7Qt9eUrTTaj8ednmhsDmAAQ402NeNh8i00BUYz8.m3u8',
     },
 };
 

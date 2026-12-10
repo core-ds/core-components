@@ -1,0 +1,14 @@
+@import '../../vars.css';
+
+.controls {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px;
+}
+
+.controls svg {
+    color: var(--video-player-controls-color);
+}
