@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import  { type defaultPatterns } from 'web-haptics';
+import { type defaultPatterns } from 'web-haptics';
 
 import { HapticButtonMobile } from '@alfalab/core-components-haptic';
 import { isIOS } from '@alfalab/core-components-shared';
@@ -31,7 +31,7 @@ export function PatternButtons() {
     if (isIOS()) {
         return (
             <div className='sb-unstyled'>
-                <HapticButtonMobile view='accent'>Попробовать отклик</HapticButtonMobile>
+                <HapticButtonMobile view='primary'>Попробовать отклик</HapticButtonMobile>
             </div>
         );
     }
@@ -39,9 +39,9 @@ export function PatternButtons() {
     return (
         <div className='sb-unstyled'>
             <p className={styles.intro}>
-                Нажмите на название, чтобы почувствовать паттерн на Android. Если вибрация слишком
-                слабая, попробуйте buzz — он длится секунду. В беззвучном режиме отклик может быть
-                отключён.
+                Коротко нажмите buzz, чтобы почувствовать секундную вибрацию. Затем сравните с light
+                (одно короткое касание) и error (три импульса). Близкие паттерны на одном телефоне
+                могут ощущаться одинаково. В беззвучном режиме вибрация может быть отключена.
             </p>
             <div className={styles.groups}>
                 {groupNames.map((group) => (
