@@ -21,9 +21,6 @@
         "tslib": "^2.4.0",
         "web-haptics": "^0.0.6"
     },
-    "devDependencies": {
-        "@alfalab/core-components-typography": "^6.0.15"
-    },
     "peerDependencies": {
         "react": "^16.9.0 || ^17.0.1 || ^18.0.0 || ^19.0.0",
         "react-dom": "^16.9.0 || ^17.0.1 || ^18.0.0 || ^19.0.0"

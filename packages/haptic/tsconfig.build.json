@@ -18,9 +18,7 @@
             "@alfalab/core-components-shared": ["../shared/src"],
             "@alfalab/core-components-shared/*": ["../shared/src/*"],
             "@alfalab/core-components-switch": ["../switch/src"],
-            "@alfalab/core-components-switch/*": ["../switch/src/*"],
-            "@alfalab/core-components-typography": ["../typography/src"],
-            "@alfalab/core-components-typography/*": ["../typography/src/*"]
+            "@alfalab/core-components-switch/*": ["../switch/src/*"]
         }
     },
     "references": [
@@ -28,7 +26,6 @@
         { "path": "../checkbox/tsconfig.build.json" },
         { "path": "../polymorphic/tsconfig.build.json" },
         { "path": "../shared/tsconfig.build.json" },
-        { "path": "../switch/tsconfig.build.json" },
-        { "path": "../typography/tsconfig.build.json" }
+        { "path": "../switch/tsconfig.build.json" }
     ]
 }
