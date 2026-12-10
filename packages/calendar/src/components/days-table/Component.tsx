@@ -1,5 +1,6 @@
 /* eslint-disable complexity */
 import React, { type FC, type RefCallback, useCallback, useRef } from 'react';
+import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import cn from 'classnames';
 import {
     isEqual,
@@ -15,7 +16,6 @@ import { usePrevious } from '@alfalab/hooks';
 
 import { type Day, type DayAddons } from '../../typings';
 import { getSelectionRange, russianWeekDay, WEEKDAYS } from '../../utils';
-import { Transition } from '../transition';
 
 import { useNodeRef } from './useNodeRef';
 
@@ -255,13 +255,21 @@ export const DaysTable: FC<DaysTableProps> = ({
                 </thead>
             )}
             {withTransition ? (
-                <Transition
-                    transitionKey={activeMonthTime.toString()}
-                    nodeRef={getNodeRef(activeMonthTime)}
-                    exitClassName={styles.daysExit}
-                >
-                    {renderMonth()}
-                </Transition>
+                <TransitionGroup component={null}>
+                    <CSSTransition
+                        key={activeMonthTime}
+                        timeout={300}
+                        classNames={{
+                            enter: transitionStyles.enter,
+                            enterActive: transitionStyles.enterActive,
+                            exit: cn(transitionStyles.exit, styles.daysExit),
+                            exitActive: transitionStyles.exitActive,
+                        }}
+                        nodeRef={getNodeRef(activeMonthTime)}
+                    >
+                        {renderMonth()}
+                    </CSSTransition>
+                </TransitionGroup>
             ) : (
                 renderMonth()
             )}

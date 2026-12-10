@@ -738,68 +738,49 @@ render(() => {
 
 ```jsx live desktopOnly
 render(() => {
-    const [values, setValues] = React.useState({
-        value: new Date(),
-        valueFrom: new Date(),
-        valueTo: new Date(),
-    });
-
-    const handler = (event, newValues) => setValues(newValues);
+    const sliders = [
+        { id: 'year', periodType: 'year' },
+        { id: 'quarter', periodType: 'quarter' },
+        { id: 'month', periodType: 'month' },
+        { id: 'month-with-year', periodType: 'month', showCurrentYearSelector: true },
+        { id: 'day', periodType: 'day' },
+    ];
+    const [initialDate] = React.useState(() => new Date());
+    const [valuesBySlider, setValuesBySlider] = React.useState({});
+    const [activeSlider, setActiveSlider] = React.useState('year');
+    const activeValues = valuesBySlider[activeSlider];
 
     return (
         <div style={{ width: 500 }}>
-            <p style={{ margin: 0 }}>Дата начала: {format(values.valueFrom, DATE_FORMAT)}</p>
+            <p style={{ margin: 0 }}>
+                Дата начала: {format(activeValues ? activeValues.valueFrom : initialDate, DATE_FORMAT)}
+            </p>
             <p style={{ marginTop: 10, marginBottom: 20 }}>
-                Дата конца: {format(values.valueTo, DATE_FORMAT)}
+                Дата конца: {format(activeValues ? activeValues.valueTo : initialDate, DATE_FORMAT)}
             </p>
 
-            <PeriodSlider
-                value={values.value}
-                periodType='year'
-                onPrevArrowClick={handler}
-                onNextArrowClick={handler}
-            />
+            {sliders.map(({ id, periodType, showCurrentYearSelector }) => {
+                const sliderValues = valuesBySlider[id];
+                const handleArrowClick = (event, newValues) => {
+                    setValuesBySlider((previous) => ({ ...previous, [id]: newValues }));
+                    setActiveSlider(id);
+                };
 
-            <br />
+                return (
+                    <React.Fragment key={id}>
+                        <PeriodSlider
+                            value={sliderValues ? sliderValues.value : initialDate}
+                            periodType={periodType}
+                            onPrevArrowClick={handleArrowClick}
+                            onNextArrowClick={handleArrowClick}
+                            showCurrentYearSelector={showCurrentYearSelector}
+                        />
+                        <br />
+                    </React.Fragment>
+                );
+            })}
 
-            <PeriodSlider
-                value={values.value}
-                periodType='quarter'
-                onPrevArrowClick={handler}
-                onNextArrowClick={handler}
-            />
-
-            <br />
-
-            <PeriodSlider
-                value={values.value}
-                periodType='month'
-                onPrevArrowClick={handler}
-                onNextArrowClick={handler}
-            />
-
-            <br />
-
-            <PeriodSlider
-                value={values.value}
-                periodType='month'
-                onPrevArrowClick={handler}
-                onNextArrowClick={handler}
-                showCurrentYearSelector={true}
-            />
-
-            <br />
-
-            <PeriodSlider
-                value={values.value}
-                periodType='day'
-                onPrevArrowClick={handler}
-                onNextArrowClick={handler}
-            />
-
-            <br />
-
-            <PeriodSlider periodType='day' onPrevArrowClick={handler} onNextArrowClick={handler} />
+            <PeriodSlider periodType='day' />
         </div>
     );
 });
