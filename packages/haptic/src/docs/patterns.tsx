@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { type defaultPatterns } from 'web-haptics';
 
 import { HapticButtonMobile } from '@alfalab/core-components-haptic';
 import { isIOS } from '@alfalab/core-components-shared';
@@ -8,7 +7,7 @@ import styles from './examples.module.css';
 
 const groups = {
     Длительность: [
-        { pattern: 'heavy', label: 'Короткий (35 мс)' },
+        { pattern: undefined, label: 'По умолчанию' },
         { pattern: 'buzz', label: 'Длинный (1 с)' },
     ],
     Ритм: [
@@ -18,7 +17,7 @@ const groups = {
 } as const;
 
 export function PatternButtons() {
-    const [lastPressed, setLastPressed] = useState<keyof typeof defaultPatterns>();
+    const [lastPressed, setLastPressed] = useState<string>();
 
     if (isIOS()) {
         return (
@@ -31,8 +30,9 @@ export function PatternButtons() {
     return (
         <div className='sb-unstyled'>
             <p className={styles.intro}>
-                Нажимайте кнопки коротким касанием. Дождитесь конца вибрации перед следующим
-                нажатием. В беззвучном режиме отклик может быть отключён.
+                Коротко нажмите «По умолчанию», чтобы почувствовать стандартный отклик (medium).
+                Такой же отклик у баннера, свитча и чекбокса ниже. Перед следующим нажатием
+                дождитесь конца вибрации. В беззвучном режиме отклик может быть отключён.
             </p>
             <div className={styles.groups}>
                 {Object.entries(groups).map(([group, examples]) => (
@@ -41,11 +41,11 @@ export function PatternButtons() {
                         <div className={styles.patterns}>
                             {examples.map(({ pattern, label }) => (
                                 <HapticButtonMobile
-                                    key={pattern}
+                                    key={label}
                                     size={40}
-                                    view={lastPressed === pattern ? 'primary' : 'secondary'}
+                                    view={lastPressed === label ? 'primary' : 'secondary'}
                                     haptic={{ pattern }}
-                                    onClick={() => setLastPressed(pattern)}
+                                    onClick={() => setLastPressed(label)}
                                 >
                                     {label}
                                 </HapticButtonMobile>
