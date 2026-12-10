@@ -44,7 +44,9 @@
     height: 156px;
     padding: var(--gap-16);
     border-radius: inherit;
-    background: var(--color-light-base-bg-secondary) url('./alfa-travel.png') no-repeat 0
+
+    /* webpackIgnore: true */
+    background: var(--color-light-base-bg-secondary) url('./images/travel.png') no-repeat 0
         var(--gap-8) / 100% 100%;
 }
 
