@@ -136,7 +136,6 @@ export const PeriodSlider: FC<PeriodSliderProps> = ({
     emptyValueText = 'Укажите период',
 }) => {
     const { getNodeRef } = useNodeRef<HTMLSpanElement>();
-    const { getNodeRef: getAnchorNodeRef } = useNodeRef<HTMLAnchorElement>();
 
     const [valueFrom, valueTo] = useMemo(() => {
         let from: Date;
@@ -230,31 +229,44 @@ export const PeriodSlider: FC<PeriodSliderProps> = ({
         }
 
         if (onPeriodClick) {
+            const periodLabel = periodFormatter(
+                valueFrom,
+                valueTo,
+                periodType,
+                showCurrentYearSelector,
+            );
+
             return (
-                <TransitionGroup component={null}>
-                    <CSSTransition
-                        key={transitionKey}
-                        timeout={300}
-                        classNames={{
-                            enter: transitionStyles.enter,
-                            enterActive: transitionStyles.enterActive,
-                            exit: transitionStyles.exit,
-                            exitActive: transitionStyles.exitActive,
-                        }}
-                        nodeRef={getAnchorNodeRef(transitionKey)}
-                    >
-                        {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events */}
-                        <a
-                            ref={getAnchorNodeRef(transitionKey)}
-                            role='button'
-                            tabIndex={0}
-                            onClick={onPeriodClick}
-                            className={cn(styles.period, styles.clicablePeriod)}
+                // eslint-disable-next-line jsx-a11y/click-events-have-key-events
+                <a
+                    role='button'
+                    tabIndex={0}
+                    onClick={onPeriodClick}
+                    aria-label={periodLabel}
+                    className={cn(styles.period, styles.clicablePeriod)}
+                >
+                    <TransitionGroup component={null}>
+                        <CSSTransition
+                            key={transitionKey}
+                            timeout={300}
+                            classNames={{
+                                enter: transitionStyles.enter,
+                                enterActive: transitionStyles.enterActive,
+                                exit: transitionStyles.exit,
+                                exitActive: transitionStyles.exitActive,
+                            }}
+                            nodeRef={getNodeRef(transitionKey)}
                         >
-                            {periodFormatter(valueFrom, valueTo, periodType, showCurrentYearSelector)}
-                        </a>
-                    </CSSTransition>
-                </TransitionGroup>
+                            <span
+                                ref={getNodeRef(transitionKey)}
+                                aria-hidden={true}
+                                className={styles.periodLabel}
+                            >
+                                {periodLabel}
+                            </span>
+                        </CSSTransition>
+                    </TransitionGroup>
+                </a>
             );
         }
 
