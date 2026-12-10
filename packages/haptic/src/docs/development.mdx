@@ -1,50 +1,62 @@
 import { ArgsTabs } from 'storybook/blocks';
-import { HapticButtonMobile, HapticCheckbox, HapticSwitch } from '@alfalab/core-components-haptic';
+import {
+    HapticButton,
+    HapticButtonDesktop,
+    HapticButtonMobile,
+    HapticCheckbox,
+    HapticSwitch,
+} from '@alfalab/core-components-haptic';
 
 ## Подключение
 
-Пакет `@alfalab/core-components-haptic` предоставляет `drop-in replacement`-ы для следующих компонентов:
+Установите пакет `@alfalab/core-components-haptic` и замените нужный элемент его версией с хаптиком. Отклик включён при выборе компонента. Приложение может управлять им через `haptic.disabled`.
 
-- `ButtonMobile` -> `HapticButtonMobile`
-- `Checkbox` -> `HapticCheckbox`
-- `Switch` -> `HapticSwitch`
-
-Пример подключения `HapticButtonMobile`
-
-```diff
-- import { ButtonMobile } from '@alfalab/core-components/button/mobile';
-+ import { HapticButtonMobile } from '@alfalab/core-components-haptic';
-
-- <ButtonMobile>
-+ <HapticButtonMobile
-+     haptic={{ pattern: "success" }}
-+ >
-- </ButtonMobile>
-+ </HapticButtonMobile>
+```sh
+yarn add @alfalab/core-components-haptic
 ```
 
-Пример подключения `HapticCheckbox`
-
-```diff
-- import { Checkbox } from '@alfalab/core-components/checkbox';
-+ import { HapticCheckbox } from '@alfalab/core-components-haptic';
-
-- <Checkbox
-+ <HapticCheckbox
-+     haptic={{ pattern: "success" }}
+```tsx
+import { HapticButton, HapticCheckbox, HapticSwitch } from '@alfalab/core-components-haptic';
 ```
 
-Пример подключения `HapticSwitch`
+`HapticButton` подбирает вид кнопки по ширине экрана. Для конкретного макета пакет также экспортирует `HapticButtonMobile` и `HapticButtonDesktop`. Чекбокс и свитч принимают привычные `checked` и `onChange`.
 
-```diff
-- import { Switch } from '@alfalab/core-components/switch';
-+ import { HapticSwitch } from '@alfalab/core-components-haptic';
+### Кнопка и ссылка
 
-- <Switch
-+ <HapticSwitch
-+     haptic={{ pattern: "success" }}
+Передайте `onClick` для действия или `href` для перехода. Во втором случае корневым элементом будет ссылка. Так можно добавить отклик, например, на кнопку, ведущую к деталям платежа. <a href='./?path=/story/haptic--haptic-link' target='_top'>Попробовать кнопку-ссылку</a>.
+
+```tsx
+<HapticButton onClick={saveSettings} haptic={{ disabled: !feedbackEnabled }}>
+    Сохранить настройки
+</HapticButton>
+
+<HapticButton href='/payments/42' haptic={{ pattern: 'light' }}>
+    К деталям платежа
+</HapticButton>
 ```
 
-## Свойства
+### Настройки отклика
 
-<ArgsTabs components={{ HapticButtonMobile, HapticCheckbox, HapticSwitch }} />
+- `haptic.disabled` — отключает вибрацию. По умолчанию отклик включён. Чтобы заблокировать само действие, передайте компоненту обычный `disabled`.
+- `haptic.pattern` — выбирает паттерн на Android. По умолчанию это короткий отклик. На iPhone Safari использует системный отклик.
+
+Можно выбрать `light`, `medium`, `heavy`, `soft`, `rigid`, `selection`, `nudge`, `buzz`, `success`, `warning` или `error`. Паттерн срабатывает в момент нажатия. Результат асинхронного действия покажите после его завершения.
+
+## Возможности платформ
+
+**Android.** В браузерах с [Vibration API](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/vibrate) компонент запрашивает вибрацию через `navigator.vibrate()`. Паттерн задаёт чередование импульсов и пауз. Для нажатия, которое обработчик `onClick` отменил через `preventDefault()`, библиотека пропускает отклик. Ощущение зависит от вибромотора и системных настроек. При выключенной вибрации или в беззвучном режиме телефона отклик может отсутствовать.
+
+**iOS.** Safari на iPhone, в том числе в установленном веб-приложении, не предоставляет странице Vibration API. В Safari 17.4 появился [нативный переключатель WebKit](https://webkit.org/blog/15054/an-html-switch-control/) `<input type="checkbox" switch>`. При переключении касанием на поддерживаемом устройстве он даёт один системный отклик. Библиотека использует это поведение. Длительностью и силой управляет система, а выбор `haptic.pattern` на iOS не меняет отклик.
+
+## Особенности реализации на iOS
+
+У кнопок и ссылок служебный переключатель вложен в интерактивный элемент. Такая разметка не соответствует модели содержимого HTML. У `HapticCheckbox` и `HapticSwitch` переключается их собственный `input`.
+
+- **Кнопки.** Внутри кнопки находится прозрачный `label` со служебным переключателем. Касание может прийтись на `label`, поэтому в обработчике кнопки используйте `event.currentTarget`, если нужен сам элемент.
+- **Ссылки.** После касания служебного слоя библиотека программно отправляет `click` на ссылку. Обработчик получает `event.isTrusted === false`. При удерживании такого элемента штатное меню ссылки недоступно. Для ссылок, где важны предпросмотр, копирование адреса или проверка `isTrusted`, используйте обычную ссылку.
+- **Формы.** Касание кнопки или ссылки внутри формы может вызвать у формы `onChange` и `onInput` от служебного чекбокса. У него нет имени, поэтому в `FormData` он не попадает. Учитывайте это, если по любому изменению формы запускается автосохранение.
+- **Серверный рендеринг.** Библиотека определяет iOS в браузере. При гидратации кнопки или ссылки React может обнаружить отличие от серверной разметки. В SSR-приложении передайте `haptic={{ disabled: true }}` на сервере и при первом рендере клиента, затем примените настройку пользователя после монтирования.
+
+## Свойства компонентов
+
+<ArgsTabs components={{ HapticButton, HapticButtonMobile, HapticButtonDesktop, HapticCheckbox, HapticSwitch }} />
