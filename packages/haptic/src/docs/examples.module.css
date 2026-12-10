@@ -50,12 +50,12 @@
 
 @media (hover: hover) {
     .banner:hover {
-        opacity: 0.94;
+        opacity: 0.9;
     }
 }
 
 .banner:active {
-    opacity: 0.88;
+    opacity: 0.82;
 }
 
 @media (prefers-reduced-motion: reduce) {
