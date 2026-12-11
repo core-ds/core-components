@@ -1,0 +1,67 @@
+@import '@alfalab/core-components-vars/src/index.css';
+
+.intro {
+    @mixin paragraph_primary_medium;
+    margin: 0 0 var(--gap-16);
+}
+
+.groups {
+    display: grid;
+    gap: var(--gap-16);
+}
+
+.group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.legend {
+    @mixin action_component_secondary;
+    padding: 0;
+    margin-bottom: var(--gap-8);
+}
+
+.patterns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-8);
+}
+
+.banner {
+    border-radius: var(--border-radius-24);
+    transition: opacity 160ms ease-out;
+}
+
+.bannerContent {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-2);
+    width: 160px;
+    height: 156px;
+    padding: var(--gap-16);
+    border-radius: inherit;
+
+    /* webpackIgnore: true */
+    background: var(--color-light-base-bg-secondary) url('./images/travel.png') no-repeat 0
+        var(--gap-8) / 100% 100%;
+}
+
+@media (hover: hover) {
+    .banner:hover {
+        opacity: 0.9;
+    }
+}
+
+.banner:active {
+    opacity: 0.82;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner {
+        transition: none;
+    }
+}

@@ -1,29 +1,42 @@
-## Примеры
+import { Gap } from '@alfalab/core-components-gap';
+import { PatternButtons, TravelBannerExample } from './component.stories';
 
-```jsx live mobileOnly mobileHeight={500}
+## Кнопка
+
+На Android паттерны различаются ритмом и длительностью вибрации. В Safari на iPhone доступен один системный отклик нативного переключателя. Его задаёт iOS, поэтому на iPhone в примере одна кнопка без выбора паттерна.
+
+<Gap size={24} />
+<PatternButtons />
+
+## Чекбокс и свитч
+
+Поставьте или снимите отметку, затем переключите свитч. Оба элемента дают отклик при изменении своего состояния.
+
+```jsx live
 render(() => {
-    const [switchChecked, setSwitchChecked] = React.useState(false);
-    const [value, setValue] = React.useState({ first: false, second: false });
-    const onChange = (_, payload) => {
-        setValue({ ...value, [payload.name]: payload.checked });
-    };
+    const [usePoints, setUsePoints] = React.useState(false);
+    const [showBalance, setShowBalance] = React.useState(false);
 
     return (
-        <>
-            <HapticButtonMobile block={true}>Кнопка</HapticButtonMobile>
-            <Gap size={48} />
-            <CheckboxGroupMobile label='Чекбоксы' direction='vertical' onChange={onChange}>
-                <HapticCheckbox checked={value.first} label='Чекбокс 1' name='first' size={24} />
-                <HapticCheckbox checked={value.second} label='Чекбокс 2' name='second' size={24} />
-            </CheckboxGroupMobile>
-            <Gap size={48} />
-            <HapticSwitch
-                checked={switchChecked}
-                onChange={(_, payload) => setSwitchChecked(payload.checked)}
-                label='Свитч'
-                block={true}
+        <Space direction='vertical' size={16}>
+            <HapticCheckbox
+                label='Использовать баллы'
+                checked={usePoints}
+                onChange={(_, { checked }) => setUsePoints(checked)}
             />
-        </>
+            <HapticSwitch
+                label='Показывать баланс'
+                checked={showBalance}
+                onChange={(_, { checked }) => setShowBalance(checked)}
+            />
+        </Space>
     );
 });
 ```
+
+## Кнопки и ссылки со своим оформлением
+
+Баннер для примера. Нажмите на него, чтобы почувствовать отклик.
+
+<Gap size={24} />
+<TravelBannerExample />
