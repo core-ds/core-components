@@ -1,5 +1,30 @@
 # @alfalab/core-components
 
+## 50.47.0
+
+### Minor Changes
+
+<sup><time>11.12.2026</time></sup>
+
+#### [#2488](https://github.com/core-ds/core-components/pull/2488)
+
+##### Calendar
+
+- Обновлена анимация смены месяца и добавлена анимация смены периода в десктопной версии
+- Обновлена анимация открытия и закрытия мобильного календаря
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.2.0
+- @alfalab/core-components-calendar-input@12.0.30
+- @alfalab/core-components-calendar-range@9.1.16
+- @alfalab/core-components-calendar-with-skeleton@7.0.27
+- @alfalab/core-components-date-range-input@5.0.30
+- @alfalab/core-components-date-time-input@6.0.30
+- @alfalab/core-components-universal-date-input@4.0.30
+
 ## 50.46.0
 
 ### Minor Changes
