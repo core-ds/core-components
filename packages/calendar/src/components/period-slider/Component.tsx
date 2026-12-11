@@ -6,10 +6,10 @@ import { endOfWeek, startOfWeek } from 'date-fns';
 import { ButtonDesktop as Button } from '@alfalab/core-components-button/desktop';
 import { IconButton } from '@alfalab/core-components-icon-button';
 import { getDataTestId } from '@alfalab/core-components-shared';
-import { usePrevious } from '@alfalab/hooks';
 import { ChevronBackMIcon } from '@alfalab/icons-glyph/ChevronBackMIcon';
 
 import { monthName } from '../../utils';
+import { usePrevious } from '../../utils/use-previous';
 import { useNodeRef } from '../days-table/useNodeRef';
 
 import { formatPeriod, getPeriodDirection, getYearSelectorValue, shiftValues } from './utils';

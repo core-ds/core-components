@@ -1,5 +1,5 @@
 /* eslint-disable complexity */
-import React, { type FC, type RefCallback, useCallback, useRef, useState } from 'react';
+import React, { type FC, type RefCallback, useCallback, useMemo, useRef } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import cn from 'classnames';
 import {
@@ -15,6 +15,7 @@ import { ButtonDesktop as Button } from '@alfalab/core-components-button/desktop
 
 import { type Day, type DayAddons } from '../../typings';
 import { getSelectionRange, russianWeekDay, WEEKDAYS } from '../../utils';
+import { usePrevious } from '../../utils/use-previous';
 
 import { useNodeRef } from './useNodeRef';
 
@@ -104,18 +105,19 @@ export const DaysTable: FC<DaysTableProps> = ({
 
     activeMonthRef.current = activeMonth;
 
+    const prevActiveMonth = usePrevious(activeMonth);
+
     const selection = getSelectionRange(selectedFrom, selectedTo, highlighted);
 
     const activeMonthTime = activeMonth.getTime();
 
-    const [previousMonthTime, setPreviousMonthTime] = useState(activeMonthTime);
-    const [direction, setDirection] = useState<'right' | 'left'>();
+    const direction = useMemo(() => {
+        if (prevActiveMonth && prevActiveMonth !== activeMonth) {
+            return activeMonth < prevActiveMonth ? 'right' : 'left';
+        }
 
-    // getDerivedStateFromProps
-    if (!Object.is(previousMonthTime, activeMonthTime)) {
-        setPreviousMonthTime(activeMonthTime);
-        setDirection(activeMonthTime < previousMonthTime ? 'right' : 'left');
-    }
+        return undefined;
+    }, [activeMonth, prevActiveMonth]);
 
     const renderHeader = useCallback(
         () =>
