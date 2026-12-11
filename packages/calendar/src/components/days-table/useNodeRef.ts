@@ -1,14 +1,21 @@
 import { createRef, type RefObject, useRef } from 'react';
 
 export const useNodeRef = <T extends HTMLElement = HTMLTableSectionElement>() => {
-    const nodeRefs = useRef<Record<string | number, RefObject<T>>>({});
+    const nodeRefs = useRef<Map<string | number, RefObject<T>> | null>(null);
 
     const getNodeRef = (key: string | number) => {
-        if (!nodeRefs.current[key]) {
-            nodeRefs.current[key] = createRef<T>();
+        if (!nodeRefs.current) {
+            nodeRefs.current = new Map();
         }
 
-        return nodeRefs.current[key];
+        let nodeRef = nodeRefs.current.get(key);
+
+        if (!nodeRef) {
+            nodeRef = createRef<T>();
+            nodeRefs.current.set(key, nodeRef);
+        }
+
+        return nodeRef;
     };
 
     return { getNodeRef };

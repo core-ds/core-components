@@ -1,5 +1,5 @@
 /* eslint-disable complexity */
-import React, { type FC, type RefCallback, useCallback, useRef } from 'react';
+import React, { type FC, type RefCallback, useCallback, useRef, useState } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import cn from 'classnames';
 import {
@@ -12,7 +12,6 @@ import {
 } from 'date-fns';
 
 import { ButtonDesktop as Button } from '@alfalab/core-components-button/desktop';
-import { usePrevious } from '@alfalab/hooks';
 
 import { type Day, type DayAddons } from '../../typings';
 import { getSelectionRange, russianWeekDay, WEEKDAYS } from '../../utils';
@@ -101,20 +100,22 @@ export const DaysTable: FC<DaysTableProps> = ({
     withTransition = true,
 }) => {
     const activeMonthRef = useRef(activeMonth);
-    const directionRef = useRef<'right' | 'left' | undefined>();
     const { getNodeRef } = useNodeRef();
 
     activeMonthRef.current = activeMonth;
 
-    const prevActiveMonth = usePrevious(activeMonth);
-
-    if (prevActiveMonth && prevActiveMonth !== activeMonth) {
-        directionRef.current = activeMonth < prevActiveMonth ? 'right' : 'left';
-    }
-
     const selection = getSelectionRange(selectedFrom, selectedTo, highlighted);
 
     const activeMonthTime = activeMonth.getTime();
+
+    const [previousMonthTime, setPreviousMonthTime] = useState(activeMonthTime);
+    const [direction, setDirection] = useState<'right' | 'left'>();
+
+    // getDerivedStateFromProps
+    if (!Object.is(previousMonthTime, activeMonthTime)) {
+        setPreviousMonthTime(activeMonthTime);
+        setDirection(activeMonthTime < previousMonthTime ? 'right' : 'left');
+    }
 
     const renderHeader = useCallback(
         () =>
@@ -241,13 +242,9 @@ export const DaysTable: FC<DaysTableProps> = ({
 
     return (
         <table
-            className={cn(
-                styles.daysTable,
-                directionRef.current && transitionStyles[directionRef.current],
-                {
-                    [styles.responsive]: responsive,
-                },
-            )}
+            className={cn(styles.daysTable, direction && transitionStyles[direction], {
+                [styles.responsive]: responsive,
+            })}
         >
             {hasHeader && (
                 <thead>

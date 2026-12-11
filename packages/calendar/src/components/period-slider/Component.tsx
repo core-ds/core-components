@@ -1,4 +1,4 @@
-import React, { type FC, type MouseEvent, useMemo, useState } from 'react';
+import React, { type FC, type MouseEvent, useMemo } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import cn from 'classnames';
 import { endOfWeek, startOfWeek } from 'date-fns';
@@ -6,12 +6,13 @@ import { endOfWeek, startOfWeek } from 'date-fns';
 import { ButtonDesktop as Button } from '@alfalab/core-components-button/desktop';
 import { IconButton } from '@alfalab/core-components-icon-button';
 import { getDataTestId } from '@alfalab/core-components-shared';
+import { usePrevious } from '@alfalab/hooks';
 import { ChevronBackMIcon } from '@alfalab/icons-glyph/ChevronBackMIcon';
 
 import { monthName } from '../../utils';
 import { useNodeRef } from '../days-table/useNodeRef';
 
-import { formatPeriod, getYearSelectorValue, shiftValues } from './utils';
+import { formatPeriod, getPeriodDirection, getYearSelectorValue, shiftValues } from './utils';
 
 import transitionStyles from '../transition/index.module.css';
 import styles from './index.module.css';
@@ -163,7 +164,11 @@ export const PeriodSlider: FC<PeriodSliderProps> = ({
     );
 
     const transitionKey = `${periodType}:${valueFrom?.getTime()}:${valueTo?.getTime()}`;
-    const [lastArrow, setLastArrow] = useState<'prev' | 'next'>();
+
+    const previousFrom = usePrevious(valueFrom);
+    const previousTo = usePrevious(valueTo);
+
+    const periodDirection = getPeriodDirection(previousFrom, previousTo, valueFrom, valueTo);
 
     const showArrow = (direction: 'prev' | 'next') => {
         if (hideDisabledArrows) {
@@ -180,7 +185,6 @@ export const PeriodSlider: FC<PeriodSliderProps> = ({
 
         const newValues = shiftValues(valueFrom, valueTo, periodType, 'next');
 
-        setLastArrow('next');
         onNextArrowClick(event, {
             value: newValues.valueFrom,
             valueFrom: newValues.valueFrom,
@@ -194,7 +198,6 @@ export const PeriodSlider: FC<PeriodSliderProps> = ({
 
         const newValues = shiftValues(valueFrom, valueTo, periodType, 'prev');
 
-        setLastArrow('prev');
         onPrevArrowClick(event, {
             value: newValues.valueFrom,
             valueFrom: newValues.valueFrom,
@@ -295,10 +298,7 @@ export const PeriodSlider: FC<PeriodSliderProps> = ({
         <div
             className={cn(
                 styles.component,
-                {
-                    [transitionStyles.left]: lastArrow === 'next',
-                    [transitionStyles.right]: lastArrow === 'prev',
-                },
+                periodDirection && transitionStyles[periodDirection],
                 className,
             )}
             aria-live='polite'
