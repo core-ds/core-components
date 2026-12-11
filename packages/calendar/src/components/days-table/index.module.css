@@ -311,7 +311,12 @@
 }
 
 .daysExit {
+    top: 0;
     pointer-events: none;
+}
+
+.daysTable > thead ~ .daysExit {
+    top: var(--calendar-day-size);
 }
 
 .bottomAddon {
