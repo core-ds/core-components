@@ -44,7 +44,7 @@ export type ImageProps = {
  * При ошибке загрузки CDN откатывается на исходный `src`.
  */
 export const Image = memo(
-    ({ className, dataTestId, src, proxyMap, inViewOption, ...props }: ImageProps) => {
+    ({ className, dataTestId, src, proxyMap, inViewOption, onError, ...props }: ImageProps) => {
         const componentContext = useComponentOverrides('Image');
         const [imgRef, inView] = useInViewRef({
             inViewOption: inViewOption ?? componentContext?.inViewOption,
@@ -69,10 +69,15 @@ export const Image = memo(
 
         const url = cdnFailed ? src : proxiedUrl;
 
-        const handleError = () => {
+        const handleError: React.ReactEventHandler<HTMLImageElement> = (event) => {
+            // Первая ошибка переписанного CDN URL — только откат на original, наружу не отдаём
             if (!cdnFailed && proxiedUrl !== src) {
                 setCdnFailed(true);
+
+                return;
             }
+
+            onError?.(event);
         };
 
         return (

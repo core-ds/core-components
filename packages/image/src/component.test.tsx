@@ -95,6 +95,42 @@ describe('Image', () => {
         expect(img).toHaveAttribute('src', ORIGINAL_SRC);
     });
 
+    it('should not call onError on first CDN error while retrying original src', () => {
+        const onError = jest.fn();
+        const { container } = render(
+            <Image src={ORIGINAL_SRC} proxyMap={PROXY_MAP} onError={onError} />,
+        );
+        const img = container.querySelector('img');
+
+        fireEvent.error(img as HTMLImageElement);
+
+        expect(img).toHaveAttribute('src', ORIGINAL_SRC);
+        expect(onError).not.toHaveBeenCalled();
+    });
+
+    it('should call onError after fallback src also fails', () => {
+        const onError = jest.fn();
+        const { container } = render(
+            <Image src={ORIGINAL_SRC} proxyMap={PROXY_MAP} onError={onError} />,
+        );
+        const img = container.querySelector('img') as HTMLImageElement;
+
+        fireEvent.error(img);
+        fireEvent.error(img);
+
+        expect(onError).toHaveBeenCalledTimes(1);
+    });
+
+    it('should call onError immediately when src was not rewritten', () => {
+        const onError = jest.fn();
+        const { container } = render(<Image src={ORIGINAL_SRC} onError={onError} />);
+        const img = container.querySelector('img');
+
+        fireEvent.error(img as HTMLImageElement);
+
+        expect(onError).toHaveBeenCalledTimes(1);
+    });
+
     it('should not set src until intersecting when inViewOption is true', () => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (window as any).IntersectionObserver = class {
