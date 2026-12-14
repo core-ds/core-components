@@ -1,0 +1,9 @@
+@import '@alfalab/core-components-vars/src/index.css';
+
+.canvas {
+    color: var(--color-light-neutral-translucent-1300);
+}
+
+.fallback[data-colors='default'][data-state='hidden'][data-ready='false'] {
+    background: var(--color-light-neutral-translucent-300);
+}

@@ -1,5 +1,58 @@
 # @alfalab/core-components-input-autocomplete
 
+## 14.0.38
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-select@19.2.20
+- @alfalab/core-components-input@17.3.1
+
+## 14.0.37
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-popover@8.1.7
+- @alfalab/core-components-select@19.2.19
+
+## 14.0.36
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.3.0
+- @alfalab/core-components-select@19.2.18
+
+## 14.0.35
+
+### Patch Changes
+
+<sup><time>20.11.2026</time></sup>
+
+#### [#2464](https://github.com/core-ds/core-components/pull/2464)
+
+##### NavigationBarPrivate, InputAutocomplete, SelectWithTags, FormControl, SliderInput, Typography, PassCode, Checkbox, Textarea, Select, Switch, Input, Radio, Text, Vars
+
+- Актуализация цветовых токенов
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-form-control@14.0.13
+- @alfalab/core-components-select@19.2.17
+- @alfalab/core-components-input@17.2.5
+
+## 14.0.34
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-select@19.2.16
+
 ## 14.0.33
 
 ### Patch Changes

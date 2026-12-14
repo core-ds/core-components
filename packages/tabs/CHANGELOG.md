@@ -1,5 +1,47 @@
 # @alfalab/core-components-tabs
 
+## 10.1.13
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-icon-button@8.0.17
+- @alfalab/core-components-picker-button@13.1.16
+
+## 10.1.12
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-picker-button@13.1.15
+
+## 10.1.11
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-icon-button@8.0.16
+- @alfalab/core-components-picker-button@13.1.14
+
+## 10.1.10
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-picker-button@13.1.13
+
+## 10.1.9
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-picker-button@13.1.12
+
 ## 10.1.8
 
 ### Patch Changes

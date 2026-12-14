@@ -19,10 +19,14 @@ export const TabBarIsland: FC<TabBarIslandProps> = ({
     iconAnimation = true,
     showSkeleton,
     dataTestId,
+    gradient = true,
 }) => (
     <div
         data-test-id={dataTestId}
-        className={cn(styles.component, className, { [styles.bypass]: items.length === 0 })}
+        className={cn(styles.component, className, {
+            [styles.bypass]: items.length === 0,
+            [styles.gradient]: gradient,
+        })}
         data-items-count={items.length + (trailingAddon ? 1 : 0)}
     >
         {showSkeleton ? (

@@ -1,5 +1,50 @@
 # @alfalab/core-components-date-time-input
 
+## 6.0.30
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.2.0
+
+## 6.0.29
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.1.22
+- @alfalab/core-components-icon-button@8.0.17
+- @alfalab/core-components-input@17.3.1
+
+## 6.0.28
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-popover@8.1.7
+
+## 6.0.27
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.3.0
+- @alfalab/core-components-calendar@9.1.21
+- @alfalab/core-components-icon-button@8.0.16
+
+## 6.0.26
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.2.5
+- @alfalab/core-components-calendar@9.1.20
+
 ## 6.0.25
 
 ### Patch Changes

@@ -21,7 +21,15 @@
 }
 
 .clicablePeriod {
+    position: relative;
     cursor: pointer;
+}
+
+.periodLabel {
+    display: block;
+    top: 0;
+    white-space: nowrap;
+    pointer-events: none;
 }
 
 .empty {

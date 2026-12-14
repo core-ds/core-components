@@ -6,6 +6,7 @@ import {
 } from 'react';
 
 import { type BaseButtonCustomProps } from '@alfalab/core-components-button/shared';
+import { type InternalButtonProps } from '@alfalab/core-components-button/shared/base-button/types';
 import {
     type ComposedPolymorphicProps,
     type PolymorphicComponentProps,
@@ -67,6 +68,7 @@ export type CommonButtonProps = ComponentProps &
         | ElementType<ComposedPolymorphicProps<ReactComponentProps<'a'>>, 'a'>
         | ElementType<ComposedPolymorphicProps<ReactComponentProps<'button'>>, 'button'>
     > &
+    InternalButtonProps &
     Partial<AnchorHTMLAttributes<HTMLAnchorElement> | ButtonHTMLAttributes<HTMLButtonElement>>;
 
 export type ButtonProps = CommonButtonProps & {

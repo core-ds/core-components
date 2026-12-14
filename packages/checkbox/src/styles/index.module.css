@@ -5,6 +5,8 @@
 }
 
 .component {
+    @mixin reset-tap-highlight-color;
+
     display: inline-flex;
     align-items: flex-start;
     cursor: pointer;
@@ -90,7 +92,7 @@
 }
 
 .size-20:not(.compact) .label {
-    @mixin paragraph_component;
+    @mixin paragraph_component_primary;
 }
 
 .size-20.compact .content .label {

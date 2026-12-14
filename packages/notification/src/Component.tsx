@@ -222,6 +222,7 @@ export const Notification = forwardRef<HTMLDivElement, NotificationProps>(
                                 className={cn(
                                     styles.notificationComponent,
                                     {
+                                        [styles.bottom]: position === 'bottom',
                                         [styles.isVisible]: visible,
                                         [styles.isClosing]: isClosing,
                                         [styles.hasCloser]: hasCloser,

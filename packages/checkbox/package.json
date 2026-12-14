@@ -1,6 +1,6 @@
 {
     "name": "@alfalab/core-components-checkbox",
-    "version": "6.3.3",
+    "version": "6.4.0",
     "description": "Checkbox component",
     "keywords": [],
     "license": "MIT",
@@ -13,6 +13,7 @@
         "build": "rollup -c ../../tools/rollup/rollup.config.mjs --silent"
     },
     "dependencies": {
+        "@alfalab/core-components-polymorphic": "^0.1.0",
         "@alfalab/core-components-shared": "^2.4.0",
         "@alfalab/hooks": "^1.17.0",
         "classnames": "^2.5.1",
@@ -28,5 +29,5 @@
         "directory": "dist"
     },
     "themesVersion": "15.2.2",
-    "varsVersion": "11.6.0"
+    "varsVersion": "11.6.1"
 }

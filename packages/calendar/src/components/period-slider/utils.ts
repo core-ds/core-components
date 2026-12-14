@@ -23,6 +23,30 @@ import { formatDate, monthName } from '../../utils';
 
 import { type PeriodType } from '.';
 
+export const getPeriodDirection = (
+    previousFrom: Date | undefined,
+    previousTo: Date | undefined,
+    valueFrom: Date | undefined,
+    valueTo: Date | undefined,
+): 'right' | 'left' | undefined => {
+    if (!previousFrom || !previousTo || !valueFrom || !valueTo) {
+        return undefined;
+    }
+
+    const fromDiff = valueFrom.getTime() - previousFrom.getTime();
+    const toDiff = valueTo.getTime() - previousTo.getTime();
+    const diff = fromDiff === 0 ? toDiff : fromDiff;
+
+    if (diff < 0) {
+        return 'right';
+    }
+    if (diff > 0) {
+        return 'left';
+    }
+
+    return undefined;
+};
+
 export const formatPeriod = (
     valueFrom: Date,
     valueTo: Date,

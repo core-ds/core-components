@@ -1,6 +1,6 @@
 {
     "name": "@alfalab/core-components-polymorphic",
-    "version": "0.0.1",
+    "version": "0.1.0",
     "license": "MIT",
     "sideEffects": [
         "**/*.css"
@@ -22,5 +22,5 @@
         "directory": "dist"
     },
     "themesVersion": "15.2.2",
-    "varsVersion": "11.6.0"
+    "varsVersion": "11.6.1"
 }

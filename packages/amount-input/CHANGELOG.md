@@ -1,5 +1,55 @@
 # @alfalab/core-components-amount-input
 
+## 9.4.7
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.3.1
+- @alfalab/core-components-number-input@4.0.21
+- @alfalab/core-components-with-suffix@6.1.1
+
+## 9.4.6
+
+### Patch Changes
+
+<sup><time>04.12.2026</time></sup>
+
+#### [#2485](https://github.com/core-ds/core-components/pull/2485)
+
+##### AmountInput
+
+- Токены `AmountInput` вынесены в `src/vars.css`
+
+## 9.4.5
+
+### Patch Changes
+
+<sup><time>28.11.2026</time></sup>
+
+#### [#2478](https://github.com/core-ds/core-components/pull/2478)
+
+##### AmountInput
+
+- Исправлено исчезновение значения из поля ввода при переключении `desktop/mobile`
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.3.0
+- @alfalab/core-components-with-suffix@6.1.0
+- @alfalab/core-components-number-input@4.0.20
+
+## 9.4.4
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.2.5
+- @alfalab/core-components-number-input@4.0.19
+- @alfalab/core-components-with-suffix@6.0.19
+
 ## 9.4.3
 
 ### Patch Changes

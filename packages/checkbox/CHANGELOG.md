@@ -1,5 +1,39 @@
 # @alfalab/core-components-checkbox
 
+## 6.4.0
+
+### Minor Changes
+
+<sup><time>09.12.2026</time></sup>
+
+#### [#2477](https://github.com/core-ds/core-components/pull/2477)
+
+##### Checkbox, Switch
+
+- Добавлена возможность использовать кастомные компоненты поля ввода через проп `as`
+
+### Patch Changes
+
+<sup><time>09.12.2026</time></sup>
+
+#### [#2477](https://github.com/core-ds/core-components/pull/2477)
+
+##### Checkbox
+
+- Исправлено изменение фона при нажатии на лэйбл в Safari
+
+## 6.3.4
+
+### Patch Changes
+
+<sup><time>20.11.2026</time></sup>
+
+#### [#2464](https://github.com/core-ds/core-components/pull/2464)
+
+##### NavigationBarPrivate, InputAutocomplete, SelectWithTags, FormControl, SliderInput, Typography, PassCode, Checkbox, Textarea, Select, Switch, Input, Radio, Text, Vars
+
+- Актуализация цветовых токенов
+
 ## 6.3.3
 
 ### Patch Changes
