@@ -21,7 +21,7 @@
 .appearDone,
 .enterDone {
     background-color: var(--backdrop-visible-background);
-    transition: background-color 200ms ease-in;
+    transition: background-color 350ms cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
 .exit {
@@ -31,7 +31,7 @@
 .exitActive,
 .exitDone {
     background-color: var(--backdrop-hidden-background);
-    transition: background-color 200ms ease-out;
+    transition: background-color 200ms cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
 .transparent.transparent {
