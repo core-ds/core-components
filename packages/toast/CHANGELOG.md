@@ -1,5 +1,13 @@
 # @alfalab/core-components-toast
 
+## 8.0.21
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-toast-plate@9.1.13
+
 ## 8.0.20
 
 ### Patch Changes

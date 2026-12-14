@@ -1,5 +1,13 @@
 # @alfalab/core-components-notification
 
+## 9.0.19
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-toast-plate@9.1.13
+
 ## 9.0.18
 
 ### Patch Changes

@@ -5,6 +5,8 @@
 }
 
 .component {
+    @mixin reset-tap-highlight-color;
+
     display: inline-flex;
     align-items: flex-start;
     cursor: pointer;

@@ -1,8 +1,10 @@
 import React, {
     type ChangeEvent,
+    type ComponentProps,
+    type ComponentPropsWithoutRef,
     type DetailedHTMLProps,
+    type ElementType,
     forwardRef,
-    type InputHTMLAttributes,
     type LabelHTMLAttributes,
     type ReactNode,
     type Ref,
@@ -12,6 +14,12 @@ import React, {
 import mergeRefs from 'react-merge-refs';
 import cn from 'classnames';
 
+import {
+    type ComposedPolymorphicProps,
+    passCustomProps,
+    type PolymorphicComponentProps,
+    PolymorphicInput,
+} from '@alfalab/core-components-polymorphic';
 import { dom, getDataTestId } from '@alfalab/core-components-shared';
 import { useFocus } from '@alfalab/hooks';
 
@@ -21,7 +29,6 @@ import defaultColors from './styles/default.module.css';
 import styles from './styles/index.module.css';
 import invertedColors from './styles/inverted.module.css';
 
-type NativeProps = InputHTMLAttributes<HTMLInputElement>;
 type Align = 'start' | 'center';
 
 const colorStyles = {
@@ -29,7 +36,11 @@ const colorStyles = {
     inverted: invertedColors,
 };
 
-export type CheckboxProps = Omit<NativeProps, 'size' | 'onChange' | 'enterKeyHint'> & {
+export interface CheckboxProps
+    extends Omit<ComponentPropsWithoutRef<'input'>, 'size' | 'onChange' | 'enterKeyHint'>,
+        PolymorphicComponentProps<
+            ElementType<ComposedPolymorphicProps<ComponentProps<'input'>>, 'input'>
+        > {
     /**
      * Управление состоянием вкл/выкл чекбокса (native prop)
      */
@@ -167,7 +178,7 @@ export type CheckboxProps = Omit<NativeProps, 'size' | 'onChange' | 'enterKeyHin
      * @default default
      */
     colors?: 'default' | 'inverted';
-};
+}
 
 export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(
     (
@@ -199,6 +210,8 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(
             inputRef,
             colors = 'default',
             compact = false,
+            as: Component = PolymorphicInput,
+            customProps,
             ...restProps
         },
         ref,
@@ -256,7 +269,8 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(
                 ref={mergeRefs([labelRef, ref, labelProps?.ref as Ref<HTMLLabelElement>])}
             >
                 {!hiddenInput && (
-                    <input
+                    <Component
+                        {...passCustomProps(customProps)}
                         type='checkbox'
                         onChange={handleChange}
                         name={name}

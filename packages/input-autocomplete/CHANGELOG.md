@@ -1,5 +1,14 @@
 # @alfalab/core-components-input-autocomplete
 
+## 14.0.38
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-select@19.2.20
+- @alfalab/core-components-input@17.3.1
+
 ## 14.0.37
 
 ### Patch Changes

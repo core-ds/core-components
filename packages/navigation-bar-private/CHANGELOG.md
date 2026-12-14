@@ -1,5 +1,14 @@
 # @alfalab/core-components-navigation-bar-private
 
+## 2.0.22
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-button@13.4.0
+- @alfalab/core-components-icon-button@8.0.17
+
 ## 2.0.21
 
 ### Patch Changes

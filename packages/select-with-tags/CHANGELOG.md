@@ -1,5 +1,15 @@
 # @alfalab/core-components-select-with-tags
 
+## 10.1.33
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-select@19.2.20
+- @alfalab/core-components-input@17.3.1
+- @alfalab/core-components-bottom-sheet@8.1.25
+
 ## 10.1.32
 
 ### Patch Changes

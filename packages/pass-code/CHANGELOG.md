@@ -1,5 +1,13 @@
 # @alfalab/core-components-pass-code
 
+## 4.0.18
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-button@13.4.0
+
 ## 4.0.17
 
 ### Patch Changes

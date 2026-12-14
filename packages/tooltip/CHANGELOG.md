@@ -1,5 +1,14 @@
 # @alfalab/core-components-tooltip
 
+## 9.0.31
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-button@13.4.0
+- @alfalab/core-components-bottom-sheet@8.1.25
+
 ## 9.0.30
 
 ### Patch Changes

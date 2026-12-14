@@ -17,6 +17,8 @@ import backdropTransitionStyles from './backdrop-transitions.module.css';
 import styles from './index.module.css';
 import transitionStyles from './transitions.module.css';
 
+const transitionTimeout = { enter: 282, exit: 150 };
+
 // ResizeObserverPolyfill необходим для корректной работы react-virtuoso.
 if (typeof window !== 'undefined' && !window.ResizeObserver) {
     window.ResizeObserver = ResizeObserverPolyfill;
@@ -194,12 +196,12 @@ export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>(
                 className={className}
                 wrapperClassName={styles.wrapper}
                 transitionProps={{
-                    timeout: 360,
+                    timeout: transitionTimeout,
                     classNames: transitionStyles,
                 }}
                 backdropProps={{
                     transitionClassNames: backdropTransitionStyles,
-                    timeout: 360,
+                    timeout: transitionTimeout,
                 }}
                 dataTestId={dataTestId}
             >

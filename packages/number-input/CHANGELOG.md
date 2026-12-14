@@ -1,5 +1,14 @@
 # @alfalab/core-components-number-input
 
+## 4.0.21
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-icon-button@8.0.17
+- @alfalab/core-components-input@17.3.1
+
 ## 4.0.20
 
 ### Patch Changes

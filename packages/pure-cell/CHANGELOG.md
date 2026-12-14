@@ -1,5 +1,13 @@
 # @alfalab/core-components-pure-cell
 
+## 6.1.6
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-button@13.4.0
+
 ## 6.1.5
 
 ### Patch Changes

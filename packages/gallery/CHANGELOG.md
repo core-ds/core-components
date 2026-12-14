@@ -1,5 +1,15 @@
 # @alfalab/core-components-gallery
 
+## 7.4.13
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-button@13.4.0
+- @alfalab/core-components-icon-button@8.0.17
+- @alfalab/core-components-tooltip@9.0.31
+
 ## 7.4.12
 
 ### Patch Changes

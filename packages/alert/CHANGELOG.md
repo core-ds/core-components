@@ -1,5 +1,13 @@
 # @alfalab/core-components-alert
 
+## 6.0.18
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-plate@9.0.18
+
 ## 6.0.17
 
 ### Patch Changes

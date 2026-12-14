@@ -1,5 +1,8 @@
 import React, {
     type ChangeEvent,
+    type ComponentProps,
+    type ComponentPropsWithoutRef,
+    type ElementType,
     forwardRef,
     type InputHTMLAttributes,
     type ReactNode,
@@ -8,6 +11,12 @@ import React, {
 import mergeRefs from 'react-merge-refs';
 import cn from 'classnames';
 
+import {
+    type ComposedPolymorphicProps,
+    passCustomProps,
+    type PolymorphicComponentProps,
+    PolymorphicInput,
+} from '@alfalab/core-components-polymorphic';
 import { dom } from '@alfalab/core-components-shared';
 import { Skeleton } from '@alfalab/core-components-skeleton';
 import { useFocus } from '@alfalab/hooks';
@@ -25,10 +34,14 @@ const colorStyles = {
 
 type Align = 'start' | 'center';
 
-export type SwitchProps = Omit<
-    InputHTMLAttributes<HTMLInputElement>,
-    'type' | 'hint' | 'onChange' | 'disabled' | 'enterKeyHint' | 'size'
-> & {
+export interface SwitchProps
+    extends Omit<
+            ComponentPropsWithoutRef<'input'>,
+            'type' | 'hint' | 'onChange' | 'disabled' | 'enterKeyHint' | 'size'
+        >,
+        PolymorphicComponentProps<
+            ElementType<ComposedPolymorphicProps<ComponentProps<'input'>>, 'input'>
+        > {
     /**
      * Управление состоянием вкл/выкл компонента
      */
@@ -120,7 +133,7 @@ export type SwitchProps = Omit<
      * @default false
      */
     showSkeleton?: boolean;
-};
+}
 
 export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(
     (
@@ -144,6 +157,8 @@ export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(
             showSkeleton = false,
             size = 24,
             compact = false,
+            as: Component = PolymorphicInput,
+            customProps,
             ...restProps
         },
         ref,
@@ -177,7 +192,8 @@ export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(
                 })}
                 ref={mergeRefs([labelRef, ref])}
             >
-                <input
+                <Component
+                    {...passCustomProps(customProps)}
                     type='checkbox'
                     onChange={handleChange}
                     disabled={disabled}

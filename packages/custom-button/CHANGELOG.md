@@ -1,5 +1,13 @@
 # @alfalab/core-components-custom-button
 
+## 5.1.2
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-button@13.4.0
+
 ## 5.1.1
 
 ### Patch Changes

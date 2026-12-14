@@ -1,5 +1,15 @@
 # @alfalab/core-components-amount-input
 
+## 9.4.7
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.3.1
+- @alfalab/core-components-number-input@4.0.21
+- @alfalab/core-components-with-suffix@6.1.1
+
 ## 9.4.6
 
 ### Patch Changes
