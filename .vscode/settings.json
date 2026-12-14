@@ -65,6 +65,7 @@
         "packages/headless-collapse",
         "packages/icon-button",
         "packages/icon-view",
+        "packages/image",
         "packages/indicator",
         "packages/input",
         "packages/input-autocomplete",
@@ -144,7 +145,6 @@
         "packages/universal-date-input",
         "packages/universal-modal",
         "packages/with-suffix",
-        "packages/image",
         "scripts/demo-params"
     ]
 }
