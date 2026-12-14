@@ -86,11 +86,6 @@ export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>(
 
         const renderDayNames = () => (monthOnlyView ? <CalendarMonthOnlyViewHeader /> : null);
 
-        /**
-         * Пустая строка скрывает заголовок, не меняя тип пропса. `undefined` отключает
-         * рендер заголовка внутри шапки, при этом шапка с крестиком и днями недели
-         * остается на месте
-         */
         const headerTitle = title || undefined;
 
         const renderContent = () => {
