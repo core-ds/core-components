@@ -18,8 +18,8 @@
         "@alfalab/core-components-generic-wrapper": "^3.0.2",
         "@alfalab/core-components-mq": "^6.0.10",
         "@alfalab/core-components-popover": "^8.1.7",
-        "@alfalab/core-components-product-cover": "^3.3.4",
-        "@alfalab/core-components-select": "^19.2.19",
+        "@alfalab/core-components-product-cover": "^3.3.5",
+        "@alfalab/core-components-select": "^19.2.20",
         "@alfalab/core-components-typography": "^6.0.15",
         "@alfalab/icons-glyph": "^2.260.0",
         "@maskito/core": "^4.0.1",
@@ -35,6 +35,6 @@
         "access": "public",
         "directory": "dist"
     },
-    "themesVersion": "15.0.2",
-    "varsVersion": "11.0.2"
+    "themesVersion": "15.2.2",
+    "varsVersion": "11.6.1"
 }

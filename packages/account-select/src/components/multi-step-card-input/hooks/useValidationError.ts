@@ -8,7 +8,7 @@ type TouchedFields = { cardNumber: boolean; expiry: boolean; cvc: boolean };
 
 function getValidationErrors(
     cardNumber: string,
-    cardExpiry: string | Date | undefined,
+    cardExpiry: string,
     cardCvc: string | undefined,
     touchedFields: TouchedFields,
     needExpiryDate: boolean,
@@ -25,10 +25,9 @@ function getValidationErrors(
         if (!cardExpiry && touchedFields.expiry) {
             errors.push(ERRORS.EXPIRY_EMPTY);
         } else if (cardExpiry) {
-            const expiryStr = cardExpiry as string;
-            const isComplete = EXPIRY_COMPLETE_REGEXP.test(expiryStr);
+            const isComplete = EXPIRY_COMPLETE_REGEXP.test(cardExpiry);
 
-            if ((isComplete || touchedFields.expiry) && !validateExpiry(expiryStr)) {
+            if ((isComplete || touchedFields.expiry) && !validateExpiry(cardExpiry)) {
                 errors.push(ERRORS.EXPIRY_ERROR);
             }
         }
@@ -45,7 +44,7 @@ function getValidationErrors(
 
 type UseValidationErrorParams = {
     cardNumber: string;
-    cardExpiry: string | Date | undefined;
+    cardExpiry: string;
     cardCvc: string | undefined;
     activeField: string;
     touchedFields: TouchedFields;
@@ -74,13 +73,12 @@ export function useValidationError({
         }
 
         if (activeField) {
-            const expiryStr = typeof cardExpiry === 'string' ? cardExpiry : '';
             const isInvalidCompleteExpiry =
                 activeField === 'expiry' &&
                 validateCardNumber(cardNumber) &&
                 needExpiryDate &&
-                EXPIRY_COMPLETE_REGEXP.test(expiryStr) &&
-                !validateExpiry(expiryStr);
+                EXPIRY_COMPLETE_REGEXP.test(cardExpiry) &&
+                !validateExpiry(cardExpiry);
 
             setError(isInvalidCompleteExpiry ? ERRORS.EXPIRY_ERROR : null);
 

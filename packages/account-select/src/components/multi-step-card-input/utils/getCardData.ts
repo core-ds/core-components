@@ -4,7 +4,7 @@ import { validateExpiry } from '../../../utils/validate';
 
 type CardParams = {
     cardNumber: string;
-    cardExpiry: CardData['expiryDate'];
+    cardExpiry: string;
     cardCvc: string;
     needExpiryDate: boolean;
     needCVC: boolean;
@@ -21,10 +21,7 @@ export const getCardData = ({
 }: CardParams): CardData => ({
     number: cardNumber,
     ...(needExpiryDate && {
-        expiryDate:
-            expiryAsDate && typeof cardExpiry === 'string' && validateExpiry(cardExpiry)
-                ? parseDate(cardExpiry)
-                : cardExpiry,
+        expiryDate: expiryAsDate && validateExpiry(cardExpiry) ? parseDate(cardExpiry) : cardExpiry,
     }),
     ...(needCVC && { CVC: cardCvc }),
 });

@@ -152,7 +152,7 @@ export const MultiStepCardInput: React.FC<MultiStepCardInputProps> = memo(
                 cardCvcValue = cardCvc,
             ) => {
                 const isCardValid = validateCardNumber(cardNumberValue);
-                const isExpiryValid = !needExpiryDate || validateExpiry(cardExpiryValue as string);
+                const isExpiryValid = !needExpiryDate || validateExpiry(cardExpiryValue);
                 const isCvcValid = !needCVC || validateCVC(cardCvcValue);
 
                 if (!isCardValid) {
@@ -229,6 +229,15 @@ export const MultiStepCardInput: React.FC<MultiStepCardInputProps> = memo(
             }
         };
 
+        const isNumberMasked = activeField !== 'cardNumber' && isCardNumberValid && !onlyCard;
+
+        const handleCardNumberKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+            if (event.key === 'Tab' && !event.shiftKey && isCardNumberValid && !onlyCard) {
+                event.preventDefault();
+                setStep(needExpiryDate ? 2 : 3);
+            }
+        };
+
         const handleCardNumberChange = ({
             target: { value },
         }: React.ChangeEvent<HTMLInputElement>) => {
@@ -236,7 +245,10 @@ export const MultiStepCardInput: React.FC<MultiStepCardInputProps> = memo(
 
             const cleanValue = value.replace(/\D/g, '');
 
-            if (isCardNumberValid && cleanValue === cardNumber.slice(-4)) {
+            if (
+                cleanValue === cardNumber ||
+                (isNumberMasked && cleanValue === cardNumber.slice(-4))
+            ) {
                 return;
             }
 
@@ -288,23 +300,16 @@ export const MultiStepCardInput: React.FC<MultiStepCardInputProps> = memo(
             }, 0);
         };
 
-        const getDisplayCardNumber = () => {
-            if (activeField === 'cardNumber' || !isCardNumberValid || onlyCard) {
-                return formatCardNumber(cardNumber);
-            }
-
-            return getMaskedCardNumber(cardNumber);
-        };
-
         const areAdditionalFieldsHidden =
-            (activeField === 'cardNumber' && step === 1) || valuesEmpty || !isCardNumberValid;
+            (activeField === 'cardNumber' && step === 1) || !isCardNumberValid;
         const isCardNumberLastVisible = !needExpiryDate || areAdditionalFieldsHidden;
         const isExpiryLastVisible = needExpiryDate && (!needCVC || areAdditionalFieldsHidden);
         const isCvvLastVisible = needCVC && !areAdditionalFieldsHidden;
 
         const cardNumberPlaceholder = placeholder ?? 'Карта';
-        const displayCardNumber = getDisplayCardNumber();
-        const displayCardExpiry = String(cardExpiry);
+        const displayCardNumber = isNumberMasked
+            ? getMaskedCardNumber(cardNumber)
+            : formatCardNumber(cardNumber);
         const displayCardCvc = cardCvc || '';
 
         return (
@@ -324,6 +329,7 @@ export const MultiStepCardInput: React.FC<MultiStepCardInputProps> = memo(
                         placeholder={cardNumberPlaceholder}
                         value={displayCardNumber}
                         onInput={handleCardNumberChange}
+                        onKeyDown={handleCardNumberKeyDown}
                         onFocus={handleCardNumberFocus}
                         className={cn(styles.multistepInput, styles.cardNumberInput, {
                             [styles.cardNumberInputValid]: isCardNumberValid && !onlyCard,
@@ -331,7 +337,6 @@ export const MultiStepCardInput: React.FC<MultiStepCardInputProps> = memo(
                         })}
                         size={getInputSize(displayCardNumber, cardNumberPlaceholder)}
                         inputMode='numeric'
-                        pattern='[0-9]*'
                     />
                     {needExpiryDate && (
                         <input
@@ -340,7 +345,7 @@ export const MultiStepCardInput: React.FC<MultiStepCardInputProps> = memo(
                             disabled={disabled}
                             aria-label='Срок действия'
                             type='text'
-                            value={displayCardExpiry}
+                            value={cardExpiry}
                             onInput={handleExpiryChange}
                             onFocus={handleExpiryFocus}
                             className={cn(styles.multistepInput, styles.expiryInput, {
@@ -350,9 +355,8 @@ export const MultiStepCardInput: React.FC<MultiStepCardInputProps> = memo(
                             tabIndex={isCardNumberValid ? 0 : -1}
                             inputMode='numeric'
                             onBlur={handleExpiryBlur}
-                            pattern='[0-9]*'
                             placeholder='ММ/ГГ'
-                            size={getInputSize(displayCardExpiry, 'ММ/ГГ')}
+                            size={getInputSize(cardExpiry, 'ММ/ГГ')}
                         />
                     )}
                     {needCVC && (

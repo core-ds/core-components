@@ -123,6 +123,72 @@ it.each([AccountSelect, AccountSelectDesktop, AccountSelectMobile])(
 describe.each([AccountSelectDesktop, AccountSelectMobile])(
     'account selection (%#)',
     (Component) => {
+        it.each([true, false])(
+            'allows native form submission with expiry enabled: %s',
+            async (needExpiryDate) => {
+                const { getByPlaceholderText } = render(
+                    <form>
+                        <Component
+                            selected={ADD_CARD_KEY}
+                            options={options}
+                            cardAddingProps={{ needExpiryDate, needCVC: needExpiryDate }}
+                        />
+                    </form>,
+                );
+                const number = getByPlaceholderText('Карта') as HTMLInputElement;
+
+                await userEvent.type(number, '4111111111111234');
+                if (needExpiryDate) {
+                    await userEvent.type(getByPlaceholderText('ММ/ГГ'), '1299');
+                    await userEvent.type(getByPlaceholderText('CVC'), '123');
+                }
+
+                expect(number.form?.checkValidity()).toBe(true);
+            },
+        );
+
+        it.each([true, false])(
+            'restores forward tab navigation with expiry enabled: %s',
+            async (needExpiryDate) => {
+                const { getByPlaceholderText } = render(
+                    <Component
+                        selected={ADD_CARD_KEY}
+                        options={options}
+                        cardAddingProps={{ needExpiryDate }}
+                    />,
+                );
+                const number = getByPlaceholderText('Карта');
+                const next = getByPlaceholderText(needExpiryDate ? 'ММ/ГГ' : 'CVC');
+
+                await userEvent.type(number, '4111111111111234');
+                expect(next).toHaveFocus();
+                await userEvent.tab({ shift: true });
+                expect(number).toHaveFocus();
+                await userEvent.tab();
+                expect(next).toHaveFocus();
+            },
+        );
+
+        it.each([true, false])(
+            'allows deleting all but the last four digits with expiry enabled: %s',
+            async (needExpiryDate) => {
+                const { getByPlaceholderText } = render(
+                    <Component
+                        selected={ADD_CARD_KEY}
+                        options={options}
+                        cardAddingProps={{ needExpiryDate, needCVC: false }}
+                    />,
+                );
+                const number = getByPlaceholderText('Карта') as HTMLInputElement;
+
+                await userEvent.type(number, '4111111111111234');
+                await userEvent.click(number);
+                number.setSelectionRange(0, 15);
+                await userEvent.keyboard('{Backspace}');
+                expect(number).toHaveValue('1234');
+            },
+        );
+
         it('reports the selected ID for existing accounts and new cards', async () => {
             const onChange = jest.fn();
             const { getByText, getByRole, findByRole } = render(

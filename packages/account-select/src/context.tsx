@@ -15,8 +15,8 @@ interface AccountSelectContextValue {
     setStep: Dispatch<React.SetStateAction<number>>;
     cardNumber: CardData['number'];
     setCardNumber: Dispatch<React.SetStateAction<CardData['number']>>;
-    cardExpiry: CardData['expiryDate'];
-    setCardExpiry: Dispatch<React.SetStateAction<CardData['expiryDate']>>;
+    cardExpiry: string;
+    setCardExpiry: Dispatch<React.SetStateAction<string>>;
     cardCvc: string;
     setCardCvc: Dispatch<React.SetStateAction<string>>;
     resetCardData: () => void;
@@ -34,7 +34,7 @@ export const ErrorContext = createContext<ErrorContextValue | null>(null);
 export const AccountSelectContextProvider = ({ children }: { children: ReactNode }) => {
     const [step, setStep] = useState<number>(1);
     const [cardNumber, setCardNumber] = useState<CardData['number']>('');
-    const [cardExpiry, setCardExpiry] = useState<CardData['expiryDate']>('');
+    const [cardExpiry, setCardExpiry] = useState('');
     const [cardCvc, setCardCvc] = useState<string>('');
 
     const resetCardData = useCallback(() => {
