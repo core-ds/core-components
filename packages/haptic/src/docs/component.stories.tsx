@@ -1,89 +1,51 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { text, select, boolean } from '@storybook/addon-knobs';
+import { boolean, select, text } from '@storybook/addon-knobs';
+import { defaultPatterns } from 'web-haptics';
 
 import { HapticButtonMobile, HapticCheckbox, HapticSwitch } from '@alfalab/core-components-haptic';
+
+import { TravelBannerExample } from './travel-banner-example';
 
 const meta = {
     title: 'Components/Haptic',
     id: 'Haptic',
-} satisfies Meta;
+    component: HapticButtonMobile,
+} satisfies Meta<typeof HapticButtonMobile>;
+
+const patternNames = Object.keys(defaultPatterns) as Array<keyof typeof defaultPatterns>;
+
+function hapticSettings() {
+    const pattern = select('haptic pattern', [undefined, ...patternNames], undefined);
+
+    return { disabled: boolean('disable haptic', false), pattern: pattern || undefined };
+}
 
 export const hapticButtonMobile: StoryObj<typeof HapticButtonMobile> = {
     name: 'HapticButtonMobile',
-    render: () => {
-        const pattern =
-            select(
-                'haptic pattern',
-                [
-                    undefined,
-                    'buzz',
-                    'error',
-                    'heavy',
-                    'light',
-                    'medium',
-                    'nudge',
-                    'rigid',
-                    'selection',
-                    'soft',
-                    'success',
-                    'warning',
-                ],
-                undefined,
-            ) || undefined;
+    render: () => (
+        <HapticButtonMobile href={text('href', '') || undefined} haptic={hapticSettings()}>
+            {text('label', 'Оплатить')}
+        </HapticButtonMobile>
+    ),
+};
 
-        const href = text('href', '') || undefined;
-
-        return (
-            <HapticButtonMobile
-                href={href}
-                haptic={{
-                    disabled: boolean('disable haptic', false),
-                    pattern,
-                }}
-            >
-                {text('label', 'Оплатить')}
-            </HapticButtonMobile>
-        );
-    },
+export const hapticLink: StoryObj<typeof HapticButtonMobile> = {
+    name: 'Кнопки и ссылки со своим оформлением',
+    render: () => <TravelBannerExample />,
 };
 
 export const hapticCheckbox: StoryObj<typeof HapticCheckbox> = {
     name: 'HapticCheckbox',
     render: () => {
-        const pattern =
-            select(
-                'haptic pattern',
-                [
-                    undefined,
-                    'buzz',
-                    'error',
-                    'heavy',
-                    'light',
-                    'medium',
-                    'nudge',
-                    'rigid',
-                    'selection',
-                    'soft',
-                    'success',
-                    'warning',
-                ],
-                undefined,
-            ) || undefined;
-
         const [checked, setChecked] = useState(false);
 
         return (
             <HapticCheckbox
-                haptic={{
-                    disabled: boolean('disable haptic', false),
-                    pattern,
-                }}
+                haptic={hapticSettings()}
                 checked={checked}
-                onChange={(_, payload) => {
-                    setChecked(payload.checked);
-                }}
-                label={text('label', 'Ознакомился')}
+                onChange={(_, payload) => setChecked(payload.checked)}
+                label={text('label', 'Использовать баллы')}
             />
         );
     },
@@ -92,39 +54,14 @@ export const hapticCheckbox: StoryObj<typeof HapticCheckbox> = {
 export const hapticSwitch: StoryObj<typeof HapticSwitch> = {
     name: 'HapticSwitch',
     render: () => {
-        const pattern =
-            select(
-                'haptic pattern',
-                [
-                    undefined,
-                    'buzz',
-                    'error',
-                    'heavy',
-                    'light',
-                    'medium',
-                    'nudge',
-                    'rigid',
-                    'selection',
-                    'soft',
-                    'success',
-                    'warning',
-                ],
-                undefined,
-            ) || undefined;
-
         const [checked, setChecked] = useState(false);
 
         return (
             <HapticSwitch
-                haptic={{
-                    disabled: boolean('disable haptic', false),
-                    pattern,
-                }}
+                haptic={hapticSettings()}
                 checked={checked}
-                onChange={(_, payload) => {
-                    setChecked(payload.checked);
-                }}
-                label={text('label', 'Включить')}
+                onChange={(_, payload) => setChecked(payload.checked)}
+                label={text('label', 'Показывать баланс')}
             />
         );
     },
