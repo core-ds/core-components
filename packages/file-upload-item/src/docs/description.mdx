@@ -310,6 +310,56 @@ render(() => {
 });
 ```
 
+## Недоступный для изменения файл
+
+Если файл доступен только для просмотра, допустимо скрывать все кнопки или оставлять только кнопку скачивания. По нажатию на элемент можно открыть загруженный файл для просмотра.
+
+```jsx live mobileHeight={500}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    return (
+        <React.Fragment>
+            <div style={{ width: 360 }}>
+                <FileUploadItem
+                    title='gagarin_yu_a.png'
+                    size={27262976}
+                    uploadDate='01.05.1998'
+                    uploadStatus={'UPLOADED'}
+                    imageUrl='./images/gagarin_yu_a.png'
+                >
+                    <FileUploadItem.Preview onClick={() => setOpen(true)}>
+                        <FileUploadItem.StatusControl />
+                        <FileUploadItem.Content />
+                    </FileUploadItem.Preview>
+                    <FileUploadItem.Actions />
+                </FileUploadItem>
+                <Gap size={20} />
+                <FileUploadItem
+                    title='gagarin_yu_a.png'
+                    size={27262976}
+                    uploadDate='01.05.1998'
+                    uploadStatus={'UPLOADED'}
+                    downloadLink='./images/gagarin_yu_a.png'
+                    imageUrl='./images/gagarin_yu_a.png'
+                >
+                    <FileUploadItem.Preview onClick={() => setOpen(true)}>
+                        <FileUploadItem.StatusControl />
+                        <FileUploadItem.Content />
+                    </FileUploadItem.Preview>
+                    <FileUploadItem.Actions />
+                </FileUploadItem>
+            </div>
+            <Gallery
+                open={open}
+                onClose={() => setOpen(false)}
+                images={[{ name: 'gagarin_yu_a.png', src: './images/gagarin_yu_a.png' }]}
+            />
+        </React.Fragment>
+    );
+});
+```
+
 ## Примеры использования
 
 Использование в качестве кнопки для прикрепления файла. Прогресс загрузки файла может отображаться самой кнопкой. Такой подход хорошо подходит, когда нужно загрузить один файл.
