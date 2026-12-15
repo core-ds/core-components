@@ -315,8 +315,37 @@ render(() => {
 Если файл доступен только для просмотра, допустимо скрывать все кнопки или оставлять только кнопку скачивания. По нажатию на элемент можно открыть загруженный файл для просмотра.
 
 ```jsx live mobileHeight={500}
+const FilePreview = ({ children, onClick }) => {
+    const handleKeyDown = (event) => {
+        if (event.target !== event.currentTarget) return;
+
+        if (event.key === 'Enter' && !event.repeat) {
+            event.currentTarget.click();
+        }
+    };
+
+    return (
+        <div
+            style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                flex: 1,
+                cursor: 'pointer',
+                minWidth: 0,
+            }}
+            role='button'
+            tabIndex={0}
+            onClick={onClick}
+            onKeyDown={handleKeyDown}
+        >
+            {children}
+        </div>
+    );
+};
+
 render(() => {
     const [open, setOpen] = React.useState(false);
+    const handlePreview = () => setOpen(true);
 
     return (
         <React.Fragment>
@@ -328,10 +357,10 @@ render(() => {
                     uploadStatus={'UPLOADED'}
                     imageUrl='./images/gagarin_yu_a.png'
                 >
-                    <FileUploadItem.Preview onClick={() => setOpen(true)}>
+                    <FilePreview onClick={handlePreview}>
                         <FileUploadItem.StatusControl />
                         <FileUploadItem.Content />
-                    </FileUploadItem.Preview>
+                    </FilePreview>
                     <FileUploadItem.Actions />
                 </FileUploadItem>
                 <Gap size={20} />
@@ -343,10 +372,10 @@ render(() => {
                     downloadLink='./images/gagarin_yu_a.png'
                     imageUrl='./images/gagarin_yu_a.png'
                 >
-                    <FileUploadItem.Preview onClick={() => setOpen(true)}>
+                    <FilePreview onClick={handlePreview}>
                         <FileUploadItem.StatusControl />
                         <FileUploadItem.Content />
-                    </FileUploadItem.Preview>
+                    </FilePreview>
                     <FileUploadItem.Actions />
                 </FileUploadItem>
             </div>

@@ -1,7 +1,0 @@
-.preview {
-    display: flex;
-    align-items: flex-start;
-    flex: 1;
-    cursor: pointer;
-    min-width: 0;
-}

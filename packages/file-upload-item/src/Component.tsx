@@ -3,7 +3,6 @@ import cn from 'classnames';
 
 import { Actions } from './components/actions-control';
 import { Content } from './components/content';
-import { Preview } from './components/preview';
 import { StatusControl } from './components/status-control';
 import { FileUploadItemContext } from './context/file-upload-item-context';
 import { useContextValue } from './context/use-context-value';
@@ -40,5 +39,4 @@ export const FileUploadItem = Object.assign(FileUploadItemComponent, {
     StatusControl,
     Content,
     Actions,
-    Preview,
 });

@@ -1,5 +1,5 @@
 ---
-'@alfalab/core-components-file-upload-item': minor
+'@alfalab/core-components-file-upload-item': patch
 ---
 
-- Добавлена обёртка для открытия файла по клику или нажатию Enter.
+- Добавлен пример состояния файла недоступного для изменения
