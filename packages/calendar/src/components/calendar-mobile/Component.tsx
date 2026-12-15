@@ -42,6 +42,7 @@ export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>(
     (
         {
             hasHeader = true,
+            hasCloser = true,
             allowSelectionFromEmptyRange = false,
             className,
             defaultView = 'days',
@@ -84,6 +85,8 @@ export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>(
         };
 
         const renderDayNames = () => (monthOnlyView ? <CalendarMonthOnlyViewHeader /> : null);
+
+        const headerTitle = title || undefined;
 
         const renderContent = () => {
             const commonProps = {
@@ -207,9 +210,9 @@ export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>(
             >
                 {hasHeader && (
                     <ModalMobile.Header
-                        hasCloser={true}
+                        hasCloser={hasCloser}
                         hasBackButton={hasBackButton}
-                        title={title}
+                        title={headerTitle}
                         sticky={true}
                         bottomAddons={renderDayNames()}
                         className={cn({ [styles.withZIndex]: selectorView === 'full' })}
