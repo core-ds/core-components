@@ -56,7 +56,7 @@ export const tooltip_desktop: Story = {
                           }
                 }
             >
-                <style>{`.popover > div{transform:scale(2)}  `}</style>
+                <style>{`.popover.popover > div{transform:scale(2)}  `}</style>
                 <TooltipDesktop
                     content={
                         <div
