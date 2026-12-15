@@ -14,7 +14,9 @@ import { isIOS } from '@alfalab/core-components-shared';
 
 ## Кнопка
 
-{!isIOS() && 'Нажмите «По умолчанию», чтобы почувствовать стандартный отклик. '}Такой же отклик у баннера, свитча и чекбокса ниже.
+{isIOS()
+    ? 'Системный отклик. Такой же у баннера, свитча и чекбокса'
+    : 'Нажмите «По умолчанию», чтобы почувствовать стандартный отклик. Такой же отклик у баннера, свитча и чекбокса ниже'}.
 
 ```jsx live mobileOnly mobileWidth={400} mobileHeight={380}
 render(() => {
@@ -91,27 +93,5 @@ render(() => {
 Пример использования хаптика для баннера.
 
 ```jsx live mobileOnly mobileWidth={400} mobileHeight={196}
-<HapticButtonMobile view='text' style={{ borderRadius: 'var(--border-radius-24)' }}>
-    <span
-        style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'flex-start',
-            gap: 2,
-            boxSizing: 'border-box',
-            width: 160,
-            height: 156,
-            padding: 16,
-            borderRadius: 'var(--border-radius-24)',
-            background: 'var(--color-light-base-bg-secondary) url("./images/travel.png") no-repeat 0 8px / 100% 100%',
-        }}
-    >
-        <Typography.Text view='component-primary' weight='medium' color='primary'>
-            Альфа‑Тревел
-        </Typography.Text>
-        <Typography.Text view='component-secondary' color='secondary'>
-            Кэшбэк до 20%
-        </Typography.Text>
-    </span>
-</HapticButtonMobile>
+<TravelBannerExample />
 ```

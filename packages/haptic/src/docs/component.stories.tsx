@@ -4,9 +4,8 @@ import { boolean, select, text } from '@storybook/addon-knobs';
 import { defaultPatterns } from 'web-haptics';
 
 import { HapticButtonMobile, HapticCheckbox, HapticSwitch } from '@alfalab/core-components-haptic';
-import { Typography } from '@alfalab/core-components-typography';
 
-import styles from './examples.module.css';
+import { TravelBannerExample } from './travel-banner-example';
 
 const meta = {
     title: 'Components/Haptic',
@@ -20,23 +19,6 @@ function hapticSettings() {
     const pattern = select('haptic pattern', [undefined, ...patternNames], undefined);
 
     return { disabled: boolean('disable haptic', false), pattern: pattern || undefined };
-}
-
-function TravelBannerExample() {
-    return (
-        <HapticButtonMobile
-            view='text'
-            className={styles.banner}
-            labelClassName={styles.bannerContent}
-        >
-            <Typography.Text view='component-primary' weight='medium' color='primary'>
-                Альфа‑Тревел
-            </Typography.Text>
-            <Typography.Text view='component-secondary' color='secondary'>
-                Кэшбэк до&nbsp;20%
-            </Typography.Text>
-        </HapticButtonMobile>
-    );
 }
 
 export const hapticButtonMobile: StoryObj<typeof HapticButtonMobile> = {
