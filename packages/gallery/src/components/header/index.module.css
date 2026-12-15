@@ -8,3 +8,9 @@
     padding: var(--gap-16) var(--gap-24) var(--gap-16) var(--gap-32);
     box-sizing: border-box;
 }
+
+.buttons {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}

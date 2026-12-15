@@ -1,4 +1,11 @@
-import React, { type FC, type MouseEvent, useCallback, useEffect, useState } from 'react';
+import React, {
+    type CSSProperties,
+    type FC,
+    type MouseEvent,
+    useCallback,
+    useEffect,
+    useState,
+} from 'react';
 import cn from 'classnames';
 import type SwiperCore from 'swiper';
 
@@ -25,6 +32,30 @@ export type GalleryProps = {
      * Массив изображений
      */
     images: GalleryImage[];
+
+    /**
+     * Включает белую цветовую схему. По умолчанию используется чёрная схема
+     * @default false
+     */
+    inverted?: boolean;
+
+    /**
+     * Делает фон галереи полупрозрачным в обеих цветовых схемах
+     * @default false
+     */
+    transparent?: boolean;
+
+    /**
+     * Показывать название текущего изображения или видео
+     * @default true
+     */
+    showTitle?: boolean;
+
+    /**
+     * Показывать номер текущего слайда и общее количество слайдов
+     * @default true
+     */
+    showCounter?: boolean;
 
     /**
      * Зациклить галерею
@@ -69,11 +100,20 @@ const DEFAULT_MUTED_VIDEO = true;
 const DEFAULT_PLAYING_VIDEO = true;
 const DEFAULT_HIDE_NAVIGATION = false;
 
-const Backdrop = () => null;
+const TransparentBackdrop: FC<{ className?: string; style?: CSSProperties }> = ({
+    className,
+    style,
+}) => (
+    <div aria-hidden={true} className={cn(styles.transparentBackdrop, className)} style={style} />
+);
 
 export const Gallery: FC<GalleryProps> = ({
     open,
     images,
+    inverted = false,
+    transparent = false,
+    showTitle = true,
+    showCounter = true,
     slideIndex,
     initialSlide = 0,
     loop = true,
@@ -306,6 +346,9 @@ export const Gallery: FC<GalleryProps> = ({
     // eslint-disable-next-line react/jsx-no-constructed-context-values
     const galleryContext: GalleryContext = {
         view: isDesktop ? 'desktop' : 'mobile',
+        inverted,
+        showTitle,
+        showCounter,
         singleSlide,
         currentSlideIndex,
         images,
@@ -338,11 +381,17 @@ export const Gallery: FC<GalleryProps> = ({
                 open={open}
                 className={cn(styles.modal, popupClassName)}
                 onEscapeKeyDown={handleEscapeKeyDown}
-                Backdrop={Backdrop}
+                Backdrop={TransparentBackdrop}
+                backdropProps={{
+                    shouldRender: transparent,
+                    className: cn({ [styles.invertedBackdrop]: inverted }),
+                }}
                 onUnmount={onUnmount}
             >
                 <div
                     data-content-area={true}
+                    data-gallery-inverted={inverted || undefined}
+                    data-gallery-transparent={transparent || undefined}
                     style={{
                         transform: `translateY(${swipeY}px)`,
                     }}

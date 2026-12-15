@@ -5,7 +5,7 @@
     flex-grow: 1;
     justify-content: center;
     min-height: 0;
-    background-color: var(--color-static-neutral-0-inverted);
+    background-color: var(--color-light-neutral-0-inverted);
 
     /* swiper/swiper.css; */
     :global(.swiper) {
@@ -209,32 +209,6 @@
         border-radius: var(--border-radius-0);
     }
 
-    .arrow {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        flex-shrink: 0;
-        width: 96px;
-        height: 100%;
-        cursor: pointer;
-        color: var(--color-static-neutral-translucent-1300-inverted);
-        transition: background-color 0.15s ease-in-out;
-        outline: none;
-
-        &:hover {
-            background-color: var(--color-static-neutral-0-inverted-hover);
-        }
-
-        &:active {
-            background-color: var(--color-static-neutral-0-inverted-press);
-        }
-    }
-
-    .focused {
-        @mixin focus-outline;
-    }
-
     .placeholder {
         display: flex;
         justify-content: center;
@@ -258,6 +232,11 @@
         width: 80px;
         height: 80px;
         margin-bottom: var(--gap-4);
+        color: var(--color-static-neutral-translucent-700-inverted);
+    }
+
+    .brokenImgText {
+        color: var(--color-static-text-secondary-inverted);
     }
 
     .fullScreenVideo {
@@ -265,4 +244,32 @@
         height: 100%;
         max-height: none;
     }
+}
+
+[data-gallery-inverted] .component {
+    background-color: var(--color-static-neutral-0);
+}
+
+[data-gallery-transparent] .component {
+    background-color: transparent;
+}
+
+[data-gallery-inverted] .component .slideLoading {
+    background-color: var(--color-static-neutral-translucent-100);
+}
+
+[data-gallery-inverted] .component .spinner {
+    color: var(--color-static-neutral-translucent-1300);
+}
+
+[data-gallery-inverted] .component .placeholder {
+    background-color: var(--color-static-neutral-translucent-100);
+}
+
+[data-gallery-inverted] .component .brokenImgIcon {
+    color: var(--color-static-neutral-translucent-700);
+}
+
+[data-gallery-inverted] .component .brokenImgText {
+    color: var(--color-static-text-secondary);
 }
