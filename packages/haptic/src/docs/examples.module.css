@@ -1,34 +1,5 @@
 @import '@alfalab/core-components-vars/src/index.css';
 
-.intro {
-    @mixin paragraph_primary_medium;
-    margin: 0 0 var(--gap-16);
-}
-
-.groups {
-    display: grid;
-    gap: var(--gap-16);
-}
-
-.group {
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-}
-
-.legend {
-    @mixin action_component_secondary;
-    padding: 0;
-    margin-bottom: var(--gap-8);
-}
-
-.patterns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--gap-8);
-}
-
 .banner {
     border-radius: var(--border-radius-24);
     transition: opacity 160ms ease-out;

@@ -1,18 +1,69 @@
-import { Gap } from '@alfalab/core-components-gap';
-import { PatternButtons, TravelBannerExample } from './component.stories';
+import { isIOS } from '@alfalab/core-components-shared';
+
+## Платформа
+
+На Android можно задать различные паттерны вибрации. В Safari на iPhone доступен только системный отклик нативного переключателя.
+
+## Ограничения
+
+Перед следующим нажатием дождитесь конца вибрации.
+
+В беззвучном режиме хаптик может не сработать.
+
+На десктопе хаптиков нет.
 
 ## Кнопка
 
-На Android паттерны различаются ритмом и длительностью вибрации. В Safari на iPhone доступен один системный отклик нативного переключателя. Его задаёт iOS, поэтому на iPhone в примере одна кнопка без выбора паттерна.
+{!isIOS() && 'Нажмите «По умолчанию», чтобы почувствовать стандартный отклик. '}Такой же отклик у баннера, свитча и чекбокса ниже.
 
-<Gap size={24} />
-<PatternButtons />
+```jsx live mobileOnly mobileWidth={400} mobileHeight={380}
+render(() => {
+    if (isIOS()) {
+        return (
+            <HapticButtonMobile view='secondary' size={56}>
+                Попробовать отклик
+            </HapticButtonMobile>
+        );
+    }
+
+    return (
+        <div style={{ display: 'grid', gap: 24 }}>
+            <Space direction='vertical' size={16} role='group' aria-label='Длительность'>
+                <Typography.Text tag='div' view='component-secondary' color='secondary'>
+                    Длительность
+                </Typography.Text>
+                <Space direction='vertical' size={12}>
+                    <HapticButtonMobile view='secondary' size={56}>
+                        По умолчанию
+                    </HapticButtonMobile>
+                    <HapticButtonMobile view='secondary' size={56} haptic={{ pattern: 'buzz' }}>
+                        Длинный (1 с)
+                    </HapticButtonMobile>
+                </Space>
+            </Space>
+            <Space direction='vertical' size={16} role='group' aria-label='Ритм'>
+                <Typography.Text tag='div' view='component-secondary' color='secondary'>
+                    Ритм
+                </Typography.Text>
+                <Space direction='vertical' size={12}>
+                    <HapticButtonMobile view='secondary' size={56} haptic={{ pattern: 'warning' }}>
+                        Два импульса
+                    </HapticButtonMobile>
+                    <HapticButtonMobile view='secondary' size={56} haptic={{ pattern: 'error' }}>
+                        Три импульса
+                    </HapticButtonMobile>
+                </Space>
+            </Space>
+        </div>
+    );
+});
+```
 
 ## Чекбокс и свитч
 
-Поставьте или снимите отметку, затем переключите свитч. Оба элемента дают отклик при изменении своего состояния.
+Хаптик срабатывает при изменении состояния.
 
-```jsx live
+```jsx live mobileOnly mobileWidth={400} mobileHeight={112}
 render(() => {
     const [usePoints, setUsePoints] = React.useState(false);
     const [showBalance, setShowBalance] = React.useState(false);
@@ -20,6 +71,7 @@ render(() => {
     return (
         <Space direction='vertical' size={16}>
             <HapticCheckbox
+                size={24}
                 label='Использовать баллы'
                 checked={usePoints}
                 onChange={(_, { checked }) => setUsePoints(checked)}
@@ -34,9 +86,32 @@ render(() => {
 });
 ```
 
-## Кнопки и ссылки со своим оформлением
+## Другие элементы
 
-Баннер для примера. Нажмите на него, чтобы почувствовать отклик.
+Пример использования хаптика для баннера.
 
-<Gap size={24} />
-<TravelBannerExample />
+```jsx live mobileOnly mobileWidth={400} mobileHeight={196}
+<HapticButtonMobile view='text' style={{ borderRadius: 'var(--border-radius-24)' }}>
+    <span
+        style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            gap: 2,
+            boxSizing: 'border-box',
+            width: 160,
+            height: 156,
+            padding: 16,
+            borderRadius: 'var(--border-radius-24)',
+            background: 'var(--color-light-base-bg-secondary) url("./images/travel.png") no-repeat 0 8px / 100% 100%',
+        }}
+    >
+        <Typography.Text view='component-primary' weight='medium' color='primary'>
+            Альфа‑Тревел
+        </Typography.Text>
+        <Typography.Text view='component-secondary' color='secondary'>
+            Кэшбэк до 20%
+        </Typography.Text>
+    </span>
+</HapticButtonMobile>
+```
