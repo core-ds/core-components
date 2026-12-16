@@ -1,5 +1,13 @@
 # @alfalab/core-components-modal
 
+## 11.0.26
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-base-modal@7.2.4
+
 ## 11.0.25
 
 ### Patch Changes

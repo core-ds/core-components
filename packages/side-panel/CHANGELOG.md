@@ -1,5 +1,14 @@
 # @alfalab/core-components-side-panel
 
+## 7.1.11
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-base-modal@7.2.4
+- @alfalab/core-components-drawer@7.0.15
+
 ## 7.1.10
 
 ### Patch Changes

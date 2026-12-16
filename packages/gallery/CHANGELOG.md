@@ -1,5 +1,14 @@
 # @alfalab/core-components-gallery
 
+## 7.4.14
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-tooltip@9.1.0
+- @alfalab/core-components-base-modal@7.2.4
+
 ## 7.4.13
 
 ### Patch Changes

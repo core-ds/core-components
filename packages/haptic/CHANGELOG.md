@@ -1,5 +1,13 @@
 # @alfalab/core-components-haptic
 
+## 0.0.2
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-checkbox@6.5.0
+
 ## 0.0.1
 
 ### Patch Changes

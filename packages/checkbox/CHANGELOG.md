@@ -1,5 +1,17 @@
 # @alfalab/core-components-checkbox
 
+## 6.5.0
+
+### Minor Changes
+
+<sup><time>16.12.2026</time></sup>
+
+#### [#2498](https://github.com/core-ds/core-components/pull/2498)
+
+##### Checkbox
+
+- Обновлена анимация появления галочки и черты частичного выбора
+
 ## 6.4.0
 
 ### Minor Changes
