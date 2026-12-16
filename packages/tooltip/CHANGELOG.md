@@ -1,5 +1,23 @@
 # @alfalab/core-components-tooltip
 
+## 9.1.0
+
+### Minor Changes
+
+<sup><time>16.12.2026</time></sup>
+
+#### [#2502](https://github.com/core-ds/core-components/pull/2502)
+
+##### Tooltip
+
+- Обновлена анимация появления и скрытия Tooltip десктопной версии
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-bottom-sheet@8.1.26
+
 ## 9.0.31
 
 ### Patch Changes

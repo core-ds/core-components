@@ -1,5 +1,83 @@
 # @alfalab/core-components
 
+## 50.48.0
+
+### Minor Changes
+
+<sup><time>16.12.2026</time></sup>
+
+#### [#2498](https://github.com/core-ds/core-components/pull/2498)
+
+##### Checkbox
+
+- Обновлена анимация появления галочки и черты частичного выбора
+
+<sup><time>16.12.2026</time></sup>
+
+#### [#1754](https://github.com/core-ds/core-components/pull/1754)
+
+##### AccountSelect
+
+- Добавлен новый компонент AccountSelect
+
+<sup><time>16.12.2026</time></sup>
+
+#### [#2497](https://github.com/core-ds/core-components/pull/2497)
+
+##### Backdrop
+
+- Изменена стандартная анимация
+
+<sup><time>16.12.2026</time></sup>
+
+#### [#2496](https://github.com/core-ds/core-components/pull/2496)
+
+##### Calendar
+
+- Добавлен проп `hasCloser` в `CalendarMobile`. Позволяет скрыть крестик, оставив заголовок и дни недели
+- Пустая строка в `title` скрывает заголовок
+
+<sup><time>16.12.2026</time></sup>
+
+#### [#2502](https://github.com/core-ds/core-components/pull/2502)
+
+##### Tooltip
+
+- Обновлена анимация появления и скрытия Tooltip десктопной версии
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-checkbox@6.5.0
+- @alfalab/core-components-account-select@1.0.0
+- @alfalab/core-components-backdrop@5.1.0
+- @alfalab/core-components-calendar@9.3.0
+- @alfalab/core-components-tooltip@9.1.0
+- @alfalab/core-components-select@19.2.21
+- @alfalab/core-components-base-modal@7.2.4
+- @alfalab/core-components-bottom-sheet@8.1.26
+- @alfalab/core-components-popup-sheet@3.0.26
+- @alfalab/core-components-universal-modal@3.2.15
+- @alfalab/core-components-calendar-input@12.0.31
+- @alfalab/core-components-calendar-range@9.1.17
+- @alfalab/core-components-calendar-with-skeleton@7.0.28
+- @alfalab/core-components-date-range-input@5.0.31
+- @alfalab/core-components-date-time-input@6.0.31
+- @alfalab/core-components-universal-date-input@4.0.31
+- @alfalab/core-components-gallery@7.4.14
+- @alfalab/core-components-custom-picker-button@4.1.34
+- @alfalab/core-components-input-autocomplete@14.0.39
+- @alfalab/core-components-international-phone-input@4.0.39
+- @alfalab/core-components-intl-phone-input@11.0.39
+- @alfalab/core-components-picker-button@13.1.17
+- @alfalab/core-components-select-with-tags@10.1.34
+- @alfalab/core-components-table@4.0.40
+- @alfalab/core-components-drawer@7.0.15
+- @alfalab/core-components-modal@11.0.26
+- @alfalab/core-components-side-panel@7.1.11
+- @alfalab/core-components-tabs@10.1.14
+
 ## 50.47.0
 
 ### Minor Changes

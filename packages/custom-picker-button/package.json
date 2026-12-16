@@ -1,6 +1,6 @@
 {
     "name": "@alfalab/core-components-custom-picker-button",
-    "version": "4.1.33",
+    "version": "4.1.34",
     "description": "Custom picker button component",
     "keywords": [],
     "license": "MIT",
@@ -15,8 +15,8 @@
     "dependencies": {
         "@alfalab/core-components-custom-button": "^5.1.2",
         "@alfalab/core-components-mq": "^6.0.10",
-        "@alfalab/core-components-picker-button": "^13.1.16",
-        "@alfalab/core-components-select": "^19.2.20",
+        "@alfalab/core-components-picker-button": "^13.1.17",
+        "@alfalab/core-components-select": "^19.2.21",
         "classnames": "^2.5.1",
         "tslib": "^2.4.0"
     },

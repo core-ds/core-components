@@ -1,5 +1,14 @@
 # @alfalab/core-components-popup-sheet
 
+## 3.0.26
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-backdrop@5.1.0
+- @alfalab/core-components-base-modal@7.2.4
+
 ## 3.0.25
 
 ### Patch Changes

@@ -1,5 +1,16 @@
 # @alfalab/core-components-select
 
+## 19.2.21
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-checkbox@6.5.0
+- @alfalab/core-components-base-modal@7.2.4
+- @alfalab/core-components-bottom-sheet@8.1.26
+- @alfalab/core-components-modal@11.0.26
+
 ## 19.2.20
 
 ### Patch Changes

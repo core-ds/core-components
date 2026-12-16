@@ -1,5 +1,13 @@
 # @alfalab/core-components-base-modal
 
+## 7.2.4
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-backdrop@5.1.0
+
 ## 7.2.3
 
 ### Patch Changes
