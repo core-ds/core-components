@@ -270,7 +270,7 @@ render(() => {
 
     return (
         <React.Fragment>
-            <div style={{ width: 360 }}>
+            <div style={{ width: isMobile() ? 320 : 360 }}>
                 <FileUploadItem
                     title='hello-world.docx'
                     size={2097152}
@@ -349,7 +349,7 @@ render(() => {
 
     return (
         <React.Fragment>
-            <div style={{ width: 360 }}>
+            <div style={{ width: isMobile() ? 320 : 360 }}>
                 <FileUploadItem
                     title='gagarin_yu_a.png'
                     size={27262976}
