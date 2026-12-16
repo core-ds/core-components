@@ -27,6 +27,19 @@ const colorStyles = {
 
 const DEFAULT_OFFSET: [number, number] = [0, 16];
 
+const TRANSITION = {
+    appear: true,
+    timeout: 150,
+    classNames: {
+        appear: styles.enter,
+        appearActive: styles.enterActive,
+        enter: styles.enter,
+        enterActive: styles.enterActive,
+        exit: styles.exit,
+        exitActive: styles.exitActive,
+    },
+};
+
 export const TooltipDesktop: FC<TooltipDesktopProps> = ({
     children,
     content,
@@ -244,6 +257,7 @@ export const TooltipDesktop: FC<TooltipDesktopProps> = ({
                 availableHeight={availableHeight}
                 useAnchorWidth={useAnchorWidth}
                 withTransition={withTransition}
+                transition={TRANSITION}
                 dataTestId={getDataTestId(dataTestId, 'popover')}
             >
                 <div {...getContentProps()}>{content}</div>
