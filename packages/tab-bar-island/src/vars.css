@@ -3,6 +3,7 @@
 @import '@alfalab/core-components-vars/src/colors-monochrome.css';
 
 :root {
+    --tab-bar-island-padding: 0 var(--gap-12) var(--gap-20);
     --tab-bar-island-tab-icon-size: 24px;
     --tab-bar-island-tab-min-size: 54px;
     --tab-bar-island-tab-base-size: 96px;
