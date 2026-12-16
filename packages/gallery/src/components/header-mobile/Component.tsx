@@ -17,7 +17,7 @@ export const HeaderMobile = () => {
         getCurrentImage,
         getCurrentImageMeta,
         hideNavigation,
-        customButton,
+        customButtons,
         pagination,
     } = useContext(GalleryContext);
 
@@ -96,32 +96,33 @@ export const HeaderMobile = () => {
             <Buttons.BackArrow onClick={onClose} />
 
             {showContent && (
-                <TypographyText
-                    className={styles.description}
-                    tag='div'
-                    view='component-primary'
-                    color='static-primary-light'
-                >
-                    {description}
-                </TypographyText>
-            )}
-            {showContent && (
-                <div className={styles.rightButtons}>
-                    {customButton && (
-                        <Buttons.CustomButton
-                            {...customButton}
-                            dataTestId={TestIds.CUSTOM_BUTTON}
-                        />
-                    )}
-                    {showDownloadButton && (
-                        <Buttons.Download
-                            href={currentImage?.src}
-                            download={currentImage?.name}
-                            dataTestId={TestIds.DOWNLOAD_BUTTON}
-                        />
-                    )}
-                    {showShareButton && <Buttons.Share onClick={handleShareClick} />}
-                </div>
+                <React.Fragment>
+                    <TypographyText
+                        className={styles.description}
+                        tag='div'
+                        view='component-primary'
+                        color='static-primary-light'
+                    >
+                        {description}
+                    </TypographyText>
+                    <div className={styles.rightButtons}>
+                        {showDownloadButton && (
+                            <Buttons.Download
+                                href={currentImage?.src}
+                                download={currentImage?.name}
+                                dataTestId={TestIds.DOWNLOAD_BUTTON}
+                            />
+                        )}
+                        {showShareButton && <Buttons.Share onClick={handleShareClick} />}
+                        {customButtons?.map((customButton) => (
+                            <Buttons.CustomButton
+                                key={customButton.text}
+                                {...customButton}
+                                dataTestId={TestIds.CUSTOM_BUTTON}
+                            />
+                        ))}
+                    </div>
+                </React.Fragment>
             )}
         </div>
     );

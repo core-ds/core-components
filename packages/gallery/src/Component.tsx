@@ -67,9 +67,9 @@ export type GalleryProps = {
     popupClassName?: string;
 
     /**
-     * Дополнительная кнопка в шапке галереи
+     * Дополнительные кнопки в шапке галереи, до 3
      */
-    customButton?: GalleryCustomButton;
+    customButtons?: GalleryCustomButton[] & { length: 1 | 2 | 3 };
 
     /**
      * Настройки пагинации галереи
@@ -106,7 +106,7 @@ export const Gallery: FC<GalleryProps> = ({
     onClose,
     onSlideIndexChange,
     popupClassName,
-    customButton,
+    customButtons,
     paginationConfig,
 }) => {
     const currentSlideIndexState = useState(initialSlide);
@@ -363,7 +363,7 @@ export const Gallery: FC<GalleryProps> = ({
         setCurrentSlideIndex,
         getCurrentImage: () => images[currentSlideIndex],
         getCurrentImageMeta: () => imagesMeta[currentSlideIndex],
-        customButton,
+        customButtons,
     };
 
     return (

@@ -15,6 +15,7 @@
     height: 48px;
 
     &.video {
+        flex-direction: row;
         padding: 0 var(--gap-4) var(--gap-4);
         justify-content: space-between;
     }

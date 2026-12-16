@@ -63,11 +63,13 @@ render(() => {
                     setOpen(false);
                 }}
                 images={imagesQuantityMapper[imagesQuantity]}
-                customButton={{
-                    text: 'Custom action',
-                    icon: DiamondsMIcon,
-                    onClick: () => setToastOpen(true),
-                }}
+                customButtons={[
+                    {
+                        text: 'Custom action',
+                        icon: DiamondsMIcon,
+                        onClick: () => setToastOpen(true),
+                    },
+                ]}
             />
             <Toast
                 open={toastOpen}
@@ -205,7 +207,6 @@ render(() => {
         </div>
     );
 });
-
 ```
 
 ## Несколько галерей
@@ -215,18 +216,45 @@ render(() => {
 ```jsx live mobileHeight={500}
 const galleries = [
     [
-        { name: 'Изображение 1', src: './images/gallery_1.jpg' },
-        { name: 'Изображение 2', src: './images/gallery_2.jpg' },
+        {
+            name: 'Изображение 1',
+            src: './images/gallery_1.jpg',
+            canDownload: false,
+            canShare: false,
+        },
+        {
+            name: 'Изображение 2',
+            src: './images/gallery_2.jpg',
+            canDownload: false,
+            canShare: false,
+        },
     ],
     [
-        { name: 'Изображение 3', src: './images/gallery_3.jpg' },
-        { name: 'Изображение 4', src: './images/gallery_4.jpg' },
+        {
+            name: 'Изображение 3',
+            src: './images/gallery_3.jpg',
+            canDownload: false,
+            canShare: false,
+        },
+        {
+            name: 'Изображение 4',
+            src: './images/gallery_4.jpg',
+            canDownload: false,
+            canShare: false,
+        },
     ],
     [
-        { name: 'Изображение 5', src: './images/gallery_1.jpg' },
+        {
+            name: 'Изображение 5',
+            src: './images/gallery_1.jpg',
+            canDownload: false,
+            canShare: false,
+        },
         {
             name: 'Видик',
             src: 'https://alfavideo.servicecdn.ru/videos/101064_31s0hnwZaamhbwE/master.m3u8',
+            canDownload: false,
+            canShare: false,
         },
     ],
 ];
@@ -235,6 +263,8 @@ const REQUEST_DELAY = 1000;
 
 render(() => {
     const [open, setOpen] = React.useState(false);
+    const [toastTitle, setToastTitle] = React.useState('');
+    const [toastAnchor, setToastAnchor] = React.useState(null);
     const [galleryIndex, setGalleryIndex] = React.useState(0);
     const [slideIndex, setSlideIndex] = React.useState(0);
     const [shouldFailRequest, setShouldFailRequest] = React.useState(false);
@@ -267,6 +297,7 @@ render(() => {
 
     return (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, maxWidth: 656 }}>
+            <div ref={setToastAnchor} style={{ position: 'fixed', top: 0, left: '50%' }} />
             <Button view='secondary' onClick={() => openGallery()}>
                 Открыть галерею
             </Button>
@@ -286,6 +317,24 @@ render(() => {
                     hasPrevPage: galleryIndex > 0,
                     hasNextPage: galleryIndex < galleries.length - 1,
                 }}
+                customButtons={[
+                    ...['Custom action 1', 'Custom action 2', 'Custom action 3'].map((text) => ({
+                        text,
+                        icon: DiamondsMIcon,
+                        onClick: () => setToastTitle(text),
+                    })),
+                ]}
+            />
+            <Toast
+                open={Boolean(toastTitle)}
+                title={toastTitle}
+                colors='inverted'
+                hasCloser={false}
+                autoCloseDelay={2000}
+                onClose={() => setToastTitle('')}
+                anchorElement={toastAnchor}
+                position='bottom'
+                offset={[0, 32]}
             />
         </div>
     );
