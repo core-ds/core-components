@@ -14,8 +14,8 @@ import { globSync } from 'tinyglobby';
 
 import postcssConfig from '../../postcss.config.js';
 import { isSamePath } from '../path.cjs';
+import postcssMergeRootSelectors from '../postcss/postcss-merge-root-selectors.cjs';
 import postcssRemoveComment from '../postcss/postcss-remove-comment.cjs';
-import postcssRemoveEmptyRoot from '../postcss/postcss-remove-empty-root.cjs';
 import { resolveInternal } from '../resolve-internal.cjs';
 
 const pkg = fse.readJsonSync('package.json', { encoding: 'utf8' });
@@ -157,7 +157,7 @@ async function processPostcss(filePath, config) {
             safelist: [/.*/],
         }),
         postcssRemoveComment(),
-        postcssRemoveEmptyRoot(),
+        postcssMergeRootSelectors(),
     );
 
     const result = await postcss(plugins).process(originalCss, { from: filePath });

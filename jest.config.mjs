@@ -45,6 +45,7 @@ const IGNORED_MODULES = [
     'simplebar',
     'uuid',
     'swiper',
+    'slash',
     ...REACT_MARKDOWN_IGNORED_MODULES,
 ];
 
@@ -91,7 +92,7 @@ const config = {
             ...initialProjectOptions,
             displayName: 'node',
             testEnvironment: 'node',
-            testMatch: ['**/*.{node,ssr}.{spec,test}.ts?(x)'],
+            testMatch: ['**/*.{node,ssr}.{spec,test}.?({c,m}){j,t}s?(x)'],
             coveragePathIgnorePatterns: ['/index.tsx?$'],
         },
     ],
