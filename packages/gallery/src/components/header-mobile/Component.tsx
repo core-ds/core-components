@@ -17,7 +17,7 @@ export const HeaderMobile = () => {
         getCurrentImage,
         getCurrentImageMeta,
         hideNavigation,
-        customButton,
+        customButtons,
     } = useContext(GalleryContext);
 
     const currentImage = getCurrentImage();
@@ -101,9 +101,6 @@ export const HeaderMobile = () => {
                 {description}
             </TypographyText>
             <div className={styles.rightButtons}>
-                {customButton && (
-                    <Buttons.CustomButton {...customButton} dataTestId={TestIds.CUSTOM_BUTTON} />
-                )}
                 {showDownloadButton && (
                     <Buttons.Download
                         href={currentImage?.src}
@@ -112,6 +109,13 @@ export const HeaderMobile = () => {
                     />
                 )}
                 {showShareButton && <Buttons.Share onClick={handleShareClick} />}
+                {customButtons?.map((customButton) => (
+                    <Buttons.CustomButton
+                        key={customButton.text}
+                        {...customButton}
+                        dataTestId={TestIds.CUSTOM_BUTTON}
+                    />
+                ))}
             </div>
         </div>
     );

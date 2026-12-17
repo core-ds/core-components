@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { boolean, number } from '@storybook/addon-knobs';
 import { Button } from '@alfalab/core-components-button';
 import { Gallery } from '@alfalab/core-components-gallery';
-import { BubbleArrowRightMIcon } from '@alfalab/icons-glyph/BubbleArrowRightMIcon';
+import { DiamondsLine20Icon } from '@alfalab/icons-glyph-26/DiamondsLine20Icon';
 import {
     stylesStringToObj,
     getQueryParam,
@@ -80,11 +80,13 @@ export const gallery: Story = {
                 </div>
                 <Gallery
                     open={openMultiple}
-                    customButton={{
-                        text: 'Показать сообщение',
-                        icon: BubbleArrowRightMIcon,
-                        onClick: () => {},
-                    }}
+                    customButtons={[
+                        {
+                            text: 'Custom action 1',
+                            icon: DiamondsLine20Icon,
+                            onClick: () => {},
+                        },
+                    ]}
                     onClose={() => {
                         setOpenMultiple(false);
                     }}

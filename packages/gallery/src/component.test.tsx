@@ -1,7 +1,7 @@
 /* eslint-disable no-shadow */
 import React, { useState } from 'react';
 import { fireEvent, render, RenderResult, waitFor } from '@testing-library/react';
-import { BubbleArrowRightMIcon } from '@alfalab/icons-glyph/BubbleArrowRightMIcon';
+import { DiamondsLine20Icon } from '@alfalab/icons-glyph-26/DiamondsLine20Icon';
 import { Gallery, TestIds } from '.';
 
 const mockMatchMedia = (matches: boolean, query: string) => {
@@ -301,29 +301,54 @@ describe('Gallery desktop', () => {
     });
 
     describe('Header tests', () => {
-        it('should handle custom button click and show its tooltip', async () => {
+        it('should handle custom buttons click and show its tooltip', async () => {
             const handleCustomButtonClick = jest.fn();
             const customButtonText = 'Показать сообщение';
-            const { getByTestId, getByText } = render(
+            const { getAllByTestId, getByText, queryByTestId } = render(
                 <Gallery
                     open={true}
                     images={images}
                     onClose={() => null}
-                    customButton={{
-                        text: customButtonText,
-                        icon: BubbleArrowRightMIcon,
-                        onClick: handleCustomButtonClick,
-                    }}
+                    customButtons={[
+                        {
+                            text: customButtonText,
+                            icon: DiamondsLine20Icon,
+                            onClick: handleCustomButtonClick,
+                        },
+                    ]}
                 />,
             );
 
-            const customButton = getByTestId(TestIds.CUSTOM_BUTTON);
+            const [customButton] = getAllByTestId(TestIds.CUSTOM_BUTTON);
 
             fireEvent.click(customButton);
             fireEvent.mouseOver(customButton);
 
             expect(handleCustomButtonClick).toHaveBeenCalledTimes(1);
             await waitFor(() => expect(getByText(customButtonText)).toBeInTheDocument());
+        });
+
+        it('should render three custom buttons', () => {
+            const createButton = (text: string) => ({
+                text,
+                icon: DiamondsLine20Icon,
+                onClick: jest.fn(),
+            });
+
+            const { getAllByTestId } = render(
+                <Gallery
+                    open={true}
+                    images={images}
+                    onClose={() => null}
+                    customButtons={[
+                        createButton('Кнопка 1'),
+                        createButton('Кнопка 2'),
+                        createButton('Кнопка 3'),
+                    ]}
+                />,
+            );
+
+            expect(getAllByTestId(TestIds.CUSTOM_BUTTON)).toHaveLength(3);
         });
 
         // broken in swiper@12

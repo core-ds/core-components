@@ -59,9 +59,9 @@ export type GalleryProps = {
     popupClassName?: string;
 
     /**
-     * Дополнительная кнопка в шапке галереи
+     * От одной до трёх дополнительных кнопок в шапке галереи
      */
-    customButton?: GalleryCustomButton;
+    customButtons?: GalleryCustomButton[] & { length: 1 | 2 | 3 };
 };
 
 const DEFAULT_FULL_SCREEN = false;
@@ -80,7 +80,7 @@ export const Gallery: FC<GalleryProps> = ({
     onClose,
     onSlideIndexChange,
     popupClassName,
-    customButton,
+    customButtons,
 }) => {
     const currentSlideIndexState = useState(initialSlide);
     const uncontrolled = slideIndex === undefined;
@@ -329,7 +329,7 @@ export const Gallery: FC<GalleryProps> = ({
         setCurrentSlideIndex,
         getCurrentImage: () => images[currentSlideIndex],
         getCurrentImageMeta: () => imagesMeta[currentSlideIndex],
-        customButton,
+        customButtons,
     };
 
     return (
