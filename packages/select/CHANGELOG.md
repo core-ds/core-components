@@ -1,5 +1,104 @@
 # @alfalab/core-components-select
 
+## 19.2.21
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-checkbox@6.5.0
+- @alfalab/core-components-base-modal@7.2.4
+- @alfalab/core-components-bottom-sheet@8.1.26
+- @alfalab/core-components-modal@11.0.26
+
+## 19.2.20
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-checkbox@6.4.0
+- @alfalab/core-components-button@13.4.0
+- @alfalab/core-components-input@17.3.1
+- @alfalab/core-components-bottom-sheet@8.1.25
+- @alfalab/core-components-modal@11.0.25
+
+## 19.2.19
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-popover@8.1.7
+- @alfalab/core-components-bottom-sheet@8.1.24
+
+## 19.2.18
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.3.0
+- @alfalab/core-components-button@13.3.1
+- @alfalab/core-components-bottom-sheet@8.1.23
+- @alfalab/core-components-modal@11.0.24
+
+## 19.2.17
+
+### Patch Changes
+
+<sup><time>20.11.2026</time></sup>
+
+#### [#2464](https://github.com/core-ds/core-components/pull/2464)
+
+##### NavigationBarPrivate, InputAutocomplete, SelectWithTags, FormControl, SliderInput, Typography, PassCode, Checkbox, Textarea, Select, Switch, Input, Radio, Text, Vars
+
+- Актуализация цветовых токенов
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-form-control@14.0.13
+- @alfalab/core-components-checkbox@6.3.4
+- @alfalab/core-components-input@17.2.5
+- @alfalab/core-components-bottom-sheet@8.1.22
+- @alfalab/core-components-modal@11.0.23
+
+## 19.2.16
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-bottom-sheet@8.1.21
+
+## 19.2.15
+
+### Patch Changes
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2448](https://github.com/core-ds/core-components/pull/2448)
+
+##### Select
+
+- Изменены отступы заголовков группированных опций
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-popover@8.1.6
+- @alfalab/core-components-input@17.2.4
+- @alfalab/core-components-button@13.3.0
+- @alfalab/core-components-bottom-sheet@8.1.20
+- @alfalab/core-components-modal@11.0.22
+
+## 19.2.14
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-bottom-sheet@8.1.19
+
 ## 19.2.13
 
 ### Patch Changes

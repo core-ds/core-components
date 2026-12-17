@@ -1,5 +1,5 @@
 import { Meta, Story, Markdown } from '@storybook/addon-docs';
-import { select, boolean } from '@storybook/addon-knobs';
+import { select, boolean, text } from '@storybook/addon-knobs';
 import { ComponentHeader, Tabs } from 'storybook/blocks';
 import { Button } from '@alfalab/core-components-button';
 import { CalendarDesktop as Calendar } from '@alfalab/core-components-calendar/desktop';
@@ -99,6 +99,8 @@ export const MONTHS = {
                             defaultView={defaultView}
                             selectorView={selectorView}
                             hasBackButton={boolean('hasBackButton', false)}
+                            hasCloser={boolean('hasCloser', true)}
+                            title={text('title', 'Календарь')}
                         />
                     </>
                 );
@@ -116,6 +118,8 @@ export const MONTHS = {
                             defaultView={defaultView}
                             selectorView={selectorView}
                             hasBackButton={boolean('hasBackButton', false)}
+                            hasCloser={boolean('hasCloser', true)}
+                            title={text('title', 'Календарь')}
                         />
                     </>
                 );

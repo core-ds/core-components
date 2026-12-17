@@ -1,5 +1,46 @@
 # @alfalab/core-components-popup-sheet
 
+## 3.0.26
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-backdrop@5.1.0
+- @alfalab/core-components-base-modal@7.2.4
+
+## 3.0.25
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-navigation-bar-private@2.0.22
+
+## 3.0.24
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-navigation-bar-private@2.0.21
+
+## 3.0.23
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-navigation-bar-private@2.0.20
+
+## 3.0.22
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-navigation-bar-private@2.0.19
+
 ## 3.0.21
 
 ### Patch Changes

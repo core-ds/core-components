@@ -357,6 +357,7 @@ export const CalendarDesktop = forwardRef<HTMLDivElement, CalendarDesktopProps>(
             } else {
                 toggleView('days');
             }
+            // eslint-disable-next-line react-hooks/exhaustive-deps
         }, [activeMonth]);
 
         useDidUpdateEffect(() => {
@@ -378,6 +379,7 @@ export const CalendarDesktop = forwardRef<HTMLDivElement, CalendarDesktopProps>(
                 {...getRootProps({ ref })}
                 className={cn('cc-calendar', styles.component, className, {
                     [styles.sixWeeks]: weeks.length === 6,
+                    [styles.monthOnly]: selectorView === 'month-only',
                     [styles.responsive]: responsive,
                 })}
                 data-test-id={dataTestId}

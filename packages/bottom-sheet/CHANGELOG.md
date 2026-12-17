@@ -1,5 +1,103 @@
 # @alfalab/core-components-bottom-sheet
 
+## 8.1.26
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-backdrop@5.1.0
+- @alfalab/core-components-base-modal@7.2.4
+
+## 8.1.25
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-navigation-bar-private@2.0.22
+
+## 8.1.24
+
+### Patch Changes
+
+<sup><time>04.12.2026</time></sup>
+
+#### [#2479](https://github.com/core-ds/core-components/pull/2479)
+
+##### BottomSheet
+
+- Исправлен скачок при появлении `magneticAreas` у открытой шторки с высотой по контенту. Исправление заменяет #2058
+- При замене `magneticAreas` шторка сохраняет индекс активной зоны. Если в новом массиве такого индекса нет, шторка переходит в последнюю зону
+- Исправлена ошибка, из-за которой начальное смещение шторки могло принимать значение `NaN`
+- Исправлен расчёт смещения для зон высотой `0`
+
+## 8.1.23
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-navigation-bar-private@2.0.21
+
+## 8.1.22
+
+### Patch Changes
+
+<sup><time>20.11.2026</time></sup>
+
+#### [#2471](https://github.com/core-ds/core-components/pull/2471)
+
+##### BottomSheet
+
+- Изменена блочная модель, размеры компонента рассчитываются с учетом отступов
+- На iOS высота шторки с `magneticAreas` рассчитывается так же, как без них
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-navigation-bar-private@2.0.20
+
+## 8.1.21
+
+### Patch Changes
+
+<sup><time>18.11.2026</time></sup>
+
+#### [#2466](https://github.com/core-ds/core-components/pull/2466)
+
+##### BottomSheet
+
+- Исправлен регресс из #1923 — при первом открытии шторки контент просвечивал под закрепленным футером
+- Фон футера наследуется от шторки. Для переопределения используйте `footerClassName`
+- Переменные `--bottom-sheet-footer-background-color` и `--bottom-sheet-footer-background-color-inverted` больше не используются
+
+## 8.1.20
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-navigation-bar-private@2.0.19
+
+## 8.1.19
+
+### Patch Changes
+
+<sup><time>06.11.2026</time></sup>
+
+#### [#2442](https://github.com/core-ds/core-components/pull/2442)
+
+##### BottomSheet
+
+- Добавлены отдельные токены цвета заголовка и подзаголовка:
+    - `--bottom-sheet-title-color`
+    - `--bottom-sheet-subtitle-color`
+    - `--bottom-sheet-title-color-inverted`
+    - `--bottom-sheet-subtitle-color-inverted`
+- Изменены цвета подзаголовка:
+    - `--color-light-text-primary` → `--color-light-text-secondary`
+    - `--color-light-text-primary-inverted` → `--color-light-text-secondary-inverted`
+
 ## 8.1.18
 
 ### Patch Changes

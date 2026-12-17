@@ -57,7 +57,7 @@ export const Backdrop: React.FC<BackdropProps> = ({
     className,
     open = false,
     invisible = false,
-    timeout = 200,
+    timeout = { enter: 350, exit: 200 },
     children,
     onClose,
     dataTestId,

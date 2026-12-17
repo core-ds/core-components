@@ -9,7 +9,7 @@ jest.useFakeTimers();
 describe('Backdrop', () => {
     const waitForTransition = () =>
         act(() => {
-            jest.advanceTimersByTime(300);
+            jest.advanceTimersByTime(350);
         });
 
     it('should set `data-test-id` attribute', () => {

@@ -1,5 +1,84 @@
 # @alfalab/core-components-tooltip
 
+## 9.1.0
+
+### Minor Changes
+
+<sup><time>16.12.2026</time></sup>
+
+#### [#2502](https://github.com/core-ds/core-components/pull/2502)
+
+##### Tooltip
+
+- Обновлена анимация появления и скрытия Tooltip десктопной версии
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-bottom-sheet@8.1.26
+
+## 9.0.31
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-button@13.4.0
+- @alfalab/core-components-bottom-sheet@8.1.25
+
+## 9.0.30
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-popover@8.1.7
+- @alfalab/core-components-bottom-sheet@8.1.24
+
+## 9.0.29
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-button@13.3.1
+- @alfalab/core-components-bottom-sheet@8.1.23
+
+## 9.0.28
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-bottom-sheet@8.1.22
+
+## 9.0.27
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-bottom-sheet@8.1.21
+
+## 9.0.26
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-popover@8.1.6
+- @alfalab/core-components-button@13.3.0
+- @alfalab/core-components-bottom-sheet@8.1.20
+
+## 9.0.25
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-bottom-sheet@8.1.19
+
 ## 9.0.24
 
 ### Patch Changes

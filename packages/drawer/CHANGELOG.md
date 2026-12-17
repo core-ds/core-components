@@ -1,5 +1,13 @@
 # @alfalab/core-components-drawer
 
+## 7.0.15
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-base-modal@7.2.4
+
 ## 7.0.14
 
 ### Patch Changes

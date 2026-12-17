@@ -37,7 +37,7 @@ export type CalendarContentProps = {
 
 export type CalendarMobileProps = {
     /**
-     * Заголовок календаря
+     * Заголовок календаря. Пустая строка скрывает заголовок
      */
     title?: string;
 
@@ -60,6 +60,12 @@ export type CalendarMobileProps = {
      * Нужно ли рендерить шапку
      */
     hasHeader?: boolean;
+
+    /**
+     * Показывать кнопку закрытия в шапке.
+     * @default true
+     */
+    hasCloser?: boolean;
 
     /**
      * Обработчик клика на кнопку выбрать

@@ -1,0 +1,97 @@
+import { isIOS } from '@alfalab/core-components-shared';
+
+## Платформа
+
+На Android можно задать различные паттерны вибрации. В Safari на iPhone доступен только системный отклик нативного переключателя.
+
+## Ограничения
+
+Перед следующим нажатием дождитесь конца вибрации.
+
+В беззвучном режиме хаптик может не сработать.
+
+На десктопе хаптиков нет.
+
+## Кнопка
+
+{isIOS()
+    ? 'Системный отклик. Такой же у баннера, свитча и чекбокса'
+    : 'Нажмите «По умолчанию», чтобы почувствовать стандартный отклик. Такой же отклик у баннера, свитча и чекбокса ниже'}.
+
+```jsx live mobileOnly mobileWidth={400} mobileHeight={380}
+render(() => {
+    if (isIOS()) {
+        return (
+            <HapticButtonMobile view='secondary' size={56}>
+                Попробовать отклик
+            </HapticButtonMobile>
+        );
+    }
+
+    return (
+        <div style={{ display: 'grid', gap: 24 }}>
+            <Space direction='vertical' size={16} role='group' aria-label='Длительность'>
+                <Typography.Text tag='div' view='component-secondary' color='secondary'>
+                    Длительность
+                </Typography.Text>
+                <Space direction='vertical' size={12}>
+                    <HapticButtonMobile view='secondary' size={56}>
+                        По умолчанию
+                    </HapticButtonMobile>
+                    <HapticButtonMobile view='secondary' size={56} haptic={{ pattern: 'buzz' }}>
+                        Длинный (1 с)
+                    </HapticButtonMobile>
+                </Space>
+            </Space>
+            <Space direction='vertical' size={16} role='group' aria-label='Ритм'>
+                <Typography.Text tag='div' view='component-secondary' color='secondary'>
+                    Ритм
+                </Typography.Text>
+                <Space direction='vertical' size={12}>
+                    <HapticButtonMobile view='secondary' size={56} haptic={{ pattern: 'warning' }}>
+                        Два импульса
+                    </HapticButtonMobile>
+                    <HapticButtonMobile view='secondary' size={56} haptic={{ pattern: 'error' }}>
+                        Три импульса
+                    </HapticButtonMobile>
+                </Space>
+            </Space>
+        </div>
+    );
+});
+```
+
+## Чекбокс и свитч
+
+Хаптик срабатывает при изменении состояния.
+
+```jsx live mobileOnly mobileWidth={400} mobileHeight={112}
+render(() => {
+    const [usePoints, setUsePoints] = React.useState(false);
+    const [showBalance, setShowBalance] = React.useState(false);
+
+    return (
+        <Space direction='vertical' size={16}>
+            <HapticCheckbox
+                size={24}
+                label='Использовать баллы'
+                checked={usePoints}
+                onChange={(_, { checked }) => setUsePoints(checked)}
+            />
+            <HapticSwitch
+                label='Показывать баланс'
+                checked={showBalance}
+                onChange={(_, { checked }) => setShowBalance(checked)}
+            />
+        </Space>
+    );
+});
+```
+
+## Другие элементы
+
+Пример использования хаптика для баннера.
+
+```jsx live mobileOnly mobileWidth={400} mobileHeight={196}
+<TravelBannerExample />
+```

@@ -17,6 +17,8 @@ import backdropTransitionStyles from './backdrop-transitions.module.css';
 import styles from './index.module.css';
 import transitionStyles from './transitions.module.css';
 
+const transitionTimeout = { enter: 282, exit: 150 };
+
 // ResizeObserverPolyfill необходим для корректной работы react-virtuoso.
 if (typeof window !== 'undefined' && !window.ResizeObserver) {
     window.ResizeObserver = ResizeObserverPolyfill;
@@ -40,6 +42,7 @@ export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>(
     (
         {
             hasHeader = true,
+            hasCloser = true,
             allowSelectionFromEmptyRange = false,
             className,
             defaultView = 'days',
@@ -82,6 +85,8 @@ export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>(
         };
 
         const renderDayNames = () => (monthOnlyView ? <CalendarMonthOnlyViewHeader /> : null);
+
+        const headerTitle = title || undefined;
 
         const renderContent = () => {
             const commonProps = {
@@ -194,20 +199,20 @@ export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>(
                 className={className}
                 wrapperClassName={styles.wrapper}
                 transitionProps={{
-                    timeout: 360,
+                    timeout: transitionTimeout,
                     classNames: transitionStyles,
                 }}
                 backdropProps={{
                     transitionClassNames: backdropTransitionStyles,
-                    timeout: 360,
+                    timeout: transitionTimeout,
                 }}
                 dataTestId={dataTestId}
             >
                 {hasHeader && (
                     <ModalMobile.Header
-                        hasCloser={true}
+                        hasCloser={hasCloser}
                         hasBackButton={hasBackButton}
-                        title={title}
+                        title={headerTitle}
                         sticky={true}
                         bottomAddons={renderDayNames()}
                         className={cn({ [styles.withZIndex]: selectorView === 'full' })}

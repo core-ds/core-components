@@ -114,6 +114,53 @@ describe('Calendar', () => {
         expect(getByTestId(testIds.btnReset)).toBeInTheDocument();
     });
 
+    describe('CalendarMobile header', () => {
+        const dti = 'modal-dti';
+        const testIds = getCalendarMobileTestIds(dti);
+
+        it('should render title and closer by default', () => {
+            const { getByTestId } = render(
+                <CalendarMobile open={true} selectorView='month-only' dataTestId={dti} />,
+            );
+
+            expect(getByTestId(`${dti}-header-title`)).toBeInTheDocument();
+            expect(getByTestId(testIds.closer)).toBeInTheDocument();
+        });
+
+        it('should hide closer but keep title and week days', () => {
+            const { getByTestId, queryByTestId, getByText } = render(
+                <CalendarMobile
+                    open={true}
+                    selectorView='month-only'
+                    dataTestId={dti}
+                    hasCloser={false}
+                />,
+            );
+
+            expect(queryByTestId(testIds.closer)).not.toBeInTheDocument();
+            expect(getByTestId(`${dti}-header-title`)).toBeInTheDocument();
+            expect(getByText('Пн')).toBeInTheDocument();
+        });
+
+        it('should hide title but keep closer and week days with empty title', () => {
+            const { getByTestId, queryByTestId, getByText } = render(
+                <CalendarMobile open={true} selectorView='month-only' dataTestId={dti} title='' />,
+            );
+
+            expect(queryByTestId(`${dti}-header-title`)).not.toBeInTheDocument();
+            expect(getByTestId(testIds.closer)).toBeInTheDocument();
+            expect(getByText('Пн')).toBeInTheDocument();
+        });
+
+        it('should render custom title', () => {
+            const { getByTestId } = render(
+                <CalendarMobile open={true} dataTestId={dti} title='Свой заголовок' />,
+            );
+
+            expect(getByTestId(`${dti}-header-title`)).toHaveTextContent('Свой заголовок');
+        });
+    });
+
     it('should set custom class', () => {
         const className = 'custom-class';
         const { container } = render(<Calendar className={className} />);

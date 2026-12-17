@@ -1,5 +1,6 @@
 {
-    "js/ts.tsdk.path": "node_modules/typescript/lib",
+    "js/ts.experimental.useTsgo": true,
+    "js/ts.tsdk.path": "./node_modules/@typescript/native",
     "files.associations": {
         "*.css": "postcss"
     },
@@ -12,9 +13,11 @@
     "eslint.workingDirectories": [
         "packages/accordion",
         "packages/action-button",
+        "packages/account-select",
         "packages/alert",
         "packages/amount",
         "packages/amount-input",
+        "packages/spring-animation",
         "packages/attach",
         "packages/backdrop",
         "packages/badge",
@@ -34,6 +37,7 @@
         "packages/checkbox-group",
         "packages/circular-progress-bar",
         "packages/code-input",
+        "packages/codemod",
         "packages/collapse",
         "packages/comment",
         "packages/config",
@@ -57,6 +61,7 @@
         "packages/generic-wrapper",
         "packages/global-store",
         "packages/grid",
+        "packages/haptic",
         "packages/hatching-progress-bar",
         "packages/headless-collapse",
         "packages/icon-button",
@@ -92,6 +97,7 @@
         "packages/phone-input",
         "packages/picker-button",
         "packages/plate",
+        "packages/polymorphic",
         "packages/popover",
         "packages/popup-sheet",
         "packages/portal",
@@ -127,7 +133,6 @@
         "packages/table",
         "packages/tabs",
         "packages/tag",
-        "packages/test-utils",
         "packages/text",
         "packages/textarea",
         "packages/time-input",

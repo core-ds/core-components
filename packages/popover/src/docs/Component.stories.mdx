@@ -92,6 +92,72 @@ import {
     })}
 </Story>
 
+<Story name='PopoverPositions'>
+    {React.createElement(() => {
+        const POSITION_OPTIONS = [
+            'top',
+            'top-start',
+            'top-end',
+            'bottom',
+            'bottom-start',
+            'bottom-end',
+            'right',
+            'right-start',
+            'right-end',
+            'left',
+            'left-start',
+            'left-end',
+        ];
+        const tiny = boolean('tiny', true);
+        const [anchorElement, setAnchorElement] = React.useState(null);
+        return (
+            <div
+                style={{
+                    width: '100%',
+                    height: '300px',
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                }}
+            >
+                <style>{`
+                    .popover-positions {
+                        --popover-border-color: var(--color-light-neutral-300);
+                        border-radius: var(--border-radius-12);
+                    }
+                `}</style>
+                <Popover
+                    anchorElement={anchorElement}
+                    popperClassName='popover-positions'
+                    open={true}
+                    withArrow={true}
+                    offset={[0, 16]}
+                    position={select('position', POSITION_OPTIONS, 'top-start')}
+                >
+                    <div style={{ padding: '16px' }}>
+                        Some popover message
+                        <br />
+                        Some popover message
+                    </div>
+                </Popover>
+                <div
+                    ref={setAnchorElement}
+                    style={
+                        tiny
+                            ? { width: 16, height: 16, borderRadius: '50%', background: 'gray' }
+                            : {
+                                  width: 500,
+                                  height: 100,
+                                  borderRadius: '16px',
+                                  background: 'gray',
+                              }
+                    }
+                />
+            </div>
+        );
+    })}
+</Story>
+
 {/* Docs */}
 
 <ComponentHeader

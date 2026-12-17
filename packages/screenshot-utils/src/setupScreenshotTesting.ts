@@ -17,7 +17,7 @@ export const setupScreenshotTesting =
         afterAll: jest.Lifecycle;
         expect: jest.Expect;
     }) =>
-    ({ cases, theme, ...matchHtmlArgs }: ScreenshotTestingParams) =>
+    ({ cases, theme, reducedMotion, ...matchHtmlArgs }: ScreenshotTestingParams) =>
     () => {
         let browser: Browser;
         let context: BrowserContext;
@@ -25,7 +25,7 @@ export const setupScreenshotTesting =
 
         beforeAll(async () => {
             browser = await chromium.launch();
-            context = await browser.newContext({ viewport: defaultViewport });
+            context = await browser.newContext({ viewport: defaultViewport, reducedMotion });
             page = await context.newPage();
         });
 

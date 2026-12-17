@@ -1,10 +1,4 @@
-@import '@alfalab/core-components-vars/src/index.css';
-
-:root {
-    --amount-input-minor-part-and-currency-color: var(--color-light-text-secondary);
-    --amount-input-disabled: var(--color-light-text-tertiary);
-    --amount-input-input-reject-background-color: var(--color-light-status-muted-negative);
-}
+@import './vars.css';
 
 .minorPartAndCurrency {
     color: var(--amount-input-minor-part-and-currency-color);

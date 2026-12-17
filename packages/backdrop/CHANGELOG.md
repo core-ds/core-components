@@ -1,5 +1,17 @@
 # @alfalab/core-components-backdrop
 
+## 5.1.0
+
+### Minor Changes
+
+<sup><time>16.12.2026</time></sup>
+
+#### [#2497](https://github.com/core-ds/core-components/pull/2497)
+
+##### Backdrop
+
+- Изменена стандартная анимация
+
 ## 5.0.2
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
     "name": "@alfalab/core-components-backdrop",
-    "version": "5.0.2",
+    "version": "5.1.0",
     "description": "Backdrop component",
     "keywords": [],
     "license": "MIT",
@@ -27,5 +27,5 @@
         "directory": "dist"
     },
     "themesVersion": "15.2.2",
-    "varsVersion": "11.5.0"
+    "varsVersion": "11.6.1"
 }
