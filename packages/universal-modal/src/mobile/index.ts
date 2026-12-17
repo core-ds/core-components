@@ -2,6 +2,7 @@ export { UniversalModalMobile, UniversalModalMobileComponent } from './Component
 export type { UniversalModalMobileProps } from './types/props';
 
 export { HeaderMobile, type HeaderMobileProps } from './components/header';
+export { HeaderMobileNext, type HeaderMobileNextProps } from './components/header-next';
 
 export { FooterMobile, type FooterMobileProps } from './components/footer';
 

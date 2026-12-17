@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { object, boolean, select, text } from '@storybook/addon-knobs';
+import { object, boolean, number, select, text } from '@storybook/addon-knobs';
 import { Button } from '@alfalab/core-components-button';
 import { ButtonDesktop } from '@alfalab/core-components-button/desktop';
 import { ButtonMobile } from '@alfalab/core-components-button/mobile';
 
 import { UniversalModalDesktop } from '../desktop';
-import { UniversalModalMobile } from '../mobile';
+import { HeaderMobileNext, UniversalModalMobile } from '../mobile';
 import { UniversalModal } from '../responsive';
+import DiamondsMIcon from '@alfalab/icons-glyph/DiamondsMIcon';
 
 const meta: Meta<typeof UniversalModal> = {
     title: 'Components/UniversalModal',
@@ -256,6 +257,108 @@ export const mobile: Story = {
                             trim={trim}
                             bottomAddons={bottomAddons}
                         />
+                    )}
+                    <UniversalModalMobile.Content>
+                        <Content />
+                    </UniversalModalMobile.Content>
+
+                    {stickyFooter && (
+                        <UniversalModalMobile.Footer sticky={stickyFooter} layout={footerLayout}>
+                            <ButtonMobile size={56} view='primary'>
+                                Сохранить
+                            </ButtonMobile>
+                            <ButtonMobile size={56} view='secondary'>
+                                Отмена
+                            </ButtonMobile>
+                        </UniversalModalMobile.Footer>
+                    )}
+                </UniversalModalMobile>
+            </div>
+        );
+    },
+};
+
+export const mobile_next: Story = {
+    name: 'MobileNext',
+    render: () => {
+        const [isOpen, setOpen] = useState(false);
+
+        const open = boolean('open', false);
+        const header = boolean('header', false);
+        const headerTitle = text('header.title', '');
+        const headerChildren = text('header.children', '');
+        const headerMode = select('header.headerMode', ['left', 'relative', 'absolute'], 'left');
+        const hasHeaderImage = boolean('header.image', false);
+        const stickyFooter = boolean('footer.sticky', false);
+        const footerLayout = select(
+            'footer.layout',
+            ['start', 'center', 'space-between', 'column'],
+            'start',
+        );
+        const appearance = select('appearance', ['bottom', 'right'], 'bottom');
+        const hasCloser = boolean('header.hasCloser', false);
+        const hasBackButton = boolean('header.hasBackButton', false);
+        const trim = boolean('trim', true);
+        const bottomAddons = text('header.bottomAddons', '');
+        const headerLeftAddons = boolean('header.leftAddons', false);
+        const headerRightAddons = boolean('header.rightAddons', false);
+
+        return (
+            <div style={{ display: 'inline-block', background: 'transparent' }}>
+                <Button type='button' size={40} onClick={() => setOpen(true)}>
+                    Открыть
+                </Button>
+                <UniversalModalMobile
+                    open={isOpen || open}
+                    appearance={appearance}
+                    onClose={() => setOpen(false)}
+                >
+                    {header && (
+                        <HeaderMobileNext
+                            title={headerTitle}
+                            subtitle={text('header.subtitle', '')}
+                            headerMode={headerMode}
+                            image={
+                                hasHeaderImage
+                                    ? {
+                                          src: './images/universal-modal_header-image.png',
+                                          aspectRatio: number(
+                                              'header.image.aspectRatio',
+                                              360 / 180,
+                                          ),
+                                          contentPlacement: select(
+                                              'header.image.contentPlacement',
+                                              ['over', 'under'],
+                                              'over',
+                                          ),
+                                      }
+                                    : undefined
+                            }
+                            hasCloser={hasCloser}
+                            hasBackButton={hasBackButton}
+                            trim={trim}
+                            bottomAddons={bottomAddons}
+                            {...(headerLeftAddons && {
+                                leftAddons: (
+                                    <ButtonMobile
+                                        leftAddons={<DiamondsMIcon />}
+                                        size={48}
+                                        view='secondary'
+                                    />
+                                ),
+                            })}
+                            {...(headerRightAddons && {
+                                rightAddons: (
+                                    <ButtonMobile
+                                        leftAddons={<DiamondsMIcon />}
+                                        size={48}
+                                        view='secondary'
+                                    />
+                                ),
+                            })}
+                        >
+                            {headerChildren}
+                        </HeaderMobileNext>
                     )}
                     <UniversalModalMobile.Content>
                         <Content />
