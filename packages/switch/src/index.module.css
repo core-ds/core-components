@@ -44,8 +44,8 @@
     flex-shrink: 0;
     border: 2px solid var(--switch-border-color);
     transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease;
+        background-color 0.25s cubic-bezier(0.215, 0.61, 0.355, 1),
+        border-color 0.25s cubic-bezier(0.215, 0.61, 0.355, 1);
     box-sizing: border-box;
 }
 
@@ -66,7 +66,7 @@
     border-radius: var(--border-radius-circle);
     background-color: var(--switch-icon-color);
     box-sizing: border-box;
-    transition: transform 0.2s ease;
+    transition: transform 0.25s cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
 .content {
@@ -186,6 +186,11 @@
 .checked .switch:before {
     /* ширина компонента(36px + 2*2px) - отступы(2 * 2px) - размер кружка(20px) */
     transform: translateX(16px);
+    transition-duration: 0.15s;
+}
+
+.checked .switch {
+    transition-duration: 0.15s;
 }
 
 .size-20.checked .switch:before {
