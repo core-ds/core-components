@@ -16,3 +16,15 @@
 .notVisible {
     transform: translateY(250%);
 }
+
+[data-gallery-inverted] .component {
+    background-color: var(--color-static-neutral-100);
+}
+
+[data-gallery-inverted] .component:hover {
+    background-color: var(--color-static-neutral-100-hover);
+}
+
+[data-gallery-inverted] .component:active {
+    background-color: var(--color-static-neutral-100-press);
+}

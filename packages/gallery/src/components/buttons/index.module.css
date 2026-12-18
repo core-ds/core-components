@@ -1,24 +1,85 @@
 @import '@alfalab/core-components-vars/src/index.css';
 
-.buttons {
-    display: flex;
-    padding-left: var(--gap-32);
+.iconButton.iconButton {
+    flex-shrink: 0;
+    margin: var(--gap-4);
+    border-radius: var(--border-radius-circle);
+}
 
-    & path {
-        color: var(--color-static-neutral-translucent-1300-inverted);
+.iconButton:not(:disabled):not([aria-disabled='true']) > span {
+    color: var(--color-static-text-primary-light);
+}
+
+[data-gallery-inverted] .iconButton:not(:disabled):not([aria-disabled='true']) > span {
+    color: var(--color-static-text-primary-dark);
+}
+
+.iconButton.navigation {
+    align-self: stretch;
+    width: 96px;
+    margin: 0;
+    border-radius: var(--border-radius-0);
+    background-color: transparent;
+}
+
+.iconButton.navigation > span {
+    border-radius: var(--border-radius-circle);
+}
+
+.iconButton:not(.navigation),
+.iconButton.navigation > span {
+    background-color: var(--color-static-neutral-translucent-200-inverted);
+}
+
+[data-gallery-inverted] .iconButton:not(.navigation),
+[data-gallery-inverted] .iconButton.navigation > span {
+    background-color: var(--color-static-neutral-translucent-100);
+}
+
+@media (hover: hover) {
+    .iconButton:not(.navigation):hover,
+    .iconButton.navigation:hover > span {
+        background-color: var(--color-static-neutral-translucent-200-inverted-hover);
+    }
+
+    [data-gallery-inverted] .iconButton:not(.navigation):hover,
+    [data-gallery-inverted] .iconButton.navigation:hover > span {
+        background-color: var(--color-static-neutral-translucent-100-hover);
+    }
+
+    .iconButton.navigation:hover {
+        background-color: var(--color-static-neutral-translucent-100-inverted);
+    }
+
+    [data-gallery-inverted] .iconButton.navigation:hover {
+        background-color: var(--color-static-neutral-translucent-100);
     }
 }
 
-.iconButton {
-    & path {
-        color: var(--color-light-text-primary-inverted);
-    }
+.iconButton:not(.navigation):active,
+.iconButton.navigation:active > span {
+    background-color: var(--color-static-neutral-translucent-200-inverted-press);
+}
 
-    &:hover path {
-        color: var(--color-light-text-primary-inverted-hover);
-    }
+[data-gallery-inverted] .iconButton:not(.navigation):active,
+[data-gallery-inverted] .iconButton.navigation:active > span {
+    background-color: var(--color-static-neutral-translucent-100-press);
+}
 
-    &:active path {
-        color: var(--color-light-text-primary-inverted-press);
-    }
+.iconButton.navigation:active {
+    background-color: var(--color-static-neutral-translucent-200-inverted-press);
+}
+
+[data-gallery-inverted] .iconButton.navigation:active {
+    background-color: var(--color-static-neutral-translucent-100-press);
+}
+
+.iconButton > span > svg {
+    width: 20px;
+    height: 20px;
+}
+
+.iconButton.mobile > span > svg {
+    width: 16px;
+    height: 16px;
 }

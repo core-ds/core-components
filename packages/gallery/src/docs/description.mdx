@@ -97,6 +97,86 @@ render(() => {
 });
 ```
 
+## Стиль
+
+Для галереи доступны два варианта цветового оформления. У каждого варианта есть непрозрачный и прозрачный режим.
+
+```jsx live mobileHeight={420}
+const images = [
+    {
+        name: 'Вертикальное изображение',
+        src: './images/gallery_1.jpg',
+    },
+    {
+        name: 'Горизонтальное  изображение',
+        src: './images/gallery_2.jpg',
+    },
+    {
+        name: 'Квадратное изображение',
+        src: './images/gallery_3.jpg',
+    },
+    {
+        name: 'Маленькое изображение',
+        src: './images/gallery_4.jpg',
+    },
+    {
+        name: 'Alfa promo.m3u8',
+        src: 'https://alfavideo.servicecdn.ru/videos/101064_31s0hnwZaamhbwE/master.m3u8',
+    },
+    {
+        name: 'Битое изображение.jpg',
+        src: 'https://picsum.photos',
+    },
+];
+
+render(() => {
+    const [open, setOpen] = React.useState(false);
+    const [color, setColor] = React.useState('default');
+    const [transparent, setTransparent] = React.useState(true);
+    const [hideDetails, setHideDetails] = React.useState(false);
+
+    return (
+        <div style={{ width: '100%', maxWidth: 320 }}>
+            <Button view='secondary' size={56} block={true} onClick={() => setOpen(true)}>
+                Открыть галерею
+            </Button>
+            <Gap size={24} />
+            <RadioGroup
+                label='Color'
+                direction='vertical'
+                name='galleryStyleColor'
+                value={color}
+                onChange={(_, { value }) => setColor(value)}
+            >
+                <Radio size={24} label='Default' value='default' />
+                <Radio size={24} label='Inverted' value='inverted' />
+            </RadioGroup>
+            <Gap size={24} />
+            <Switch
+                label='Transparent'
+                checked={transparent}
+                onChange={() => setTransparent(!transparent)}
+            />
+            <Gap size={12} />
+            <Switch
+                label='Скрыть заголовок и счётчик'
+                checked={hideDetails}
+                onChange={() => setHideDetails(!hideDetails)}
+            />
+            <Gallery
+                open={open}
+                onClose={() => setOpen(false)}
+                images={images}
+                inverted={color === 'inverted'}
+                transparent={transparent}
+                showTitle={!hideDetails}
+                showCounter={!hideDetails}
+            />
+        </div>
+    );
+});
+```
+
 ## Галерея с предпросмотром
 
 ```jsx live mobileHeight={875}

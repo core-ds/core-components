@@ -46,6 +46,9 @@ export const Video = ({ url, index, className, isActive }: Props) => {
 
     const isMobile = view === 'mobile';
     const isDesktop = view === 'desktop';
+    const isHls = url.endsWith('.m3u8');
+    const nativeSource = !isHls || !hlsSupported ? url : undefined;
+    const canStartPlayback = Boolean(nativeSource) || videoLoaded;
 
     const image = getCurrentImage();
 
@@ -129,12 +132,13 @@ export const Video = ({ url, index, className, isActive }: Props) => {
 
     useEffect(() => {
         let hls: Hls | null = null;
+        let cancelled = false;
 
         const initHls = async () => {
             try {
                 const HlsLib = await loadHlsLibrary();
 
-                if (!HlsLib || !playerRef.current) {
+                if (cancelled || !HlsLib || !playerRef.current) {
                     return;
                 }
 
@@ -174,9 +178,12 @@ export const Video = ({ url, index, className, isActive }: Props) => {
             }
         };
 
-        initHls();
+        if (isHls) {
+            initHls();
+        }
 
         return () => {
+            cancelled = true;
             if (hls) {
                 hls.destroy();
             }
@@ -185,27 +192,50 @@ export const Video = ({ url, index, className, isActive }: Props) => {
             }
         };
         /* eslint-disable-next-line react-hooks/exhaustive-deps */
-    }, [url, index]);
+    }, [url, index, isHls]);
 
     useEffect(() => {
-        if (playerRef.current && isActive) {
-            if (playingVideo) {
-                playerRef.current.play();
-            } else {
-                playerRef.current.pause();
+        const player = playerRef.current;
+
+        if (!player) {
+            return undefined;
+        }
+
+        if (!isActive || !playingVideo) {
+            player.pause();
+
+            if (!isActive) {
+                player.currentTime = 0;
             }
+
+            return undefined;
         }
-        if (playerRef.current && !isActive) {
-            playerRef.current.pause();
-            playerRef.current.currentTime = 0;
+
+        if (!canStartPlayback) {
+            return undefined;
         }
-    }, [isActive, playingVideo]);
+
+        let cancelled = false;
+
+        player.play().catch(() => {
+            if (!cancelled) {
+                setPlayingVideo(false);
+            }
+        });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [isActive, playingVideo, canStartPlayback, nativeSource, setPlayingVideo]);
 
     useEffect(() => {
         const { signal } = abortController.current;
 
         const handleSpacePress = (e: KeyboardEvent) => {
-            if ((e.key === ' ' || e.code === 'Space') && isActive) {
+            const { target } = e;
+            const isControl = target instanceof Element && target.closest('button, a[href]');
+
+            if ((e.key === ' ' || e.code === 'Space') && isActive && !isControl) {
                 e.preventDefault();
                 e.stopPropagation();
                 if (playingVideo) {
@@ -288,7 +318,8 @@ export const Video = ({ url, index, className, isActive }: Props) => {
                 playsInline={true}
                 muted={mutedVideo}
                 loop={true}
-                src={hlsSupported ? undefined : url}
+                preload={isActive ? 'auto' : 'metadata'}
+                src={nativeSource}
                 className={cn(styles.video, { [styles.mobile]: view === 'mobile' }, className)}
             >
                 <track kind='captions' />

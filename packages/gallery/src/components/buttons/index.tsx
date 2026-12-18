@@ -1,4 +1,10 @@
-import React, { type FC, type MutableRefObject } from 'react';
+import React, {
+    type ComponentProps,
+    type FC,
+    forwardRef,
+    type MutableRefObject,
+    useContext,
+} from 'react';
 import cn from 'classnames';
 
 import { IconButton, type IconButtonProps } from '@alfalab/core-components-icon-button';
@@ -15,10 +21,39 @@ import { ShareMIcon } from '@alfalab/icons-glyph/ShareMIcon';
 import { SoundCrossMIcon } from '@alfalab/icons-glyph/SoundCrossMIcon';
 import { SoundMIcon } from '@alfalab/icons-glyph/SoundMIcon';
 
+import { GalleryContext } from '../../context';
 import { type GalleryCustomButton } from '../../types';
 import { downloadFile, isVideo } from '../../utils';
 
 import styles from './index.module.css';
+
+export const GalleryIconButton = forwardRef<
+    HTMLButtonElement,
+    IconButtonProps & { navigation?: boolean }
+>(({ className, navigation, ...props }, ref) => {
+    const { view } = useContext(GalleryContext);
+
+    return (
+        <IconButton
+            {...props}
+            ref={ref}
+            size={40}
+            className={cn(
+                styles.iconButton,
+                { [styles.mobile]: view === 'mobile', [styles.navigation]: navigation },
+                className,
+            )}
+        />
+    );
+});
+
+GalleryIconButton.displayName = 'GalleryIconButton';
+
+const GalleryTooltip: FC<ComponentProps<typeof TooltipDesktop>> = (props) => {
+    const { inverted } = useContext(GalleryContext);
+
+    return <TooltipDesktop {...props} colors={inverted ? 'default' : 'inverted'} />;
+};
 
 type Props = Omit<IconButtonProps, 'icon' | 'colors'> & {
     buttonRef?: MutableRefObject<HTMLButtonElement | null>;
@@ -31,58 +66,55 @@ export const Fullscreen: FC<Props> = ({ buttonRef, ...restProps }) => {
     const isDesktop = useIsDesktop();
 
     const iconButton = (
-        <IconButton
+        <GalleryIconButton
             {...restProps}
             ref={buttonRef}
             icon={ArrowsOutwardMIcon}
             aria-label='Открыть в полноэкранном режиме'
-            className={styles.iconButton}
         />
     );
 
     return isDesktop ? (
-        <TooltipDesktop
+        <GalleryTooltip
             view='hint'
-            colors='inverted'
             trigger='hover'
             position='bottom'
             content='Открыть в полноэкранном режиме'
             fallbackPlacements={['bottom-end']}
         >
             {iconButton}
-        </TooltipDesktop>
+        </GalleryTooltip>
     ) : (
         iconButton
     );
 };
 
 export const BackArrow: FC<Props> = ({ buttonRef, ...restProps }) => (
-    <IconButton
+    <GalleryIconButton
         {...restProps}
         ref={buttonRef}
         icon={ArrowLeftMIcon}
         aria-label='Вернуться назад'
-        className={styles.iconButton}
     />
 );
 
 export const Play: FC<Props> = ({ buttonRef, className, ...restProps }) => (
-    <IconButton
+    <GalleryIconButton
         {...restProps}
         ref={buttonRef}
         icon={PlayCompactMIcon}
         aria-label='Проиграть видео'
-        className={cn(styles.iconButton, className)}
+        className={className}
     />
 );
 
 export const Pause: FC<Props> = ({ buttonRef, className, ...restProps }) => (
-    <IconButton
+    <GalleryIconButton
         {...restProps}
         ref={buttonRef}
         icon={PauseCompactMIcon}
         aria-label='Поставить паузу на видео'
-        className={cn(styles.iconButton, className)}
+        className={className}
     />
 );
 
@@ -90,26 +122,24 @@ export const ExitFullscreen: FC<Props> = ({ buttonRef, ...restProps }) => {
     const isDesktop = useIsDesktop();
 
     const iconButton = (
-        <IconButton
+        <GalleryIconButton
             {...restProps}
             ref={buttonRef}
             icon={ArrowsInwardMIcon}
             aria-label='Выйти из полноэкранного режима'
-            className={styles.iconButton}
         />
     );
 
     return isDesktop ? (
-        <TooltipDesktop
+        <GalleryTooltip
             view='hint'
-            colors='inverted'
             trigger='hover'
             position='bottom'
             content='Выйти из полноэкранного режима'
             fallbackPlacements={['bottom-end']}
         >
             {iconButton}
-        </TooltipDesktop>
+        </GalleryTooltip>
     ) : (
         iconButton
     );
@@ -119,19 +149,17 @@ export const MuteVideo: FC<Props> = ({ buttonRef, className, ...restProps }) => 
     const isDesktop = useIsDesktop();
 
     const iconButton = (
-        <IconButton
+        <GalleryIconButton
             {...restProps}
             ref={buttonRef}
             icon={SoundMIcon}
             aria-label='Выключить звук'
-            className={styles.iconButton}
         />
     );
 
     return isDesktop ? (
-        <TooltipDesktop
+        <GalleryTooltip
             view='hint'
-            colors='inverted'
             trigger='hover'
             position='bottom'
             content='Выключить звук'
@@ -139,7 +167,7 @@ export const MuteVideo: FC<Props> = ({ buttonRef, className, ...restProps }) => 
             targetClassName={className}
         >
             {iconButton}
-        </TooltipDesktop>
+        </GalleryTooltip>
     ) : (
         iconButton
     );
@@ -149,19 +177,17 @@ export const UnmuteVideo: FC<Props> = ({ buttonRef, className, ...restProps }) =
     const isDesktop = useIsDesktop();
 
     const iconButton = (
-        <IconButton
+        <GalleryIconButton
             {...restProps}
             ref={buttonRef}
             icon={SoundCrossMIcon}
             aria-label='Включить звук'
-            className={styles.iconButton}
         />
     );
 
     return isDesktop ? (
-        <TooltipDesktop
+        <GalleryTooltip
             view='hint'
-            colors='inverted'
             trigger='hover'
             position='bottom'
             content='Включить звук'
@@ -169,7 +195,7 @@ export const UnmuteVideo: FC<Props> = ({ buttonRef, className, ...restProps }) =
             targetClassName={className}
         >
             {iconButton}
-        </TooltipDesktop>
+        </GalleryTooltip>
     ) : (
         iconButton
     );
@@ -197,27 +223,25 @@ export const Download: FC<Props & { href?: string }> = ({ href, ...props }) => {
         ...props,
         icon: PointerDownMIcon,
         'aria-label': 'Скачать' as const,
-        className: styles.iconButton,
     };
 
     const iconButton =
         !isDesktop && isVideo(href) ? (
-            <IconButton {...iconButtonProps} onClick={handleMobileVideoDownload} />
+            <GalleryIconButton {...iconButtonProps} onClick={handleMobileVideoDownload} />
         ) : (
-            <IconButton {...iconButtonProps} href={href} />
+            <GalleryIconButton {...iconButtonProps} href={href} />
         );
 
     return isDesktop ? (
-        <TooltipDesktop
+        <GalleryTooltip
             view='hint'
-            colors='inverted'
             trigger='hover'
             position='bottom'
             content='Скачать'
             fallbackPlacements={['bottom-end']}
         >
             {iconButton}
-        </TooltipDesktop>
+        </GalleryTooltip>
     ) : (
         iconButton
     );
@@ -226,26 +250,18 @@ export const Download: FC<Props & { href?: string }> = ({ href, ...props }) => {
 export const Share: FC<Props> = (props) => {
     const isDesktop = useIsDesktop();
 
-    const iconButton = (
-        <IconButton
-            {...props}
-            icon={ShareMIcon}
-            aria-label='Поделиться'
-            className={styles.iconButton}
-        />
-    );
+    const iconButton = <GalleryIconButton {...props} icon={ShareMIcon} aria-label='Поделиться' />;
 
     return isDesktop ? (
-        <TooltipDesktop
+        <GalleryTooltip
             view='hint'
-            colors='inverted'
             trigger='hover'
             position='bottom'
             content='Поделиться'
             fallbackPlacements={['bottom-end']}
         >
             {iconButton}
-        </TooltipDesktop>
+        </GalleryTooltip>
     ) : (
         iconButton
     );
@@ -254,9 +270,7 @@ export const Share: FC<Props> = (props) => {
 export const CustomButton: FC<CustomButtonProps> = ({ text, icon, ...restProps }) => {
     const isDesktop = useIsDesktop();
 
-    const iconButton = (
-        <IconButton {...restProps} icon={icon} aria-label={text} className={styles.iconButton} />
-    );
+    const iconButton = <GalleryIconButton {...restProps} icon={icon} aria-label={text} />;
 
     return isDesktop ? (
         <TooltipDesktop
@@ -273,5 +287,5 @@ export const CustomButton: FC<CustomButtonProps> = ({ text, icon, ...restProps }
 };
 
 export const Exit: FC<Props> = (props) => (
-    <IconButton {...props} icon={CrossMIcon} aria-label='Закрыть' className={styles.iconButton} />
+    <GalleryIconButton {...props} icon={CrossMIcon} aria-label='Закрыть' />
 );

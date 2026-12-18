@@ -4,7 +4,8 @@
     position: relative;
     height: 72px;
     z-index: 3;
-    padding: 0;
+    box-sizing: border-box;
+    padding-inline: var(--gap-8);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -12,7 +13,7 @@
     &.video {
         position: absolute;
         width: 100%;
-        background-color: var(--color-static-neutral-0-inverted);
+        background-color: var(--color-light-neutral-0-inverted);
         transition: transform 0.3s ease-in-out;
     }
 }
@@ -21,14 +22,21 @@
     transform: translateY(-96px);
 }
 
-.leftButton,
+.leftControls,
 .rightButtons {
     display: flex;
     align-items: center;
 }
 
 .description {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    margin-inline-start: var(--gap-8);
+    white-space: nowrap;
+}
+
+[data-gallery-inverted] .headerMobile.video {
+    background-color: var(--color-static-neutral-0);
+}
+
+[data-gallery-transparent] .headerMobile.video {
+    background-color: transparent;
 }
