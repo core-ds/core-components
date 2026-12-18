@@ -1,5 +1,13 @@
 # @alfalab/core-components-haptic
 
+## 0.0.3
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-switch@6.4.0
+
 ## 0.0.2
 
 ### Patch Changes

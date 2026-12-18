@@ -853,7 +853,7 @@ __metadata:
     "@alfalab/core-components-checkbox": "npm:^6.5.0"
     "@alfalab/core-components-polymorphic": "npm:^0.1.0"
     "@alfalab/core-components-shared": "npm:^2.4.0"
-    "@alfalab/core-components-switch": "npm:^6.3.0"
+    "@alfalab/core-components-switch": "npm:^6.4.0"
     "@alfalab/core-components-typography": "npm:^6.0.15"
     classnames: "npm:^2.5.1"
     react-merge-refs: "npm:^1.1.0"
@@ -2039,7 +2039,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-switch@npm:^6.3.0, @alfalab/core-components-switch@workspace:packages/switch":
+"@alfalab/core-components-switch@npm:^6.4.0, @alfalab/core-components-switch@workspace:packages/switch":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-switch@workspace:packages/switch"
   dependencies:
@@ -2483,7 +2483,7 @@ __metadata:
     "@alfalab/core-components-status-badge": "npm:^3.0.3"
     "@alfalab/core-components-stepped-progress-bar": "npm:^4.0.15"
     "@alfalab/core-components-steps": "npm:^3.1.4"
-    "@alfalab/core-components-switch": "npm:^6.3.0"
+    "@alfalab/core-components-switch": "npm:^6.4.0"
     "@alfalab/core-components-system-message": "npm:^4.0.11"
     "@alfalab/core-components-tab-bar": "npm:^4.0.16"
     "@alfalab/core-components-table": "npm:^4.0.40"
