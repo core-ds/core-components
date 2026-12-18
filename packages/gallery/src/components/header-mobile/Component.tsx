@@ -96,6 +96,7 @@ export const HeaderMobile = () => {
                 className={styles.description}
                 tag='div'
                 view='component-primary'
+                weight='medium'
                 color='static-primary-light'
             >
                 {description}
