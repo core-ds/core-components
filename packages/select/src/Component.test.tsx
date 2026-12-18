@@ -469,7 +469,7 @@ describe('Select', () => {
         });
 
         it('should not allow unselect by default', async () => {
-            const { getByText, findByText, getByTestId } = render(
+            const { getByText, findByText, getByTestId, queryByText } = render(
                 <Select {...baseProps} label={LABEL_TEXT} options={options} dataTestId='select' />,
             );
 
@@ -478,13 +478,13 @@ describe('Select', () => {
             fireEvent.click(field);
             fireEvent.click(getByText(optionContent));
 
-            expect(getByText(optionContent)).toBeInTheDocument();
+            await waitFor(() => expect(queryByText(optionContent)).toBeInTheDocument());
 
             fireEvent.click(field);
             const option = await findByText(optionContent, { selector: '[role="option"] *' });
             fireEvent.click(option);
 
-            expect(getByText(optionContent)).toBeInTheDocument();
+            await waitFor(() => expect(queryByText(optionContent)).toBeInTheDocument());
         });
 
         it('should allow unselect', async () => {
@@ -503,13 +503,13 @@ describe('Select', () => {
             fireEvent.click(field);
             fireEvent.click(getByText(optionContent));
 
-            expect(getByText(optionContent)).toBeInTheDocument();
+            await waitFor(() => expect(queryByText(optionContent)).toBeInTheDocument());
 
             fireEvent.click(field);
             const option = await findByText(optionContent, { selector: '[role="option"] *' });
             fireEvent.click(option);
 
-            expect(queryByText(optionContent)).not.toBeInTheDocument();
+            await waitFor(() => expect(queryByText(optionContent)).not.toBeInTheDocument());
         });
 
         it('should not close on select', async () => {
@@ -583,7 +583,7 @@ describe('Select', () => {
                 await waitFor(() => expect(queryByRole(ROLE_LISTBOX)).toBeInTheDocument());
 
                 await userEvent.click(document.firstElementChild as HTMLElement);
-                expect(queryByRole(ROLE_LISTBOX)).not.toBeInTheDocument();
+                await waitFor(() => expect(queryByRole(ROLE_LISTBOX)).not.toBeInTheDocument());
             });
 
             it('should not open if disabled', async () => {
@@ -610,7 +610,8 @@ describe('Select', () => {
 
                 const input = document.querySelector('.field') as HTMLElement;
                 fireEvent.keyDown(input, { key: 'Escape', code: 'Escape' });
-                expect(queryByRole(ROLE_LISTBOX)).not.toBeInTheDocument();
+
+                await waitFor(() => expect(queryByRole(ROLE_LISTBOX)).not.toBeInTheDocument());
             });
         });
 
@@ -1099,7 +1100,7 @@ describe('Select', () => {
                 Node: window.Node,
             };
 
-            const { getByTestId } = render(
+            const { getByTestId, queryByRole, getByText } = render(
                 <Select
                     {...baseProps}
                     options={options}
@@ -1111,13 +1112,15 @@ describe('Select', () => {
             expect(getByTestId('select')).toBeInTheDocument();
 
             fireEvent.click(getByTestId('select-field'));
-            await waitFor(() => {
-                expect(screen.getByRole('listbox')).toBeInTheDocument();
-            });
+            await waitFor(() => expect(queryByRole('listbox')).toBeInTheDocument());
 
             const option = screen.getByText(options[0].content);
+
             fireEvent.click(option);
-            expect(screen.getByText(options[0].content)).toBeInTheDocument();
+
+            await waitFor(() => expect(queryByRole('listbox')).not.toBeInTheDocument());
+
+            expect(getByText(options[0].content)).toBeInTheDocument();
         });
 
         it('should work without environment prop (default behavior)', async () => {
