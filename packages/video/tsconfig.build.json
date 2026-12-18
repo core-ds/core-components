@@ -9,14 +9,20 @@
         "paths": {
             "@alfalab/core-components-icon-button": ["../icon-button/src"],
             "@alfalab/core-components-icon-button/*": ["../icon-button/src/*"],
-            "@alfalab/core-components-video": ["./src"],
-            "@alfalab/core-components-video/*": ["./src/*"],
+            "@alfalab/core-components-slider": ["../slider/src"],
+            "@alfalab/core-components-slider/*": ["../slider/src/*"],
             "@alfalab/core-components-spinner": ["../spinner/src"],
-            "@alfalab/core-components-spinner/*": ["../spinner/src/*"]
+            "@alfalab/core-components-spinner/*": ["../spinner/src/*"],
+            "@alfalab/core-components-typography": ["../typography/src"],
+            "@alfalab/core-components-typography/*": ["../typography/src/*"],
+            "@alfalab/core-components-video": ["./src"],
+            "@alfalab/core-components-video/*": ["./src/*"]
         }
     },
     "references": [
         { "path": "../icon-button/tsconfig.build.json" },
-        { "path": "../spinner/tsconfig.build.json" }
+        { "path": "../slider/tsconfig.build.json" },
+        { "path": "../spinner/tsconfig.build.json" },
+        { "path": "../typography/tsconfig.build.json" }
     ]
 }

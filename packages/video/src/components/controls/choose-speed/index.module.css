@@ -1,0 +1,40 @@
+@import '@alfalab/core-components-vars/src/index.css';
+
+.speed {
+    position: absolute;
+    right: 12px;
+    bottom: 72px;
+    width: 200px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    border-radius: var(--border-radius-8);
+}
+
+.speedElement {
+    display: block;
+    cursor: pointer;
+}
+
+.input {
+    @mixin visually-hidden;
+
+    &:focus + .content {
+        @mixin focus-outline;
+
+        outline-offset: -2px;
+    }
+}
+
+.content {
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-12);
+    padding: var(--gap-12);
+}

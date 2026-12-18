@@ -71,6 +71,21 @@ export const useVideoProgress = ({
         setBuffer(0);
     };
 
+    const handleSkip = (direction: 'forward' | 'backward', value: number) => {
+        const video = videoRef.current;
+
+        if (!video || !Number.isFinite(duration) || duration <= 0 || !Number.isFinite(value))
+            return;
+
+        const nextTime =
+            direction === 'forward'
+                ? Math.min(video.currentTime + value, duration)
+                : Math.max(video.currentTime - value, 0);
+
+        video.currentTime = nextTime;
+        setCurrentTime(nextTime);
+    };
+
     return {
         buffer,
         duration,
@@ -81,5 +96,6 @@ export const useVideoProgress = ({
         handleCurrentTimeUpdate,
         handleLoadedMetadata,
         handleEmptied,
+        handleSkip,
     };
 };

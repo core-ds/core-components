@@ -16,8 +16,11 @@
         "@alfalab/core-components-icon-button": "8.0.15",
         "@alfalab/core-components-slider": "6.1.1",
         "@alfalab/core-components-spinner": "6.0.10",
+        "@alfalab/core-components-typography": "6.0.15",
+        "@alfalab/hooks": "^1.17.0",
         "classnames": "^2.5.1",
         "hls.js": "^1.7.4",
+        "react-merge-refs": "^3.0.2",
         "tslib": "^2.4.0"
     },
     "peerDependencies": {

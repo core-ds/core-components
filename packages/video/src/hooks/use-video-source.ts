@@ -13,6 +13,7 @@ interface UseVideoSourceProps extends Pick<VideoProps, 'src' | 'sourceType'> {
 
 export const useVideoSource = ({ src, videoRef, sourceType }: UseVideoSourceProps) => {
     const [status, setStatus] = useState<VideoSourceStatus>('loading');
+    const [levels, setLevels] = useState<HLS['levels']>([]);
 
     const handleError = () => setStatus('error');
 
@@ -38,16 +39,28 @@ export const useVideoSource = ({ src, videoRef, sourceType }: UseVideoSourceProp
                 enableWorker: true,
                 lowLatencyMode: true,
                 backBufferLength: 30,
+                startLevel: -1,
             });
 
-            hls.loadSource(src);
-            hls.attachMedia(videoEl);
+            hls.on(HLS.Events.MANIFEST_PARSED, (_, data) => {
+                setLevels(data.levels);
+            });
 
             hls.on(HLS.Events.ERROR, (_event, data) => {
                 if (data.fatal) {
                     handleError();
                 }
             });
+
+            hls.on(HLS.Events.LEVEL_SWITCHED, (_event, { level }) => {
+                const currentLevel = hls?.levels[level];
+
+                return currentLevel;
+                // console.log(`${currentLevel?.height}p`);
+            });
+
+            hls.loadSource(src);
+            hls.attachMedia(videoEl);
         } else if (HLS_MIME_TYPES.some((type) => videoEl.canPlayType(type))) {
             videoEl.src = src;
         } else {
@@ -67,5 +80,6 @@ export const useVideoSource = ({ src, videoRef, sourceType }: UseVideoSourceProp
         handleError,
         handleCanPlay,
         handleWaiting,
+        levels,
     };
 };

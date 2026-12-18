@@ -1,4 +1,5 @@
-import React, { useRef, useState } from 'react';
+import React, { forwardRef, useMemo, useRef, useState } from 'react';
+import { mergeRefs } from 'react-merge-refs';
 import cn from 'classnames';
 
 import { Spinner } from '@alfalab/core-components-spinner';
@@ -8,7 +9,7 @@ import { useVideoProgress } from '@alfalab/core-components-video/hooks/use-video
 import { useVideoSource } from '@alfalab/core-components-video/hooks/use-video-source';
 import { useVideoVolume } from '@alfalab/core-components-video/hooks/use-video-volume';
 import { VideoErrorIcon } from '@alfalab/core-components-video/icons/video-error-icon';
-import { type FullscreenVideo } from '@alfalab/core-components-video/types';
+import { type FullscreenVideo, type Speeds } from '@alfalab/core-components-video/types';
 
 import styles from './index.module.css';
 
@@ -20,7 +21,7 @@ export interface VideoProps {
     /**
      * Название видео
      */
-    // videoName?: string;
+    videoName?: string;
     /**
      * Автовоспроизведение
      */
@@ -45,9 +46,30 @@ export interface VideoProps {
      * Тип источника воспроизводимого видео native/hls
      */
     sourceType?: 'native' | 'hls';
+    /**
+     * Превью картинка
+     */
+    preview?: string;
+    /**
+     * Шаг перемотки вперед
+     */
+    skipForward?: 5 | 10 | 15 | 20;
+    /**
+     * Шаг перемотки назад
+     */
+    skipBackward?: 5 | 10 | 15 | 20;
+    /**
+     * Ориентация видео horizontal/vertical
+     */
+    orientation?: 'horizontal' | 'vertical';
+    /**
+     *
+     */
+    className?: string;
+    wrapperRef?: React.Ref<HTMLDivElement>;
 }
 
-export const Video = (props: VideoProps) => {
+export const Video = forwardRef<HTMLVideoElement, VideoProps>((props: VideoProps, forwardedRef) => {
     const {
         src,
         // videoName = '',
@@ -57,10 +79,27 @@ export const Video = (props: VideoProps) => {
         startFromTime = 0,
         defaultMuted,
         sourceType,
+        preview,
+        skipForward = 15,
+        skipBackward = 15,
+        orientation = 'horizontal',
+        className,
+        wrapperRef,
     } = props;
     const videoRef = useRef<FullscreenVideo>(null);
     const [isPlaying, setIsPlaying] = useState(false);
+    const [playbackRate, setPlaybackRate] = useState<Speeds>(1);
     const playerRef = useRef<HTMLDivElement>(null);
+
+    const mergedVideoRef = useMemo(
+        () => mergeRefs<HTMLVideoElement>([videoRef, forwardedRef]),
+        [forwardedRef],
+    );
+
+    const mergedPlayerRef = useMemo(
+        () => mergeRefs<HTMLDivElement>([playerRef, wrapperRef]),
+        [wrapperRef],
+    );
 
     const { isFullscreen, handleFullscreenToggle } = useVideoFullscreen({ playerRef, videoRef });
 
@@ -88,6 +127,7 @@ export const Video = (props: VideoProps) => {
         handleDurationChange,
         handleLoadedMetadata,
         handleEmptied,
+        handleSkip,
     } = useVideoProgress({
         videoRef,
         startFromTime,
@@ -107,18 +147,29 @@ export const Video = (props: VideoProps) => {
         setIsPlaying(false);
     };
 
+    const handleSetPlaybackRate = (rate: Speeds) => {
+        const video = videoRef.current;
+
+        if (!video) return;
+
+        video.playbackRate = rate;
+        setPlaybackRate(rate);
+    };
+
     return (
-        <div
-            className={cn(styles.player, { [styles.loading]: isLoading, [styles.error]: isError })}
-            ref={playerRef}
-        >
+        <div className={cn(styles.player, styles[orientation], className)} ref={mergedPlayerRef}>
+            {!isPlaying && currentTime <= 0 && preview && (
+                <div className={styles.preview}>
+                    <img src={preview} alt='Обложка видео' />
+                </div>
+            )}
             <div className={styles.unloadWrapper}>
                 {isError && <VideoErrorIcon />}
                 {isLoading && <Spinner visible={true} preset={24} colors='inverted' />}
             </div>
             {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
             <video
-                ref={videoRef}
+                ref={mergedVideoRef}
                 onWaiting={handleWaiting}
                 onCanPlay={handleCanPlay}
                 onPlay={() => setIsPlaying(true)}
@@ -151,8 +202,12 @@ export const Video = (props: VideoProps) => {
                     volume={isMuted ? 0 : volume}
                     muted={isMuted}
                     onMuteChange={handleMuteChange}
+                    onSkipForward={() => handleSkip('forward', skipForward)}
+                    onSkipBackward={() => handleSkip('backward', skipBackward)}
+                    playbackRate={playbackRate}
+                    onSetPlaybackRate={handleSetPlaybackRate}
                 />
             )}
         </div>
     );
-};
+});
