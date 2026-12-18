@@ -1,6 +1,6 @@
 {
     "name": "@alfalab/core-components",
-    "version": "50.48.0",
+    "version": "50.49.0",
     "homepage": "https://github.com/core-ds/core-components#readme",
     "bugs": {
         "url": "https://github.com/core-ds/core-components/issues"
@@ -118,7 +118,7 @@
         "@alfalab/core-components-status-badge": "^3.0.3",
         "@alfalab/core-components-stepped-progress-bar": "^4.0.15",
         "@alfalab/core-components-steps": "^3.1.4",
-        "@alfalab/core-components-switch": "^6.3.0",
+        "@alfalab/core-components-switch": "^6.4.0",
         "@alfalab/core-components-system-message": "^4.0.11",
         "@alfalab/core-components-tab-bar": "^4.0.16",
         "@alfalab/core-components-table": "^4.0.40",
