@@ -66,6 +66,7 @@
         "packages/headless-collapse",
         "packages/icon-button",
         "packages/icon-view",
+        "packages/image",
         "packages/indicator",
         "packages/input",
         "packages/input-autocomplete",
