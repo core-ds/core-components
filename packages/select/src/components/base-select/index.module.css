@@ -132,6 +132,22 @@
     }
 }
 
+[data-popper-placement^='right'] .popoverInner {
+    transform-origin: 0% 50%;
+}
+
+[data-popper-placement^='left'] .popoverInner {
+    transform-origin: 100% 50%;
+}
+
+[data-popper-placement^='top'] .popoverInner {
+    transform-origin: 50% 100%;
+}
+
+[data-popper-placement^='bottom'] .popoverInner {
+    transform-origin: 50% 0%;
+}
+
 .enter > .popoverInner {
     opacity: 0;
     transform: scale(0.95);
