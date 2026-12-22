@@ -1,5 +1,14 @@
 # @alfalab/core-components-custom-picker-button
 
+## 4.1.35
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-select@19.3.0
+- @alfalab/core-components-picker-button@13.1.18
+
 ## 4.1.34
 
 ### Patch Changes

@@ -1,5 +1,17 @@
 # @alfalab/core-components-switch
 
+## 6.4.0
+
+### Minor Changes
+
+<sup><time>22.12.2026</time></sup>
+
+#### [#2507](https://github.com/core-ds/core-components/pull/2507)
+
+##### Switch
+
+- Обновлена анимация переключения
+
 ## 6.3.0
 
 ### Minor Changes
