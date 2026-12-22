@@ -1,5 +1,13 @@
 # @alfalab/core-components-account-select
 
+## 1.0.1
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-select@19.3.0
+
 ## 1.0.0
 
 ### Major Changes

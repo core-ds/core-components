@@ -63,7 +63,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-account-select@npm:1.0.0, @alfalab/core-components-account-select@workspace:packages/account-select":
+"@alfalab/core-components-account-select@npm:1.0.1, @alfalab/core-components-account-select@workspace:packages/account-select":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-account-select@workspace:packages/account-select"
   dependencies:
@@ -73,7 +73,7 @@ __metadata:
     "@alfalab/core-components-mq": "npm:^6.0.10"
     "@alfalab/core-components-popover": "npm:^8.1.7"
     "@alfalab/core-components-product-cover": "npm:^3.3.5"
-    "@alfalab/core-components-select": "npm:^19.2.21"
+    "@alfalab/core-components-select": "npm:^19.3.0"
     "@alfalab/core-components-typography": "npm:^6.0.15"
     "@alfalab/icons-glyph": "npm:^2.260.0"
     "@maskito/core": "npm:^4.0.1"
@@ -590,14 +590,14 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-custom-picker-button@npm:^4.1.34, @alfalab/core-components-custom-picker-button@workspace:packages/custom-picker-button":
+"@alfalab/core-components-custom-picker-button@npm:^4.1.35, @alfalab/core-components-custom-picker-button@workspace:packages/custom-picker-button":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-custom-picker-button@workspace:packages/custom-picker-button"
   dependencies:
     "@alfalab/core-components-custom-button": "npm:^5.1.2"
     "@alfalab/core-components-mq": "npm:^6.0.10"
-    "@alfalab/core-components-picker-button": "npm:^13.1.17"
-    "@alfalab/core-components-select": "npm:^19.2.21"
+    "@alfalab/core-components-picker-button": "npm:^13.1.18"
+    "@alfalab/core-components-select": "npm:^19.3.0"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
   peerDependencies:
@@ -853,7 +853,7 @@ __metadata:
     "@alfalab/core-components-checkbox": "npm:^6.5.0"
     "@alfalab/core-components-polymorphic": "npm:^0.1.0"
     "@alfalab/core-components-shared": "npm:^2.4.0"
-    "@alfalab/core-components-switch": "npm:^6.3.0"
+    "@alfalab/core-components-switch": "npm:^6.4.0"
     "@alfalab/core-components-typography": "npm:^6.0.15"
     classnames: "npm:^2.5.1"
     react-merge-refs: "npm:^1.1.0"
@@ -935,7 +935,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-input-autocomplete@npm:^14.0.39, @alfalab/core-components-input-autocomplete@workspace:packages/input-autocomplete":
+"@alfalab/core-components-input-autocomplete@npm:^14.0.40, @alfalab/core-components-input-autocomplete@workspace:packages/input-autocomplete":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-input-autocomplete@workspace:packages/input-autocomplete"
   dependencies:
@@ -943,7 +943,7 @@ __metadata:
     "@alfalab/core-components-input": "npm:^17.3.1"
     "@alfalab/core-components-mq": "npm:^6.0.10"
     "@alfalab/core-components-popover": "npm:^8.1.7"
-    "@alfalab/core-components-select": "npm:^19.2.21"
+    "@alfalab/core-components-select": "npm:^19.3.0"
     "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-status-badge": "npm:^3.0.3"
     "@alfalab/hooks": "npm:^1.17.0"
@@ -979,14 +979,14 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-international-phone-input@npm:^4.0.39, @alfalab/core-components-international-phone-input@workspace:packages/international-phone-input":
+"@alfalab/core-components-international-phone-input@npm:^4.0.40, @alfalab/core-components-international-phone-input@workspace:packages/international-phone-input":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-international-phone-input@workspace:packages/international-phone-input"
   dependencies:
     "@alfalab/core-components-input": "npm:^17.3.1"
-    "@alfalab/core-components-input-autocomplete": "npm:^14.0.39"
+    "@alfalab/core-components-input-autocomplete": "npm:^14.0.40"
     "@alfalab/core-components-mq": "npm:^6.0.10"
-    "@alfalab/core-components-select": "npm:^19.2.21"
+    "@alfalab/core-components-select": "npm:^19.3.0"
     "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-types": "npm:^2.1.0"
     "@alfalab/hooks": "npm:^1.17.0"
@@ -1002,12 +1002,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-intl-phone-input@npm:^11.0.39, @alfalab/core-components-intl-phone-input@workspace:packages/intl-phone-input":
+"@alfalab/core-components-intl-phone-input@npm:^11.0.40, @alfalab/core-components-intl-phone-input@workspace:packages/intl-phone-input":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-intl-phone-input@workspace:packages/intl-phone-input"
   dependencies:
-    "@alfalab/core-components-input-autocomplete": "npm:^14.0.39"
-    "@alfalab/core-components-select": "npm:^19.2.21"
+    "@alfalab/core-components-input-autocomplete": "npm:^14.0.40"
+    "@alfalab/core-components-select": "npm:^19.3.0"
     "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/hooks": "npm:^1.17.0"
     "@alfalab/icons-glyph": "npm:^2.294.0"
@@ -1399,14 +1399,14 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-picker-button@npm:^13.1.17, @alfalab/core-components-picker-button@workspace:packages/picker-button":
+"@alfalab/core-components-picker-button@npm:^13.1.18, @alfalab/core-components-picker-button@workspace:packages/picker-button":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-picker-button@workspace:packages/picker-button"
   dependencies:
     "@alfalab/core-components-button": "npm:^13.4.0"
     "@alfalab/core-components-mq": "npm:^6.0.10"
     "@alfalab/core-components-popover": "npm:^8.1.7"
-    "@alfalab/core-components-select": "npm:^19.2.21"
+    "@alfalab/core-components-select": "npm:^19.3.0"
     "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/icons-glyph": "npm:^2.294.0"
     "@alfalab/icons-glyph-26": "npm:^1.33.0"
@@ -1755,7 +1755,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-select-with-tags@npm:^10.1.34, @alfalab/core-components-select-with-tags@workspace:packages/select-with-tags":
+"@alfalab/core-components-select-with-tags@npm:^10.1.35, @alfalab/core-components-select-with-tags@workspace:packages/select-with-tags":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-select-with-tags@workspace:packages/select-with-tags"
   dependencies:
@@ -1764,7 +1764,7 @@ __metadata:
     "@alfalab/core-components-input": "npm:^17.3.1"
     "@alfalab/core-components-mq": "npm:^6.0.10"
     "@alfalab/core-components-popover": "npm:^8.1.7"
-    "@alfalab/core-components-select": "npm:^19.2.21"
+    "@alfalab/core-components-select": "npm:^19.3.0"
     "@alfalab/core-components-tag": "npm:^10.3.3"
     "@alfalab/hooks": "npm:^1.17.0"
     "@alfalab/icons-glyph": "npm:^2.294.0"
@@ -1777,7 +1777,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-select@npm:^19.2.21, @alfalab/core-components-select@workspace:packages/select":
+"@alfalab/core-components-select@npm:^19.3.0, @alfalab/core-components-select@workspace:packages/select":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-select@workspace:packages/select"
   dependencies:
@@ -2039,7 +2039,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-switch@npm:^6.3.0, @alfalab/core-components-switch@workspace:packages/switch":
+"@alfalab/core-components-switch@npm:^6.4.0, @alfalab/core-components-switch@workspace:packages/switch":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-switch@workspace:packages/switch"
   dependencies:
@@ -2102,13 +2102,13 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-table@npm:^4.0.40, @alfalab/core-components-table@workspace:packages/table":
+"@alfalab/core-components-table@npm:^4.0.41, @alfalab/core-components-table@workspace:packages/table":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-table@workspace:packages/table"
   dependencies:
     "@alfalab/core-components-button": "npm:^13.4.0"
     "@alfalab/core-components-pagination": "npm:^4.0.13"
-    "@alfalab/core-components-select": "npm:^19.2.21"
+    "@alfalab/core-components-select": "npm:^19.3.0"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
   peerDependencies:
@@ -2117,7 +2117,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-tabs@npm:^10.1.14, @alfalab/core-components-tabs@workspace:packages/tabs":
+"@alfalab/core-components-tabs@npm:^10.1.15, @alfalab/core-components-tabs@workspace:packages/tabs":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-tabs@workspace:packages/tabs"
   dependencies:
@@ -2125,7 +2125,7 @@ __metadata:
     "@alfalab/core-components-icon-button": "npm:^8.0.17"
     "@alfalab/core-components-keyboard-focusable": "npm:^6.0.2"
     "@alfalab/core-components-mq": "npm:^6.0.10"
-    "@alfalab/core-components-picker-button": "npm:^13.1.17"
+    "@alfalab/core-components-picker-button": "npm:^13.1.18"
     "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-skeleton": "npm:^7.0.6"
     "@alfalab/core-components-tag": "npm:^10.3.3"
@@ -2379,7 +2379,7 @@ __metadata:
   resolution: "@alfalab/core-components@workspace:packages/root"
   dependencies:
     "@alfalab/core-components-accordion": "npm:^3.1.1"
-    "@alfalab/core-components-account-select": "npm:1.0.0"
+    "@alfalab/core-components-account-select": "npm:1.0.1"
     "@alfalab/core-components-action-button": "npm:^3.0.14"
     "@alfalab/core-components-alert": "npm:^6.0.18"
     "@alfalab/core-components-amount": "npm:^5.1.1"
@@ -2408,7 +2408,7 @@ __metadata:
     "@alfalab/core-components-confirmation": "npm:^15.3.4"
     "@alfalab/core-components-confirmation-v1": "npm:^3.0.16"
     "@alfalab/core-components-custom-button": "npm:^5.1.2"
-    "@alfalab/core-components-custom-picker-button": "npm:^4.1.34"
+    "@alfalab/core-components-custom-picker-button": "npm:^4.1.35"
     "@alfalab/core-components-date-input": "npm:^6.0.20"
     "@alfalab/core-components-date-range-input": "npm:^5.0.31"
     "@alfalab/core-components-date-time-input": "npm:^6.0.31"
@@ -2429,9 +2429,9 @@ __metadata:
     "@alfalab/core-components-icon-view": "npm:^5.0.4"
     "@alfalab/core-components-indicator": "npm:^4.0.2"
     "@alfalab/core-components-input": "npm:^17.3.1"
-    "@alfalab/core-components-input-autocomplete": "npm:^14.0.39"
-    "@alfalab/core-components-international-phone-input": "npm:^4.0.39"
-    "@alfalab/core-components-intl-phone-input": "npm:^11.0.39"
+    "@alfalab/core-components-input-autocomplete": "npm:^14.0.40"
+    "@alfalab/core-components-international-phone-input": "npm:^4.0.40"
+    "@alfalab/core-components-intl-phone-input": "npm:^11.0.40"
     "@alfalab/core-components-keyboard-focusable": "npm:^6.0.2"
     "@alfalab/core-components-link": "npm:^7.0.3"
     "@alfalab/core-components-list": "npm:^5.0.16"
@@ -2455,7 +2455,7 @@ __metadata:
     "@alfalab/core-components-pattern-lock": "npm:^4.0.16"
     "@alfalab/core-components-pattern-lock-v1": "npm:^3.0.16"
     "@alfalab/core-components-phone-input": "npm:^9.0.22"
-    "@alfalab/core-components-picker-button": "npm:^13.1.17"
+    "@alfalab/core-components-picker-button": "npm:^13.1.18"
     "@alfalab/core-components-plate": "npm:^9.0.18"
     "@alfalab/core-components-popover": "npm:^8.1.7"
     "@alfalab/core-components-popup-sheet": "npm:^3.0.26"
@@ -2467,8 +2467,8 @@ __metadata:
     "@alfalab/core-components-radio-group": "npm:^6.0.11"
     "@alfalab/core-components-scrollbar": "npm:^5.0.9"
     "@alfalab/core-components-segmented-control": "npm:^3.2.0"
-    "@alfalab/core-components-select": "npm:^19.2.21"
-    "@alfalab/core-components-select-with-tags": "npm:^10.1.34"
+    "@alfalab/core-components-select": "npm:^19.3.0"
+    "@alfalab/core-components-select-with-tags": "npm:^10.1.35"
     "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-side-panel": "npm:^7.1.11"
     "@alfalab/core-components-skeleton": "npm:^7.0.6"
@@ -2483,11 +2483,11 @@ __metadata:
     "@alfalab/core-components-status-badge": "npm:^3.0.3"
     "@alfalab/core-components-stepped-progress-bar": "npm:^4.0.15"
     "@alfalab/core-components-steps": "npm:^3.1.4"
-    "@alfalab/core-components-switch": "npm:^6.3.0"
+    "@alfalab/core-components-switch": "npm:^6.4.0"
     "@alfalab/core-components-system-message": "npm:^4.0.11"
     "@alfalab/core-components-tab-bar": "npm:^4.0.16"
-    "@alfalab/core-components-table": "npm:^4.0.40"
-    "@alfalab/core-components-tabs": "npm:^10.1.14"
+    "@alfalab/core-components-table": "npm:^4.0.41"
+    "@alfalab/core-components-tabs": "npm:^10.1.15"
     "@alfalab/core-components-tag": "npm:^10.3.3"
     "@alfalab/core-components-text": "npm:^3.0.4"
     "@alfalab/core-components-textarea": "npm:^10.2.3"

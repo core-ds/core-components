@@ -1,5 +1,17 @@
 # @alfalab/core-components-select
 
+## 19.3.0
+
+### Minor Changes
+
+<sup><time>22.12.2026</time></sup>
+
+#### [#2509](https://github.com/core-ds/core-components/pull/2509)
+
+##### Select
+
+- Обновлена анимация появления и скрытия списка опций десктопной версии
+
 ## 19.2.21
 
 ### Patch Changes

@@ -1,5 +1,14 @@
 # @alfalab/core-components-international-phone-input
 
+## 4.0.40
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-select@19.3.0
+- @alfalab/core-components-input-autocomplete@14.0.40
+
 ## 4.0.39
 
 ### Patch Changes
