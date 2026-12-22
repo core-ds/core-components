@@ -1,10 +1,10 @@
 name: Setup variant
 
-description: Setup variant of core components
+description: Setup variant of core-components
 
 inputs:
     variant:
-        description: Variant of core components
+        description: Variant of core-components
         required: true
         type: string
 

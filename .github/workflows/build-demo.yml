@@ -1,112 +1,60 @@
-name: build-demo
+name: build demo
 
 on:
     workflow_call:
         inputs:
-            ref:
-                description: Checkout ref
-                required: false
-                type: string
-            variant:
-                description: Variant of core components
+            build-artifact-id:
+                description: Build artifact ID
                 required: true
-                type: string
-            artifact-name:
-                description: Artifact name
+                type: number
+            variant:
+                description: Variant of core-components
                 required: true
                 type: string
         outputs:
-            run-id:
-                description: Artifact workflow run id
-                value: ${{ jobs.artifact.outputs.run_id }}
+            demo-artifact-id:
+                description: Demo artifact ID
+                value: ${{ jobs.build-demo.outputs.demo-artifact-id }}
 
-defaults:
-    run:
-        shell: bash
-
-env:
-    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+permissions: {} # each job should define its own permission explicitly
 
 jobs:
-    artifact:
+    build-demo:
         runs-on: ubuntu-latest
         outputs:
-            run_id: ${{ steps.search.outputs.result }}
-        steps:
-            - name: Checkout
-              uses: actions/checkout@v6
-              with:
-                  ref: ${{ inputs.ref }}
-
-            - name: Searching artifact
-              id: search
-              uses: actions/github-script@v8
-              with:
-                  github-token: ${{ secrets.GITHUB_TOKEN }}
-                  result-encoding: string
-                  script: |
-                      const { stdout } = await exec.getExecOutput('git', ['rev-list', '-n', '1', 'HEAD']);
-                      const sha = stdout.trim();
-
-                      const getRunId = async (page = 1) => {
-                          const per_page = 30;
-                          const { owner, repo } = context.repo;
-
-                          const { data } = await github.rest.actions.listArtifactsForRepo({
-                              owner,
-                              repo,
-                              page,
-                              per_page,
-                              name: '${{ inputs.artifact-name }}',
-                          });
-
-                          const artifact = data.artifacts
-                              .filter((artifact) => !artifact.expired)
-                              .find((artifact) => artifact.workflow_run.head_sha === sha);
-
-                          if (artifact) {
-                              return artifact.workflow_run.id;
-                          }
-
-                          if (page * per_page < data.total_count) {
-                              return getRunId(page + 1);
-                          }
-
-                          return context.runId;
-                      };
-
-                      return await getRunId();
-
-    build-demo:
-        needs: artifact
-        if: ${{ needs.artifact.outputs.run_id == github.run_id }}
-        runs-on: ubuntu-latest
+            demo-artifact-id: ${{ steps.upload.outputs.artifact-id }}
         env:
             CORE_COMPONENTS_VARIANT: ${{ inputs.variant }}
         steps:
             - name: Checkout
-              uses: actions/checkout@v6
+              uses: actions/checkout@v7
               with:
-                  ref: ${{ inputs.ref }}
                   lfs: true
 
             - name: Setup variant
-              uses: core-ds/core-components/.github/actions/setup-variant@master
+              uses: $/.github/actions/setup-variant
               with:
                   variant: ${{ inputs.variant }}
 
             - name: Setup CI
-              uses: core-ds/core-components/.github/actions/ci-setup@master
+              uses: $/.github/actions/ci-setup
+              env:
+                  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+
+            - name: Download build
+              uses: actions/download-artifact@v8
+              with:
+                  artifact-ids: ${{ inputs.build-artifact-id }}
+                  path: packages
 
             - name: Build demo
-              env:
-                  BUILD_CONCURRENCY: 4
               run: |
                   yarn build-storybook
 
             - name: Upload demo build
+              id: upload
               uses: actions/upload-artifact@v7
               with:
-                  name: ${{ inputs.artifact-name }}
+                  name: 'demo-${{ inputs.variant }}'
                   path: build
                   if-no-files-found: error

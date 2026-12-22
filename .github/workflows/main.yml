@@ -2,62 +2,35 @@ name: main
 
 on:
     pull_request:
-        branches-ignore:
-            - next
-    push:
+    merge_group:
         branches:
             - master
             - next
             - 'version/**'
 
 concurrency:
-    group: ${{ github.workflow }}-${{ github.ref }}
+    group: ${{ github.workflow }}-${{ github.sha }}
     cancel-in-progress: true
 
-defaults:
-    run:
-        shell: bash
+permissions: {} # each job should define its own permission explicitly
 
 jobs:
     variants:
-        uses: ./.github/workflows/variants.yml
+        uses: $/.github/workflows/variants.yml
+        with:
+            check: ${{ github.event_name == 'pull_request' }}
 
     build:
-        needs: [setup-variant, variants]
+        needs: variants
         strategy:
             matrix:
                 include: ${{ fromJson(needs.variants.outputs.config) }}
-        env:
-            CORE_COMPONENTS_VARIANT: ${{ matrix.variant }}
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout
-              uses: actions/checkout@v6
-
-            - name: Setup variant
-              uses: ./.github/actions/setup-variant
-              with:
-                  variant: ${{ matrix.variant }}
-
-            - name: Setup CI
-              uses: ./.github/actions/ci-setup
-              env:
-                  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
-
-            - name: Build
-              run: yarn build
-              env:
-                  BUILD_CONCURRENCY: 4
-
-            - name: Upload dist
-              uses: actions/upload-artifact@v7
-              with:
-                  retention-days: 1
-                  name: 'dist-${{ matrix.variant }}'
-                  path: packages/*/dist
+        uses: $/.github/workflows/build.yml
+        with:
+            variant: ${{ matrix.variant }}
 
     lint:
-        needs: [setup-variant, variants]
+        needs: variants
         strategy:
             matrix:
                 include: ${{ fromJson(needs.variants.outputs.config) }}
@@ -66,15 +39,15 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout
-              uses: actions/checkout@v6
+              uses: actions/checkout@v7
 
             - name: Setup variant
-              uses: ./.github/actions/setup-variant
+              uses: $/.github/actions/setup-variant
               with:
                   variant: ${{ matrix.variant }}
 
             - name: Setup CI
-              uses: ./.github/actions/ci-setup
+              uses: $/.github/actions/ci-setup
               env:
                   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
 
@@ -95,7 +68,7 @@ jobs:
                   yarn lint
 
     test:
-        needs: [setup-variant, variants]
+        needs: variants
         strategy:
             matrix:
                 include: ${{ fromJson(needs.variants.outputs.config) }}
@@ -104,15 +77,15 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout
-              uses: actions/checkout@v6
+              uses: actions/checkout@v7
 
             - name: Setup variant
-              uses: ./.github/actions/setup-variant
+              uses: $/.github/actions/setup-variant
               with:
                   variant: ${{ matrix.variant }}
 
             - name: Setup CI
-              uses: ./.github/actions/ci-setup
+              uses: $/.github/actions/ci-setup
               env:
                   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
 
@@ -133,7 +106,7 @@ jobs:
               uses: actions/upload-artifact@v7
               with:
                   name: coverage
-                  path: '${{ github.workspace }}/coverage'
+                  path: coverage
 
     package-test:
         runs-on: ubuntu-latest
@@ -142,10 +115,10 @@ jobs:
                 package: ['codemod', 'mcp']
         steps:
             - name: Checkout
-              uses: actions/checkout@v6
+              uses: actions/checkout@v7
 
             - name: Setup CI
-              uses: ./.github/actions/ci-setup
+              uses: $/.github/actions/ci-setup
               env:
                   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
 
@@ -162,48 +135,53 @@ jobs:
               uses: actions/download-artifact@v8
               with:
                   name: coverage
-                  path: '${{ github.workspace }}/coverage'
+                  path: coverage
 
             - name: Upload coverage to coveralls
               uses: coverallsapp/github-action@v2
               with:
                   github-token: ${{ secrets.GITHUB_TOKEN }}
 
-    demo:
-        uses: ./.github/workflows/demo.yml
-        secrets: inherit
+    build-demo:
+        needs:
+            - build
+            - variants
+        uses: $/.github/workflows/build-demo.yml
+        strategy:
+            matrix:
+                include: ${{ fromJson(needs.variants.outputs.config) }}
         with:
-            version: ${{ github.ref }}
-            directory: ${{ github.event.pull_request.number }}
-            pull-request-number: ${{ github.event.pull_request.number }}
-            deploy-repository: ${{ case(github.event_name == 'pull_request', vars.PULL_REQUEST_DEMO_DEPLOY_REPOSITORY, github.repository) }}
+            build-artifact-id: ${{ fromJson(needs.build.outputs.build-artifact-id) }}
+            variant: ${{ matrix.variant }}
 
     screenshot-test:
-        needs: demo
+        needs:
+            - build-demo
+            - variants
         strategy:
             fail-fast: false
             matrix:
-                variant:
-                    - default
+                include: ${{ fromJson(needs.variants.outputs.config) }}
+                exclude:
+                    - variant: 'alfasans'
         env:
             CORE_COMPONENTS_VARIANT: ${{ matrix.variant }}
         runs-on: ubuntu-latest
         steps:
             - name: Checkout
-              uses: actions/checkout@v6
+              uses: actions/checkout@v7
               with:
                   lfs: true
 
             - name: Setup CI
-              uses: ./.github/actions/ci-setup
+              uses: $/.github/actions/ci-setup
 
             - name: Download demo
               uses: actions/download-artifact@v8
               with:
                   name: ${{ matrix.variant }}
                   path: build
-                  github-token: ${{ secrets.GITHUB_TOKEN }}
-                  run-id: ${{ needs.demo.outputs.run-id }}
+                  artifact-ids: ${{ needs.build-demo.outputs.demo-artifact-id }}
 
               # https://github.com/americanexpress/jest-image-snapshot/issues/281
             - name: Run screenshot test
@@ -224,29 +202,14 @@ jobs:
                   path: packages/**/__diff_output__/*
                   if-no-files-found: ignore
 
-    setup-variant:
-        needs: variants
-        strategy:
-            matrix:
-                include: ${{ fromJson(needs.variants.outputs.config) }}
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout
-              uses: actions/checkout@v6
-
-            - name: Setup variant
-              uses: ./.github/actions/setup-variant
-              with:
-                  variant: ${{ matrix.variant }}
-
     upload-pull-request-data:
         # upload pull request data when demo is completed
-        needs: demo
+        needs: build-demo
         if: ${{ github.event_name == 'pull_request' }}
         uses: ./.github/workflows/upload-pull-request-data.yml
 
     search-vars:
-        needs: [setup-variant, variants]
+        needs: variants
         strategy:
             matrix:
                 include: ${{ fromJson(needs.variants.outputs.config) }}
@@ -255,15 +218,15 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout
-              uses: actions/checkout@v6
+              uses: actions/checkout@v7
 
             - name: Setup variant
-              uses: ./.github/actions/setup-variant
+              uses: $/.github/actions/setup-variant
               with:
                   variant: ${{ matrix.variant }}
 
             - name: Setup CI
-              uses: ./.github/actions/ci-setup
+              uses: $/.github/actions/ci-setup
               env:
                   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
 
@@ -273,7 +236,13 @@ jobs:
     ok:
         runs-on: ubuntu-latest
         if: always()
-        needs: [lint, build, demo, test, screenshot-test, setup-variant, package-test, search-vars]
+        needs:
+            - build
+            - lint
+            - package-test
+            - screenshot-test
+            - search-vars
+            - test
         env:
             RETURN_CODE: ${{ case(contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'), 1, 0) }}
         steps:
