@@ -1,48 +1,50 @@
-name: variants
+name: read variants config
 
 on:
     workflow_call:
         inputs:
-            ref:
-                description: Checkout ref
-                required: false
-                type: string
-            include-default:
-                description: Whether include default variant of core-components
-                required: false
+            check:
+                description: Check the configuration
                 type: boolean
-                default: true
+                default: false
         outputs:
             config:
-                description: Config of core-components variants as JSON string
-                value: ${{ jobs.config.outputs.result }}
+                description: The configuration of core-components variants as JSON string
+                value: ${{ jobs.read.outputs.result }}
 
-defaults:
-    run:
-        shell: bash
+permissions: {} # each job should define its own permission explicitly
 
 jobs:
-    config:
+    read:
         runs-on: ubuntu-latest
         outputs:
             result: ${{ steps.config.outputs.result }}
         steps:
             - name: Checkout
-              uses: actions/checkout@v6
-              with:
-                  ref: ${{ inputs.ref }}
+              uses: actions/checkout@v7
 
-            - name: Get config
+            - name: Read config
               id: config
-              uses: actions/github-script@v8
+              uses: actions/github-script@v9
               with:
+                  result-encoding: string
                   script: |
-                      const fs = require('node:fs');
-                      const file = '${{ github.workspace }}/variants/config.json';
-                      let config = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, { encoding: 'utf8' })) : [{ variant: 'default' }];
+                      const fs = require('node:fs/promises');
 
-                      config = ${{ inputs.include-default }}
-                          ? config
-                          : config.filter(({ variant }) => variant !== 'default');
+                      return await fs.readFile('variants/config.json', { encoding: 'utf8' });
 
-                      return config;
+    check:
+        needs: read
+        if: ${{ inputs.check }}
+        strategy:
+            matrix:
+                include: ${{ fromJson(needs.read.outputs.result) }}
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+
+            - name: Setup variant
+              uses: $/.github/actions/setup-variant
+              with:
+                  variant: ${{ matrix.variant }}
