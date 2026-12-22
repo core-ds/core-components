@@ -2,16 +2,15 @@
 
 .headerMobile {
     position: relative;
-    height: 72px;
     z-index: 3;
-    padding: 0;
+    padding: var(--gap-12) var(--gap-8);
     display: flex;
     justify-content: space-between;
     align-items: center;
 
     &.video {
         position: absolute;
-        width: 100%;
+        inset-inline: 0;
         background-color: var(--color-static-neutral-0-inverted);
         transition: transform 0.3s ease-in-out;
     }
@@ -25,10 +24,13 @@
 .rightButtons {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .description {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    flex: 1;
+    min-width: 0;
+    padding: 0 var(--gap-8);
+    overflow-wrap: anywhere;
+    text-align: left;
 }
