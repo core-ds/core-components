@@ -131,3 +131,45 @@
         bottom: var(--select-options-list-scrollbar-gap);
     }
 }
+
+[data-popper-placement^='right'] .popoverInner {
+    transform-origin: 0% 50%;
+}
+
+[data-popper-placement^='left'] .popoverInner {
+    transform-origin: 100% 50%;
+}
+
+[data-popper-placement^='top'] .popoverInner {
+    transform-origin: 50% 100%;
+}
+
+[data-popper-placement^='bottom'] .popoverInner {
+    transform-origin: 50% 0%;
+}
+
+.enter > .popoverInner {
+    opacity: 0;
+    transform: scale(0.95);
+    filter: blur(3px);
+}
+
+.enterActive > .popoverInner,
+.exit > .popoverInner {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+}
+
+.exitActive > .popoverInner {
+    opacity: 0;
+    transform: scale(0.95);
+    filter: blur(3px);
+}
+
+.enterActive > .popoverInner,
+.exitActive > .popoverInner {
+    transition-property: opacity, transform, filter;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+}

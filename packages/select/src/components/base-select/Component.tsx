@@ -49,6 +49,19 @@ const itemToString = (option: OptionShape | null) => (option ? option.key : '');
 
 const isItemDisabled = (option: OptionShape | null) => Boolean(option?.disabled);
 
+const TRANSITION = {
+    appear: true,
+    timeout: 150,
+    classNames: {
+        appear: styles.enter,
+        appearActive: styles.enterActive,
+        enter: styles.enter,
+        enterActive: styles.enterActive,
+        exit: styles.exit,
+        exitActive: styles.exitActive,
+    },
+};
+
 export const BaseSelect = forwardRef<unknown, ComponentProps>(
     // TODO: 😭
     // eslint-disable-next-line complexity
@@ -681,7 +694,8 @@ export const BaseSelect = forwardRef<unknown, ComponentProps>(
                     <Popover
                         {...popoverProps}
                         open={open}
-                        withTransition={false}
+                        withTransition={true}
+                        transition={TRANSITION}
                         anchorElement={fieldRef.current as HTMLElement}
                         position={popoverPosition}
                         preventFlip={preventFlip}
