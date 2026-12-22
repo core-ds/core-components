@@ -1,0 +1,62 @@
+@import '../../../vars.css';
+
+.list {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    border-radius: var(--border-radius-8);
+    color: var(--color-light-text-primary-inverted);
+}
+
+.option {
+    display: block;
+    cursor: pointer;
+}
+
+.input {
+    @mixin visually-hidden;
+
+    &:focus-visible + .content {
+        @mixin focus-outline;
+
+        outline-offset: -2px;
+    }
+
+    &:disabled + .content {
+        opacity: 0.4;
+        cursor: default;
+    }
+}
+
+.content {
+    box-sizing: border-box;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: var(--gap-12);
+    padding: var(--gap-12);
+}
+
+.label {
+    flex: 1;
+    min-width: 0;
+}
+
+.addon {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.switch {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--gap-8);
+}
+
+.value {
+    min-width: 44px;
+    text-align: center;
+}

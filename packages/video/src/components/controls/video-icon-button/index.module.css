@@ -1,0 +1,26 @@
+@import '../../../vars.css';
+
+button.button {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: var(--border-radius-circle);
+    background-color: var(--color-static-monochrome-black-24);
+    backdrop-filter: blur(40px);
+    color: var(--color-static-monochrome-white-100);
+
+    &.large {
+        width: 72px;
+        height: 72px;
+    }
+
+    & > span > svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    &.large > span > svg {
+        width: 36px;
+        height: 36px;
+    }
+}

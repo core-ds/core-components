@@ -2,14 +2,13 @@ import React, { forwardRef, useMemo, useRef, useState } from 'react';
 import { mergeRefs } from 'react-merge-refs';
 import cn from 'classnames';
 
-import { Spinner } from '@alfalab/core-components-spinner';
 import { Controls } from '@alfalab/core-components-video/components/controls/controls';
 import { useVideoFullscreen } from '@alfalab/core-components-video/hooks/use-video-fullscreen';
 import { useVideoProgress } from '@alfalab/core-components-video/hooks/use-video-progress';
 import { useVideoSource } from '@alfalab/core-components-video/hooks/use-video-source';
 import { useVideoVolume } from '@alfalab/core-components-video/hooks/use-video-volume';
 import { VideoErrorIcon } from '@alfalab/core-components-video/icons/video-error-icon';
-import { type FullscreenVideo, type Speeds } from '@alfalab/core-components-video/types';
+import { type FullscreenVideo, type PlaybackRate } from '@alfalab/core-components-video/types';
 
 import styles from './index.module.css';
 
@@ -88,7 +87,7 @@ export const Video = forwardRef<HTMLVideoElement, VideoProps>((props: VideoProps
     } = props;
     const videoRef = useRef<FullscreenVideo>(null);
     const [isPlaying, setIsPlaying] = useState(false);
-    const [playbackRate, setPlaybackRate] = useState<Speeds>(1);
+    const [playbackRate, setPlaybackRate] = useState<PlaybackRate>(1);
     const playerRef = useRef<HTMLDivElement>(null);
 
     const mergedVideoRef = useMemo(
@@ -111,11 +110,16 @@ export const Video = forwardRef<HTMLVideoElement, VideoProps>((props: VideoProps
         volume,
     } = useVideoVolume({ videoRef, defaultMuted });
 
-    const { isError, isLoading, handleWaiting, handleCanPlay, handleError } = useVideoSource({
-        videoRef,
-        sourceType,
-        src,
-    });
+    const {
+        isError,
+        isLoading,
+        handleWaiting,
+        handleCanPlay,
+        handleError,
+        levels,
+        selectedLevel,
+        handleQualityChange,
+    } = useVideoSource({ videoRef, sourceType, src });
 
     const {
         duration,
@@ -147,11 +151,12 @@ export const Video = forwardRef<HTMLVideoElement, VideoProps>((props: VideoProps
         setIsPlaying(false);
     };
 
-    const handleSetPlaybackRate = (rate: Speeds) => {
+    const handlePlaybackRateChange = (rate: PlaybackRate) => {
         const video = videoRef.current;
 
         if (!video) return;
 
+        video.defaultPlaybackRate = rate;
         video.playbackRate = rate;
         setPlaybackRate(rate);
     };
@@ -163,10 +168,11 @@ export const Video = forwardRef<HTMLVideoElement, VideoProps>((props: VideoProps
                     <img src={preview} alt='Обложка видео' />
                 </div>
             )}
-            <div className={styles.unloadWrapper}>
-                {isError && <VideoErrorIcon />}
-                {isLoading && <Spinner visible={true} preset={24} colors='inverted' />}
-            </div>
+            {isError && (
+                <div className={styles.unloadWrapper}>
+                    <VideoErrorIcon />
+                </div>
+            )}
             {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
             <video
                 ref={mergedVideoRef}
@@ -190,22 +196,28 @@ export const Video = forwardRef<HTMLVideoElement, VideoProps>((props: VideoProps
             {!isError && (
                 <Controls
                     isPlaying={isPlaying}
+                    isLoading={isLoading}
                     onPlaybackChange={handlePlaybackChange}
                     className={styles.controls}
                     buffer={buffer}
                     duration={duration}
                     currentTime={currentTime}
                     updateCurrentTime={handleSeek}
-                    fullScreen={isFullscreen}
-                    onFullScreenClick={handleFullscreenToggle}
+                    isFullscreen={isFullscreen}
+                    onFullscreenToggle={handleFullscreenToggle}
                     onVolumeChange={handleVolumeControlChange}
                     volume={isMuted ? 0 : volume}
                     muted={isMuted}
                     onMuteChange={handleMuteChange}
                     onSkipForward={() => handleSkip('forward', skipForward)}
                     onSkipBackward={() => handleSkip('backward', skipBackward)}
-                    playbackRate={playbackRate}
-                    onSetPlaybackRate={handleSetPlaybackRate}
+                    settings={{
+                        playbackRate,
+                        onPlaybackRateChange: handlePlaybackRateChange,
+                        levels,
+                        selectedLevel,
+                        onQualityChange: handleQualityChange,
+                    }}
                 />
             )}
         </div>

@@ -1824,7 +1824,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-slider@npm:6.1.1, @alfalab/core-components-slider@npm:^6.1.1, @alfalab/core-components-slider@workspace:packages/slider":
+"@alfalab/core-components-slider@npm:^6.1.1, @alfalab/core-components-slider@workspace:packages/slider":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-slider@workspace:packages/slider"
   dependencies:
@@ -1867,7 +1867,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-spinner@npm:6.0.10, @alfalab/core-components-spinner@npm:^6.0.10, @alfalab/core-components-spinner@workspace:packages/spinner":
+"@alfalab/core-components-spinner@npm:^6.0.10, @alfalab/core-components-spinner@workspace:packages/spinner":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-spinner@workspace:packages/spinner"
   dependencies:
@@ -2302,10 +2302,10 @@ __metadata:
   resolution: "@alfalab/core-components-video@workspace:packages/video"
   dependencies:
     "@alfalab/core-components-icon-button": "npm:8.0.15"
-    "@alfalab/core-components-slider": "npm:6.1.1"
-    "@alfalab/core-components-spinner": "npm:6.0.10"
     "@alfalab/core-components-typography": "npm:6.0.15"
     "@alfalab/hooks": "npm:^1.17.0"
+    "@alfalab/icons-glyph": "npm:^2.294.0"
+    "@alfalab/icons-glyph-26": "npm:^1.33.0"
     classnames: "npm:^2.5.1"
     hls.js: "npm:^1.7.4"
     react-merge-refs: "npm:^3.0.2"

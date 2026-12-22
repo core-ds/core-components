@@ -1,4 +1,4 @@
-import { type RefObject, useEffect, useState } from 'react';
+import { type RefObject, useEffect, useRef, useState } from 'react';
 import HLS from 'hls.js';
 
 import { type VideoProps } from '@alfalab/core-components-video/component';
@@ -14,6 +14,17 @@ interface UseVideoSourceProps extends Pick<VideoProps, 'src' | 'sourceType'> {
 export const useVideoSource = ({ src, videoRef, sourceType }: UseVideoSourceProps) => {
     const [status, setStatus] = useState<VideoSourceStatus>('loading');
     const [levels, setLevels] = useState<HLS['levels']>([]);
+    const [selectedLevel, setSelectedLevel] = useState(-1);
+    const hlsRef = useRef<HLS | null>(null);
+
+    const handleQualityChange = (index: number) => {
+        const hls = hlsRef.current;
+
+        if (!hls || (index !== -1 && !levels[index])) return;
+
+        hls.nextLevel = index;
+        setSelectedLevel(index);
+    };
 
     const handleError = () => setStatus('error');
 
@@ -27,36 +38,36 @@ export const useVideoSource = ({ src, videoRef, sourceType }: UseVideoSourceProp
         if (!videoEl) return undefined;
 
         setStatus('loading');
-
-        let hls: HLS | undefined;
+        setLevels([]);
+        setSelectedLevel(-1);
 
         const isHls = sourceType ? sourceType === 'hls' : /\.m3u8(?:[?#]|$)/i.test(src);
 
         if (!isHls) {
             videoEl.src = src;
         } else if (HLS.isSupported()) {
-            hls = new HLS({
+            const hls = new HLS({
                 enableWorker: true,
                 lowLatencyMode: true,
                 backBufferLength: 30,
                 startLevel: -1,
+                preserveManualLevelOnError: true,
             });
 
-            hls.on(HLS.Events.MANIFEST_PARSED, (_, data) => {
-                setLevels(data.levels);
-            });
+            hlsRef.current = hls;
+
+            const syncLevels = () => {
+                setLevels(hls.levels);
+                setSelectedLevel(hls.manualLevel);
+            };
+
+            hls.on(HLS.Events.MANIFEST_PARSED, syncLevels);
+            hls.on(HLS.Events.LEVELS_UPDATED, syncLevels);
 
             hls.on(HLS.Events.ERROR, (_event, data) => {
                 if (data.fatal) {
                     handleError();
                 }
-            });
-
-            hls.on(HLS.Events.LEVEL_SWITCHED, (_event, { level }) => {
-                const currentLevel = hls?.levels[level];
-
-                return currentLevel;
-                // console.log(`${currentLevel?.height}p`);
             });
 
             hls.loadSource(src);
@@ -68,7 +79,8 @@ export const useVideoSource = ({ src, videoRef, sourceType }: UseVideoSourceProp
         }
 
         return () => {
-            hls?.destroy();
+            hlsRef.current?.destroy();
+            hlsRef.current = null;
             videoEl.removeAttribute('src');
             videoEl.load();
         };
@@ -81,5 +93,7 @@ export const useVideoSource = ({ src, videoRef, sourceType }: UseVideoSourceProp
         handleCanPlay,
         handleWaiting,
         levels,
+        selectedLevel,
+        handleQualityChange,
     };
 };

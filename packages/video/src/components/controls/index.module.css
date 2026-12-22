@@ -5,10 +5,22 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     justify-content: center;
-    padding: 12px;
+    padding: var(--gap-12);
+
+    .bottom {
+        display: flex;
+    }
 }
 
 .controls svg {
     color: var(--video-player-controls-color);
+}
+
+.controls .playButton {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
 }

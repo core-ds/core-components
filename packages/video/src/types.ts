@@ -1,4 +1,4 @@
-import { type AVAILABLE_SPEEDS } from '@alfalab/core-components-video/constants';
+import { type PLAYBACK_RATES } from '@alfalab/core-components-video/constants';
 
 export interface FullscreenVideo extends HTMLVideoElement {
     webkitRequestFullscreen?: () => Promise<void> | void;
@@ -8,4 +8,4 @@ export interface FullscreenVideo extends HTMLVideoElement {
     webkitExitFullscreen?: () => void;
 }
 
-export type Speeds = (typeof AVAILABLE_SPEEDS)[number];
+export type PlaybackRate = (typeof PLAYBACK_RATES)[number];

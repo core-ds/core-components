@@ -1,0 +1,24 @@
+@import '../../../vars.css';
+
+.menuButtons {
+    position: absolute;
+    right: var(--gap-12);
+    bottom: var(--gap-12);
+    display: flex;
+    gap: var(--gap-12);
+}
+
+.options {
+    position: absolute;
+    z-index: 2;
+    right: var(--gap-12);
+    bottom: var(--gap-48);
+    width: 200px;
+    max-width: calc(100% - var(--gap-24));
+    max-height: calc(100% - 60px);
+    overflow: auto;
+}
+
+.settings {
+    width: 288px;
+}
