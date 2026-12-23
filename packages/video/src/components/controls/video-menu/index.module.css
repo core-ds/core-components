@@ -1,11 +1,9 @@
 @import '../../../vars.css';
 
 .menuButtons {
-    position: absolute;
-    right: var(--gap-12);
-    bottom: var(--gap-12);
     display: flex;
-    gap: var(--gap-12);
+    align-items: center;
+    gap: var(--gap-4);
 }
 
 .options {

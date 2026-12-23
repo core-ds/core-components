@@ -1,10 +1,11 @@
-@import '@alfalab/core-components-vars/src/index.css';
+@import '../../vars.css';
 
 .wrapper {
     position: relative;
     width: 100%;
-    background: rgba(255, 255, 255, 0.44);
+    background: var(--color-static-monochrome-white-44);
     border-radius: var(--border-radius-2);
+    margin: var(--gap-6) var(--gap-2xs);
 }
 
 .buffer {
@@ -12,7 +13,7 @@
     top: 0;
     left: 0;
     height: 100%;
-    background: rgba(255, 255, 255, 0.4);
+    background: var(--color-static-monochrome-white-40);
     border-radius: var(--border-radius-2);
     pointer-events: none;
 }

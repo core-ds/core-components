@@ -2,6 +2,15 @@
 @import '@alfalab/core-components-vars/src/colors-monochrome.css';
 
 :root {
-    --video-player-controls-color: var(--color-light-monochrome-white-100);
-    --video-border-radius: var(--border-radius-20);
+    --video-player-controls-color: var(--color-static-monochrome-white-100);
+    --video-player-background-color: var(--color-static-monochrome-black-100);
+    --video-player-border-radius: var(--border-radius-20);
+    --video-player-title-background: linear-gradient(
+        var(--color-static-monochrome-black-56),
+        transparent
+    );
+    --video-player-bottom-controls-background: linear-gradient(
+        transparent,
+        var(--color-static-monochrome-black-56)
+    );
 }

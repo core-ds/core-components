@@ -20,7 +20,7 @@ export interface VideoProps {
     /**
      * Название видео
      */
-    videoName?: string;
+    title?: string;
     /**
      * Автовоспроизведение
      */
@@ -71,7 +71,7 @@ export interface VideoProps {
 export const Video = forwardRef<HTMLVideoElement, VideoProps>((props: VideoProps, forwardedRef) => {
     const {
         src,
-        // videoName = '',
+        title,
         autoplay = false,
         loop = false,
         // fullScreen = false,
@@ -89,6 +89,7 @@ export const Video = forwardRef<HTMLVideoElement, VideoProps>((props: VideoProps
     const [isPlaying, setIsPlaying] = useState(false);
     const [playbackRate, setPlaybackRate] = useState<PlaybackRate>(1);
     const playerRef = useRef<HTMLDivElement>(null);
+    const [hasStarted, setHasStarted] = useState(false);
 
     const mergedVideoRef = useMemo(
         () => mergeRefs<HTMLVideoElement>([videoRef, forwardedRef]),
@@ -149,6 +150,7 @@ export const Video = forwardRef<HTMLVideoElement, VideoProps>((props: VideoProps
     const handleVideoEmptied = () => {
         handleEmptied();
         setIsPlaying(false);
+        setHasStarted(false);
     };
 
     const handlePlaybackRateChange = (rate: PlaybackRate) => {
@@ -163,7 +165,7 @@ export const Video = forwardRef<HTMLVideoElement, VideoProps>((props: VideoProps
 
     return (
         <div className={cn(styles.player, styles[orientation], className)} ref={mergedPlayerRef}>
-            {!isPlaying && currentTime <= 0 && preview && (
+            {!hasStarted && preview && (
                 <div className={styles.preview}>
                     <img src={preview} alt='Обложка видео' />
                 </div>
@@ -179,6 +181,7 @@ export const Video = forwardRef<HTMLVideoElement, VideoProps>((props: VideoProps
                 onWaiting={handleWaiting}
                 onCanPlay={handleCanPlay}
                 onPlay={() => setIsPlaying(true)}
+                onPlaying={() => setHasStarted(true)}
                 onPause={() => setIsPlaying(false)}
                 onEnded={() => setIsPlaying(false)}
                 onError={handleError}
@@ -195,6 +198,7 @@ export const Video = forwardRef<HTMLVideoElement, VideoProps>((props: VideoProps
             />
             {!isError && (
                 <Controls
+                    title={title}
                     isPlaying={isPlaying}
                     isLoading={isLoading}
                     onPlaybackChange={handlePlaybackChange}

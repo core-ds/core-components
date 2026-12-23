@@ -3,8 +3,8 @@
 .player {
     position: relative;
     width: 100%;
-    background: black;
-    border-radius: var(--video-border-radius);
+    background: var(--video-player-background-color);
+    border-radius: var(--video-player-border-radius);
     overflow: hidden;
 
     &.horizontal {
@@ -18,7 +18,10 @@
     .preview {
         position: absolute;
         inset: 0;
+        pointer-events: none;
+        z-index: 1;
         object-fit: contain;
+        background: var(--video-player-background-color);
 
         img {
             width: 100%;
@@ -42,7 +45,7 @@
 
     &:fullscreen {
         height: 100%;
-        background: black;
+        background: var(--video-player-background-color);
 
         .video {
             height: 100%;
@@ -61,5 +64,14 @@
         position: absolute;
         z-index: 100;
         top: 0;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 200ms ease;
+    }
+
+    &:hover .controls,
+    &:focus-within .controls {
+        opacity: 1;
+        pointer-events: auto;
     }
 }

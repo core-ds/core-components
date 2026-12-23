@@ -3,24 +3,50 @@
 .controls {
     width: 100%;
     height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    padding: var(--gap-12);
+    display: grid;
+    cursor: pointer;
+
+    .title,
+    .playButton,
+    .bottom {
+        grid-area: 1 / 1;
+    }
+
+    .title {
+        align-self: start;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--video-player-title-background);
+        height: 64px;
+    }
 
     .bottom {
+        align-self: end;
         display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        background: var(--video-player-bottom-controls-background);
+        padding: var(--gap-12);
+        height: 160px;
+
+        .controlsRow {
+            display: flex;
+            justify-content: space-between;
+
+            .left,
+            .right {
+                display: flex;
+                gap: var(--gap-4);
+            }
+        }
+    }
+
+    .playButton {
+        place-self: center;
     }
 }
 
 .controls svg {
     color: var(--video-player-controls-color);
-}
-
-.controls .playButton {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    translate: -50% -50%;
 }
