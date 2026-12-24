@@ -10,16 +10,16 @@ import cn from 'classnames';
 import { IconButton, type IconButtonProps } from '@alfalab/core-components-icon-button';
 import { useIsDesktop } from '@alfalab/core-components-mq';
 import { TooltipDesktop } from '@alfalab/core-components-tooltip/desktop';
-import { ArrowLeftMIcon } from '@alfalab/icons-glyph/ArrowLeftMIcon';
-import { ArrowsInwardMIcon } from '@alfalab/icons-glyph/ArrowsInwardMIcon';
-import { ArrowsOutwardMIcon } from '@alfalab/icons-glyph/ArrowsOutwardMIcon';
-import { CrossMIcon } from '@alfalab/icons-glyph/CrossMIcon';
 import { PauseCompactMIcon } from '@alfalab/icons-glyph/PauseCompactMIcon';
 import { PlayCompactMIcon } from '@alfalab/icons-glyph/PlayCompactMIcon';
-import { PointerDownMIcon } from '@alfalab/icons-glyph/PointerDownMIcon';
-import { ShareMIcon } from '@alfalab/icons-glyph/ShareMIcon';
-import { SoundCrossMIcon } from '@alfalab/icons-glyph/SoundCrossMIcon';
-import { SoundMIcon } from '@alfalab/icons-glyph/SoundMIcon';
+import { ArrowDownLineDownLine20Icon } from '@alfalab/icons-glyph-26/ArrowDownLineDownLine20Icon';
+import { ArrowLeftLine24Icon } from '@alfalab/icons-glyph-26/ArrowLeftLine24Icon';
+import { ArrowsInLine20Icon } from '@alfalab/icons-glyph-26/ArrowsInLine20Icon';
+import { ArrowsOutLine20Icon } from '@alfalab/icons-glyph-26/ArrowsOutLine20Icon';
+import { CrossIncLine20Icon } from '@alfalab/icons-glyph-26/CrossIncLine20Icon';
+import { ShareLine20Icon } from '@alfalab/icons-glyph-26/ShareLine20Icon';
+import { SoundCrossLine20Icon } from '@alfalab/icons-glyph-26/SoundCrossLine20Icon';
+import { SoundLine20Icon } from '@alfalab/icons-glyph-26/SoundLine20Icon';
 
 import { GalleryContext } from '../../context';
 import { type GalleryCustomButton } from '../../types';
@@ -30,22 +30,14 @@ import styles from './index.module.css';
 export const GalleryIconButton = forwardRef<
     HTMLButtonElement,
     IconButtonProps & { navigation?: boolean }
->(({ className, navigation, ...props }, ref) => {
-    const { view } = useContext(GalleryContext);
-
-    return (
-        <IconButton
-            {...props}
-            ref={ref}
-            size={40}
-            className={cn(
-                styles.iconButton,
-                { [styles.mobile]: view === 'mobile', [styles.navigation]: navigation },
-                className,
-            )}
-        />
-    );
-});
+>(({ className, navigation, ...props }, ref) => (
+    <IconButton
+        {...props}
+        ref={ref}
+        size={40}
+        className={cn(styles.iconButton, { [styles.navigation]: navigation }, className)}
+    />
+));
 
 GalleryIconButton.displayName = 'GalleryIconButton';
 
@@ -69,7 +61,7 @@ export const Fullscreen: FC<Props> = ({ buttonRef, ...restProps }) => {
         <GalleryIconButton
             {...restProps}
             ref={buttonRef}
-            icon={ArrowsOutwardMIcon}
+            icon={ArrowsOutLine20Icon}
             aria-label='Открыть в полноэкранном режиме'
         />
     );
@@ -89,11 +81,12 @@ export const Fullscreen: FC<Props> = ({ buttonRef, ...restProps }) => {
     );
 };
 
-export const BackArrow: FC<Props> = ({ buttonRef, ...restProps }) => (
+export const BackArrow: FC<Props> = ({ buttonRef, className, ...restProps }) => (
     <GalleryIconButton
         {...restProps}
         ref={buttonRef}
-        icon={ArrowLeftMIcon}
+        icon={ArrowLeftLine24Icon}
+        className={cn(styles.backArrow, className)}
         aria-label='Вернуться назад'
     />
 );
@@ -125,7 +118,7 @@ export const ExitFullscreen: FC<Props> = ({ buttonRef, ...restProps }) => {
         <GalleryIconButton
             {...restProps}
             ref={buttonRef}
-            icon={ArrowsInwardMIcon}
+            icon={ArrowsInLine20Icon}
             aria-label='Выйти из полноэкранного режима'
         />
     );
@@ -152,7 +145,7 @@ export const MuteVideo: FC<Props> = ({ buttonRef, className, ...restProps }) => 
         <GalleryIconButton
             {...restProps}
             ref={buttonRef}
-            icon={SoundMIcon}
+            icon={SoundLine20Icon}
             aria-label='Выключить звук'
         />
     );
@@ -180,7 +173,7 @@ export const UnmuteVideo: FC<Props> = ({ buttonRef, className, ...restProps }) =
         <GalleryIconButton
             {...restProps}
             ref={buttonRef}
-            icon={SoundCrossMIcon}
+            icon={SoundCrossLine20Icon}
             aria-label='Включить звук'
         />
     );
@@ -221,7 +214,7 @@ export const Download: FC<Props & { href?: string }> = ({ href, ...props }) => {
 
     const iconButtonProps = {
         ...props,
-        icon: PointerDownMIcon,
+        icon: ArrowDownLineDownLine20Icon,
         'aria-label': 'Скачать' as const,
     };
 
@@ -250,7 +243,9 @@ export const Download: FC<Props & { href?: string }> = ({ href, ...props }) => {
 export const Share: FC<Props> = (props) => {
     const isDesktop = useIsDesktop();
 
-    const iconButton = <GalleryIconButton {...props} icon={ShareMIcon} aria-label='Поделиться' />;
+    const iconButton = (
+        <GalleryIconButton {...props} icon={ShareLine20Icon} aria-label='Поделиться' />
+    );
 
     return isDesktop ? (
         <GalleryTooltip
@@ -287,5 +282,5 @@ export const CustomButton: FC<CustomButtonProps> = ({ text, icon, ...restProps }
 };
 
 export const Exit: FC<Props> = (props) => (
-    <GalleryIconButton {...props} icon={CrossMIcon} aria-label='Закрыть' />
+    <GalleryIconButton {...props} icon={CrossIncLine20Icon} aria-label='Закрыть' />
 );

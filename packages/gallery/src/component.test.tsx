@@ -523,7 +523,7 @@ describe('Gallery mobile', () => {
     });
 
     it.each([false, true])(
-        'should render the transparent backdrop, if transparent=true and inverted=%s',
+        'should keep the backdrop opaque on mobile, if transparent=true and inverted=%s',
         (inverted) => {
             const { baseElement } = render(
                 <Gallery
@@ -537,8 +537,8 @@ describe('Gallery mobile', () => {
             const content = baseElement.querySelector('[data-content-area]');
 
             expect(content).toHaveClass('mobile');
-            expect(content).toHaveAttribute('data-gallery-transparent', 'true');
-            expect(baseElement.querySelector('.transparentBackdrop')).toBeInTheDocument();
+            expect(content).toHaveAttribute('data-gallery-transparent', 'false');
+            expect(baseElement.querySelector('.transparentBackdrop')).toBeNull();
         },
     );
 

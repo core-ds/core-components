@@ -3,8 +3,8 @@ import cn from 'classnames';
 import { A11y, Controller } from 'swiper/modules';
 import { Swiper, type SwiperProps, SwiperSlide } from 'swiper/react';
 
-import { ChevronBackHeavyMIcon } from '@alfalab/icons-glyph/ChevronBackHeavyMIcon';
-import { ChevronForwardHeavyMIcon } from '@alfalab/icons-glyph/ChevronForwardHeavyMIcon';
+import { ArrowLeftLine24Icon } from '@alfalab/icons-glyph-26/ArrowLeftLine24Icon';
+import { ArrowRightLine24Icon } from '@alfalab/icons-glyph-26/ArrowRightLine24Icon';
 
 import { GalleryContext } from '../../context';
 import { getImageKey, isVideo, TestIds } from '../../utils';
@@ -42,6 +42,7 @@ export const ImageViewer: FC = () => {
     const swiperProps = useMemo<SwiperProps>(
         () => ({
             slidesPerView: 1,
+            spaceBetween: 1,
             effect: 'slide',
             className: cn(styles.swiper, {
                 [styles.hidden]: fullScreen && !isVideo(currentImage?.src),
@@ -89,7 +90,7 @@ export const ImageViewer: FC = () => {
             {showControls && (
                 <GalleryIconButton
                     navigation={true}
-                    icon={ChevronBackHeavyMIcon}
+                    icon={ArrowLeftLine24Icon}
                     onClick={slidePrev}
                     aria-label='Предыдущее изображение'
                     dataTestId={TestIds.PREV_SLIDE_BUTTON}
@@ -165,7 +166,7 @@ export const ImageViewer: FC = () => {
             {showControls && (
                 <GalleryIconButton
                     navigation={true}
-                    icon={ChevronForwardHeavyMIcon}
+                    icon={ArrowRightLine24Icon}
                     onClick={slideNext}
                     aria-label='Следующее изображение'
                     dataTestId={TestIds.NEXT_SLIDE_BUTTON}

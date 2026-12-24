@@ -29,6 +29,7 @@
 .iconButton:not(.navigation),
 .iconButton.navigation > span {
     background-color: var(--color-static-neutral-translucent-200-inverted);
+    backdrop-filter: blur(80px);
 }
 
 [data-gallery-inverted] .iconButton:not(.navigation),
@@ -74,12 +75,7 @@
     background-color: var(--color-static-neutral-translucent-100-press);
 }
 
-.iconButton > span > svg {
+.iconButton:not(.navigation):not(.backArrow) > span > svg {
     width: 20px;
     height: 20px;
-}
-
-.iconButton.mobile > span > svg {
-    width: 16px;
-    height: 16px;
 }

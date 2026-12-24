@@ -40,7 +40,7 @@ export type GalleryProps = {
     inverted?: boolean;
 
     /**
-     * Делает фон галереи полупрозрачным в обеих цветовых схемах
+     * Делает фон галереи полупрозрачным на десктопе в обеих цветовых схемах
      * @default false
      */
     transparent?: boolean;
@@ -137,6 +137,7 @@ export const Gallery: FC<GalleryProps> = ({
     const [swipeY, setSwipeY] = useState<number>(0);
 
     const isDesktop = useIsDesktop();
+    const showTransparentBackdrop = isDesktop && transparent;
 
     const isCurrentVideo = !!imagesMeta[currentSlideIndex]?.player?.current;
 
@@ -383,7 +384,7 @@ export const Gallery: FC<GalleryProps> = ({
                 onEscapeKeyDown={handleEscapeKeyDown}
                 Backdrop={TransparentBackdrop}
                 backdropProps={{
-                    shouldRender: transparent,
+                    shouldRender: showTransparentBackdrop,
                     className: cn({ [styles.invertedBackdrop]: inverted }),
                 }}
                 onUnmount={onUnmount}
@@ -391,7 +392,7 @@ export const Gallery: FC<GalleryProps> = ({
                 <div
                     data-content-area={true}
                     data-gallery-inverted={inverted || undefined}
-                    data-gallery-transparent={transparent || undefined}
+                    data-gallery-transparent={showTransparentBackdrop}
                     style={{
                         transform: `translateY(${swipeY}px)`,
                     }}

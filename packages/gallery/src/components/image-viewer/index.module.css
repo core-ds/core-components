@@ -250,7 +250,7 @@
     background-color: var(--color-static-neutral-0);
 }
 
-[data-gallery-transparent] .component {
+[data-gallery-transparent='true'] .component {
     background-color: transparent;
 }
 

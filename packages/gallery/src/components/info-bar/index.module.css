@@ -22,6 +22,6 @@
     background-color: var(--color-static-neutral-0);
 }
 
-[data-gallery-transparent] .infoWrapper {
+[data-gallery-transparent='true'] .infoWrapper {
     background-color: transparent;
 }

@@ -20,21 +20,17 @@ export const HeaderInfoBlock: FC<HeaderInfoBlockProps> = ({ filename, descriptio
     return (
         <div className={styles.info}>
             {filename !== undefined && (
-                <div className={styles.filenameContainer}>
-                    <TypographyTitle
-                        tag='h2'
-                        className={styles.filenameHead}
-                        view='small'
-                        font='system'
-                        color={titleColor}
-                    >
-                        {head}
-                    </TypographyTitle>
-
-                    <TypographyTitle tag='h1' view='xsmall' font='system' color={titleColor}>
-                        {tail}
-                    </TypographyTitle>
-                </div>
+                <TypographyTitle
+                    tag='h2'
+                    className={styles.filenameContainer}
+                    view='small'
+                    font='system'
+                    color={titleColor}
+                    aria-label={filename}
+                >
+                    <span className={styles.filenameHead}>{head}</span>
+                    <span className={styles.filenameTail}>{tail}</span>
+                </TypographyTitle>
             )}
 
             {description ? (

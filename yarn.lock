@@ -763,6 +763,7 @@ __metadata:
     "@alfalab/core-components-typography": "npm:^6.0.15"
     "@alfalab/hooks": "npm:^1.17.0"
     "@alfalab/icons-glyph": "npm:^2.294.0"
+    "@alfalab/icons-glyph-26": "npm:^1.33.0"
     classnames: "npm:^2.5.1"
     element-closest: "npm:^3.0.2"
     hls.js: "npm:^1.5.13"

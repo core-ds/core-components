@@ -65,7 +65,7 @@ render(() => {
                 images={imagesQuantityMapper[imagesQuantity]}
                 customButton={{
                     text: 'Custom action',
-                    icon: DiamondsMIcon,
+                    icon: Diamonds20Icon,
                     onClick: () => setToastOpen(true),
                 }}
             />
@@ -99,7 +99,7 @@ render(() => {
 
 ## Стиль
 
-Для галереи доступны два варианта цветового оформления. У каждого варианта есть непрозрачный и прозрачный режим.
+Для галереи доступны две цветовые схемы. На десктопе обе схемы поддерживают прозрачный фон. На мобильных фон всегда непрозрачный.
 
 ```jsx live mobileHeight={420}
 const images = [
@@ -134,6 +134,7 @@ render(() => {
     const [color, setColor] = React.useState('default');
     const [transparent, setTransparent] = React.useState(true);
     const [hideDetails, setHideDetails] = React.useState(false);
+    const isDesktop = useIsDesktop();
 
     return (
         <div style={{ width: '100%', maxWidth: 320 }}>
@@ -154,7 +155,8 @@ render(() => {
             <Gap size={24} />
             <Switch
                 label='Transparent'
-                checked={transparent}
+                checked={isDesktop && transparent}
+                disabled={!isDesktop}
                 onChange={() => setTransparent(!transparent)}
             />
             <Gap size={12} />

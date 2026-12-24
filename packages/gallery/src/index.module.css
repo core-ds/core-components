@@ -1,4 +1,5 @@
 @import '@alfalab/core-components-vars/src/index.css';
+@import '@alfalab/core-components-vars/src/colors-monochrome.css';
 @import '@alfalab/core-components-vars/src/safe-area.css';
 
 .container {
@@ -24,7 +25,7 @@
     background-color: var(--color-static-neutral-0);
 }
 
-.container[data-gallery-transparent] {
+.container[data-gallery-transparent='true'] {
     background-color: transparent;
 }
 
@@ -32,11 +33,11 @@
     position: fixed;
     inset: 0;
     pointer-events: none;
-    background-color: rgb(0 0 0 / 65%);
+    background-color: var(--color-light-monochrome-black-72);
     backdrop-filter: blur(40px);
 
     &.invertedBackdrop {
-        background-color: rgb(255 255 255 / 65%);
+        background-color: var(--color-light-monochrome-white-64);
     }
 }
 

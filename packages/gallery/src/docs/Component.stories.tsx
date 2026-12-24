@@ -3,7 +3,8 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { boolean, number } from '@storybook/addon-knobs';
 import { Button } from '@alfalab/core-components-button';
 import { Gallery } from '@alfalab/core-components-gallery';
-import { BubbleArrowRightMIcon } from '@alfalab/icons-glyph/BubbleArrowRightMIcon';
+import { useIsDesktop } from '@alfalab/core-components-mq';
+import { Diamonds20Icon } from '@alfalab/icons-glyph-26/Diamonds20Icon';
 import {
     stylesStringToObj,
     getQueryParam,
@@ -31,6 +32,7 @@ export const gallery: Story = {
         const [transparent, setTransparent] = React.useState(false);
         const [showTitle, setShowTitle] = React.useState(true);
         const [showCounter, setShowCounter] = React.useState(true);
+        const isDesktop = useIsDesktop();
 
         const galleryOptions = { inverted, transparent, showTitle, showCounter };
 
@@ -113,8 +115,9 @@ export const gallery: Story = {
                 >
                     <Button
                         size={40}
-                        view={transparent ? 'primary' : 'secondary'}
-                        aria-pressed={transparent}
+                        view={isDesktop && transparent ? 'primary' : 'secondary'}
+                        aria-pressed={isDesktop && transparent}
+                        disabled={!isDesktop}
                         onClick={() => setTransparent(!transparent)}
                     >
                         Прозрачность
@@ -152,7 +155,7 @@ export const gallery: Story = {
                     {...galleryOptions}
                     customButton={{
                         text: 'Показать сообщение',
-                        icon: BubbleArrowRightMIcon,
+                        icon: Diamonds20Icon,
                         onClick: () => {},
                     }}
                     onClose={() => {
