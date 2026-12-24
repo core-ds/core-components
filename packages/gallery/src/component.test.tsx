@@ -72,7 +72,55 @@ const waitForExitFullscreen = async (baseElement: HTMLElement) => {
 };
 
 describe('Gallery desktop', () => {
-    mockMatchMedia(true, '(min-width: 1024px)');
+    beforeEach(() => mockMatchMedia(true, '(min-width: 1024px)'));
+
+    it('should keep the active slide, if the color scheme or transparency changes', async () => {
+        const props = { open: true, images, onClose: () => null };
+        const { baseElement, getByTestId, rerender } = render(<Gallery {...props} />);
+        const content = baseElement.querySelector('[data-content-area]');
+
+        expect(content).not.toHaveAttribute('data-gallery-inverted', 'true');
+        expect(content).not.toHaveAttribute('data-gallery-transparent', 'true');
+        expect(baseElement.querySelector('.transparentBackdrop')).toBeNull();
+
+        fireEvent.click(getByTestId(TestIds.NEXT_SLIDE_BUTTON));
+        await waitForActiveImage(getByTestId, 1);
+
+        rerender(<Gallery {...props} inverted={true} transparent={true} />);
+        expect(content).toHaveAttribute('data-gallery-inverted', 'true');
+        expect(content).toHaveAttribute('data-gallery-transparent', 'true');
+        const backdrop = baseElement.querySelector('.transparentBackdrop');
+
+        expect(backdrop).toBeInTheDocument();
+        expect(backdrop).toHaveClass('invertedBackdrop');
+        expect(backdrop?.nextElementSibling).toBe(content?.closest('[role="dialog"]'));
+
+        rerender(<Gallery {...props} transparent={true} />);
+        expect(content).not.toHaveAttribute('data-gallery-inverted', 'true');
+        expect(content).toHaveAttribute('data-gallery-transparent', 'true');
+        expect(baseElement.querySelector('.transparentBackdrop')).toBeInTheDocument();
+        expect(baseElement.querySelector('.transparentBackdrop')).not.toHaveClass(
+            'invertedBackdrop',
+        );
+        await waitForActiveImage(getByTestId, 1);
+    });
+
+    it('should hide the title and counter independently', () => {
+        const props = { open: true, images, onClose: () => null };
+        const { baseElement, getByText, queryByText, rerender } = render(<Gallery {...props} />);
+        const counter = `1 из ${images.length}`;
+
+        expect(baseElement.querySelector('.filenameContainer')).toHaveTextContent(images[0].name);
+        expect(getByText(counter)).toBeInTheDocument();
+
+        rerender(<Gallery {...props} showTitle={false} />);
+        expect(baseElement.querySelector('.filenameContainer')).toBeNull();
+        expect(getByText(counter)).toBeInTheDocument();
+
+        rerender(<Gallery {...props} showCounter={false} />);
+        expect(baseElement.querySelector('.filenameContainer')).toHaveTextContent(images[0].name);
+        expect(queryByText(counter)).toBeNull();
+    });
 
     describe('Switch images tests', () => {
         it('should show next image, if clicked on button next', async () => {
@@ -81,6 +129,7 @@ describe('Gallery desktop', () => {
             );
 
             const nextSildeButton = getByTestId(TestIds.NEXT_SLIDE_BUTTON);
+            expect(nextSildeButton).toHaveClass('navigation');
             const activeImage = getByTestId(TestIds.ACTIVE_IMAGE);
             const activeImageSrc = activeImage.getAttribute('src') || '';
 
@@ -458,5 +507,55 @@ describe('Gallery desktop', () => {
         const { unmount } = render(<Gallery open={true} images={images} onClose={() => null} />);
 
         expect(unmount).not.toThrow();
+    });
+});
+
+describe('Gallery mobile', () => {
+    const nativeScroll = HTMLElement.prototype.scroll;
+
+    beforeEach(() => {
+        mockMatchMedia(false, '(min-width: 1024px)');
+        HTMLElement.prototype.scroll = jest.fn();
+    });
+
+    afterEach(() => {
+        HTMLElement.prototype.scroll = nativeScroll;
+    });
+
+    it.each([false, true])(
+        'should keep the backdrop opaque on mobile, if transparent=true and inverted=%s',
+        (inverted) => {
+            const { baseElement } = render(
+                <Gallery
+                    open={true}
+                    images={images}
+                    onClose={() => null}
+                    inverted={inverted}
+                    transparent={true}
+                />,
+            );
+            const content = baseElement.querySelector('[data-content-area]');
+
+            expect(content).toHaveClass('mobile');
+            expect(content).toHaveAttribute('data-gallery-transparent', 'false');
+            expect(baseElement.querySelector('.transparentBackdrop')).toBeNull();
+        },
+    );
+
+    it('should hide the media title and counter independently', () => {
+        const props = { open: true, images, onClose: () => null };
+        const { getByText, queryByText, rerender } = render(<Gallery {...props} />);
+        const counter = `1 из ${images.length}`;
+
+        expect(getByText(images[0].name)).toBeInTheDocument();
+        expect(getByText(counter)).toBeInTheDocument();
+
+        rerender(<Gallery {...props} showTitle={false} />);
+        expect(queryByText(images[0].name)).toBeNull();
+        expect(getByText(counter)).toBeInTheDocument();
+
+        rerender(<Gallery {...props} showCounter={false} />);
+        expect(getByText(images[0].name)).toBeInTheDocument();
+        expect(queryByText(counter)).toBeNull();
     });
 });

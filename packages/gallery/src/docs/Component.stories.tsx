@@ -3,7 +3,8 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { boolean, number } from '@storybook/addon-knobs';
 import { Button } from '@alfalab/core-components-button';
 import { Gallery } from '@alfalab/core-components-gallery';
-import { BubbleArrowRightMIcon } from '@alfalab/icons-glyph/BubbleArrowRightMIcon';
+import { useIsDesktop } from '@alfalab/core-components-mq';
+import { Diamonds20Icon } from '@alfalab/icons-glyph-26/Diamonds20Icon';
 import {
     stylesStringToObj,
     getQueryParam,
@@ -17,11 +18,23 @@ const meta: Meta<typeof Gallery> = {
 
 type Story = StoryObj<typeof Gallery>;
 
+const colorSchemes = [
+    { inverted: false, label: 'Чёрный' },
+    { inverted: true, label: 'Белый' },
+] as const;
+
 export const gallery: Story = {
     name: 'Gallery',
     render: () => {
         const [openMultiple, setOpenMultiple] = React.useState(false);
         const [open, setOpen] = React.useState(false);
+        const [inverted, setInverted] = React.useState(false);
+        const [transparent, setTransparent] = React.useState(false);
+        const [showTitle, setShowTitle] = React.useState(true);
+        const [showCounter, setShowCounter] = React.useState(true);
+        const isDesktop = useIsDesktop();
+
+        const galleryOptions = { inverted, transparent, showTitle, showCounter };
 
         const timeout = number('timeout video button', 2);
 
@@ -48,7 +61,7 @@ export const gallery: Story = {
                             height: '190px',
                             backgroundSize: 'cover',
                             backgroundImage: `url(${image.src})`,
-                            marginRight: index !== 2 && '8px',
+                            marginRight: index !== 2 ? 'var(--gap-8)' : undefined,
                             borderRadius: '12px',
                         }}
                     />
@@ -67,6 +80,65 @@ export const gallery: Story = {
                         Открыть галерею
                     </Button>
                 </div>
+
+                <div
+                    role='group'
+                    aria-label='Фон галереи'
+                    style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: 'var(--gap-8)',
+                        margin: 'var(--gap-24)',
+                    }}
+                >
+                    {colorSchemes.map(({ inverted: value, label }) => (
+                        <Button
+                            key={label}
+                            size={40}
+                            view={inverted === value ? 'primary' : 'secondary'}
+                            aria-pressed={inverted === value}
+                            onClick={() => setInverted(value)}
+                        >
+                            {label}
+                        </Button>
+                    ))}
+                </div>
+                <div
+                    role='group'
+                    aria-label='Настройки галереи'
+                    style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: 'var(--gap-8)',
+                        margin: 'var(--gap-24)',
+                    }}
+                >
+                    <Button
+                        size={40}
+                        view={isDesktop && transparent ? 'primary' : 'secondary'}
+                        aria-pressed={isDesktop && transparent}
+                        disabled={!isDesktop}
+                        onClick={() => setTransparent(!transparent)}
+                    >
+                        Прозрачность
+                    </Button>
+                    <Button
+                        size={40}
+                        view={showTitle ? 'primary' : 'secondary'}
+                        aria-pressed={showTitle}
+                        onClick={() => setShowTitle(!showTitle)}
+                    >
+                        Заголовок
+                    </Button>
+                    <Button
+                        size={40}
+                        view={showCounter ? 'primary' : 'secondary'}
+                        aria-pressed={showCounter}
+                        onClick={() => setShowCounter(!showCounter)}
+                    >
+                        Счётчик
+                    </Button>
+                </div>
                 <div style={{ margin: '24px' }}>
                     <Button
                         view='primary'
@@ -80,9 +152,10 @@ export const gallery: Story = {
                 </div>
                 <Gallery
                     open={openMultiple}
+                    {...galleryOptions}
                     customButton={{
                         text: 'Показать сообщение',
-                        icon: BubbleArrowRightMIcon,
+                        icon: Diamonds20Icon,
                         onClick: () => {},
                     }}
                     onClose={() => {
@@ -123,6 +196,7 @@ export const gallery: Story = {
                 />
                 <Gallery
                     open={open}
+                    {...galleryOptions}
                     onClose={() => {
                         setOpen(false);
                     }}

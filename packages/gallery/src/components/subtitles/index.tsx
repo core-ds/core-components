@@ -9,18 +9,18 @@ import { useCustomSubtitles } from '../../hooks';
 import styles from './index.module.css';
 
 export const Subtitles = () => {
-    const { view } = useContext(GalleryContext);
-
+    const { view, inverted } = useContext(GalleryContext);
     const { showSub, currentSub } = useCustomSubtitles();
+    const isMobile = view === 'mobile';
 
     if (showSub) {
         return (
             <Typography.Text
                 className={cn(styles.subtitles, {
                     [styles.hideSubtitles]: !showSub,
-                    [styles.mobile]: view === 'mobile',
+                    [styles.mobile]: isMobile,
                 })}
-                color='static-primary-light'
+                color={isMobile && inverted ? 'static-primary-dark' : 'static-primary-light'}
             >
                 {currentSub}
             </Typography.Text>

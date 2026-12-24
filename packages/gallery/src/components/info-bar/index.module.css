@@ -5,7 +5,7 @@
 }
 
 .infoWrapper {
-    background-color: var(--color-static-neutral-0-inverted);
+    background-color: var(--color-light-neutral-0-inverted);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -14,7 +14,14 @@
     height: 48px;
 
     &.video {
-        padding: 0 var(--gap-4) var(--gap-4);
         justify-content: space-between;
     }
+}
+
+[data-gallery-inverted] .infoWrapper {
+    background-color: var(--color-static-neutral-0);
+}
+
+[data-gallery-transparent='true'] .infoWrapper {
+    background-color: transparent;
 }
