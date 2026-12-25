@@ -19,7 +19,6 @@ describe('StatusBadge', () =>
             knobs: {},
         },
         'transform:scale(4)',
-        { matchImageSnapshotOptions: { updatePassedSnapshot: true } },
     ));
 
 describe(
@@ -46,7 +45,6 @@ describe(
                 }),
             ],
         ],
-        matchImageSnapshotOptions: { updatePassedSnapshot: true },
         screenshotOpts: {
             clip: { x: 0, y: 0, width: 1920, height: 450 },
         },
@@ -78,7 +76,6 @@ describe(
                 }),
             ],
         ],
-        matchImageSnapshotOptions: { updatePassedSnapshot: true },
         screenshotOpts: {
             clip: { x: 0, y: 0, width: 1920, height: 170 },
         },
