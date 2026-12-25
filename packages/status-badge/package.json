@@ -14,6 +14,7 @@
     },
     "dependencies": {
         "@alfalab/icons-glyph": "^2.294.0",
+        "@alfalab/icons-glyph-26": "^1.33.0",
         "classnames": "^2.5.1",
         "tslib": "^2.4.0"
     },

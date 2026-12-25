@@ -1986,6 +1986,7 @@ __metadata:
   resolution: "@alfalab/core-components-status-badge@workspace:packages/status-badge"
   dependencies:
     "@alfalab/icons-glyph": "npm:^2.294.0"
+    "@alfalab/icons-glyph-26": "npm:^1.33.0"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
   peerDependencies:
