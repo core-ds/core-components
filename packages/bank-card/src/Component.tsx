@@ -9,6 +9,7 @@ import React, {
 import cn from 'classnames';
 
 import { MaskedInput } from '@alfalab/core-components-masked-input';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { CameraMIcon } from '@alfalab/icons-glyph/CameraMIcon';
 import { MastercardLIcon } from '@alfalab/icons-logotype/MastercardLIcon';
 import { MirXxlIcon } from '@alfalab/icons-logotype/MirXxlIcon';
@@ -87,98 +88,94 @@ const getBrandIcon = (value = '') => {
     return null;
 };
 
-export const BankCard = forwardRef<HTMLInputElement, BankCardProps>(
-    (
-        {
-            bankLogo = <DefaultLogo width={30} height={40} />,
-            backgroundColor = '#EF3124',
-            value: valueFromProps,
-            className,
-            onUsePhoto,
-            dataTestId,
-            maskType = MaskTypeEnum.Default,
-            inputLabel = getDefaultInputLabel(maskType),
-            onChange,
+export const BankCard = forwardRef<HTMLInputElement, BankCardProps>((props, ref) => {
+    const {
+        bankLogo = <DefaultLogo width={30} height={40} />,
+        backgroundColor = '#EF3124',
+        value: valueFromProps,
+        className,
+        onUsePhoto,
+        dataTestId,
+        maskType = MaskTypeEnum.Default,
+        inputLabel = getDefaultInputLabel(maskType),
+        onChange,
+    } = normalizeTestId(props);
+    const uncontrolled = valueFromProps === undefined;
+    const [value, setValue] = useState(valueFromProps);
+
+    if (!uncontrolled && valueFromProps !== value) {
+        setValue(valueFromProps);
+    }
+
+    const getMask = useCallback(
+        (newValue: string) => {
+            switch (maskType) {
+                case MaskTypeEnum.Card:
+                    return cardMask;
+                case MaskTypeEnum.AccountNumber:
+                    return accountNumberMask;
+                case MaskTypeEnum.Default:
+                default:
+                    return newValue.length <= cardMask.length ? cardMask : accountNumberMask;
+            }
         },
-        ref,
-    ) => {
-        const uncontrolled = valueFromProps === undefined;
-        const [value, setValue] = useState(valueFromProps);
+        [maskType],
+    );
 
-        if (!uncontrolled && valueFromProps !== value) {
-            setValue(valueFromProps);
-        }
+    const handleInputChange = useCallback(
+        (event: ChangeEvent<HTMLInputElement>, payload: { value: string }) => {
+            onChange?.(event, payload);
 
-        const getMask = useCallback(
-            (newValue: string) => {
-                switch (maskType) {
-                    case MaskTypeEnum.Card:
-                        return cardMask;
-                    case MaskTypeEnum.AccountNumber:
-                        return accountNumberMask;
-                    case MaskTypeEnum.Default:
-                    default:
-                        return newValue.length <= cardMask.length ? cardMask : accountNumberMask;
-                }
-            },
-            [maskType],
-        );
+            if (uncontrolled) {
+                setValue(payload.value);
+            }
+        },
+        [onChange, uncontrolled],
+    );
 
-        const handleInputChange = useCallback(
-            (event: ChangeEvent<HTMLInputElement>, payload: { value: string }) => {
-                onChange?.(event, payload);
+    const renderRightAddons = useCallback(
+        () => (
+            <button type='button' className={styles.usePhoto} onClick={onUsePhoto}>
+                <CameraMIcon />
+            </button>
+        ),
+        [onUsePhoto],
+    );
 
-                if (uncontrolled) {
-                    setValue(payload.value);
-                }
-            },
-            [onChange, uncontrolled],
-        );
+    const brandIcon = getBrandIcon(value);
 
-        const renderRightAddons = useCallback(
-            () => (
-                <button type='button' className={styles.usePhoto} onClick={onUsePhoto}>
-                    <CameraMIcon />
-                </button>
-            ),
-            [onUsePhoto],
-        );
+    return (
+        <div className={cn(styles.component, className)}>
+            <div className={styles.aspectRatioContainer}>
+                <div className={styles.content} style={{ backgroundColor }}>
+                    <div className={styles.bankLogo}>{bankLogo}</div>
 
-        const brandIcon = getBrandIcon(value);
+                    <MaskedInput
+                        ref={ref}
+                        value={value}
+                        mask={getMask}
+                        block={true}
+                        label={inputLabel}
+                        size={56}
+                        rightAddons={renderRightAddons()}
+                        inputClassName={styles.input}
+                        labelClassName={styles.label}
+                        filledClassName={styles.filled}
+                        focusedClassName={styles.focused}
+                        onChange={handleInputChange}
+                        dataTestId={dataTestId}
+                        inputMode='numeric'
+                        pattern='[0-9]*'
+                        breakpoint={1}
+                        className={styles.formControl}
+                        fieldClassName={styles.field}
+                    />
 
-        return (
-            <div className={cn(styles.component, className)}>
-                <div className={styles.aspectRatioContainer}>
-                    <div className={styles.content} style={{ backgroundColor }}>
-                        <div className={styles.bankLogo}>{bankLogo}</div>
-
-                        <MaskedInput
-                            ref={ref}
-                            value={value}
-                            mask={getMask}
-                            block={true}
-                            label={inputLabel}
-                            size={56}
-                            rightAddons={renderRightAddons()}
-                            inputClassName={styles.input}
-                            labelClassName={styles.label}
-                            filledClassName={styles.filled}
-                            focusedClassName={styles.focused}
-                            onChange={handleInputChange}
-                            dataTestId={dataTestId}
-                            inputMode='numeric'
-                            pattern='[0-9]*'
-                            breakpoint={1}
-                            className={styles.formControl}
-                            fieldClassName={styles.field}
-                        />
-
-                        {brandIcon && <div className={styles.brandLogo}>{brandIcon}</div>}
-                    </div>
+                    {brandIcon && <div className={styles.brandLogo}>{brandIcon}</div>}
                 </div>
             </div>
-        );
-    },
-);
+        </div>
+    );
+});
 
 BankCard.displayName = 'BankCard';

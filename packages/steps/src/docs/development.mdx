@@ -11,7 +11,25 @@ import { Steps } from '@alfalab/core-components/steps';
 
 ## Использование dataTestId
 
-В компоненте используется модификатор для `dataTestId`.
+`dataTestId` задаёт ID списка шагов.
+Для выбора конкретного шага передайте `getStepTestId`. Функция получает дочерний элемент и возвращает
+полный ID узла с ролью `button`. Если функция не задана или вернула `undefined`, используется общий ID с суффиксом `-step`.
+
+```jsx
+<Steps
+    dataTestId='flow'
+    getStepTestId={(step) =>
+        React.isValidElement(step) && step.key != null ? `flow-${step.key}` : undefined
+    }
+>
+    {steps.map(({ id, title }) => (
+        <span key={id}>{title}</span>
+    ))}
+</Steps>
+```
+
+Используйте стабильный ключ записи, а не позицию: шаг с ключом `Pay` сохранит `flow-Pay` после перестановки.
+
 Для удобного поиска элементов можно воспользоваться функцией `getStepsTestIds`.
 Импорт из `@alfalab/core-components/steps/shared`.
 

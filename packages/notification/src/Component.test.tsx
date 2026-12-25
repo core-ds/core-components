@@ -43,6 +43,30 @@ describe('Notification', () => {
         });
     });
 
+    it.each([true, false])(
+        'keeps the alert ID and identifies its container (portal=%s)',
+        (usePortal) => {
+            const containerRef = React.createRef<HTMLDivElement>();
+            const ref = React.createRef<HTMLDivElement>();
+            const props = { usePortal, containerRef, ref };
+            const { getByTestId, rerender } = render(
+                <Notification {...props} dataTestId='Notice' />,
+            );
+
+            expect(getByTestId('Notice')).toBe(containerRef.current);
+            expect(getNotificationTestIds('Notice').container).toBe('Notice');
+            expect(getByTestId('Notice-component')).toBe(ref.current);
+            rerender(<Notification {...props} data-test-id='Direct' />);
+            expect(getByTestId('Direct')).toBe(ref.current);
+            expect(containerRef.current).not.toHaveAttribute('data-test-id');
+            rerender(<Notification {...props} dataTestId='Notice' data-test-id='Direct' />);
+            expect(getByTestId('Direct')).toBe(ref.current);
+            expect(getByTestId('Notice')).toBe(containerRef.current);
+            rerender(<Notification {...props} dataTestId='Same' data-test-id='Same' />);
+            expect(getByTestId('Same')).toBe(ref.current);
+        },
+    );
+
     it('should set `data-test-id` attribute', () => {
         const testIds = getNotificationTestIds(dataTestId);
         const { getByTestId } = render(<Notification dataTestId={dataTestId} />);

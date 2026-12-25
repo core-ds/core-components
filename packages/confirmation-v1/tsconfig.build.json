@@ -14,12 +14,15 @@
             "@alfalab/core-components-link": ["../link/src"],
             "@alfalab/core-components-link/*": ["../link/src/*"],
             "@alfalab/core-components-loader": ["../loader/src"],
-            "@alfalab/core-components-loader/*": ["../loader/src/*"]
+            "@alfalab/core-components-loader/*": ["../loader/src/*"],
+            "@alfalab/core-components-shared": ["../shared/src"],
+            "@alfalab/core-components-shared/*": ["../shared/src/*"]
         }
     },
     "references": [
         { "path": "../button/tsconfig.build.json" },
         { "path": "../link/tsconfig.build.json" },
-        { "path": "../loader/tsconfig.build.json" }
+        { "path": "../loader/tsconfig.build.json" },
+        { "path": "../shared/tsconfig.build.json" }
     ]
 }

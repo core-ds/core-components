@@ -14,7 +14,7 @@ import { isAfter, isValid, startOfMonth } from 'date-fns';
 import { type CalendarProps } from '@alfalab/core-components-calendar';
 import { Input } from '@alfalab/core-components-input';
 import { Popover } from '@alfalab/core-components-popover';
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 import { CalendarMIcon } from '@alfalab/icons-glyph/CalendarMIcon';
 import { CalendarSIcon } from '@alfalab/icons-glyph/CalendarSIcon';
 
@@ -42,8 +42,8 @@ function getDefaultValue(defaultValue: InnerDateRangeInputProps['defaultValue'])
 }
 
 export const DateRangeInput = forwardRef<HTMLInputElement, InnerDateRangeInputProps>(
-    (
-        {
+    (props, ref) => {
+        const {
             autoCorrection,
             breakpoint,
             wrapperClassName,
@@ -73,9 +73,7 @@ export const DateRangeInput = forwardRef<HTMLInputElement, InnerDateRangeInputPr
             clear,
             onClear,
             ...restProps
-        },
-        ref,
-    ) => {
+        } = normalizeTestId(props);
         const { disabled, readOnly } = restProps;
         const [inputValue, setInputValue] = useState(() => getDefaultValue(defaultValue));
         const [calendarMonth, setCalendarMonth] = useState(calendarProps.defaultMonth);

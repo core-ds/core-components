@@ -8,6 +8,8 @@ import React, {
 } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import { Overlay as DefaultOverlay, type OverlayProps } from './components';
 import { preventAndStopEvent } from './utils';
 
@@ -80,21 +82,22 @@ export type DropzoneProps = {
     children?: ReactNode;
 };
 
-export const Dropzone: FC<DropzoneProps> = ({
-    className,
-    contentClassName,
-    children,
-    text = 'Перетащите файлы',
-    error = false,
-    Overlay = DefaultOverlay,
-    onDragEnter,
-    onDragLeave,
-    onDragOver,
-    onDrop,
-    block = false,
-    disabled,
-    dataTestId,
-}) => {
+export const Dropzone: FC<DropzoneProps> = (props) => {
+    const {
+        className,
+        contentClassName,
+        children,
+        text = 'Перетащите файлы',
+        error = false,
+        Overlay = DefaultOverlay,
+        onDragEnter,
+        onDragLeave,
+        onDragOver,
+        onDrop,
+        block = false,
+        disabled,
+        dataTestId,
+    } = normalizeTestId(props);
     const [dragOver, setDragOver] = useState(false);
 
     /**

@@ -20,6 +20,39 @@ const TabBarComponent = ({
 };
 
 describe('TagBar', () => {
+    it('keeps tab IDs and actions after insertion and reorder', () => {
+        const onChange = jest.fn();
+        const tabs = (ids: string[]) => (
+            <TabBar data-test-id='Menu' onChange={onChange}>
+                {ids.map((id) => (
+                    <TabBar.Tab key={id} id={id} label={id} icon={null} dataTestId={`tab-${id}`} />
+                ))}
+            </TabBar>
+        );
+        const { getByTestId, rerender } = render(tabs(['A', 'B']));
+
+        expect(getByTestId('Menu').tagName).toBe('NAV');
+        expect(getByTestId('tab-A')).toHaveTextContent('A');
+        rerender(tabs(['B', 'C', 'A']));
+        expect(getByTestId('tab-B')).toHaveTextContent('B');
+        expect(getByTestId('tab-A').tagName).toBe('BUTTON');
+        fireEvent.click(getByTestId('tab-A'));
+        expect(onChange).toHaveBeenCalledWith('A');
+    });
+
+    it('preserves direct attribute priority and the default group ID', () => {
+        const { getByTestId } = render(
+            <TabBar data-test-id='Menu' dataTestId='Base'>
+                <TabBar.Tab id='A' label='A' icon={null} data-test-id='Direct' dataTestId='A' />
+                <TabBar.Tab id='B' label='B' icon={null} />
+            </TabBar>,
+        );
+
+        expect(getByTestId('Menu').tagName).toBe('NAV');
+        expect(getByTestId('Direct')).toHaveTextContent('A');
+        expect(getByTestId('Base-tab')).toHaveTextContent('B');
+    });
+
     describe('snapshot test', () => {
         it('should match snapshot', () => {
             const { container } = render(<TabBarComponent />);

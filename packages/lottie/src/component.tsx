@@ -3,31 +3,34 @@ import cn from 'classnames';
 
 import { useLottie } from '@alfalab/core-components-lottie/react-lottie';
 import { type LottieProps } from '@alfalab/core-components-lottie/types';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { useLayoutEffect_SAFE_FOR_SSR } from '@alfalab/hooks';
 
 import styles from './index.module.css';
 
-export const Lottie: FC<LottieProps> = ({
-    defaultPlay = true,
-    play: playFromProps,
-    onPlayChange,
-    speed = 1,
-    startFrame,
-    endFrame,
-    onFrameChange,
-    iterations = 0,
-    onIterationChange,
-    direction = 1,
-    src,
-    data,
-    placeholder,
-    scale = 'fill',
-    size,
-    className,
-    onComplete,
-    onLoadingSuccess,
-    onLoadingError,
-}) => {
+export const Lottie: FC<LottieProps> = (props) => {
+    const {
+        defaultPlay = true,
+        play: playFromProps,
+        onPlayChange,
+        speed = 1,
+        startFrame,
+        endFrame,
+        onFrameChange,
+        iterations = 0,
+        onIterationChange,
+        direction = 1,
+        src,
+        data,
+        placeholder,
+        scale = 'fill',
+        size,
+        className,
+        dataTestId,
+        onComplete,
+        onLoadingSuccess,
+        onLoadingError,
+    } = normalizeTestId(props);
     const [play, setPlay] = useState(playFromProps ?? defaultPlay);
     const playControlled = typeof playFromProps === 'boolean';
     const maxIterations = Math.max(
@@ -170,6 +173,7 @@ export const Lottie: FC<LottieProps> = ({
         <Fragment>
             <div
                 ref={containerRef}
+                data-test-id={dataTestId}
                 style={size}
                 className={cn(styles.container, className, {
                     [styles.show]: dataState === 'ok',

@@ -2,6 +2,8 @@ import React, { createRef, type FC, useMemo } from 'react';
 import { CSSTransition } from 'react-transition-group';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import { type PageIndicatorBulletProps } from '../../types';
 
 import { calcParams } from './utils';
@@ -21,14 +23,16 @@ const colorsStyle = {
 
 const transitionClassess = {} as const;
 
-export const PageIndicatorBullet: FC<PageIndicatorBulletProps> = ({
-    elements: count = 10,
-    activeElement: activeElementIndex,
-    size = 8,
-    gap = 8,
-    colors = 'default',
-    className,
-}) => {
+export const PageIndicatorBullet: FC<PageIndicatorBulletProps> = (props) => {
+    const {
+        elements: count = 10,
+        activeElement: activeElementIndex,
+        size = 8,
+        gap = 8,
+        colors = 'default',
+        className,
+        dataTestId,
+    } = normalizeTestId(props);
     const refs = useMemo(
         () => Array.from({ length: count }, () => createRef<HTMLDivElement>()),
         [count],
@@ -41,6 +45,7 @@ export const PageIndicatorBullet: FC<PageIndicatorBulletProps> = ({
 
     return (
         <div
+            data-test-id={dataTestId}
             className={cn(styles.pageIndicator, styles.bullet, className)}
             style={{ height, width }}
         >

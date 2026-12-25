@@ -3,7 +3,7 @@ import cn from 'classnames';
 
 import { IconButton } from '@alfalab/core-components-icon-button';
 import { type InputProps } from '@alfalab/core-components-input';
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 import { MinusMIcon } from '@alfalab/icons-glyph/MinusMIcon';
 import { MinusSIcon } from '@alfalab/icons-glyph/MinusSIcon';
 import { PlusMediumMIcon } from '@alfalab/icons-glyph/PlusMediumMIcon';
@@ -48,19 +48,20 @@ const SIZE_TO_CLASSNAME_MAP = {
     72: 'size-72',
 };
 
-export const Steppers: FC<SteppersProps> = ({
-    className,
-    onIncrement,
-    onDecrement,
-    value,
-    min,
-    max,
-    disabled,
-    focused,
-    dataTestId,
-    colors,
-    size = 48,
-}) => {
+export const Steppers: FC<SteppersProps> = (props) => {
+    const {
+        className,
+        onIncrement,
+        onDecrement,
+        value,
+        min,
+        max,
+        disabled,
+        focused,
+        dataTestId,
+        colors,
+        size = 48,
+    } = normalizeTestId(props);
     const decButtonDisabled = disabled || value <= min;
     const incButtonDisabled = disabled || value >= max;
 

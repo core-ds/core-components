@@ -7,6 +7,7 @@ import {
 } from '@alfalab/core-components-pagination';
 import { SelectDesktop, type SelectDesktopProps } from '@alfalab/core-components-select/desktop';
 import { type BaseSelectChangePayload } from '@alfalab/core-components-select/shared';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 
 import { TableContext } from '../table-context';
 
@@ -41,17 +42,18 @@ export type PaginationProps = CorePaginationProps & {
     dataTestId?: string;
 };
 
-export const Pagination: FC<PaginationProps> = ({
-    perPage = 25,
-    possiblePerPage = [25, 50, 100],
-    onPerPageChange = () => null,
-    hidePerPageSelect = false,
-    pagesCount,
-    onPageChange = () => null,
-    className,
-    dataTestId,
-    ...restPaginationProps
-}) => {
+export const Pagination: FC<PaginationProps> = (props) => {
+    const {
+        perPage = 25,
+        possiblePerPage = [25, 50, 100],
+        onPerPageChange = () => null,
+        hidePerPageSelect = false,
+        pagesCount,
+        onPageChange = () => null,
+        className,
+        dataTestId,
+        ...restPaginationProps
+    } = normalizeTestId(props);
     const { wrapperRef } = useContext(TableContext);
 
     const options = useMemo(

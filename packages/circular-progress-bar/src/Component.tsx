@@ -2,7 +2,7 @@
 import React, { type ElementType, type ReactNode, useMemo } from 'react';
 import cn from 'classnames';
 
-import { getDataTestId, isObject, noop } from '@alfalab/core-components-shared';
+import { getDataTestId, isObject, noop, normalizeTestId } from '@alfalab/core-components-shared';
 import { TypographyText, TypographyTitleMobile } from '@alfalab/core-components-typography';
 
 import { type ComponentSize } from './types/component-size';
@@ -185,33 +185,34 @@ export type CircularProgressBarProps = {
 /**
  * Компонент круглого прогресс бара.
  */
-export const CircularProgressBar: React.FC<CircularProgressBarProps> = ({
-    value: valueFromProps,
-    view = 'positive',
-    size = 64,
-    className,
-    dataTestId,
-    title: titleFromProps = isObject(valueFromProps) ? null : `${valueFromProps}`,
-    titleComplete,
-    subtitle,
-    contentColor = 'secondary',
-    subtitleComplete,
-    stroke = true,
-    fillComplete,
-    icon: Icon,
-    iconComplete: IconComplete,
-    completeTextColor,
-    completeIconColor = 'tertiary',
-    direction = 'clockwise',
-    height,
-    children,
-    progressStrokeColor,
-    circleColor,
-    strokeColor,
-    directionType = 'asc',
-    titleColor,
-    subtitleColor,
-}) => {
+export const CircularProgressBar: React.FC<CircularProgressBarProps> = (props) => {
+    const {
+        value: valueFromProps,
+        view = 'positive',
+        size = 64,
+        className,
+        dataTestId,
+        title: titleFromProps = isObject(valueFromProps) ? null : `${valueFromProps}`,
+        titleComplete,
+        subtitle,
+        contentColor = 'secondary',
+        subtitleComplete,
+        stroke = true,
+        fillComplete,
+        icon: Icon,
+        iconComplete: IconComplete,
+        completeTextColor,
+        completeIconColor = 'tertiary',
+        direction = 'clockwise',
+        height,
+        children,
+        progressStrokeColor,
+        circleColor,
+        strokeColor,
+        directionType = 'asc',
+        titleColor,
+        subtitleColor,
+    } = normalizeTestId(props);
     const isTimer = isObject(valueFromProps);
     const [timerValue, timerTitle] = useTimer(
         isTimer ? Math.min(Math.max(valueFromProps.timer, MIN_TIMER_VALUE), MAX_TIMER_VALUE) : -1,

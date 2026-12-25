@@ -52,6 +52,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-accordion@workspace:packages/accordion"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-spring-animation": "npm:^0.0.1"
     "@alfalab/core-components-typography": "npm:^6.0.15"
     "@alfalab/icons-glyph": "npm:^2.294.0"
@@ -143,6 +144,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-amount@workspace:packages/amount"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/data": "npm:^1.9.2"
     "@alfalab/utils": "npm:^1.18.0"
     classnames: "npm:^2.5.1"
@@ -160,6 +162,7 @@ __metadata:
     "@alfalab/core-components-button": "npm:^13.4.0"
     "@alfalab/core-components-keyboard-focusable": "npm:^6.0.2"
     "@alfalab/core-components-progress-bar": "npm:^5.0.2"
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/icons-glyph": "npm:^2.294.0"
     "@alfalab/utils": "npm:^1.18.0"
     classnames: "npm:^2.5.1"
@@ -175,6 +178,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-backdrop@workspace:packages/backdrop"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@types/react-transition-group": "npm:^4.4.12"
     classnames: "npm:^2.5.1"
     react-transition-group: "npm:^4.4.5"
@@ -189,6 +193,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-badge@workspace:packages/badge"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-types": "npm:^2.1.0"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
@@ -203,6 +208,7 @@ __metadata:
   resolution: "@alfalab/core-components-bank-card@workspace:packages/bank-card"
   dependencies:
     "@alfalab/core-components-masked-input": "npm:^8.0.21"
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/icons-glyph": "npm:^2.294.0"
     "@alfalab/icons-logotype": "npm:^2.38.0"
     classnames: "npm:^2.5.1"
@@ -361,6 +367,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-card-image@workspace:packages/card-image"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
   peerDependencies:
@@ -404,6 +411,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-chart@workspace:packages/chart"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-typography": "npm:^6.0.15"
     classnames: "npm:^2.5.1"
     recharts: "npm:^2.15.4"
@@ -504,6 +512,7 @@ __metadata:
   resolution: "@alfalab/core-components-collapse@workspace:packages/collapse"
   dependencies:
     "@alfalab/core-components-link": "npm:^7.0.3"
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-spring-animation": "npm:^0.0.1"
     "@alfalab/icons-glyph": "npm:^2.294.0"
     classnames: "npm:^2.5.1"
@@ -518,6 +527,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-comment@workspace:packages/comment"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-typography": "npm:^6.0.15"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
@@ -545,6 +555,7 @@ __metadata:
     "@alfalab/core-components-button": "npm:^13.4.0"
     "@alfalab/core-components-link": "npm:^7.0.3"
     "@alfalab/core-components-loader": "npm:^5.0.2"
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/hooks": "npm:^1.17.0"
     "@alfalab/icons-glyph": "npm:^2.294.0"
     "@alfalab/utils": "npm:^1.18.0"
@@ -564,6 +575,7 @@ __metadata:
     "@alfalab/core-components-code-input": "npm:^5.1.7"
     "@alfalab/core-components-link": "npm:^7.0.3"
     "@alfalab/core-components-mq": "npm:^6.0.10"
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-spinner": "npm:^6.0.10"
     "@alfalab/core-components-typography": "npm:^6.0.15"
     "@alfalab/hooks": "npm:^1.17.0"
@@ -666,6 +678,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-divider@workspace:packages/divider"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
   peerDependencies:
@@ -693,6 +706,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-dropzone@workspace:packages/dropzone"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/icons-glyph": "npm:^2.294.0"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
@@ -750,6 +764,7 @@ __metadata:
   resolution: "@alfalab/core-components-filter-tag@workspace:packages/filter-tag"
   dependencies:
     "@alfalab/core-components-mq": "npm:^6.0.10"
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/hooks": "npm:^1.17.0"
     "@alfalab/icons-glyph": "npm:^2.294.0"
     classnames: "npm:^2.5.1"
@@ -804,6 +819,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-gap@workspace:packages/gap"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
   peerDependencies:
@@ -837,6 +853,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-grid@workspace:packages/grid"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
   peerDependencies:
@@ -869,6 +886,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-hatching-progress-bar@workspace:packages/hatching-progress-bar"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
   peerDependencies:
@@ -914,6 +932,7 @@ __metadata:
   resolution: "@alfalab/core-components-icon-view@workspace:packages/icon-view"
   dependencies:
     "@alfalab/core-components-indicator": "npm:^4.0.2"
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/hooks": "npm:^1.17.0"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
@@ -1052,6 +1071,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-list-header@workspace:packages/list-header"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-typography": "npm:^6.0.15"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
@@ -1065,6 +1085,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-list@workspace:packages/list"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-typography": "npm:^6.0.15"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
@@ -1078,6 +1099,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-loader@workspace:packages/loader"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
   peerDependencies:
@@ -1108,6 +1130,7 @@ __metadata:
     "@alfalab/core-components-link": "npm:^7.0.3"
     "@alfalab/core-components-list": "npm:^5.0.16"
     "@alfalab/core-components-mq": "npm:^6.0.10"
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-typography": "npm:^6.0.15"
     classnames: "npm:^2.5.1"
     mdast-util-gfm-strikethrough: "npm:^0.2.3"
@@ -1293,6 +1316,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-pagination@workspace:packages/pagination"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-tag": "npm:^10.3.3"
     "@alfalab/icons-glyph": "npm:^2.294.0"
     classnames: "npm:^2.5.1"
@@ -1529,6 +1553,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-progress-bar@workspace:packages/progress-bar"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
   peerDependencies:
@@ -1765,6 +1790,7 @@ __metadata:
     "@alfalab/core-components-mq": "npm:^6.0.10"
     "@alfalab/core-components-popover": "npm:^8.1.7"
     "@alfalab/core-components-select": "npm:^19.2.21"
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-tag": "npm:^10.3.3"
     "@alfalab/hooks": "npm:^1.17.0"
     "@alfalab/icons-glyph": "npm:^2.294.0"
@@ -1875,6 +1901,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-slider@workspace:packages/slider"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     classnames: "npm:^2.5.1"
     nouislider: "npm:^15.6.0"
     tslib: "npm:^2.4.0"
@@ -1932,6 +1959,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-spoiler@workspace:packages/spoiler"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/hooks": "npm:^1.17.0"
     "@juggle/resize-observer": "npm:^3.3.1"
     classnames: "npm:^2.5.1"
@@ -1985,6 +2013,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-status-badge@workspace:packages/status-badge"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/icons-glyph": "npm:^2.294.0"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
@@ -1998,6 +2027,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-status@workspace:packages/status"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
   peerDependencies:
@@ -2010,6 +2040,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-stepped-progress-bar@workspace:packages/stepped-progress-bar"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-typography": "npm:^6.0.15"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
@@ -2109,6 +2140,7 @@ __metadata:
     "@alfalab/core-components-button": "npm:^13.4.0"
     "@alfalab/core-components-pagination": "npm:^4.0.13"
     "@alfalab/core-components-select": "npm:^19.2.21"
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
   peerDependencies:
@@ -2166,6 +2198,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-text@workspace:packages/text"
   dependencies:
+    "@alfalab/core-components-shared": "npm:^2.4.0"
     "@alfalab/core-components-types": "npm:^2.1.0"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"

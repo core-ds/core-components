@@ -2,7 +2,7 @@ import React, { forwardRef, type ReactNode, useState } from 'react';
 import cn from 'classnames';
 
 import { Gap } from '@alfalab/core-components-gap';
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 
 import { InputProgress } from './components/InputProgress';
 import { KeyPad } from './components/KeyPad';
@@ -83,103 +83,99 @@ export interface BasePassCodeProps {
     disabled?: boolean;
 }
 
-export const PassCode = forwardRef<HTMLDivElement, PassCodeProps>(
-    (
-        {
-            value = '',
-            dataTestId,
-            className,
-            leftAddons,
-            rightAddons,
-            rightAddonsTitle,
-            error,
-            success,
-            onChange,
-            maxCodeLength = 10,
-            codeLength,
-            disabled,
-        },
-        ref,
-    ) => {
-        const passwordLen = codeLength || maxCodeLength;
-        const [liveMessage, setLiveMessage] = useState({
-            id: 0,
-            text: '',
-        });
+export const PassCode = forwardRef<HTMLDivElement, PassCodeProps>((props, ref) => {
+    const {
+        value = '',
+        dataTestId,
+        className,
+        leftAddons,
+        rightAddons,
+        rightAddonsTitle,
+        error,
+        success,
+        onChange,
+        maxCodeLength = 10,
+        codeLength,
+        disabled,
+    } = normalizeTestId(props);
+    const passwordLen = codeLength || maxCodeLength;
+    const [liveMessage, setLiveMessage] = useState({
+        id: 0,
+        text: '',
+    });
 
-        const updateLiveMessage = (currentLength: number) => {
-            setLiveMessage((prevLiveMessage) => ({
-                id: prevLiveMessage.id + 1,
-                text: getAnnouncementText(currentLength, passwordLen),
-            }));
-        };
+    const updateLiveMessage = (currentLength: number) => {
+        setLiveMessage((prevLiveMessage) => ({
+            id: prevLiveMessage.id + 1,
+            text: getAnnouncementText(currentLength, passwordLen),
+        }));
+    };
 
-        const handleChange = (digit: number) => {
-            if (disabled) {
-                return;
-            }
+    const handleChange = (digit: number) => {
+        if (disabled) {
+            return;
+        }
 
-            const newValue = value.concat(digit.toString());
+        const newValue = value.concat(digit.toString());
 
-            if (newValue.length <= passwordLen) {
-                updateLiveMessage(newValue.length);
-                onChange?.(newValue);
-            }
-        };
+        if (newValue.length <= passwordLen) {
+            updateLiveMessage(newValue.length);
+            onChange?.(newValue);
+        }
+    };
 
-        const handleClear = () => {
-            if (disabled) {
-                return;
-            }
+    const handleClear = () => {
+        if (disabled) {
+            return;
+        }
 
-            if (value.length > 0) {
-                const newValue = value.slice(0, -1);
+        if (value.length > 0) {
+            const newValue = value.slice(0, -1);
 
-                updateLiveMessage(newValue.length);
-                onChange?.(newValue);
-            }
-        };
+            updateLiveMessage(newValue.length);
+            onChange?.(newValue);
+        }
+    };
 
-        return (
-            <div
-                className={cn(styles.component, className)}
-                ref={ref}
-                data-test-id={getDataTestId(dataTestId, 'wrapper')}
-            >
-                <div className={cn(styles.inputProgressContainer)}>
-                    <Gap size={16} />
-                    <InputProgress
-                        dataTestId={dataTestId}
-                        value={value}
-                        maxCodeLength={maxCodeLength}
-                        codeLength={codeLength}
-                        error={Boolean(error)}
-                        success={success}
-                    />
-                    <Gap size={26} />
-                </div>
-
-                <KeyPad
+    return (
+        <div
+            className={cn(styles.component, className)}
+            ref={ref}
+            data-test-id={getDataTestId(dataTestId, 'wrapper')}
+        >
+            <div className={cn(styles.inputProgressContainer)}>
+                <Gap size={16} />
+                <InputProgress
                     dataTestId={dataTestId}
-                    leftAddons={leftAddons}
-                    rightAddons={rightAddons}
-                    rightAddonsTitle={rightAddonsTitle}
-                    onClick={handleChange}
-                    onClear={handleClear}
-                    showClear={Boolean(value)}
+                    value={value}
+                    maxCodeLength={maxCodeLength}
+                    codeLength={codeLength}
+                    error={Boolean(error)}
+                    success={success}
                 />
-
-                <div
-                    role='status'
-                    aria-live='polite'
-                    aria-atomic='true'
-                    className={styles.visuallyHidden}
-                >
-                    <span key={liveMessage.id}>{liveMessage.text}</span>
-                </div>
+                <Gap size={26} />
             </div>
-        );
-    },
-);
+
+            <KeyPad
+                dataTestId={dataTestId}
+                leftAddons={leftAddons}
+                rightAddons={rightAddons}
+                rightAddonsTitle={rightAddonsTitle}
+                onClick={handleChange}
+                onClear={handleClear}
+                showClear={Boolean(value)}
+            />
+
+            <div
+                role='status'
+                aria-live='polite'
+                aria-atomic='true'
+                className={styles.visuallyHidden}
+            >
+                <span key={liveMessage.id}>{liveMessage.text}</span>
+            </div>
+        </div>
+    );
+});
 
 PassCode.displayName = 'PassCode';

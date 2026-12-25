@@ -7,6 +7,12 @@ import { PlateDesktop as Plate, PlateDesktopProps as PlateProps } from './deskto
 import { ButtonDesktop as Button } from '@alfalab/core-components-button/desktop';
 import { getPlateTestIds } from './utils';
 
+it('keeps the direct ID on the DIV element', () => {
+    const { getByTestId } = render(<Plate data-test-id='Row-A' />);
+
+    expect(getByTestId('Row-A').tagName).toBe('DIV');
+});
+
 describe('Plate', () => {
     Object.defineProperty(window, 'matchMedia', {
         writable: true,

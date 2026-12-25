@@ -1,6 +1,7 @@
 import React, { type FC, type MouseEvent } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { ChevronDownCompactSIcon } from '@alfalab/icons-glyph/ChevronDownCompactSIcon';
 
 import { monthName } from '../../utils';
@@ -41,14 +42,9 @@ export type MonthYearHeaderProps = {
     mobile?: boolean;
 };
 
-export const MonthYearHeader: FC<MonthYearHeaderProps> = ({
-    value,
-    className,
-    onMonthClick,
-    onYearClick,
-    dataTestId,
-    mobile,
-}) => {
+export const MonthYearHeader: FC<MonthYearHeaderProps> = (props) => {
+    const { value, className, onMonthClick, onYearClick, dataTestId, mobile } =
+        normalizeTestId(props);
     const month = value ? monthName(value) : undefined;
     const year = value ? value.getFullYear().toString() : undefined;
 

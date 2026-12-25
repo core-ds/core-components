@@ -28,6 +28,7 @@ import {
     OptionsList as DefaultOptionsList,
     Search as DefaultSearch,
 } from '@alfalab/core-components-select/shared';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 
 import { type SelectWithTagsProps } from '../../types';
 import { filterOptions } from '../../utils';
@@ -41,8 +42,8 @@ type BaseSelectWithTagsProps = SelectWithTagsProps & {
 };
 
 export const BaseSelectWithTags = forwardRef<HTMLInputElement, BaseSelectWithTagsProps>(
-    (
-        {
+    (props, ref) => {
+        const {
             OptionsList = DefaultOptionsList,
             Optgroup = DefaultOptgroup,
             Option = DefaultOption,
@@ -70,9 +71,7 @@ export const BaseSelectWithTags = forwardRef<HTMLInputElement, BaseSelectWithTag
             showSearch,
             Search = DefaultSearch,
             ...restProps
-        },
-        ref,
-    ) => {
+        } = normalizeTestId(props);
         const controlled = Boolean(selectedProp);
 
         const [selectedTags, setSelectedTags] = useState(selectedProp || []);

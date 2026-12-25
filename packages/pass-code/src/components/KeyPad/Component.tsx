@@ -1,6 +1,6 @@
 import React, { type ReactNode } from 'react';
 
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 import { BackspaceXxlIcon } from '@alfalab/icons-glyph/BackspaceXxlIcon';
 
 import { KeyPadButton } from '../KeyPadButton';
@@ -51,64 +51,61 @@ const CELLS = new Array(CELL_COUNT).fill(null).map((_, i) => {
     return i + 1;
 });
 
-export const KeyPad: React.FC<KeyPadProps> = ({
-    leftAddons,
-    rightAddons,
-    rightAddonsTitle,
-    onClick,
-    onClear,
-    showClear,
-    dataTestId,
-}) => (
-    <div className={styles.component} data-test-id={getDataTestId(dataTestId, 'keypad')}>
-        {CELLS.map((digit, i) => {
-            if (i === 9) {
-                if (leftAddons) return leftAddons;
+export const KeyPad: React.FC<KeyPadProps> = (props) => {
+    const { leftAddons, rightAddons, rightAddonsTitle, onClick, onClear, showClear, dataTestId } =
+        normalizeTestId(props);
 
-                return <div key='left-addons-empty' />;
-            }
+    return (
+        <div className={styles.component} data-test-id={getDataTestId(dataTestId, 'keypad')}>
+            {CELLS.map((digit, i) => {
+                if (i === 9) {
+                    if (leftAddons) return leftAddons;
 
-            if (i === 11) {
-                if (showClear) {
-                    return (
-                        <KeyPadButton
-                            key='clear-btn'
-                            onClick={onClear}
-                            view='text'
-                            dataTestId={getDataTestId(dataTestId, 'backspace-button')}
-                            title='Удалить последний символ'
-                        >
-                            <BackspaceXxlIcon />
-                        </KeyPadButton>
-                    );
+                    return <div key='left-addons-empty' />;
                 }
 
-                if (rightAddons) {
-                    if (rightAddonsTitle) {
+                if (i === 11) {
+                    if (showClear) {
                         return (
-                            <div key='right-addons-title' title={rightAddonsTitle}>
-                                {rightAddons}
-                            </div>
+                            <KeyPadButton
+                                key='clear-btn'
+                                onClick={onClear}
+                                view='text'
+                                dataTestId={getDataTestId(dataTestId, 'backspace-button')}
+                                title='Удалить последний символ'
+                            >
+                                <BackspaceXxlIcon />
+                            </KeyPadButton>
                         );
                     }
 
-                    return rightAddons;
+                    if (rightAddons) {
+                        if (rightAddonsTitle) {
+                            return (
+                                <div key='right-addons-title' title={rightAddonsTitle}>
+                                    {rightAddons}
+                                </div>
+                            );
+                        }
+
+                        return rightAddons;
+                    }
+
+                    return <div key='right-addon-empty' />;
                 }
 
-                return <div key='right-addon-empty' />;
-            }
-
-            return (
-                <KeyPadButton
-                    key={digit}
-                    onClick={onClick}
-                    view='secondary'
-                    buttonClassName={styles.digit}
-                    dataTestId={getDataTestId(dataTestId, 'keypad-button')}
-                >
-                    {digit}
-                </KeyPadButton>
-            );
-        })}
-    </div>
-);
+                return (
+                    <KeyPadButton
+                        key={digit}
+                        onClick={onClick}
+                        view='secondary'
+                        buttonClassName={styles.digit}
+                        dataTestId={getDataTestId(dataTestId, 'keypad-button')}
+                    >
+                        {digit}
+                    </KeyPadButton>
+                );
+            })}
+        </div>
+    );
+};

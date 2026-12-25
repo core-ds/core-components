@@ -11,7 +11,7 @@ import mergeRefs from 'react-merge-refs';
 import cn from 'classnames';
 
 import { Popover } from '@alfalab/core-components-popover';
-import { getDataTestId, useRefAsState } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId, useRefAsState } from '@alfalab/core-components-shared';
 
 import { type TooltipDesktopProps } from '../types';
 
@@ -40,37 +40,38 @@ const TRANSITION = {
     },
 };
 
-export const TooltipDesktop: FC<TooltipDesktopProps> = ({
-    children,
-    content,
-    trigger = 'hover',
-    onCloseDelay = 300,
-    onOpenDelay = 300,
-    dataTestId,
-    open: forcedOpen,
-    offset = DEFAULT_OFFSET,
-    position,
-    contentClassName,
-    arrowClassName,
-    popoverClassName,
-    updatePopover,
-    targetClassName,
-    targetTag: TargetTag = 'div',
-    zIndex,
-    onClose,
-    onOpen,
-    getPortalContainer,
-    view = 'tooltip',
-    targetRef: targetRefFromProps = null,
-    fallbackPlacements,
-    preventOverflow = true,
-    availableHeight = false,
-    anchor = null,
-    colors = 'default',
-    useAnchorWidth,
-    onTargetClick,
-    withTransition = true,
-}) => {
+export const TooltipDesktop: FC<TooltipDesktopProps> = (tooltipProps) => {
+    const {
+        children,
+        content,
+        trigger = 'hover',
+        onCloseDelay = 300,
+        onOpenDelay = 300,
+        dataTestId,
+        open: forcedOpen,
+        offset = DEFAULT_OFFSET,
+        position,
+        contentClassName,
+        arrowClassName,
+        popoverClassName,
+        updatePopover,
+        targetClassName,
+        targetTag: TargetTag = 'div',
+        zIndex,
+        onClose,
+        onOpen,
+        getPortalContainer,
+        view = 'tooltip',
+        targetRef: targetRefFromProps = null,
+        fallbackPlacements,
+        preventOverflow = true,
+        availableHeight = false,
+        anchor = null,
+        colors = 'default',
+        useAnchorWidth,
+        onTargetClick,
+        withTransition = true,
+    } = normalizeTestId(tooltipProps);
     const [visible, setVisible] = useState(!!forcedOpen);
     const [targetRef, target] = useRefAsState<HTMLElement>(null);
 

@@ -23,7 +23,7 @@ import cn from 'classnames';
 import maxSize from 'popper-max-size-modifier';
 
 import { Portal } from '@alfalab/core-components-portal';
-import { isFn, noop } from '@alfalab/core-components-shared';
+import { isFn, noop, normalizeTestId } from '@alfalab/core-components-shared';
 import { Stack } from '@alfalab/core-components-stack';
 import { stackingOrder } from '@alfalab/core-components-stack-context';
 import { useLayoutEffect_SAFE_FOR_SSR } from '@alfalab/hooks';
@@ -236,228 +236,220 @@ function createGetOffset([skidding, distance]: [number, number], minDistanceToEd
     };
 }
 
-export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
-    (
-        {
-            children,
-            getPortalContainer,
-            transition = DEFAULT_TRANSITION,
-            anchorElement,
-            useAnchorWidth,
-            offset = DEFAULT_OFFSET,
-            withArrow = false,
-            withTransition = true,
-            position = 'left',
-            preventFlip,
-            popperClassName,
-            arrowClassName,
-            className,
-            open,
-            dataTestId,
-            update,
-            transitionDuration = `${transition.timeout}ms`,
-            zIndex = stackingOrder.POPOVER,
-            fallbackPlacements,
-            preventOverflow = true,
-            availableHeight = false,
-            scrollableContentClassName,
-            arrowToEdgeMinDistance = 24,
-            widthProp = 'width',
-        },
-        ref,
-    ) => {
-        const [popperElement, setPopperElement] = useState<RefElement>(null);
-        const [arrowElement, setArrowElement] = useState<RefElement>(null);
-        const [maxSizeOptions, setMaxSizeOptions] = useState<
-            Partial<ModifierOptions<typeof maxSize>>
-        >(() => ({}));
+export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => {
+    const {
+        children,
+        getPortalContainer,
+        transition = DEFAULT_TRANSITION,
+        anchorElement,
+        useAnchorWidth,
+        offset = DEFAULT_OFFSET,
+        withArrow = false,
+        withTransition = true,
+        position = 'left',
+        preventFlip,
+        popperClassName,
+        arrowClassName,
+        className,
+        open,
+        dataTestId,
+        update,
+        transitionDuration = `${transition.timeout}ms`,
+        zIndex = stackingOrder.POPOVER,
+        fallbackPlacements,
+        preventOverflow = true,
+        availableHeight = false,
+        scrollableContentClassName,
+        arrowToEdgeMinDistance = 24,
+        widthProp = 'width',
+    } = normalizeTestId(props);
+    const [popperElement, setPopperElement] = useState<RefElement>(null);
+    const [arrowElement, setArrowElement] = useState<RefElement>(null);
+    const [maxSizeOptions, setMaxSizeOptions] = useState<Partial<ModifierOptions<typeof maxSize>>>(
+        () => ({}),
+    );
 
-        const updatePopperRef = useRef<() => void>();
+    const updatePopperRef = useRef<() => void>();
 
-        const popperRef = useRef<HTMLDivElement>(null);
-        const innerRef = useRef<HTMLDivElement>(null);
+    const popperRef = useRef<HTMLDivElement>(null);
+    const innerRef = useRef<HTMLDivElement>(null);
 
-        const popperModifiers = useMemo(() => {
-            const modifiers: PopperModifier[] = [
-                {
-                    name: 'offset',
-                    options: {
-                        offset: withArrow
-                            ? createGetOffset(offset, arrowToEdgeMinDistance)
-                            : offset,
-                    },
+    const popperModifiers = useMemo(() => {
+        const modifiers: PopperModifier[] = [
+            {
+                name: 'offset',
+                options: {
+                    offset: withArrow ? createGetOffset(offset, arrowToEdgeMinDistance) : offset,
                 },
-            ];
+            },
+        ];
 
-            if (withArrow) {
-                modifiers.push({
-                    name: 'arrow',
-                    options: {
-                        element: arrowElement,
-                        padding: createGetArrowPadding(arrowToEdgeMinDistance),
-                    },
-                });
-            }
-
-            if (preventFlip) {
-                modifiers.push({ name: 'flip', options: { fallbackPlacements: [] } });
-            }
-
-            if (fallbackPlacements) {
-                modifiers.push({ name: 'flip', options: { fallbackPlacements } });
-            }
-
-            if (preventOverflow) {
-                modifiers.push({ name: 'preventOverflow', options: { mainAxis: false } });
-            }
-
-            if (isFn(availableHeight) || availableHeight) {
-                modifiers.push({ ...maxSize, options: maxSizeOptions });
-            }
-
-            return modifiers;
-        }, [
-            offset,
-            withArrow,
-            preventFlip,
-            fallbackPlacements,
-            preventOverflow,
-            availableHeight,
-            arrowElement,
-            arrowToEdgeMinDistance,
-            maxSizeOptions,
-        ]);
-
-        const {
-            styles: popperStyles,
-            attributes,
-            update: updatePopper,
-            state,
-        } = usePopper(anchorElement, popperElement, {
-            placement: position,
-            modifiers: popperModifiers,
-        });
-
-        if (updatePopper) {
-            updatePopperRef.current = updatePopper;
+        if (withArrow) {
+            modifiers.push({
+                name: 'arrow',
+                options: {
+                    element: arrowElement,
+                    padding: createGetArrowPadding(arrowToEdgeMinDistance),
+                },
+            });
         }
 
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-        useLayoutEffect_SAFE_FOR_SSR(() => {
-            const nextBoundry = isFn(availableHeight)
-                ? (availableHeight() ?? undefined)
-                : undefined;
+        if (preventFlip) {
+            modifiers.push({ name: 'flip', options: { fallbackPlacements: [] } });
+        }
 
-            if (!(maxSizeOptions.boundary === nextBoundry)) {
-                setMaxSizeOptions({ boundary: nextBoundry });
+        if (fallbackPlacements) {
+            modifiers.push({ name: 'flip', options: { fallbackPlacements } });
+        }
+
+        if (preventOverflow) {
+            modifiers.push({ name: 'preventOverflow', options: { mainAxis: false } });
+        }
+
+        if (isFn(availableHeight) || availableHeight) {
+            modifiers.push({ ...maxSize, options: maxSizeOptions });
+        }
+
+        return modifiers;
+    }, [
+        offset,
+        withArrow,
+        preventFlip,
+        fallbackPlacements,
+        preventOverflow,
+        availableHeight,
+        arrowElement,
+        arrowToEdgeMinDistance,
+        maxSizeOptions,
+    ]);
+
+    const {
+        styles: popperStyles,
+        attributes,
+        update: updatePopper,
+        state,
+    } = usePopper(anchorElement, popperElement, {
+        placement: position,
+        modifiers: popperModifiers,
+    });
+
+    if (updatePopper) {
+        updatePopperRef.current = updatePopper;
+    }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    useLayoutEffect_SAFE_FOR_SSR(() => {
+        const nextBoundry = isFn(availableHeight) ? (availableHeight() ?? undefined) : undefined;
+
+        if (!(maxSizeOptions.boundary === nextBoundry)) {
+            setMaxSizeOptions({ boundary: nextBoundry });
+        }
+    });
+
+    useEffect(() => {
+        if (updatePopper) {
+            updatePopper();
+        }
+    }, [updatePopper, arrowElement, children]);
+
+    useEffect(() => {
+        if (update && updatePopper) {
+            // eslint-disable-next-line no-param-reassign
+            update.current = updatePopper;
+        }
+    });
+
+    useEffect(() => {
+        if (useAnchorWidth) {
+            const updatePopoverWidth = () => updatePopperRef.current?.();
+            const ResizeObserver = window.ResizeObserver || ResizeObserverPolyfill;
+            const observer = new ResizeObserver(updatePopoverWidth);
+
+            if (anchorElement) {
+                observer.observe(anchorElement);
             }
-        });
 
-        useEffect(() => {
-            if (updatePopper) {
-                updatePopper();
-            }
-        }, [updatePopper, arrowElement, children]);
+            return () => {
+                observer.disconnect();
+            };
+        }
 
-        useEffect(() => {
-            if (update && updatePopper) {
-                // eslint-disable-next-line no-param-reassign
-                update.current = updatePopper;
-            }
-        });
+        return noop;
+    }, [anchorElement, useAnchorWidth]);
 
-        useEffect(() => {
-            if (useAnchorWidth) {
-                const updatePopoverWidth = () => updatePopperRef.current?.();
-                const ResizeObserver = window.ResizeObserver || ResizeObserverPolyfill;
-                const observer = new ResizeObserver(updatePopoverWidth);
-
-                if (anchorElement) {
-                    observer.observe(anchorElement);
-                }
-
-                return () => {
-                    observer.disconnect();
-                };
-            }
-
-            return noop;
-        }, [anchorElement, useAnchorWidth]);
-
-        const renderContent = (computedZIndex: number) => (
-            <div
-                ref={mergeRefs([ref, popperRef, setPopperElement])}
-                style={{
-                    zIndex: computedZIndex,
-                    [widthProp]: useAnchorWidth ? anchorElement?.offsetWidth : undefined,
-                    ...popperStyles.popper,
-                    ...(popperStyles.popper?.transform ? null : { visibility: 'hidden' }),
-                }}
-                data-test-id={dataTestId}
-                className={cn(styles.component, className)}
-                {...attributes.popper}
-            >
-                <div className={cn(styles.inner, popperClassName)} ref={innerRef}>
-                    <div
-                        className={cn(scrollableContentClassName, {
-                            [styles.scrollableContent]: isFn(availableHeight) || availableHeight,
-                        })}
-                        style={{
-                            maxHeight:
-                                isFn(availableHeight) || availableHeight
-                                    ? state?.modifiersData.maxSize?.height
-                                    : undefined,
-                        }}
-                    >
-                        {children}
-                    </div>
-
-                    {withArrow && (
-                        <div
-                            ref={mergeRefs([setArrowElement])}
-                            style={popperStyles.arrow}
-                            className={cn(styles.arrow, arrowClassName)}
-                        />
-                    )}
+    const renderContent = (computedZIndex: number) => (
+        <div
+            ref={mergeRefs([ref, popperRef, setPopperElement])}
+            style={{
+                zIndex: computedZIndex,
+                [widthProp]: useAnchorWidth ? anchorElement?.offsetWidth : undefined,
+                ...popperStyles.popper,
+                ...(popperStyles.popper?.transform ? null : { visibility: 'hidden' }),
+            }}
+            data-test-id={dataTestId}
+            className={cn(styles.component, className)}
+            {...attributes.popper}
+        >
+            <div className={cn(styles.inner, popperClassName)} ref={innerRef}>
+                <div
+                    className={cn(scrollableContentClassName, {
+                        [styles.scrollableContent]: isFn(availableHeight) || availableHeight,
+                    })}
+                    style={{
+                        maxHeight:
+                            isFn(availableHeight) || availableHeight
+                                ? state?.modifiersData.maxSize?.height
+                                : undefined,
+                    }}
+                >
+                    {children}
                 </div>
-            </div>
-        );
 
-        return (
-            <Stack value={zIndex}>
-                {(computedZIndex) => (
-                    <Portal getPortalContainer={getPortalContainer}>
-                        {withTransition ? (
-                            <CSSTransition
-                                unmountOnExit={true}
-                                classNames={CSS_TRANSITION_CLASS_NAMES}
-                                nodeRef={popperRef}
-                                {...transition}
-                                in={open}
-                                onEntering={(node: HTMLElement, isAppearing: boolean) => {
-                                    // Меняем transition-duration только в случае, если передано значение отличное от дефолтного.
-                                    if (
-                                        innerRef.current &&
-                                        transitionDuration !== `${DEFAULT_TRANSITION.timeout}ms`
-                                    ) {
-                                        innerRef.current.style.setProperty(
-                                            'transition-duration',
-                                            transitionDuration,
-                                        );
-                                    }
-                                    transition?.onEntering?.(node, isAppearing);
-                                }}
-                            >
-                                {renderContent(computedZIndex)}
-                            </CSSTransition>
-                        ) : (
-                            open && renderContent(computedZIndex)
-                        )}
-                    </Portal>
+                {withArrow && (
+                    <div
+                        ref={mergeRefs([setArrowElement])}
+                        style={popperStyles.arrow}
+                        className={cn(styles.arrow, arrowClassName)}
+                    />
                 )}
-            </Stack>
-        );
-    },
-);
+            </div>
+        </div>
+    );
+
+    return (
+        <Stack value={zIndex}>
+            {(computedZIndex) => (
+                <Portal getPortalContainer={getPortalContainer}>
+                    {withTransition ? (
+                        <CSSTransition
+                            unmountOnExit={true}
+                            classNames={CSS_TRANSITION_CLASS_NAMES}
+                            nodeRef={popperRef}
+                            {...transition}
+                            in={open}
+                            onEntering={(node: HTMLElement, isAppearing: boolean) => {
+                                // Меняем transition-duration только в случае, если передано значение отличное от дефолтного.
+                                if (
+                                    innerRef.current &&
+                                    transitionDuration !== `${DEFAULT_TRANSITION.timeout}ms`
+                                ) {
+                                    innerRef.current.style.setProperty(
+                                        'transition-duration',
+                                        transitionDuration,
+                                    );
+                                }
+                                transition?.onEntering?.(node, isAppearing);
+                            }}
+                        >
+                            {renderContent(computedZIndex)}
+                        </CSSTransition>
+                    ) : (
+                        open && renderContent(computedZIndex)
+                    )}
+                </Portal>
+            )}
+        </Stack>
+    );
+});
 
 Popover.displayName = 'Popover';

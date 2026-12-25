@@ -8,6 +8,8 @@ import {
 } from 'react';
 
 export interface ItemProps {
+    dataTestId?: string;
+
     className?: string;
     key: React.Key;
     width?: number | string;
@@ -56,6 +58,8 @@ export interface HeadlessCarouselProps<T, U, V> extends GeneralCarouselProps {
 }
 
 export interface GeneralCarouselProps {
+    dataTestId?: string;
+
     /**
      * Минимальная высота карусели
      */

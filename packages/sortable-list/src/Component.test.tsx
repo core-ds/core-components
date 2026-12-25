@@ -28,6 +28,24 @@ describe('ScrollableList', () => {
         });
     });
 
+    it('keeps explicit and default IDs tied to item data after insertion and reorder', () => {
+        const list = (rows: SortableListProps['items']) => (
+            <SortableList data-test-id='List' items={rows} renderItem={({ id }) => <b>{id}</b>} />
+        );
+        const first = { id: 'Ab', dataTestId: 'row-Ab' };
+        const second = { id: 'AB', 'data-test-id': 'row-AB' };
+        const { getByTestId, rerender } = render(list([first, second]));
+
+        expect(getByTestId('List-container')).toContainElement(getByTestId('row-Ab'));
+        expect(getByTestId('row-Ab')).toHaveTextContent('Ab');
+        rerender(list([second, { id: 'C7' }, first]));
+        expect(getByTestId('row-AB')).toHaveTextContent('AB');
+        expect(getByTestId('row-Ab')).toHaveTextContent('Ab');
+        expect(getByTestId('row-Ab')).toHaveAttribute('role', 'button');
+        expect(getByTestId('List-item_c7')).toHaveTextContent('C7');
+        expect(getSortableListTestIds('List', 'C7').item).toBe('List-item_c7');
+    });
+
     describe('Props tests', () => {
         it('should set className on container', async () => {
             const containerClassName = 'container';

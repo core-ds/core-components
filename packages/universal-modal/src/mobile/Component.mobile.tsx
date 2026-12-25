@@ -2,6 +2,7 @@ import React, { forwardRef } from 'react';
 import cn from 'classnames';
 
 import { BaseModal } from '@alfalab/core-components-base-modal';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 
 import { ContentMobile } from './components/content';
 import { FooterMobile } from './components/footer';
@@ -14,7 +15,13 @@ import transitions from './transitions/transitions.mobile.module.css';
 
 export const UniversalModalMobileComponent = forwardRef<HTMLDivElement, UniversalModalMobileProps>(
     (props, ref) => {
-        const { children, className, dataTestId, appearance = 'bottom', ...restProps } = props;
+        const {
+            children,
+            className,
+            dataTestId,
+            appearance = 'bottom',
+            ...restProps
+        } = normalizeTestId(props);
 
         return (
             <BaseModal

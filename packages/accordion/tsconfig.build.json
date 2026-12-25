@@ -9,6 +9,8 @@
         "paths": {
             "@alfalab/core-components-accordion": ["./src"],
             "@alfalab/core-components-accordion/*": ["./src/*"],
+            "@alfalab/core-components-shared": ["../shared/src"],
+            "@alfalab/core-components-shared/*": ["../shared/src/*"],
             "@alfalab/core-components-spring-animation": ["../spring-animation/src"],
             "@alfalab/core-components-spring-animation/*": ["../spring-animation/src/*"],
             "@alfalab/core-components-typography": ["../typography/src"],
@@ -16,6 +18,7 @@
         }
     },
     "references": [
+        { "path": "../shared/tsconfig.build.json" },
         { "path": "../spring-animation/tsconfig.build.json" },
         { "path": "../typography/tsconfig.build.json" }
     ]

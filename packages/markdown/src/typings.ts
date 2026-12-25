@@ -6,6 +6,8 @@ export type PlatformType = 'desktop' | 'mobile';
 export type OverridesComponents = Components;
 
 export type BaseMarkdownProps = {
+    dataTestId?: string;
+
     children: string;
 
     /**

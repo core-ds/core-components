@@ -1,7 +1,7 @@
 import React, { type FC } from 'react';
 import cn from 'classnames';
 
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 
 import { Single } from '../single';
 import { type Size, type StackProps } from '../typings';
@@ -9,16 +9,17 @@ import { getSizeSecondCard } from '../utils';
 
 import styles from './index.module.css';
 
-export const Stack: FC<StackProps> = ({
-    firstCard,
-    secondCard,
-    size = 128,
-    numberOfСards,
-    numberOfCards = numberOfСards,
-    className,
-    align = 'default',
-    dataTestId,
-}) => {
+export const Stack: FC<StackProps> = (props) => {
+    const {
+        firstCard,
+        secondCard,
+        size = 128,
+        numberOfСards,
+        numberOfCards = numberOfСards,
+        className,
+        align = 'default',
+        dataTestId,
+    } = normalizeTestId(props);
     const sizeClassNames = `size-${size}`;
     const secondCardSize = getSizeSecondCard(size, align) as Size;
 

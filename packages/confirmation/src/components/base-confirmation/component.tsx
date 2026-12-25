@@ -1,6 +1,7 @@
 import React, { type ComponentType, type FC, useEffect, useMemo } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { usePrevious } from '@alfalab/hooks';
 
 import { ConfirmationContext } from '../../context';
@@ -18,37 +19,38 @@ const confirmationScreens: { [key: string]: ComponentType<{ mobile?: boolean }> 
     TEMP_BLOCK_OVER: TempBlockOver,
 };
 
-export const BaseConfirmation: FC<ConfirmationProps> = ({
-    state,
-    screen,
-    titleTag = 'h3',
-    alignContent = 'left',
-    children,
-    requiredCharAmount = 5,
-    countdownDuration = ONE_MINUTE,
-    tempBlockDuration = ONE_DAY,
-    phone,
-    blockSmsRetry,
-    dataTestId,
-    className,
-    maxWidth,
-    getScreensMap,
-    onInputFinished,
-    onChangeState,
-    onSmsRetryClick,
-    onChangeScreen,
-    onFatalErrorOkButtonClick,
-    onTempBlockFinished,
-    mobile,
-    clearCodeOnError = true,
-    hideCountdownSection = false,
-    breakpoint,
-    client,
-    initialScreenHintSlot,
-    errorVisibleDuration,
-    strictFocus = false,
-    ...restProps
-}) => {
+export const BaseConfirmation: FC<ConfirmationProps> = (props) => {
+    const {
+        state,
+        screen,
+        titleTag = 'h3',
+        alignContent = 'left',
+        children,
+        requiredCharAmount = 5,
+        countdownDuration = ONE_MINUTE,
+        tempBlockDuration = ONE_DAY,
+        phone,
+        blockSmsRetry,
+        dataTestId,
+        className,
+        maxWidth,
+        getScreensMap,
+        onInputFinished,
+        onChangeState,
+        onSmsRetryClick,
+        onChangeScreen,
+        onFatalErrorOkButtonClick,
+        onTempBlockFinished,
+        mobile,
+        clearCodeOnError = true,
+        hideCountdownSection = false,
+        breakpoint,
+        client,
+        initialScreenHintSlot,
+        errorVisibleDuration,
+        strictFocus = false,
+        ...restProps
+    } = normalizeTestId(props);
     const [timeLeft, startTimer, stopTimer] = useCountdown(countdownDuration);
 
     const prevState = usePrevious(state);

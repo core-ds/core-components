@@ -3,7 +3,6 @@ import mergeRefs from 'react-merge-refs';
 import cn from 'classnames';
 
 import { Badge } from '@alfalab/core-components-badge';
-import { getDataTestId } from '@alfalab/core-components-shared';
 import { useFocus } from '@alfalab/hooks';
 
 import { type CommonProps } from '../../types/common-props';
@@ -186,7 +185,7 @@ export const Step = forwardRef<HTMLDivElement, StepProps>(
 
         return (
             <div
-                data-test-id={getDataTestId(dataTestId, 'step')}
+                data-test-id={dataTestId}
                 role='button'
                 tabIndex={0}
                 ref={mergeRefs([stepRef, ref])}

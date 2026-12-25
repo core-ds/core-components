@@ -6,7 +6,9 @@ exports[`Notification Snapshots tests should match snapshot 1`] = `
   <div
     alfa-portal-container=""
   >
-    <div>
+    <div
+      data-test-id="test-id"
+    >
       <div
         aria-atomic="true"
         aria-live="assertive"

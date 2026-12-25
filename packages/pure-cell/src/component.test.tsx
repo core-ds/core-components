@@ -37,6 +37,12 @@ const PureCellWrapper = (props: Partial<PureCellProps>) => {
     );
 };
 
+it('keeps the direct ID on the section', () => {
+    const { getByTestId } = render(<PureCellWrapper data-test-id='Row-A' />);
+
+    expect(getByTestId('Row-A').tagName).toBe('SECTION');
+});
+
 describe('PureCell', () => {
     Object.defineProperty(window, 'matchMedia', {
         writable: true,
