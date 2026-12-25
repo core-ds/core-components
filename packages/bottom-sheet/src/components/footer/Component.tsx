@@ -2,6 +2,7 @@ import React, { type FC, type ReactNode, useContext, useEffect } from 'react';
 import cn from 'classnames';
 
 import { BaseModalContext } from '@alfalab/core-components-base-modal';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 
 import { type ColorType } from '../../types';
 
@@ -42,13 +43,8 @@ const colorStyles = {
     inverted: invertedColors,
 } as const;
 
-export const Footer: FC<FooterProps> = ({
-    children,
-    className,
-    colors = 'default',
-    sticky,
-    dataTestId,
-}) => {
+export const Footer: FC<FooterProps> = (props) => {
+    const { children, className, colors = 'default', sticky, dataTestId } = normalizeTestId(props);
     const { footerHighlighted, setHasFooter } = useContext(BaseModalContext);
 
     useEffect(() => {

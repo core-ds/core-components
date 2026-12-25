@@ -5,6 +5,12 @@ import { StarMIcon } from '@alfalab/icons-glyph/StarMIcon';
 
 import { IconButton } from './index';
 
+it('keeps the direct ID on the BUTTON element', () => {
+    const { getByTestId } = render(<IconButton icon={StarMIcon} data-test-id='Row-A' />);
+
+    expect(getByTestId('Row-A').tagName).toBe('BUTTON');
+});
+
 describe('IconButton', () => {
     Object.defineProperty(window, 'matchMedia', {
         writable: true,

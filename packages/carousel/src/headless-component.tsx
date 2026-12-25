@@ -2,7 +2,11 @@ import React, { type ReactNode, useEffect, useMemo, useRef, useState } from 'rea
 import mergeRefs from 'react-merge-refs';
 import cn from 'classnames';
 
-import { NoopComponent, PassThroughComponent } from '@alfalab/core-components-shared';
+import {
+    NoopComponent,
+    normalizeTestId,
+    PassThroughComponent,
+} from '@alfalab/core-components-shared';
 import { useLayoutEffect_SAFE_FOR_SSR } from '@alfalab/hooks';
 
 import { CarouselContext } from './context';
@@ -12,34 +16,36 @@ import { clamp, findActiveIndex, getStylePropertyValue, sum } from './utils';
 
 import styles from './index.module.css';
 
-export function HeadlessCarousel<T, U, V>({
-    activeIndex: activeIndexFromProps,
-    defaultActiveIndex = 0,
-    onActiveIndexChange,
-    visibleItems: visibleItemsFromProps = 'auto',
-    gap = 8,
-    height = 'auto',
-    minHeight,
-    style,
-    items = [],
-    colors = 'default',
-    Layout = PassThroughComponent,
-    layoutProps,
-    Navigation = NoopComponent,
-    navigationProps,
-    Pagination = NoopComponent,
-    paginationProps,
-    Wrapper = 'div',
-    Item = 'div',
-    overflow = 'hidden',
-    mouseWheel,
-    touchMoveStopPropagation = false,
-    captureEvent = false,
-    loop = false,
-    shortSwipe = true,
-    longSwipeTimeMs = 300,
-    className,
-}: HeadlessCarouselProps<T, U, V>): ReactNode {
+export function HeadlessCarousel<T, U, V>(props: HeadlessCarouselProps<T, U, V>): ReactNode {
+    const {
+        activeIndex: activeIndexFromProps,
+        defaultActiveIndex = 0,
+        onActiveIndexChange,
+        visibleItems: visibleItemsFromProps = 'auto',
+        gap = 8,
+        height = 'auto',
+        minHeight,
+        style,
+        items = [],
+        colors = 'default',
+        Layout = PassThroughComponent,
+        layoutProps,
+        Navigation = NoopComponent,
+        navigationProps,
+        Pagination = NoopComponent,
+        paginationProps,
+        Wrapper = 'div',
+        Item = 'div',
+        overflow = 'hidden',
+        mouseWheel,
+        touchMoveStopPropagation = false,
+        captureEvent = false,
+        loop = false,
+        shortSwipe = true,
+        longSwipeTimeMs = 300,
+        className,
+        dataTestId,
+    } = normalizeTestId(props);
     const visibleItems =
         visibleItemsFromProps === 'auto' ? 'auto' : clamp(visibleItemsFromProps, 1, items.length);
     const wrapperRef = useRef<HTMLDivElement>(null);
@@ -245,6 +251,7 @@ export function HeadlessCarousel<T, U, V>({
                 <div
                     ref={mergeRefs([swipeRef, mouseWheel ? mouseWheelRef : null])}
                     className={cn(styles.container, className)}
+                    data-test-id={dataTestId}
                     style={{ ...getStyle(), height, minHeight, overflow, ...style }}
                 >
                     <Wrapper
@@ -259,6 +266,7 @@ export function HeadlessCarousel<T, U, V>({
                             return (
                                 <Item
                                     key={item.key}
+                                    data-test-id={normalizeTestId(item).dataTestId}
                                     data-index={index}
                                     className={cn(styles.item, item.className)}
                                     style={{ marginRight: gap, width, height: itemHeight }}

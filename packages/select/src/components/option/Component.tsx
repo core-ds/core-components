@@ -1,6 +1,8 @@
 import React, { type FC, isValidElement } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import { type OptionCommonProps } from '../../typings';
 
 import type stylesDesktop from './desktop/index.module.css';
@@ -17,23 +19,24 @@ type OptionPrivateProps = {
     styles: typeof stylesDesktop | typeof stylesMobile;
 };
 
-export const OptionBase: FC<OptionCommonProps & OptionPrivateProps> = ({
-    size = 48,
-    className,
-    option,
-    children,
-    selected,
-    highlighted,
-    disabled,
-    multiple,
-    mobile,
-    Checkmark,
-    checkmarkPosition = multiple ? 'before' : 'after',
-    innerProps,
-    dataTestId,
-    styles,
-    optionsListWidth = 'content',
-}) => {
+export const OptionBase: FC<OptionCommonProps & OptionPrivateProps> = (props) => {
+    const {
+        size = 48,
+        className,
+        option,
+        children,
+        selected,
+        highlighted,
+        disabled,
+        multiple,
+        mobile,
+        Checkmark,
+        checkmarkPosition = multiple ? 'before' : 'after',
+        innerProps,
+        dataTestId,
+        styles,
+        optionsListWidth = 'content',
+    } = normalizeTestId(props);
     const content = children || option.content || option.key;
     const { showCheckMark = true } = option;
 

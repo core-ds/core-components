@@ -1,6 +1,8 @@
 import React, { type FC } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import { Actions } from './components/actions-control';
 import { Content } from './components/content';
 import { StatusControl } from './components/status-control';
@@ -10,13 +12,8 @@ import { type FileUploadItemProps } from './types/file-upload-item-props';
 
 import styles from './index.module.css';
 
-export const FileUploadItemComponent: FC<FileUploadItemProps> = ({
-    className,
-    children,
-    dataTestId,
-    uploadStatus,
-    ...rest
-}) => {
+export const FileUploadItemComponent: FC<FileUploadItemProps> = (props) => {
+    const { className, children, dataTestId, uploadStatus, ...rest } = normalizeTestId(props);
     const contextValue = useContextValue({ uploadStatus, ...rest });
 
     return (

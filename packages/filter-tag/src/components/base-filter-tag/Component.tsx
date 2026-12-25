@@ -1,6 +1,7 @@
 import React, { forwardRef, type KeyboardEvent, type MouseEvent, useRef } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { useFocus } from '@alfalab/hooks';
 import { ChevronDownMIcon } from '@alfalab/icons-glyph/ChevronDownMIcon';
 import { ChevronDownSIcon } from '@alfalab/icons-glyph/ChevronDownSIcon';
@@ -21,8 +22,8 @@ const colorStyles = {
 };
 
 export const BaseFilterTag = forwardRef<HTMLDivElement, BaseFilterTagProps & PrivateProps>(
-    (
-        {
+    (props, ref) => {
+        const {
             children,
             checked,
             disabled,
@@ -41,9 +42,7 @@ export const BaseFilterTag = forwardRef<HTMLDivElement, BaseFilterTagProps & Pri
             colors = 'default',
             colorStylesMap = { default: {}, inverted: {} },
             leftAddons,
-        },
-        ref,
-    ) => {
+        } = normalizeTestId(props);
         const valueRef = useRef<HTMLButtonElement>(null);
 
         const [focused] = useFocus(valueRef, 'keyboard');

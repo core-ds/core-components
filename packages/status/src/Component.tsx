@@ -1,6 +1,8 @@
 import React, { type FC, type ReactNode } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import { type COLORS, type SIZES } from './consts';
 
 import styles from './index.module.css';
@@ -77,18 +79,20 @@ const logWarning = () => {
     );
 };
 
-export const Status: FC<StatusProps> = ({
-    className,
-    view = 'muted-alt',
-    color = 'green',
-    children,
-    dataTestId,
-    size = 20,
-    shape = 'rectangular',
-    uppercase = true,
-    leftAddons,
-    rightAddons,
-}) => {
+export const Status: FC<StatusProps> = (props) => {
+    const {
+        className,
+        view = 'muted-alt',
+        color = 'green',
+        children,
+        dataTestId,
+        size = 20,
+        shape = 'rectangular',
+        uppercase = true,
+        leftAddons,
+        rightAddons,
+    } = normalizeTestId(props);
+
     if (view === 'soft') {
         logWarning();
     }

@@ -13,6 +13,8 @@
             "@alfalab/core-components-pagination/*": ["../pagination/src/*"],
             "@alfalab/core-components-select": ["../select/src"],
             "@alfalab/core-components-select/*": ["../select/src/*"],
+            "@alfalab/core-components-shared": ["../shared/src"],
+            "@alfalab/core-components-shared/*": ["../shared/src/*"],
             "@alfalab/core-components-table": ["./src"],
             "@alfalab/core-components-table/*": ["./src/*"]
         }
@@ -20,6 +22,7 @@
     "references": [
         { "path": "../button/tsconfig.build.json" },
         { "path": "../pagination/tsconfig.build.json" },
-        { "path": "../select/tsconfig.build.json" }
+        { "path": "../select/tsconfig.build.json" },
+        { "path": "../shared/tsconfig.build.json" }
     ]
 }

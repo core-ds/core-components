@@ -86,6 +86,8 @@ export interface TabBarProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onCha
 }
 
 export interface PublicTabProps extends Omit<AllHTMLAttributes<unknown>, 'onChange' | 'label'> {
+    dataTestId?: string;
+
     /**
      * Кастомный компонент таба.
      * @default button
@@ -142,9 +144,6 @@ export interface PublicTabProps extends Omit<AllHTMLAttributes<unknown>, 'onChan
 }
 
 export interface PrivateTabProps
-    extends Pick<
-        TabBarProps,
-        'tabClassNames' | 'onChange' | 'dataTestId' | 'accentColor' | 'bgColor'
-    > {
+    extends Pick<TabBarProps, 'tabClassNames' | 'onChange' | 'accentColor' | 'bgColor'> {
     selected: boolean;
 }

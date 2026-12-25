@@ -13,6 +13,7 @@ type ActivatorNode = 'cell' | 'control';
 
 export type Items = Array<{
     id: UniqueIdentifier;
+    dataTestId?: string;
     disabled?: boolean;
 }>;
 

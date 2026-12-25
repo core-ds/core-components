@@ -13,7 +13,7 @@ import mergeRefs from 'react-merge-refs';
 import cn from 'classnames';
 
 import { PolymorphicInput } from '@alfalab/core-components-polymorphic';
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 import { StatusBadge } from '@alfalab/core-components-status-badge';
 import { useFocus, useLayoutEffect_SAFE_FOR_SSR } from '@alfalab/hooks';
 
@@ -42,8 +42,8 @@ export const BaseInput = forwardRef<
     }
 >(
     // eslint-disable-next-line complexity
-    (
-        {
+    (props, ref) => {
+        const {
             size = defaultProps.size,
             type = 'text',
             block = false,
@@ -87,9 +87,7 @@ export const BaseInput = forwardRef<
             fontWeight = defaultProps.fontWeight(bold),
             as: Component = PolymorphicInput,
             ...restProps
-        },
-        ref,
-    ) => {
+        } = normalizeTestId(props);
         const { onKeyDown, onMouseEnter, onMouseLeave } = restProps;
         const uncontrolled = value === undefined;
         const readOnly = readOnlyProp || disableUserInput;

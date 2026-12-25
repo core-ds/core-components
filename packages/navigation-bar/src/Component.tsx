@@ -1,7 +1,7 @@
 import React, { forwardRef, type ReactNode, useEffect, useRef, useState } from 'react';
 import cn from 'classnames';
 
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 
 import styles from './index.module.css';
 
@@ -93,126 +93,122 @@ export interface NavigationBarProps {
     dataTestId?: string;
 }
 
-export const NavigationBar = forwardRef<HTMLDivElement, NavigationBarProps>(
-    (
-        {
-            align = 'center',
-            rightAddons,
-            leftAddons,
-            bottomAddons,
-            sticky,
-            border,
-            subtitle,
-            title,
-            children,
-            backgroundColor = 'var(--color-light-base-bg-primary)',
-            contentWrapperClassName,
-            className,
-            contentClassName,
-            rightAddonsClassName,
-            leftAddonsClassName,
-            bottomAddonsClassName,
-            dataTestId,
-        },
-        ref,
-    ) => {
-        const [titleMargin, setTitleMargin] = useState({ left: 0, right: 0 });
-        const leftAddonsRef = useRef<HTMLDivElement>(null);
-        const rightAddonsRef = useRef<HTMLDivElement>(null);
-        const hasLeftAddons = leftAddons && align !== 'left';
+export const NavigationBar = forwardRef<HTMLDivElement, NavigationBarProps>((props, ref) => {
+    const {
+        align = 'center',
+        rightAddons,
+        leftAddons,
+        bottomAddons,
+        sticky,
+        border,
+        subtitle,
+        title,
+        children,
+        backgroundColor = 'var(--color-light-base-bg-primary)',
+        contentWrapperClassName,
+        className,
+        contentClassName,
+        rightAddonsClassName,
+        leftAddonsClassName,
+        bottomAddonsClassName,
+        dataTestId,
+    } = normalizeTestId(props);
+    const [titleMargin, setTitleMargin] = useState({ left: 0, right: 0 });
+    const leftAddonsRef = useRef<HTMLDivElement>(null);
+    const rightAddonsRef = useRef<HTMLDivElement>(null);
+    const hasLeftAddons = leftAddons && align !== 'left';
 
-        // добавляет отступ для того чтобы title находился по центру не зависимо от ширины аддонов
-        useEffect(() => {
-            const leftAddonsWidth = leftAddonsRef.current?.offsetWidth || 0;
-            const rightAddonsWidth = rightAddonsRef.current?.offsetWidth || 0;
+    // добавляет отступ для того чтобы title находился по центру не зависимо от ширины аддонов
+    useEffect(() => {
+        const leftAddonsWidth = leftAddonsRef.current?.offsetWidth || 0;
+        const rightAddonsWidth = rightAddonsRef.current?.offsetWidth || 0;
 
-            const marginSize = Math.abs(rightAddonsWidth - leftAddonsWidth);
-            const shouldAddLeftMargin = rightAddonsWidth - leftAddonsWidth > 0;
+        const marginSize = Math.abs(rightAddonsWidth - leftAddonsWidth);
+        const shouldAddLeftMargin = rightAddonsWidth - leftAddonsWidth > 0;
 
-            setTitleMargin((prev) => {
-                const newState = shouldAddLeftMargin
-                    ? { left: marginSize, right: 0 }
-                    : { left: 0, right: marginSize };
+        setTitleMargin((prev) => {
+            const newState = shouldAddLeftMargin
+                ? { left: marginSize, right: 0 }
+                : { left: 0, right: marginSize };
 
-                const isStateChanged = prev.left !== newState.left || prev.right !== newState.right;
+            const isStateChanged = prev.left !== newState.left || prev.right !== newState.right;
 
-                return isStateChanged ? newState : prev;
-            });
-        }, [hasLeftAddons, leftAddons, rightAddons]);
+            return isStateChanged ? newState : prev;
+        });
+    }, [hasLeftAddons, leftAddons, rightAddons]);
 
-        return (
-            <div
-                ref={ref}
-                className={cn(
-                    styles.component,
-                    {
-                        [styles.border]: border,
-                        [styles.sticky]: sticky,
-                    },
-                    className,
+    return (
+        <div
+            ref={ref}
+            className={cn(
+                styles.component,
+                {
+                    [styles.border]: border,
+                    [styles.sticky]: sticky,
+                },
+                className,
+            )}
+            style={{
+                ...(backgroundColor && { backgroundColor }),
+            }}
+            data-test-id={dataTestId}
+        >
+            <div className={cn(styles.mainLine, styles[align], contentClassName)}>
+                {hasLeftAddons && (
+                    <div className={cn(styles.addons, leftAddonsClassName)} ref={leftAddonsRef}>
+                        {leftAddons}
+                    </div>
                 )}
-                style={{
-                    ...(backgroundColor && { backgroundColor }),
-                }}
-                data-test-id={dataTestId}
-            >
-                <div className={cn(styles.mainLine, styles[align], contentClassName)}>
-                    {hasLeftAddons && (
-                        <div className={cn(styles.addons, leftAddonsClassName)} ref={leftAddonsRef}>
-                            {leftAddons}
-                        </div>
-                    )}
 
-                    {children && <div className={styles.children}>{children}</div>}
+                {children && <div className={styles.children}>{children}</div>}
 
-                    {title && (
+                {title && (
+                    <div
+                        className={cn(styles.content, contentWrapperClassName, {
+                            [styles[align]]: !hasLeftAddons,
+                        })}
+                        style={{
+                            ...(align === 'center'
+                                ? {
+                                      marginLeft: titleMargin.left,
+                                      marginRight: titleMargin.right,
+                                  }
+                                : null),
+                        }}
+                    >
                         <div
-                            className={cn(styles.content, contentWrapperClassName, {
-                                [styles[align]]: !hasLeftAddons,
+                            className={cn(styles.title, {
+                                [styles[align]]: !hasLeftAddons && !subtitle,
                             })}
-                            style={{
-                                ...(align === 'center'
-                                    ? {
-                                          marginLeft: titleMargin.left,
-                                          marginRight: titleMargin.right,
-                                      }
-                                    : null),
-                            }}
+                            data-test-id={getDataTestId(dataTestId, 'title')}
                         >
+                            {title}
+                        </div>
+
+                        {subtitle && (
                             <div
-                                className={cn(styles.title, {
-                                    [styles[align]]: !hasLeftAddons && !subtitle,
-                                })}
-                                data-test-id={getDataTestId(dataTestId, 'title')}
+                                className={styles.subtitle}
+                                data-test-id={getDataTestId(dataTestId, 'subtitle')}
                             >
-                                {title}
+                                {subtitle}
                             </div>
+                        )}
+                    </div>
+                )}
 
-                            {subtitle && (
-                                <div
-                                    className={styles.subtitle}
-                                    data-test-id={getDataTestId(dataTestId, 'subtitle')}
-                                >
-                                    {subtitle}
-                                </div>
-                            )}
-                        </div>
-                    )}
-
-                    {rightAddons && (
-                        <div
-                            className={cn(styles.rightAddons, styles.addons, rightAddonsClassName)}
-                            ref={rightAddonsRef}
-                        >
-                            {rightAddons}
-                        </div>
-                    )}
-                </div>
-
-                {bottomAddons && <div className={bottomAddonsClassName}>{bottomAddons}</div>}
+                {rightAddons && (
+                    <div
+                        className={cn(styles.rightAddons, styles.addons, rightAddonsClassName)}
+                        ref={rightAddonsRef}
+                    >
+                        {rightAddons}
+                    </div>
+                )}
             </div>
-        );
-    },
-);
+
+            {bottomAddons && <div className={bottomAddonsClassName}>{bottomAddons}</div>}
+        </div>
+    );
+});
 
 NavigationBar.displayName = 'NavigationBar';

@@ -2,6 +2,7 @@ import React, { type ReactNode } from 'react';
 import cn from 'classnames';
 
 import { ButtonMobile, type ButtonMobileProps } from '@alfalab/core-components-button/mobile';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 
 import styles from './index.module.css';
 
@@ -42,14 +43,16 @@ export interface KeyPadButtonProps<T> {
     title?: string;
 }
 
-export function KeyPadButton<T extends ReactNode>({
-    children,
-    onClick,
-    view = 'secondary',
-    buttonClassName,
-    dataTestId,
-    title,
-}: KeyPadButtonProps<T>) {
+export function KeyPadButton<T extends ReactNode>(props: KeyPadButtonProps<T>) {
+    const {
+        children,
+        onClick,
+        view = 'secondary',
+        buttonClassName,
+        dataTestId,
+        title,
+    } = normalizeTestId(props);
+
     return (
         <ButtonMobile
             className={cn(styles.button, styles[view], buttonClassName)}

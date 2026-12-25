@@ -21,7 +21,13 @@ import {
     type UseMultipleSelectionState,
 } from 'downshift';
 
-import { getDataTestId, isClient, programmaticFocus } from '@alfalab/core-components-shared';
+import {
+    getDataTestId,
+    getDirectTestId,
+    isClient,
+    normalizeTestId,
+    programmaticFocus,
+} from '@alfalab/core-components-shared';
 
 import {
     type AnyObject,
@@ -136,7 +142,7 @@ export const BaseSelect = forwardRef<unknown, ComponentProps>(
             BottomSheet,
             limitDynamicOptionGroupSize,
             environment = isClient() ? window : undefined,
-        } = props;
+        } = normalizeTestId(props);
         const shouldSearchBlurRef = useRef(true);
         const fieldRef = useRef<HTMLInputElement>(null);
         const listRef = useRef<HTMLDivElement>(null);
@@ -478,8 +484,14 @@ export const BaseSelect = forwardRef<unknown, ComponentProps>(
             [flatOptions, setSelectedItems],
         );
 
+        const sharedOptionProps = optionProps as Partial<OptionProps>;
+        const optionTestId =
+            sharedOptionProps?.dataTestId ??
+            getDirectTestId(sharedOptionProps) ??
+            getDataTestId(dataTestId, 'option');
+
         const getOptionProps = (option: OptionShape, index: number): OptionProps => ({
-            ...(optionProps as object),
+            ...sharedOptionProps,
             mobile: view === 'mobile',
             className: cn(optionClassName, {
                 [styles.option]: view === 'desktop',
@@ -505,7 +517,7 @@ export const BaseSelect = forwardRef<unknown, ComponentProps>(
             disabled: option.disabled,
             highlighted: index === highlightedIndex,
             selected: selectedItems.some(({ key }) => key === option.key),
-            dataTestId: getDataTestId(dataTestId, 'option'),
+            dataTestId: normalizeTestId(option).dataTestId ?? optionTestId,
             optionsListWidth,
         });
 
@@ -671,7 +683,11 @@ export const BaseSelect = forwardRef<unknown, ComponentProps>(
                         groupOptionProps={groupOptionProps}
                         getOptionProps={getOptionProps}
                         visibleOptions={view === 'desktop' ? visibleOptions : 0}
-                        dataTestId={getDataTestId(dataTestId, 'options-list')}
+                        dataTestId={
+                            listProps.dataTestId ??
+                            getDirectTestId(listProps) ??
+                            getDataTestId(dataTestId, 'options-list')
+                        }
                         header={renderOptionsListHeader()}
                         optionGroupClassName={cn(optionGroupClassName, {
                             [mobileStyles.optionGroup]: view === 'mobile',

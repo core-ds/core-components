@@ -65,6 +65,24 @@ const renderTabs = (
     );
 
 describe('Tabs', () => {
+    it.each(tabVariants)('keeps wrapper and tablist IDs separate', (Component, view) => {
+        const { getByTestId, getByRole } = render(
+            <Component selectedId='A' view={view} dataTestId='List' data-test-id='Wrapper'>
+                <Tab id='A' title='A' data-test-id='Panel'>
+                    A
+                </Tab>
+                <Tab id='B' title='B'>
+                    B
+                </Tab>
+            </Component>,
+        );
+
+        expect(getByTestId('Wrapper')).toContainElement(getByTestId('List'));
+        expect(getByTestId('List')).toBe(getByRole('tablist'));
+        expect(getByTestId('Panel')).toBe(getByRole('tabpanel'));
+        expect(getByTestId('Panel-toggle')).toBe(getByRole('tab', { name: 'A' }));
+    });
+
     describe('Snapshots tests', () => {
         it.each(tabVariants)('should match snapshot', (Component, view) => {
             const { container } = renderTabs(Component, { view });

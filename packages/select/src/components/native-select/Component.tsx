@@ -1,5 +1,7 @@
 import React, { forwardRef, type SelectHTMLAttributes, useCallback } from 'react';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import { type GroupShape, type OptionShape } from '../../typings';
 import { isGroup } from '../../utils';
 
@@ -16,7 +18,11 @@ export type NativeSelectProps = SelectHTMLAttributes<HTMLSelectElement> & {
 };
 
 const Option = ({ option }: { option: OptionShape }) => (
-    <option value={option.key} disabled={option.disabled}>
+    <option
+        value={option.key}
+        disabled={option.disabled}
+        data-test-id={normalizeTestId(option).dataTestId}
+    >
         {typeof option.content === 'string' ? option.content : option.key}
     </option>
 );

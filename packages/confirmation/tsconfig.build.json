@@ -17,6 +17,8 @@
             "@alfalab/core-components-link/*": ["../link/src/*"],
             "@alfalab/core-components-mq": ["../mq/src"],
             "@alfalab/core-components-mq/*": ["../mq/src/*"],
+            "@alfalab/core-components-shared": ["../shared/src"],
+            "@alfalab/core-components-shared/*": ["../shared/src/*"],
             "@alfalab/core-components-spinner": ["../spinner/src"],
             "@alfalab/core-components-spinner/*": ["../spinner/src/*"],
             "@alfalab/core-components-typography": ["../typography/src"],
@@ -28,6 +30,7 @@
         { "path": "../code-input/tsconfig.build.json" },
         { "path": "../link/tsconfig.build.json" },
         { "path": "../mq/tsconfig.build.json" },
+        { "path": "../shared/tsconfig.build.json" },
         { "path": "../spinner/tsconfig.build.json" },
         { "path": "../typography/tsconfig.build.json" }
     ]

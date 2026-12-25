@@ -2,6 +2,7 @@ import React, { type ButtonHTMLAttributes, type ElementType, type FC } from 'rea
 import cn from 'classnames';
 
 import { IconButton, type IconButtonProps } from '@alfalab/core-components-icon-button';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { CrossHeavyMIcon } from '@alfalab/icons-glyph/CrossHeavyMIcon';
 import { CrossMIcon } from '@alfalab/icons-glyph/CrossMIcon';
 
@@ -59,16 +60,17 @@ export interface CloserProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     ) => void;
 }
 
-export const Closer: FC<CloserProps> = ({
-    view,
-    className,
-    sticky,
-    icon = view === 'desktop' ? CrossHeavyMIcon : CrossMIcon,
-    colors = 'default',
-    dataTestId,
-    onClose,
-    ...restProps
-}) => {
+export const Closer: FC<CloserProps> = (props) => {
+    const {
+        view,
+        className,
+        sticky,
+        icon = view === 'desktop' ? CrossHeavyMIcon : CrossMIcon,
+        colors = 'default',
+        dataTestId,
+        onClose,
+        ...restProps
+    } = normalizeTestId(props);
     const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         onClose?.(event, 'closerClick');
     };

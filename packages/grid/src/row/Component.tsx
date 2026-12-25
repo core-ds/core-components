@@ -1,6 +1,8 @@
 import React, { useMemo } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import { type ResponsivePropertyType } from '../typings';
 import { createClassNames } from '../utils';
 
@@ -52,22 +54,23 @@ export type RowProps = {
     dataTestId?: string;
 };
 
-export const Row: React.FC<RowProps> = ({
-    tag: Component = 'div',
-    className,
-    gutter = {
-        mobile: {
-            s: 16,
+export const Row: React.FC<RowProps> = (props) => {
+    const {
+        tag: Component = 'div',
+        className,
+        gutter = {
+            mobile: {
+                s: 16,
+            },
+            desktop: {
+                m: 24,
+            },
         },
-        desktop: {
-            m: 24,
-        },
-    },
-    align,
-    justify = 'between',
-    children,
-    dataTestId,
-}) => {
+        align,
+        justify = 'between',
+        children,
+        dataTestId,
+    } = normalizeTestId(props);
     const classNames = useMemo(() => createClassNames({ gutter }, guttersStyles), [gutter]);
 
     return (

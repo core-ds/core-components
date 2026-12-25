@@ -69,6 +69,17 @@ describe.each(pickerButtonVariants)('Snapshots tests', (Component) => {
 });
 
 describe('Attributes tests', () => {
+    it.each(pickerButtonVariants)('identifies the root, button and option', async (Component) => {
+        const items = [{ key: 'A', content: 'Action', dataTestId: 'Action-A' }];
+        const { getByTestId, findByTestId } = render(
+            <Component data-test-id='Picker' options={items} open={true} />,
+        );
+
+        expect(getByTestId('Picker')).toContainElement(getByTestId('Picker-field'));
+        expect(getByTestId('Picker-field').tagName).toBe('BUTTON');
+        expect(await findByTestId('Action-A')).toHaveTextContent('Action');
+    });
+
     it.each(pickerButtonVariants)('should set data-test-id attribute', async (Component) => {
         render(<Component className={className} dataTestId={testId} options={options} />);
 

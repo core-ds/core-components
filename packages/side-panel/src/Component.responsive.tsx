@@ -3,6 +3,7 @@ import React, { type FC, forwardRef, useContext, useMemo } from 'react';
 import { type BaseModalProps } from '@alfalab/core-components-base-modal';
 import { type DrawerProps } from '@alfalab/core-components-drawer';
 import { useIsDesktop } from '@alfalab/core-components-mq';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 
 import { Controls } from './components/controls';
 import { Header } from './components/header/Component';
@@ -60,8 +61,8 @@ function createResponsive<DesktopType extends FC, MobileType extends FC>(
 }
 
 const SidePanelResponsiveComponent = forwardRef<HTMLDivElement, SidePanelResponsiveProps>(
-    (
-        {
+    (props, ref) => {
+        const {
             children,
             breakpoint,
             client,
@@ -69,9 +70,7 @@ const SidePanelResponsiveComponent = forwardRef<HTMLDivElement, SidePanelRespons
             size = 500,
             dataTestId,
             ...restProps
-        },
-        ref,
-    ) => {
+        } = normalizeTestId(props);
         const isDesktop = useIsDesktop(breakpoint, defaultMatchMediaValue);
 
         const view = isDesktop ? 'desktop' : 'mobile';

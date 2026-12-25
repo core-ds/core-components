@@ -1,6 +1,8 @@
 import React, { type FC, type ReactEventHandler, useEffect, useRef, useState } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import styles from './index.module.css';
 
 export const ASPECT_RATIO = 0.63;
@@ -67,19 +69,20 @@ export type CardImageProps = {
     dataTestId?: string;
 };
 
-export const CardImage: FC<CardImageProps> = ({
-    cardId,
-    layers = 'BACKGROUND,CARD_NUMBER,CARD_HOLDER,PAY_PASS,CHIP,LOGO,PAYMENT_SYSTEM,RESERVED_1,RESERVED_2,VALID_DATE',
-    width = DEFAULT_WIDTH,
-    baseUrl = DEFAULT_BASE_URL,
-    rounded = true,
-    alt,
-    id,
-    dataTestId,
-    onLoad,
-    onError,
-    className,
-}) => {
+export const CardImage: FC<CardImageProps> = (props) => {
+    const {
+        cardId,
+        layers = 'BACKGROUND,CARD_NUMBER,CARD_HOLDER,PAY_PASS,CHIP,LOGO,PAYMENT_SYSTEM,RESERVED_1,RESERVED_2,VALID_DATE',
+        width = DEFAULT_WIDTH,
+        baseUrl = DEFAULT_BASE_URL,
+        rounded = true,
+        alt,
+        id,
+        dataTestId,
+        onLoad,
+        onError,
+        className,
+    } = normalizeTestId(props);
     const [loaded, setLoaded] = useState(false);
     const image = useRef<HTMLImageElement>(null);
     const height = width * ASPECT_RATIO;

@@ -9,9 +9,14 @@
         "paths": {
             "@alfalab/core-components-list": ["./src"],
             "@alfalab/core-components-list/*": ["./src/*"],
+            "@alfalab/core-components-shared": ["../shared/src"],
+            "@alfalab/core-components-shared/*": ["../shared/src/*"],
             "@alfalab/core-components-typography": ["../typography/src"],
             "@alfalab/core-components-typography/*": ["../typography/src/*"]
         }
     },
-    "references": [{ "path": "../typography/tsconfig.build.json" }]
+    "references": [
+        { "path": "../shared/tsconfig.build.json" },
+        { "path": "../typography/tsconfig.build.json" }
+    ]
 }

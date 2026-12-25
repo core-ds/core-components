@@ -4,6 +4,14 @@ import { render } from '@testing-library/react';
 import { Amount, CurrencyCodes } from '.';
 
 describe('Amount', () => {
+    it.each([Amount, Amount.Pure])('keeps the direct ID on the amount', (Component) => {
+        const { getByTestId } = render(
+            <Component value={100} minority={100} data-test-id='Sum-A' />,
+        );
+
+        expect(getByTestId('Sum-A').tagName).toBe('SPAN');
+    });
+
     it('should match snapshots for base and Pure components', () => {
         const { container } = render(
             <React.Fragment>

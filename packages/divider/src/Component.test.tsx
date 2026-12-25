@@ -3,6 +3,12 @@ import { render } from '@testing-library/react';
 
 import { Divider } from './index';
 
+it('keeps the direct ID on the HR element', () => {
+    const { getByTestId } = render(<Divider data-test-id='Row-A' />);
+
+    expect(getByTestId('Row-A').tagName).toBe('HR');
+});
+
 describe('Divider', () => {
     describe('Snapshots tests', () => {
         it('should match snapshot', () => {

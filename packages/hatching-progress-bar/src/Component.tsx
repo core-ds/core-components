@@ -1,6 +1,8 @@
 import React from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import styles from './index.module.css';
 
 export type HatchingProgressBarProps = {
@@ -39,27 +41,37 @@ export type HatchingProgressBarProps = {
 };
 
 export const HatchingProgressBar = React.forwardRef<HTMLDivElement, HatchingProgressBarProps>(
-    ({ className, value, hatchValue, view = 'positive', dataTestId }, ref) => (
-        // eslint-disable-next-line jsx-a11y/control-has-associated-label
-        <div
-            role='progressbar'
-            aria-valuenow={Math.round(value)}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            className={cn(styles.container, className)}
-            data-test-id={dataTestId}
-            ref={ref}
-        >
+    (props, ref) => {
+        const {
+            className,
+            value,
+            hatchValue,
+            view = 'positive',
+            dataTestId,
+        } = normalizeTestId(props);
+
+        return (
+            // eslint-disable-next-line jsx-a11y/control-has-associated-label
             <div
-                className={styles.hatch}
-                style={{ transform: `translateX(${hatchValue - 100}%)` }}
-            />
-            <div
-                className={cn(styles.filled, styles[view])}
-                style={{ transform: `translateX(${value - 100}%)` }}
-            />
-        </div>
-    ),
+                role='progressbar'
+                aria-valuenow={Math.round(value)}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                className={cn(styles.container, className)}
+                data-test-id={dataTestId}
+                ref={ref}
+            >
+                <div
+                    className={styles.hatch}
+                    style={{ transform: `translateX(${hatchValue - 100}%)` }}
+                />
+                <div
+                    className={cn(styles.filled, styles[view])}
+                    style={{ transform: `translateX(${value - 100}%)` }}
+                />
+            </div>
+        );
+    },
 );
 
 HatchingProgressBar.displayName = 'HatchingProgressBar';

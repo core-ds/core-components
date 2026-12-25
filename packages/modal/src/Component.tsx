@@ -3,6 +3,7 @@ import mergeRefs from 'react-merge-refs';
 import cn from 'classnames';
 
 import { BaseModal } from '@alfalab/core-components-base-modal';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 
 import { ResponsiveContext } from './ResponsiveContext';
 import { type ModalDesktopProps, type View } from './typings';
@@ -13,8 +14,8 @@ import mobileStyles from './mobile/mobile.module.css';
 import transitions from './transitions.module.css';
 
 export const Modal = forwardRef<HTMLDivElement, ModalDesktopProps & { view: View }>(
-    (
-        {
+    (props, ref) => {
+        const {
             size = 500,
             fixedPosition,
             children,
@@ -24,9 +25,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalDesktopProps & { view: View
             view,
             dataTestId,
             ...restProps
-        },
-        ref,
-    ) => {
+        } = normalizeTestId(props);
         const modalRef = useRef<HTMLElement>(null);
 
         const handleEntered = (node: HTMLElement, isAppearing: boolean) => {

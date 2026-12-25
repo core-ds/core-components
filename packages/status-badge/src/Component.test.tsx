@@ -17,6 +17,17 @@ const viewOptions: StatusBadgeProps['view'][] = [
 const sizeOptions: StatusBadgeProps['size'][] = [16, 20, 24, 32, 40];
 
 describe('Badge', () => {
+    it('accepts a direct ID and gives dataTestId priority on the same node', () => {
+        const { rerender } = render(<StatusBadge view='positive-checkmark' data-test-id='Row-A' />);
+        const badge = screen.getByTestId('Row-A');
+
+        expect(badge.tagName).toBe('DIV');
+        rerender(<StatusBadge view='positive-checkmark' data-test-id='Row-A' dataTestId='B' />);
+        expect(screen.getByTestId('B')).toBe(badge);
+        rerender(<StatusBadge view='positive-checkmark' />);
+        expect(badge).not.toHaveAttribute('data-test-id');
+    });
+
     describe('Snapshots tests', () => {
         for (const view of viewOptions) {
             it('should match snapshot with view=' + view, () => {

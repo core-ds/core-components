@@ -1,6 +1,7 @@
 import React, { type ReactNode } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { TypographyText } from '@alfalab/core-components-typography';
 
 import styles from './index.module.css';
@@ -26,7 +27,8 @@ export type CommentProps = {
     children?: ReactNode;
 };
 
-export const Comment: React.FC<CommentProps> = ({ className, dataTestId, children, rowLimit }) => {
+export const Comment: React.FC<CommentProps> = (props) => {
+    const { className, dataTestId, children, rowLimit } = normalizeTestId(props);
     const textClassName = rowLimit && styles[`rowLimit${rowLimit}`];
 
     return (

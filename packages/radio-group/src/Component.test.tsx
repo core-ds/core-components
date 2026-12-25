@@ -30,6 +30,12 @@ const TagGroup = ({ ...restProps }: Partial<RadioGroupProps>) => (
     </RadioGroup>
 );
 
+it('keeps the direct ID on the DIV element', () => {
+    const { getByTestId } = render(<Group data-test-id='Row-A' />);
+
+    expect(getByTestId('Row-A').tagName).toBe('DIV');
+});
+
 describe('RadioGroup', () => {
     Object.defineProperty(window, 'matchMedia', {
         writable: true,

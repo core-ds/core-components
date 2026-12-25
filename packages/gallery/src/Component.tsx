@@ -4,6 +4,7 @@ import type SwiperCore from 'swiper';
 
 import { BaseModal } from '@alfalab/core-components-base-modal';
 import { useIsDesktop } from '@alfalab/core-components-mq';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 
 import { BottomButton } from './components/bottom-button';
 import { Single } from './components/image-viewer/single';
@@ -16,6 +17,8 @@ import { type GalleryCustomButton, type GalleryImage, type ImageMeta } from './t
 import styles from './index.module.css';
 
 export type GalleryProps = {
+    dataTestId?: string;
+
     /**
      * Управление видимостью
      */
@@ -71,17 +74,19 @@ const DEFAULT_HIDE_NAVIGATION = false;
 
 const Backdrop = () => null;
 
-export const Gallery: FC<GalleryProps> = ({
-    open,
-    images,
-    slideIndex,
-    initialSlide = 0,
-    loop = true,
-    onClose,
-    onSlideIndexChange,
-    popupClassName,
-    customButton,
-}) => {
+export const Gallery: FC<GalleryProps> = (props) => {
+    const {
+        dataTestId,
+        open,
+        images,
+        slideIndex,
+        initialSlide = 0,
+        loop = true,
+        onClose,
+        onSlideIndexChange,
+        popupClassName,
+        customButton,
+    } = normalizeTestId(props);
     const currentSlideIndexState = useState(initialSlide);
     const uncontrolled = slideIndex === undefined;
     const [currentSlideIndex, setCurrentSlideIndex] = uncontrolled
@@ -335,6 +340,7 @@ export const Gallery: FC<GalleryProps> = ({
     return (
         <GalleryContext.Provider value={galleryContext}>
             <BaseModal
+                dataTestId={dataTestId}
                 open={open}
                 className={cn(styles.modal, popupClassName)}
                 onEscapeKeyDown={handleEscapeKeyDown}
