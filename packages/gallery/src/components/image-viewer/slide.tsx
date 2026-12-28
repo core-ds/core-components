@@ -1,4 +1,4 @@
-import React, { type FC, type ReactNode, useContext, useRef } from 'react';
+import React, { type FC, type ReactNode, useCallback, useContext, useEffect, useRef } from 'react';
 import cn from 'classnames';
 
 import { Spinner } from '@alfalab/core-components-spinner';
@@ -64,48 +64,49 @@ type SlideProps = {
     isActive: boolean;
     image: GalleryImage;
     meta?: ImageMeta;
-    containerAspectRatio: number;
-    imageAspectRatio: number;
     index: number;
-    containerHeight: number;
     slideVisible: boolean;
 };
 
-export const Slide: FC<SlideProps> = ({
-    isActive,
-    meta,
-    containerAspectRatio,
-    imageAspectRatio,
-    image,
-    index,
-    containerHeight,
-    slideVisible,
-}) => {
-    const { view, setHideNavigation, hideNavigation } = useContext(GalleryContext);
+export const Slide: FC<SlideProps> = ({ isActive, meta, image, index, slideVisible }) => {
+    const { view, setHideNavigation, hideNavigation, getSwiper, singleSlide } =
+        useContext(GalleryContext);
     const { handleLoad, handleLoadError } = useHandleImageViewer();
 
     const broken = Boolean(meta?.broken);
     const small = isSmallImage(meta);
-    const verticalImageFit = !small && containerAspectRatio > imageAspectRatio;
-    const horizontalImageFit = !small && containerAspectRatio <= imageAspectRatio;
 
-    const singleClickTimeoutRef = useRef<number | null>(null);
-    const clickCountRef = useRef<number>(0);
+    const swiper = view === 'mobile' && !singleSlide ? getSwiper() : undefined;
+    const tapTimer = useRef<number>();
 
-    const handleContainerClick: React.MouseEventHandler<HTMLDivElement> = () => {
-        clickCountRef.current += 1;
-        if (clickCountRef.current === 1) {
-            singleClickTimeoutRef.current = window.setTimeout(() => {
-                setHideNavigation(!hideNavigation);
-                singleClickTimeoutRef.current = null;
-                clickCountRef.current = 0;
-            }, 300);
-        } else if (singleClickTimeoutRef.current) {
-            window.clearTimeout(singleClickTimeoutRef.current);
-            singleClickTimeoutRef.current = null;
-            clickCountRef.current = 0;
+    const cancelTap = useCallback(() => {
+        window.clearTimeout(tapTimer.current);
+        tapTimer.current = undefined;
+    }, []);
+
+    const handleTap = useCallback(() => {
+        if (tapTimer.current !== undefined) {
+            cancelTap();
+
+            return;
         }
-    };
+
+        tapTimer.current = window.setTimeout(() => {
+            tapTimer.current = undefined;
+            setHideNavigation(!hideNavigation);
+        }, 300);
+    }, [cancelTap, hideNavigation, setHideNavigation]);
+
+    useEffect(() => {
+        if (!slideVisible || broken || isVideo(image.src)) return undefined;
+
+        swiper?.on('tap', handleTap);
+
+        return () => {
+            swiper?.off('tap', handleTap);
+            cancelTap();
+        };
+    }, [swiper, slideVisible, broken, image.src, handleTap, cancelTap]);
 
     if (isVideo(image.src)) {
         return (
@@ -117,7 +118,11 @@ export const Slide: FC<SlideProps> = ({
 
     return (
         <SlideInner active={isActive} broken={broken} loading={!meta}>
-            <div aria-hidden={true} onClick={handleContainerClick} className='zoom-container'>
+            <div
+                aria-hidden={true}
+                onClick={swiper ? undefined : handleTap}
+                className={styles.zoomContainer}
+            >
                 <img
                     src={image.src}
                     alt={getImageAlt(image, index)}
@@ -125,14 +130,9 @@ export const Slide: FC<SlideProps> = ({
                         [styles.smallImage]: small,
                         [styles.image]: !small && meta,
                         [styles.mobile]: view === 'mobile',
-                        [styles.verticalImageFit]: verticalImageFit,
-                        [styles.horizontalImageFit]: horizontalImageFit,
                     })}
                     onLoad={(event) => handleLoad(event, index)}
                     onError={() => handleLoadError(index)}
-                    style={{
-                        maxHeight: `${containerHeight}px`,
-                    }}
                     data-test-id={slideVisible ? TestIds.ACTIVE_IMAGE : undefined}
                 />
             </div>

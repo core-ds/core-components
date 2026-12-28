@@ -333,3 +333,40 @@ describe('Gallery desktop', () => {
         expect(unmount).not.toThrow();
     });
 });
+
+describe('Gallery mobile', () => {
+    const originalScroll = HTMLElement.prototype.scroll;
+
+    beforeEach(() => {
+        mockMatchMedia(false, '(min-width: 1024px)');
+        HTMLElement.prototype.scroll = jest.fn();
+    });
+
+    afterEach(() => {
+        mockMatchMedia(true, '(min-width: 1024px)');
+        HTMLElement.prototype.scroll = originalScroll;
+    });
+
+    it('restores navigation on tap after returning to the previous image', async () => {
+        const { baseElement, getByTestId } = render(<GalleryWrapper />);
+        const swiper = baseElement.querySelector('.swiper');
+        const tap = () => {
+            const image = getByTestId(TestIds.ACTIVE_IMAGE);
+            const point = { pageX: 100, pageY: 100, clientX: 100, clientY: 100 };
+
+            fireEvent.touchStart(image, { touches: [point], targetTouches: [point] });
+            fireEvent.touchEnd(image, { changedTouches: [point] });
+        };
+
+        fireEvent.keyDown(document, { key: 'ArrowRight', code: 'ArrowRight' });
+        await waitForActiveImage(getByTestId, 1);
+        tap();
+        await waitFor(() => expect(swiper).toHaveClass('hiddenNavigation'));
+
+        fireEvent.keyDown(document, { key: 'ArrowLeft', code: 'ArrowLeft' });
+        await waitForActiveImage(getByTestId, 0);
+        tap();
+        await waitFor(() => expect(swiper).not.toHaveClass('hiddenNavigation'));
+        expect(getByTestId(TestIds.ACTIVE_IMAGE).style.maxHeight).toBe('');
+    });
+});

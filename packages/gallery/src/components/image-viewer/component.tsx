@@ -69,6 +69,7 @@ export const ImageViewer: FC = () => {
     const swiperProps = useMemo<Swiper>(
         () => ({
             slidesPerView: 1,
+            resizeObserver: true,
             className: cn(styles.swiper, {
                 [styles.hidden]: fullScreen && !isVideo(currentImage?.src),
                 [styles.fullScreenVideo]: fullScreen && isVideo(currentImage?.src),
@@ -86,7 +87,7 @@ export const ImageViewer: FC = () => {
                 maxRatio: 4,
                 minRatio: 1,
                 toggle: true,
-                containerClass: 'zoom-container',
+                containerClass: styles.zoomContainer,
                 zoomedSlideClass: 'zoomed-slide',
             },
             onSwiper: setSwiper,
@@ -106,11 +107,6 @@ export const ImageViewer: FC = () => {
     );
 
     const showControls = !fullScreen && !isMobile && !!images.length;
-
-    const swiperWidth = swiper?.width || 1;
-    const swiperHeight = swiper?.height || swiper?.width || 1;
-
-    const swiperAspectRatio = swiperWidth / swiperHeight;
 
     return (
         <div
@@ -151,11 +147,6 @@ export const ImageViewer: FC = () => {
                 {images.map((image, index) => {
                     const meta = imagesMeta[index];
 
-                    const imageWidth = meta?.width || 1;
-                    const imageHeight = meta?.height || 1;
-
-                    const imageAspectRatio = imageWidth / imageHeight;
-
                     const slideVisible = index === currentSlideIndex;
 
                     return (
@@ -169,12 +160,9 @@ export const ImageViewer: FC = () => {
                             {({ isActive }) => (
                                 <Slide
                                     isActive={isActive}
-                                    containerAspectRatio={swiperAspectRatio}
                                     image={image}
-                                    containerHeight={swiperHeight}
                                     meta={meta}
                                     index={index}
-                                    imageAspectRatio={imageAspectRatio}
                                     slideVisible={slideVisible}
                                 />
                             )}
