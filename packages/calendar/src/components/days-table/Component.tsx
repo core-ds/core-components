@@ -1,20 +1,25 @@
 /* eslint-disable complexity */
-import React, { type FC, type RefCallback, useCallback, useRef } from 'react';
+import React, { type FC, type RefCallback, useCallback, useMemo, useRef } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import cn from 'classnames';
-import isEqual from 'date-fns/isEqual';
-import isLastDayOfMonth from 'date-fns/isLastDayOfMonth';
-import isSameDay from 'date-fns/isSameDay';
-import isToday from 'date-fns/isToday';
-import isWithinInterval from 'date-fns/isWithinInterval';
-import startOfMonth from 'date-fns/startOfMonth';
+import {
+    isEqual,
+    isLastDayOfMonth,
+    isSameDay,
+    isToday,
+    isWithinInterval,
+    startOfMonth,
+} from 'date-fns';
 
 import { ButtonDesktop as Button } from '@alfalab/core-components-button/desktop';
-import { usePrevious } from '@alfalab/hooks';
 
 import { type Day, type DayAddons } from '../../typings';
 import { getSelectionRange, russianWeekDay, WEEKDAYS } from '../../utils';
+import { usePrevious } from '../../utils/use-previous';
 
+import { useNodeRef } from './useNodeRef';
+
+import transitionStyles from '../transition/index.module.css';
 import styles from './index.module.css';
 
 export type DaysTableProps = {
@@ -96,17 +101,23 @@ export const DaysTable: FC<DaysTableProps> = ({
     withTransition = true,
 }) => {
     const activeMonthRef = useRef(activeMonth);
-    const directionRef = useRef<'right' | 'left' | undefined>();
+    const { getNodeRef } = useNodeRef();
 
     activeMonthRef.current = activeMonth;
 
     const prevActiveMonth = usePrevious(activeMonth);
 
-    if (prevActiveMonth && prevActiveMonth !== activeMonth) {
-        directionRef.current = activeMonth < prevActiveMonth ? 'right' : 'left';
-    }
-
     const selection = getSelectionRange(selectedFrom, selectedTo, highlighted);
+
+    const activeMonthTime = activeMonth.getTime();
+
+    const direction = useMemo(() => {
+        if (prevActiveMonth && prevActiveMonth !== activeMonth) {
+            return activeMonth < prevActiveMonth ? 'right' : 'left';
+        }
+
+        return undefined;
+    }, [activeMonth, prevActiveMonth]);
 
     const renderHeader = useCallback(
         () =>
@@ -126,8 +137,8 @@ export const DaysTable: FC<DaysTableProps> = ({
             (selectedFrom && isSameDay(day.date, selectedFrom)) ||
             (selectedTo && isSameDay(day.date, selectedTo));
 
-        const dayHighlighted = highlighted && isEqual(day.date, highlighted);
-        const inRange = selection && isWithinInterval(day.date, selection);
+        const dayHighlighted = highlighted && !day.disabled && isEqual(day.date, highlighted);
+        const inRange = selection && !day.disabled && isWithinInterval(day.date, selection);
 
         const firstDayOfMonth = day.date.getDate() === 1;
         const lastDayOfMonth = isLastDayOfMonth(day.date);
@@ -138,8 +149,8 @@ export const DaysTable: FC<DaysTableProps> = ({
         const transitLeft = firstDayOfMonth && inRange && selection && day.date > selection.start;
         const transitRight = lastDayOfMonth && inRange && selection && day.date < selection.end;
 
-        const rangeStart = selection && isSameDay(day.date, selection.start);
-        const rangeEnd = selection && isSameDay(day.date, selection.end);
+        const rangeStart = selection && !day.disabled && isSameDay(day.date, selection.start);
+        const rangeEnd = selection && !day.disabled && isSameDay(day.date, selection.end);
 
         const sharpTransitLeft =
             firstDayOfWeek &&
@@ -195,7 +206,7 @@ export const DaysTable: FC<DaysTableProps> = ({
                 <Button
                     type='button'
                     view='text'
-                    size='xs'
+                    size={40}
                     disabled={day.disabled}
                     className={cn(styles.day, styles[shape], {
                         [styles.dayAddons]: day.dayAddon,
@@ -227,11 +238,13 @@ export const DaysTable: FC<DaysTableProps> = ({
         <tr key={weekIdx}>{week.map(renderDay)}</tr>
     );
 
-    const renderMonth = () => <tbody>{weeks.map(renderWeek)}</tbody>;
+    const renderMonth = () => (
+        <tbody ref={getNodeRef(activeMonthTime)}>{weeks.map(renderWeek)}</tbody>
+    );
 
     return (
         <table
-            className={cn(styles.daysTable, directionRef.current && styles[directionRef.current], {
+            className={cn(styles.daysTable, direction && transitionStyles[direction], {
                 [styles.responsive]: responsive,
             })}
         >
@@ -243,14 +256,15 @@ export const DaysTable: FC<DaysTableProps> = ({
             {withTransition ? (
                 <TransitionGroup component={null}>
                     <CSSTransition
-                        key={activeMonth.getTime()}
+                        key={activeMonthTime}
                         timeout={300}
                         classNames={{
-                            enter: styles.daysEnter,
-                            enterActive: styles.daysEnterActive,
-                            exit: styles.daysExit,
-                            exitActive: styles.daysExitActive,
+                            enter: transitionStyles.enter,
+                            enterActive: transitionStyles.enterActive,
+                            exit: cn(transitionStyles.exit, styles.daysExit),
+                            exitActive: transitionStyles.exitActive,
                         }}
+                        nodeRef={getNodeRef(activeMonthTime)}
                     >
                         {renderMonth()}
                     </CSSTransition>

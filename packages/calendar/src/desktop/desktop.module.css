@@ -1,4 +1,4 @@
-@import '@alfalab/core-components-vars/src/no-typography-index.css';
+@import '@alfalab/core-components-vars/src/index.css';
 @import '../vars.css';
 
 .component {
@@ -56,6 +56,10 @@
     @media (max-width: 374px) {
         width: 288px;
     }
+}
+
+.monthOnly {
+    transition: height 150ms ease-out;
 }
 
 .sixWeeks {

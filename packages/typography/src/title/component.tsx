@@ -1,4 +1,4 @@
-import React, { forwardRef, type HTMLAttributes } from 'react';
+import React, { type ComponentProps, forwardRef, Fragment, type HTMLAttributes } from 'react';
 import mergeRefs from 'react-merge-refs';
 import cn from 'classnames';
 
@@ -10,6 +10,7 @@ import { type Color } from '../colors';
 import { getDefaultWeight } from './utils';
 
 import colors from '../colors.module.css';
+import commonStyles from './common.module.css';
 
 type NativeProps = HTMLAttributes<HTMLHeadingElement>;
 
@@ -94,9 +95,9 @@ export const TitleBase = forwardRef<TitleElementType, TitleProps & PrivateProps>
         {
             tag: Component = 'div',
             view = 'medium',
-            font: fontProp = 'styrene',
+            font = 'styrene',
             platform,
-            weight = getDefaultWeight(isObject(fontProp) ? fontProp.font : fontProp, platform),
+            weight = getDefaultWeight(isObject(font) ? font.font : font, platform),
             defaultMargins = false,
             color,
             className,
@@ -111,47 +112,43 @@ export const TitleBase = forwardRef<TitleElementType, TitleProps & PrivateProps>
         ref,
     ) => {
         const { renderSkeleton, textRef } = useSkeleton(showSkeleton, skeletonProps);
-
-        const skeleton = renderSkeleton({
-            wrapperClassName: cn(defaultMargins && styles[`margins-${view}`]),
-            dataTestId,
-        });
-
-        if (skeleton) {
-            return skeleton;
-        }
-
-        let font: string;
-        let systemCompat: boolean | undefined;
-
-        if (isObject(fontProp)) {
-            font = fontProp.font;
-            systemCompat = fontProp.systemCompat;
-        } else {
-            font = fontProp;
-        }
+        const Root = showSkeleton ? 'div' : Fragment;
+        const rootProps: ComponentProps<typeof Root> = showSkeleton
+            ? { className: cn(commonStyles.root, className) }
+            : {};
 
         return (
-            <Component
-                className={cn(
-                    styles.component,
-                    className,
-                    styles[`${font}-${view}`],
-                    defaultMargins && styles[`margins-${view}`],
-                    styles[weight],
-                    color && colors[color],
-                    {
-                        [styles[`rowLimit${rowLimit}`]]: rowLimit,
-                        [styles.transparent]: showSkeleton,
-                        [styles.systemCompat]: systemCompat,
-                    },
+            <Root {...rootProps}>
+                <Component
+                    className={cn(
+                        commonStyles.component,
+                        styles.component,
+                        !showSkeleton && className,
+                        styles[`${weight === 'regular' ? 'regular-' : ''}${view}`],
+                        defaultMargins && styles[`margins-${view}`],
+                        color && colors[color],
+                        {
+                            [commonStyles[`rowLimit${rowLimit}`]]: rowLimit,
+                            [commonStyles.transparent]: showSkeleton,
+                            [styles.font]:
+                                (isObject(font) && !font.systemCompat) || !(font === 'system'),
+                        },
+                    )}
+                    data-test-id={dataTestId}
+                    ref={mergeRefs([ref, textRef])}
+                    {...restProps}
+                >
+                    {children}
+                </Component>
+                {showSkeleton && (
+                    <div className={commonStyles.skeleton}>
+                        {renderSkeleton({
+                            wrapperClassName: cn(defaultMargins && styles[`margins-${view}`]),
+                            dataTestId,
+                        })}
+                    </div>
                 )}
-                data-test-id={dataTestId}
-                ref={mergeRefs([ref, textRef])}
-                {...restProps}
-            >
-                {children}
-            </Component>
+            </Root>
         );
     },
 );

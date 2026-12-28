@@ -23,7 +23,7 @@ import cn from 'classnames';
 import maxSize from 'popper-max-size-modifier';
 
 import { Portal } from '@alfalab/core-components-portal';
-import { isFn } from '@alfalab/core-components-shared';
+import { isFn, noop } from '@alfalab/core-components-shared';
 import { Stack } from '@alfalab/core-components-stack';
 import { stackingOrder } from '@alfalab/core-components-stack-context';
 import { useLayoutEffect_SAFE_FOR_SSR } from '@alfalab/hooks';
@@ -163,6 +163,12 @@ export type PopoverProps = {
      * @default 24
      */
     arrowToEdgeMinDistance?: number;
+
+    /**
+     * Свойство по которому устанавливается ширина от родительского элемента
+     * @default width
+     */
+    widthProp?: 'width' | 'minWidth';
 };
 
 const DEFAULT_TRANSITION: PopoverProps['transition'] = {
@@ -176,7 +182,7 @@ const CSS_TRANSITION_CLASS_NAMES = {
     exitActive: styles.exitActive,
 };
 
-const DEFAULT_OFFSET = [0, 0];
+const DEFAULT_OFFSET: PopoverProps['offset'] = [0, 0];
 
 function createGetArrowPadding(minDistanceToEdge: number) {
     return function getArrowPadding({
@@ -206,6 +212,30 @@ function createGetArrowPadding(minDistanceToEdge: number) {
     };
 }
 
+function createGetOffset([skidding, distance]: [number, number], minDistanceToEdge: number) {
+    return function getOffset({
+        placement,
+        reference,
+    }: {
+        reference: { height: number; width: number };
+        placement: Position;
+    }) {
+        // top-start => [top, start]
+        const [basePlacement, variation] = placement.split('-');
+
+        if (!variation) {
+            return [skidding, distance];
+        }
+
+        const referenceSize = ['top', 'bottom'].includes(basePlacement)
+            ? reference.width
+            : reference.height;
+        const shift = Math.max(minDistanceToEdge - referenceSize / 2, 0);
+
+        return [variation === 'start' ? skidding - shift : skidding + shift, distance];
+    };
+}
+
 export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
     (
         {
@@ -232,10 +262,10 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
             availableHeight = false,
             scrollableContentClassName,
             arrowToEdgeMinDistance = 24,
+            widthProp = 'width',
         },
         ref,
     ) => {
-        const [referenceElement, setReferenceElement] = useState<RefElement>(anchorElement);
         const [popperElement, setPopperElement] = useState<RefElement>(null);
         const [arrowElement, setArrowElement] = useState<RefElement>(null);
         const [maxSizeOptions, setMaxSizeOptions] = useState<
@@ -248,7 +278,16 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
         const innerRef = useRef<HTMLDivElement>(null);
 
         const popperModifiers = useMemo(() => {
-            const modifiers: PopperModifier[] = [{ name: 'offset', options: { offset } }];
+            const modifiers: PopperModifier[] = [
+                {
+                    name: 'offset',
+                    options: {
+                        offset: withArrow
+                            ? createGetOffset(offset, arrowToEdgeMinDistance)
+                            : offset,
+                    },
+                },
+            ];
 
             if (withArrow) {
                 modifiers.push({
@@ -294,7 +333,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
             attributes,
             update: updatePopper,
             state,
-        } = usePopper(referenceElement, popperElement, {
+        } = usePopper(anchorElement, popperElement, {
             placement: position,
             modifiers: popperModifiers,
         });
@@ -303,6 +342,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
             updatePopperRef.current = updatePopper;
         }
 
+        // eslint-disable-next-line react-hooks/exhaustive-deps
         useLayoutEffect_SAFE_FOR_SSR(() => {
             const nextBoundry = isFn(availableHeight)
                 ? (availableHeight() ?? undefined)
@@ -312,10 +352,6 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
                 setMaxSizeOptions({ boundary: nextBoundry });
             }
         });
-
-        useLayoutEffect_SAFE_FOR_SSR(() => {
-            setReferenceElement(anchorElement);
-        }, [anchorElement]);
 
         useEffect(() => {
             if (updatePopper) {
@@ -345,7 +381,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
                 };
             }
 
-            return () => ({});
+            return noop;
         }, [anchorElement, useAnchorWidth]);
 
         const renderContent = (computedZIndex: number) => (
@@ -353,7 +389,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
                 ref={mergeRefs([ref, popperRef, setPopperElement])}
                 style={{
                     zIndex: computedZIndex,
-                    width: useAnchorWidth ? referenceElement?.offsetWidth : undefined,
+                    [widthProp]: useAnchorWidth ? anchorElement?.offsetWidth : undefined,
                     ...popperStyles.popper,
                     ...(popperStyles.popper?.transform ? null : { visibility: 'hidden' }),
                 }}
@@ -378,7 +414,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
 
                     {withArrow && (
                         <div
-                            ref={setArrowElement}
+                            ref={mergeRefs([setArrowElement])}
                             style={popperStyles.arrow}
                             className={cn(styles.arrow, arrowClassName)}
                         />

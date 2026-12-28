@@ -55,7 +55,7 @@ render(() => {
             </Typography.Text>
             <>
                 <Switch checked={ordered} onChange={handleOrderChange} label='Номера шагов' />
-                <Gap size='m' />
+                <Gap size={16} />
                 <Switch
                     checked={error}
                     onChange={handleErrorChange}
@@ -63,6 +63,20 @@ render(() => {
                 />
             </>
         </Space>
+    );
+});
+```
+
+Горизонтальный со стрелками.
+
+```jsx live desktopOnly
+render(() => {
+    return (
+        <Steps defaultActiveStep={2} scrollable={true} ordered={false}>
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((item, key) => (
+                <div key={key}>Шаг {item}</div>
+            ))}
+        </Steps>
     );
 });
 ```
@@ -147,7 +161,7 @@ render(() => {
             </Typography.Text>
             <>
                 <Switch checked={ordered} onChange={handleOrderChange} label='Номера шагов' />
-                <Gap size='m' />
+                <Gap size={16} />
                 <Switch
                     checked={error}
                     onChange={handleErrorChange}

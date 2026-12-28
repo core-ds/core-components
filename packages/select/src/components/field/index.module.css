@@ -1,4 +1,4 @@
-@import '@alfalab/core-components-vars/src/no-typography-index.css';
+@import '@alfalab/core-components-vars/src/index.css';
 @import '../../../../input/src/vars.css';
 @import '../../vars.css';
 
@@ -22,7 +22,10 @@
 }
 
 .placeholder {
+    display: block;
     color: var(--input-placeholder-color);
+    overflow: hidden;
+    text-overflow: ellipsis;
     transition: color 0.2s ease;
     animation: show-placeholder 0.2s ease;
 
@@ -32,10 +35,9 @@
 }
 
 .contentWrapper {
-    @mixin paragraph_component;
+    @mixin paragraph_component_primary;
 
     white-space: nowrap;
-    text-overflow: ellipsis;
     overflow: hidden;
     width: 100%;
 

@@ -1,10 +1,19 @@
-import React, { type FC, type ReactElement, useCallback, useEffect, useRef } from 'react';
+import React, {
+    type FC,
+    useCallback,
+    useEffect,
+    useLayoutEffect,
+    useMemo,
+    useRef,
+    useState,
+} from 'react';
 import { ResizeObserver as ResizeObserverPolyfill } from '@juggle/resize-observer';
 import cn from 'classnames';
 
-import { type SegmentProps } from './components';
+import { Skeleton } from '@alfalab/core-components-skeleton';
+
 import { type ContextType, SegmentedControlContext } from './context';
-import { type IDType } from './typing';
+import { type SegmentedControlProps } from './typing';
 
 import defaultColors from './default.module.css';
 import styles from './index.module.css';
@@ -15,68 +24,7 @@ const colorStyles = {
     inverted: invertedColors,
 };
 
-export type SegmentedControlProps = {
-    /**
-     * Дополнительный className
-     */
-    className?: string;
-
-    /**
-     * Обработчик смены выбранного сегмента
-     */
-    onChange: ContextType['onChange'];
-
-    /**
-     * ID выбранного сегмента
-     */
-    selectedId: IDType;
-
-    /**
-     * Размер компонента
-     * @description xs, xxs deprecated, используйте вместо них 40, 32 соответственно
-     */
-    size?: 'xs' | 'xxs' | 32 | 40;
-
-    /**
-     * Форма компонента
-     */
-    shape?: 'rounded' | 'rectangular';
-
-    /**
-     * Дочерние элементы
-     */
-    children: Array<ReactElement<SegmentProps>>;
-
-    /**
-     * Набор цветов для компонента
-     */
-    colors?: 'default' | 'inverted';
-
-    /**
-     * Идентификатор для систем автоматизированного тестирования
-     */
-    dataTestId?: string;
-
-    /**
-     * Дополнительные инлайн стили для враппера
-     */
-    style?: React.CSSProperties;
-
-    /**
-     * Отключает пользовательский ввод
-     * @default false
-     */
-    disabled?: boolean;
-};
-
 const MAX_SEGMENTS = 5;
-
-export const SIZE_TO_CLASSNAME_MAP = {
-    xxs: 'size-32',
-    xs: 'size-40',
-    32: 'size-32',
-    40: 'size-40',
-};
 
 export const SegmentedControl: FC<SegmentedControlProps> = ({
     className,
@@ -89,11 +37,25 @@ export const SegmentedControl: FC<SegmentedControlProps> = ({
     dataTestId,
     style,
     disabled = false,
+    skeleton,
+    view = 'default',
+    segmentWidth = 'equal',
 }) => {
     const wrapperRef = useRef<HTMLDivElement>(null);
     const innerRef = useRef<HTMLDivElement>(null);
     const selectedBoxRef = useRef<HTMLDivElement>(null);
+    const isInitialLayoutRef = useRef(true);
+    const [skipTransition, setSkipTransition] = useState(true);
     const children = defaultChildren.slice(0, MAX_SEGMENTS);
+    const isSize40 = size === 40;
+
+    const skeletonBorderRadius = (() => {
+        if (shape === 'rounded') {
+            return isSize40 ? 20 : 16;
+        }
+
+        return isSize40 ? 12 : 10;
+    })();
 
     const selectedSegmentPosition = children.findIndex((item) => item.props.id === selectedId);
     const isPositionFounded = selectedSegmentPosition !== -1;
@@ -103,25 +65,45 @@ export const SegmentedControl: FC<SegmentedControlProps> = ({
 
     const setSelectedBoxStyles = useCallback(() => {
         if (innerRef.current && selectedBoxRef.current) {
-            const segments = Array.from(innerRef.current.children);
-            const { width: parentWidth } = innerRef.current.getBoundingClientRect();
-            const width = parentWidth / segments.length;
-            const offsetLeft = width * selectedSegmentPosition;
+            const segment = innerRef.current.children[selectedSegmentPosition];
+
+            if (!segment) {
+                return;
+            }
+
+            const { left: parentLeft } = innerRef.current.getBoundingClientRect();
+            const { left, width } = segment.getBoundingClientRect();
 
             selectedBoxRef.current.style.width = `${width}px`;
-            selectedBoxRef.current.style.transform = `translateX(${offsetLeft}px)`;
+            selectedBoxRef.current.style.transform = `translateX(${left - parentLeft}px)`;
         }
     }, [selectedSegmentPosition]);
 
     const setSelectedBoxStylesRef = useRef(setSelectedBoxStyles);
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         setSelectedBoxStylesRef.current = setSelectedBoxStyles;
+
+        if (skeleton?.visible) {
+            isInitialLayoutRef.current = true;
+            setSkipTransition(true);
+
+            return;
+        }
+
         setSelectedBoxStyles();
-    }, [setSelectedBoxStyles]);
+
+        if (isInitialLayoutRef.current) {
+            isInitialLayoutRef.current = false;
+
+            requestAnimationFrame(() => {
+                setSkipTransition(false);
+            });
+        }
+    }, [setSelectedBoxStyles, skeleton?.visible]);
 
     useEffect(() => {
-        if (!wrapperRef.current) return undefined;
+        if (skeleton?.visible || !wrapperRef.current) return undefined;
 
         const ResizeObserver = window.ResizeObserver || ResizeObserverPolyfill;
 
@@ -129,21 +111,53 @@ export const SegmentedControl: FC<SegmentedControlProps> = ({
 
         observer.observe(wrapperRef.current);
 
+        if (innerRef.current) {
+            observer.observe(innerRef.current);
+        }
+
         return () => observer.disconnect();
-    }, []);
+    }, [skeleton?.visible]);
+
+    const contextValue = useMemo<ContextType>(
+        () => ({
+            colors,
+            size,
+            selectedId,
+            segmentWidth,
+            onChange,
+        }),
+        [colors, size, selectedId, segmentWidth, onChange],
+    );
+
+    if (skeleton?.visible) {
+        return (
+            <Skeleton
+                {...skeleton}
+                colors={skeleton.colors ?? colors}
+                dataTestId={dataTestId}
+                borderRadius={skeletonBorderRadius}
+                className={cn(className, styles.skeletonWrapper, skeleton.className)}
+                style={{
+                    ...skeleton.style,
+                    height: size,
+                }}
+            />
+        );
+    }
 
     return (
-        // eslint-disable-next-line react/jsx-no-constructed-context-values
-        <SegmentedControlContext.Provider value={{ onChange, colors }}>
+        <SegmentedControlContext.Provider value={contextValue}>
             <div ref={wrapperRef} className={className} style={style} data-test-id={dataTestId}>
                 <div
                     className={cn(
                         styles.wrapper,
                         colorStyles[colors].wrapper,
                         styles[shape],
-                        styles[SIZE_TO_CLASSNAME_MAP[size]],
+                        styles[`size${size}`],
                         {
                             [styles.disabled]: disabled,
+                            [colorStyles[colors].muted]: view === 'muted',
+                            [styles.contentWidth]: segmentWidth === 'content',
                         },
                     )}
                 >
@@ -153,24 +167,14 @@ export const SegmentedControl: FC<SegmentedControlProps> = ({
                                 styles.selectedBox,
                                 colorStyles[colors].selectedBox,
                                 styles[shape],
+                                {
+                                    [styles.noTransition]: skipTransition,
+                                },
                             )}
                             ref={selectedBoxRef}
                         />
                         <div className={cn(styles.inner)} ref={innerRef}>
-                            {React.Children.map(children, (item) =>
-                                React.cloneElement(item, {
-                                    className: cn(
-                                        styles.segment,
-                                        colorStyles[colors].segment,
-                                        {
-                                            [styles.selected]: item.props.id === selectedId,
-                                            [colorStyles[colors].selected]:
-                                                item.props.id === selectedId,
-                                        },
-                                        item.props.className,
-                                    ),
-                                }),
-                            )}
+                            {children}
                         </div>
                     </div>
                 </div>

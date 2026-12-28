@@ -29,7 +29,7 @@ export const markdown: Story = {
                     <Typography.Title view='xsmall' tag='div' font='system'>
                         ### Markdown
                     </Typography.Title>
-                    <Gap size='m' />
+                    <Gap size={16} />
                     <Typography.Text view='primary-medium'>
                         Облегчённый язык разметки, созданный с целью обозначения форматирования
                         в простом тексте.
@@ -47,6 +47,10 @@ export const markdown: Story = {
 ### Заголовок третьего уровня
 
 #### Заголовок четвертого уровня
+
+##### Заголовок пятого уровня
+
+###### Заголовок шестого уровня
 
 Неупорядоченный список:
 
@@ -82,7 +86,7 @@ _Курсивный текст_
 
 ~~Зачеркнутый текст~~
 
-Текст с [ссылкой](https://alfabank.ru/get-money/credit-cards/100-days/)
+Текст с [ссылкой](https://www.example.com/)
    `}
             </Markdown>
         );

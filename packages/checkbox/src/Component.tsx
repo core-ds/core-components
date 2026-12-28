@@ -1,8 +1,10 @@
 import React, {
     type ChangeEvent,
+    type ComponentProps,
+    type ComponentPropsWithoutRef,
     type DetailedHTMLProps,
+    type ElementType,
     forwardRef,
-    type InputHTMLAttributes,
     type LabelHTMLAttributes,
     type ReactNode,
     type Ref,
@@ -10,8 +12,15 @@ import React, {
     useRef,
 } from 'react';
 import mergeRefs from 'react-merge-refs';
+import { Transition } from 'react-transition-group';
 import cn from 'classnames';
 
+import {
+    type ComposedPolymorphicProps,
+    passCustomProps,
+    type PolymorphicComponentProps,
+    PolymorphicInput,
+} from '@alfalab/core-components-polymorphic';
 import { dom, getDataTestId } from '@alfalab/core-components-shared';
 import { useFocus } from '@alfalab/hooks';
 
@@ -21,7 +30,6 @@ import defaultColors from './styles/default.module.css';
 import styles from './styles/index.module.css';
 import invertedColors from './styles/inverted.module.css';
 
-type NativeProps = InputHTMLAttributes<HTMLInputElement>;
 type Align = 'start' | 'center';
 
 const colorStyles = {
@@ -29,7 +37,13 @@ const colorStyles = {
     inverted: invertedColors,
 };
 
-export type CheckboxProps = Omit<NativeProps, 'size' | 'onChange' | 'enterKeyHint'> & {
+const indicatorTimeout = { enter: 260, exit: 140 };
+
+export interface CheckboxProps
+    extends Omit<ComponentPropsWithoutRef<'input'>, 'size' | 'onChange' | 'enterKeyHint'>,
+        PolymorphicComponentProps<
+            ElementType<ComposedPolymorphicProps<ComponentProps<'input'>>, 'input'>
+        > {
     /**
      * Управление состоянием вкл/выкл чекбокса (native prop)
      */
@@ -58,9 +72,15 @@ export type CheckboxProps = Omit<NativeProps, 'size' | 'onChange' | 'enterKeyHin
 
     /**
      * Размер компонента
-     * @description s и m deprecated, используйте вместо них 20 и 24 соответственно
+     * @default 20
      */
-    size?: 's' | 'm' | 20 | 24;
+    size?: 20 | 24;
+
+    /**
+     * Компактный текст подписи Только для `size=20`
+     * @default false
+     */
+    compact?: boolean;
 
     /**
      * Доп. класс чекбокса
@@ -73,6 +93,26 @@ export type CheckboxProps = Omit<NativeProps, 'size' | 'onChange' | 'enterKeyHin
     contentClassName?: string;
 
     /**
+     * Доп. класс лейбла
+     */
+    labelClassName?: string;
+
+    /**
+     * Доп. класс подсказки
+     */
+    hintClassName?: string;
+
+    /**
+     * Доп. класс ошибки
+     */
+    errorClassName?: string;
+
+    /**
+     * Доп. класс дополнительного слота
+     */
+    addonsClassName?: string;
+
+    /**
      * Выравнивание
      */
     align?: Align;
@@ -80,7 +120,7 @@ export type CheckboxProps = Omit<NativeProps, 'size' | 'onChange' | 'enterKeyHin
     /**
      * Дополнительный слот
      */
-    addons?: React.ReactNode;
+    addons?: ReactNode;
 
     /**
      * Растягивать ли компонент на всю ширину
@@ -91,13 +131,6 @@ export type CheckboxProps = Omit<NativeProps, 'size' | 'onChange' | 'enterKeyHin
      * Управление состоянием включен / выключен
      */
     disabled?: boolean;
-
-    /**
-     * @deprecated данный проп больше не используется, временно оставлен для обратной совместимости
-     * Используйте props disabled
-     * Управление состоянием активен / неактивен
-     */
-    inactive?: boolean;
 
     /**
      * Идентификатор для систем автоматизированного тестирования
@@ -113,6 +146,19 @@ export type CheckboxProps = Omit<NativeProps, 'size' | 'onChange' | 'enterKeyHin
      * Отображение ошибки
      */
     error?: ReactNode | boolean;
+
+    /**
+     * Положение чекбокса относительно контента
+     * @default start
+     */
+    controlPosition?: 'start' | 'end';
+
+    /**
+     * Позиция чекбокса относительно контента
+     * @default 'before'
+     * @deprecated Используйте prop `controlPosition`
+     */
+    position?: 'before' | 'after';
 
     /**
      * Флаг для скрытия нативного инпута.
@@ -135,14 +181,7 @@ export type CheckboxProps = Omit<NativeProps, 'size' | 'onChange' | 'enterKeyHin
      * @default default
      */
     colors?: 'default' | 'inverted';
-};
-
-const SIZE_TO_CLASSNAME_MAP = {
-    s: 'size-20',
-    m: 'size-24',
-    20: 'size-20',
-    24: 'size-24',
-};
+}
 
 export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(
     (
@@ -153,6 +192,12 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(
             size = 20,
             boxClassName,
             contentClassName,
+            labelClassName,
+            hintClassName,
+            errorClassName,
+            addonsClassName,
+            controlPosition = 'start',
+            position = 'before',
             align = 'start',
             addons,
             block,
@@ -160,7 +205,6 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(
             className,
             name,
             disabled,
-            inactive,
             dataTestId,
             indeterminate = false,
             hiddenInput = false,
@@ -168,11 +212,16 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(
             error,
             inputRef,
             colors = 'default',
+            compact = false,
+            as: Component = PolymorphicInput,
+            customProps,
             ...restProps
         },
         ref,
     ) => {
         const labelRef = useRef<HTMLLabelElement>(null);
+        const boxRef = useRef<HTMLSpanElement>(null);
+        const showIndeterminateLine = indeterminate && !checked;
 
         const [focused] = useFocus(labelRef, 'keyboard');
 
@@ -185,6 +234,55 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(
         const errorMessage = typeof error === 'boolean' ? '' : error;
 
         const colorStyle = colorStyles[colors];
+        const isControlAtEnd =
+            (controlPosition ?? (position === 'after' ? 'end' : 'start')) === 'end';
+
+        const checkmark = (
+            <Transition
+                in={checked}
+                nodeRef={boxRef}
+                timeout={indicatorTimeout}
+                appear={false}
+                exit={!showIndeterminateLine}
+                unmountOnExit={true}
+            >
+                {(phase) => (
+                    <CheckIcon
+                        withMask={phase === 'entering'}
+                        className={cn(styles.checkedIcon, colorStyle.checkedIcon, {
+                            [styles.indicatorExiting]: phase === 'exiting',
+                        })}
+                    />
+                )}
+            </Transition>
+        );
+
+        const indeterminateLine = (
+            <Transition
+                in={showIndeterminateLine}
+                nodeRef={boxRef}
+                timeout={indicatorTimeout}
+                appear={false}
+                exit={!checked}
+                unmountOnExit={true}
+            >
+                {(phase) => (
+                    <span
+                        className={cn(styles.indeterminateLine, colorStyle.indeterminateLine, {
+                            [styles.indeterminateLineEntering]: phase === 'entering',
+                            [styles.indicatorExiting]: phase === 'exiting',
+                        })}
+                    />
+                )}
+            </Transition>
+        );
+
+        const box = (
+            <span ref={boxRef} className={cn(styles.box, colorStyle.box, boxClassName)}>
+                {checkmark}
+                {indeterminateLine}
+            </span>
+        );
 
         return (
             <label
@@ -192,51 +290,46 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(
                 className={cn(
                     styles.component,
                     colorStyle.component,
-                    styles[SIZE_TO_CLASSNAME_MAP[size]],
+                    styles[`size-${size}`],
                     styles[align],
                     className,
                     labelProps?.className,
                     {
-                        [styles.disabled]: disabled || inactive,
-                        [colorStyle.disabled]: disabled || inactive,
+                        [styles.disabled]: disabled,
+                        [colorStyle.disabled]: disabled,
                         [styles.checked]: checked,
                         [colorStyle.checked]: checked,
                         [styles.indeterminate]: indeterminate,
                         [colorStyle.indeterminate]: indeterminate,
                         [styles.focused]: focused,
                         [styles.block]: block,
+                        [styles['position-after']]: isControlAtEnd,
+                        [styles.compact]: compact && size === 20,
                     },
                 )}
                 ref={mergeRefs([labelRef, ref, labelProps?.ref as Ref<HTMLLabelElement>])}
             >
                 {!hiddenInput && (
-                    <input
+                    <Component
+                        {...passCustomProps(customProps)}
                         type='checkbox'
                         onChange={handleChange}
                         name={name}
-                        disabled={disabled || inactive}
+                        disabled={disabled}
                         checked={checked}
                         data-test-id={dataTestId}
                         ref={inputRef}
                         {...restProps}
                     />
                 )}
-                <span className={cn(styles.box, colorStyle.box, boxClassName)}>
-                    {checked && (
-                        <CheckIcon className={cn(styles.checkedIcon, colorStyle.checkedIcon)} />
-                    )}
-                    {indeterminate && !checked && (
-                        <span
-                            className={cn(styles.indeterminateLine, colorStyle.indeterminateLine)}
-                        />
-                    )}
-                </span>
+
+                {!isControlAtEnd && box}
 
                 {(label || hint || errorMessage) && (
                     <span className={cn(styles.content, contentClassName)}>
                         {label && (
                             <span
-                                className={cn(styles.label, colorStyle.label)}
+                                className={cn(styles.label, colorStyle.label, labelClassName)}
                                 data-test-id={getDataTestId(dataTestId, 'label')}
                             >
                                 {label}
@@ -245,7 +338,7 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(
 
                         {hint && !errorMessage && (
                             <span
-                                className={cn(styles.hint, colorStyle.hint)}
+                                className={cn(styles.hint, colorStyle.hint, hintClassName)}
                                 data-test-id={getDataTestId(dataTestId, 'hint')}
                             >
                                 {hint}
@@ -254,7 +347,7 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(
 
                         {errorMessage && (
                             <span
-                                className={styles.errorMessage}
+                                className={cn(styles.errorMessage, errorClassName)}
                                 role='alert'
                                 data-test-id={getDataTestId(dataTestId, 'error')}
                             >
@@ -264,9 +357,14 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(
                     </span>
                 )}
 
+                {isControlAtEnd && box}
+
                 {addons && (
                     // eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions
-                    <span className={styles.addons} onClick={dom.preventDefault}>
+                    <span
+                        className={cn(styles.addons, addonsClassName)}
+                        onClick={dom.preventDefault}
+                    >
                         {addons}
                     </span>
                 )}

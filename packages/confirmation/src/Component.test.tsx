@@ -1,6 +1,8 @@
 import React from 'react';
 import { render, fireEvent, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { ConfirmationDesktop, DesktopConfirmationProps } from './desktop';
+import { ConfirmationMobile } from './mobile';
 
 /**
  * TODO: сделать тесты на все callbacks
@@ -103,6 +105,7 @@ describe('Confirmation', () => {
         it('should render passed texts on INITIAL screen', async () => {
             const texts = {
                 title: 'Title',
+                subtitle: 'SubTitle',
                 linkToHint: 'Link',
                 codeError: 'Code error',
                 codeErrorExpired: 'Code error expired',
@@ -117,6 +120,7 @@ describe('Confirmation', () => {
             const { getByText, rerender } = render(<ConfirmationDesktop {...props} />);
 
             expect(getByText(texts.title)).toBeInTheDocument();
+            expect(getByText(texts.subtitle)).toBeInTheDocument();
             expect(getByText(texts.linkToHint)).toBeInTheDocument();
 
             rerender(<ConfirmationDesktop {...props} state='CODE_CHECKING' />);
@@ -216,6 +220,16 @@ describe('Confirmation', () => {
             expect(container.firstElementChild).toHaveClass(className);
         });
 
+        it('should set maxWidth for mobile via props', () => {
+            const testId = 'mobile-root';
+
+            const { getByTestId } = render(
+                <ConfirmationMobile {...baseProps} dataTestId={testId} maxWidth={320} />,
+            );
+
+            expect(getByTestId(testId).style.maxWidth).toBe('320px');
+        });
+
         it('should render passed inputs amount', () => {
             const requiredCharAmount = 2;
 
@@ -233,7 +247,19 @@ describe('Confirmation', () => {
 
             const { getByText } = render(<ConfirmationDesktop {...baseProps} phone={phone} />);
 
-            expect(getByText(`Отправили на ${phone}`)).toBeInTheDocument();
+            expect(getByText(phone).parentElement).toHaveTextContent(`Отправили на ${phone}`);
+        });
+
+        it('should render subtitle instead of phone when both are passed', () => {
+            const phone = '+0 (000) 000 00 00';
+            const subtitle = 'Custom subtitle';
+
+            const { getByText, queryByText } = render(
+                <ConfirmationDesktop {...baseProps} phone={phone} texts={{ subtitle }} />,
+            );
+
+            expect(getByText(subtitle)).toBeInTheDocument();
+            expect(queryByText(phone)).not.toBeInTheDocument();
         });
 
         it('should render with custom title tag', () => {
@@ -357,6 +383,34 @@ describe('Confirmation', () => {
                 expect(onChangeState).toHaveBeenCalledTimes(1);
                 expect(onChangeState).toHaveBeenCalledWith('INITIAL');
             });
+        });
+
+        it('should focus first input when clicking on any empty input', async () => {
+            const { container } = render(<ConfirmationDesktop {...baseProps} />);
+
+            const inputs = container.querySelectorAll('input');
+            const firstInput = inputs[0] as HTMLInputElement;
+            const thirdInput = inputs[2] as HTMLInputElement;
+
+            fireEvent.click(thirdInput);
+
+            await waitFor(() => {
+                expect(firstInput).toHaveFocus();
+            });
+        });
+
+        it('should focus target input when inputs are not all empty', async () => {
+            const { container } = render(<ConfirmationDesktop {...baseProps} />);
+
+            const inputs = container.querySelectorAll('input');
+            const firstInput = inputs[0] as HTMLInputElement;
+            const secondInput = inputs[1] as HTMLInputElement;
+
+            await userEvent.type(firstInput, '1');
+
+            await userEvent.click(secondInput);
+
+            expect(secondInput).toHaveFocus();
         });
     });
 

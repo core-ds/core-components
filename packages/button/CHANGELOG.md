@@ -1,5 +1,390 @@
 # @alfalab/core-components-button
 
+## 13.4.0
+
+### Minor Changes
+
+<sup><time>09.12.2026</time></sup>
+
+#### [#2477](https://github.com/core-ds/core-components/pull/2477)
+
+##### Button
+
+- Добавлен проп `PComponent` для внутреннего использования
+
+## 13.3.1
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-polymorphic@0.1.0
+
+## 13.3.0
+
+### Minor Changes
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2451](https://github.com/core-ds/core-components/pull/2451)
+
+##### Button
+
+- Добавлена возможность задать _полностью_ кастомный компонент для рендера через проп `as`. Использование данного проп не накладывает ограничения на компонент, такие как маппинг пропса `href` на `to`
+- Проп `Component`, так же используемый для задания кастомного компонент для рендера, помечен `deprecated` и будет удален в следующей мажорной версии
+
+### Patch Changes
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2451](https://github.com/core-ds/core-components/pull/2451)
+
+##### ActionButton, CustomButton, IconButton, Button, PatternLockV1
+
+- Рефакторинг, не влияющий на работу компонента
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-polymorphic@0.0.1
+
+## 13.2.5
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.4.0
+- @alfalab/core-components-mq@6.0.10
+- @alfalab/core-components-spinner@6.0.10
+
+## 13.2.4
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.3.0
+- @alfalab/core-components-mq@6.0.9
+- @alfalab/core-components-spinner@6.0.9
+
+## 13.2.3
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.2.4
+- @alfalab/core-components-mq@6.0.8
+- @alfalab/core-components-spinner@6.0.8
+
+## 13.2.2
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.2.3
+- @alfalab/core-components-mq@6.0.7
+- @alfalab/core-components-spinner@6.0.7
+
+## 13.2.1
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.2.2
+- @alfalab/core-components-mq@6.0.6
+- @alfalab/core-components-spinner@6.0.6
+
+## 13.2.0
+
+### Minor Changes
+
+<sup><time>11.06.2026</time></sup>
+
+#### [#2248](https://github.com/core-ds/core-components/pull/2248)
+
+##### Button
+
+- Добавлены пропсы дополнительных классов для `label` и `hint`
+
+## 13.1.4
+
+### Patch Changes
+
+<sup><time>05.06.2026</time></sup>
+
+#### [#2242](https://github.com/core-ds/core-components/pull/2242)
+
+##### InternationalPhoneInput, NavigationBarPrivate, InputAutocomplete, KeyboardFocusable, SegmentedControl, DateRangeInput, FileUploadItem, IntlPhoneInput, SelectWithTags, ConfirmationV1, DateTimeInput, CalendarRange, ActionButton, ProductCover, AmountInput, Confirmation, RadioGroup, FilterTag, IconView, PureCell, Calendar, Carousel, Checkbox, Skeleton, Textarea, Gallery, Popover, Spinner, Button, Portal, Select, Shared, Switch, Input, Plate, Radio, Steps, Toast, Link, Tabs, Tag, Mq
+
+- Апдейт версий пакета @alfalab/hooks
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-spinner@6.0.5
+- @alfalab/core-components-shared@2.2.1
+- @alfalab/core-components-mq@6.0.5
+
+## 13.1.3
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.2.0
+- @alfalab/core-components-mq@6.0.4
+- @alfalab/core-components-spinner@6.0.4
+
+## 13.1.2
+
+### Patch Changes
+
+<sup><time>22.05.2026</time></sup>
+
+#### [#2218](https://github.com/core-ds/core-components/pull/2218)
+
+##### Button
+
+- Исправлена высота текста `hint`
+
+## 13.1.1
+
+### Patch Changes
+
+<sup><time>06.03.2026</time></sup>
+
+#### [#2102](https://github.com/core-ds/core-components/pull/2102)
+
+##### Vars
+
+- Удален файл `no-typography-index.css`
+
+- Обновлены зависимости
+    - @alfalab/core-components-spinner@6.0.3
+    - @alfalab/core-components-shared@2.1.1
+    - @alfalab/core-components-mq@6.0.3
+
+## 13.1.0
+
+### Minor Changes
+
+<sup><time>27.02.2026</time></sup>
+
+#### [#2086](https://github.com/core-ds/core-components/pull/2086)
+
+##### Button
+
+- Добавлены `css` переменные для темизации подписи под лейблом (хинта):
+    - `--button-accent-hint-color`
+    - `--button-inverted-accent-hint-color`
+    - `--button-mobile-primary-hint-color`
+    - `--button-mobile-inverted-primary-hint-color`
+    - `--button-mobile-accent-hint-color`
+    - `--button-mobile-inverted-accent-hint-color`
+
+### Patch Changes
+
+<sup><time>27.02.2026</time></sup>
+
+#### [#2086](https://github.com/core-ds/core-components/pull/2086)
+
+##### Button
+
+- Исправлено отображение подписи под лейблом (хинта) в заблокированном состоянии
+
+## 13.0.2
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-shared@2.1.0
+    - @alfalab/core-components-mq@6.0.2
+    - @alfalab/core-components-spinner@6.0.2
+
+## 13.0.1
+
+### Patch Changes
+
+<sup><time>05.02.2026</time></sup>
+
+#### [#2047](https://github.com/core-ds/core-components/pull/2047)
+
+- Корректная версия `alfasans`-пакетов в `package.json`
+
+- Обновлены зависимости
+    - @alfalab/core-components-mq@6.0.1
+    - @alfalab/core-components-shared@2.0.1
+    - @alfalab/core-components-spinner@6.0.1
+
+## 13.0.0
+
+### Major Changes
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1638](https://github.com/core-ds/core-components/pull/1638)
+
+##### Button
+
+- Удален `view=link` и `view=ghost`, которые были помечены как `deprecated` в `core-components@45.x.x`
+- Удален `view=filled`, который был помечен как `deprecated` в `core-components@21.x.x`
+- Удалены буквенные размеры компонента, которые были отмечены как `deprecated` в `core-components@44.x.x` (замените `xxs, xs, s, m, l, xl` на `32, 40, 48, 56, 64, 72` соответственно)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#2009](https://github.com/core-ds/core-components/pull/2009)
+
+##### CSS переменные
+
+- Удалены следующие css переменные, отвечающие за настройку шрифта:
+    - `--bottom-sheet-subtitle-font-family`
+    - `--bottom-sheet-subtitle-font-size`
+    - `--bottom-sheet-subtitle-font-weight`
+    - `--bottom-sheet-title-font-family`
+    - `--bottom-sheet-title-font-size`
+    - `--bottom-sheet-title-font-weight`
+    - `--button-font-family`
+    - `--button-font-weight`
+    - `--calendar-month-only-header-font-family`
+    - `--calendar-month-only-header-font-size`
+    - `--calendar-month-only-header-font-weight`
+    - `--circular-progress-bar-font-family`
+    - `--circular-progress-bar-font-weight`
+    - `--code-input-font-family`
+    - `--code-input-font-size`
+    - `--code-input-font-weight`
+    - `--confirmation-header-desktop-font-family`
+    - `--confirmation-header-desktop-font-size`
+    - `--confirmation-header-desktop-font-weight`
+    - `--confirmation-header-font-feature-settings`
+    - `--confirmation-header-mobile-font-family`
+    - `--confirmation-header-mobile-font-size`
+    - `--confirmation-header-mobile-font-weight`
+    - `--confirmation-input-font-family`
+    - `--confirmation-input-font-size`
+    - `--confirmation-input-font-weight`
+    - `--confirmation-text-font-family`
+    - `--confirmation-text-font-size`
+    - `--confirmation-text-font-weight`
+    - `--confirmation-title-font-family`
+    - `--confirmation-title-font-feature-settings`
+    - `--confirmation-title-font-size`
+    - `--confirmation-title-font-weight`
+    - `--form-control-font-family`
+    - `--modal-header-desktop-font-family`
+    - `--modal-header-desktop-font-weight`
+    - `--modal-header-mobile-font-family`
+    - `--modal-header-mobile-font-size`
+    - `--modal-header-mobile-font-weight`
+    - `--modal-l-header-desktop-font-size`
+    - `--modal-s-header-desktop-font-size`
+    - `--primary-tablist-font-feature-settings`
+    - `--primary-tablist-l-font-family`
+    - `--primary-tablist-l-font-size`
+    - `--primary-tablist-l-font-weight`
+    - `--primary-tablist-m-font-family`
+    - `--primary-tablist-m-font-size`
+    - `--primary-tablist-m-font-weight`
+    - `--primary-tablist-mobile-font-family`
+    - `--primary-tablist-mobile-font-size`
+    - `--primary-tablist-mobile-font-weight`
+    - `--primary-tablist-s-font-family`
+    - `--primary-tablist-s-font-size`
+    - `--primary-tablist-s-font-weight`
+    - `--primary-tablist-xl-font-family`
+    - `--primary-tablist-xl-font-size`
+    - `--primary-tablist-xl-font-weight`
+    - `--side-panel-header-desktop-font-family`
+    - `--side-panel-header-desktop-font-weight`
+    - `--side-panel-header-mobile-font-family`
+    - `--side-panel-header-mobile-font-size`
+    - `--side-panel-header-mobile-font-weight`
+    - `--side-panel-s-header-desktop-font-size`
+    - `--slider-input-font-weight`
+    - `--sys-message-desktop-title-font-size`
+    - `--sys-message-desktop-title-font-weight`
+    - `--sys-message-mobile-title-font-size`
+    - `--sys-message-mobile-title-font-weight`
+    - `--sys-message-title-font-family`
+    - `--toast-plate-title-font-weight`
+    - `--universal-modal-header-desktop-font-family`
+    - `--universal-modal-header-desktop-font-weight`
+    - `--universal-modal-header-mobile-font-family`
+    - `--universal-modal-header-mobile-font-size`
+    - `--universal-modal-header-mobile-font-weight`
+
+- Темизации, использовавшие указанные переменные, приведены к дизайну по-умолчанию
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1620](https://github.com/core-ds/core-components/pull/1620)
+
+##### Shared
+
+- Импорты browser и os утилит заменены с компаунд на атомарные
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1989](https://github.com/core-ds/core-components/pull/1989)
+
+- Добавлен вариант пакета со шрифтом `Alfa Interface Sans`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#2030](https://github.com/core-ds/core-components/pull/2030)
+
+##### Button
+
+- Удален `view='tertiary'` у компонента `Button`, используйте `view='outlined'`.
+
+### Patch Changes
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1898](https://github.com/core-ds/core-components/pull/1898)
+
+- Добавлена поддержка `React@19.0.0`
+
+- Обновлены зависимости
+    - @alfalab/core-components-spinner@6.0.0
+    - @alfalab/core-components-shared@2.0.0
+    - @alfalab/core-components-mq@6.0.0
+
+## 12.1.1
+
+### Patch Changes
+
+<sup><time>30.01.2026</time></sup>
+
+#### [#2029](https://github.com/core-ds/core-components/pull/2029)
+
+##### Button
+
+- Помечен как deprecated `view='tertiary'`, использовать `view='outlined'`.
+
+## 12.1.0
+
+### Minor Changes
+
+<sup><time>23.01.2026</time></sup>
+
+#### [#1946](https://github.com/core-ds/core-components/pull/1946)
+
+##### Attach, Button, CustomButton, PickerButton, CustomPickerButton, SidePanel
+
+- Изменены border-radius во всех темах в desktop версии
+
+## 12.0.2
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-shared@1.1.1
+    - @alfalab/core-components-mq@5.0.2
+    - @alfalab/core-components-spinner@5.0.2
+
 ## 12.0.1
 
 ### Patch Changes
@@ -764,8 +1149,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 - Изменена директория расположения индексных файлов в опубликованных пакетах (удалена
   директория dist)
-
-Co-authored-by: Vladimir Gevak <VGevak@alfabank.ru>
 
 ## [5.3.2](https://github.com/core-ds/core-components/compare/@alfalab/core-components-button@5.3.1...@alfalab/core-components-button@5.3.2) (2022-08-17)
 

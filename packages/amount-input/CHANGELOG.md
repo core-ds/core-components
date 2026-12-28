@@ -1,5 +1,554 @@
 # @alfalab/core-components-amount-input
 
+## 9.4.7
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.3.1
+- @alfalab/core-components-number-input@4.0.21
+- @alfalab/core-components-with-suffix@6.1.1
+
+## 9.4.6
+
+### Patch Changes
+
+<sup><time>04.12.2026</time></sup>
+
+#### [#2485](https://github.com/core-ds/core-components/pull/2485)
+
+##### AmountInput
+
+- Токены `AmountInput` вынесены в `src/vars.css`
+
+## 9.4.5
+
+### Patch Changes
+
+<sup><time>28.11.2026</time></sup>
+
+#### [#2478](https://github.com/core-ds/core-components/pull/2478)
+
+##### AmountInput
+
+- Исправлено исчезновение значения из поля ввода при переключении `desktop/mobile`
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.3.0
+- @alfalab/core-components-with-suffix@6.1.0
+- @alfalab/core-components-number-input@4.0.20
+
+## 9.4.4
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.2.5
+- @alfalab/core-components-number-input@4.0.19
+- @alfalab/core-components-with-suffix@6.0.19
+
+## 9.4.3
+
+### Patch Changes
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2454](https://github.com/core-ds/core-components/pull/2454)
+
+##### AmountInput, CodeInput, Calendar, Popover, Input, SelectWithTags, UniversalModal, Tabs
+
+- Внутренние улучшения, не влияющие на работу компонента
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.2.4
+- @alfalab/core-components-number-input@4.0.18
+- @alfalab/core-components-with-suffix@6.0.18
+
+## 9.4.2
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-number-input@4.0.17
+
+## 9.4.1
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.4.0
+- @alfalab/core-components-number-input@4.0.16
+- @alfalab/core-components-input@17.2.3
+- @alfalab/core-components-with-suffix@6.0.17
+
+## 9.4.0
+
+### Minor Changes
+
+<sup><time>23.10.2026</time></sup>
+
+#### [#2400](https://github.com/core-ds/core-components/pull/2400)
+
+##### AmountInput
+
+- Для пропа `view` добавлено значение `shortMinorPart`: работает как `default`, но не дополняет копейки нулями (`1,2` вместо `1,20`)
+- Для пропа `currency` добавлена поддержка `null`
+
+### Patch Changes
+
+<sup><time>23.10.2026</time></sup>
+
+#### [#2400](https://github.com/core-ds/core-components/pull/2400)
+
+##### AmountInput
+
+- Исправлено изменение значение в режиме `readOnly`
+
+## 9.3.5
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.3.0
+- @alfalab/core-components-input@17.2.2
+- @alfalab/core-components-number-input@4.0.15
+- @alfalab/core-components-with-suffix@6.0.16
+
+## 9.3.4
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.2.4
+- @alfalab/core-components-input@17.2.1
+- @alfalab/core-components-number-input@4.0.14
+- @alfalab/core-components-with-suffix@6.0.15
+
+## 9.3.3
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-with-suffix@6.0.14
+
+## 9.3.2
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.2.0
+- @alfalab/core-components-number-input@4.0.13
+- @alfalab/core-components-with-suffix@6.0.13
+
+## 9.3.1
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.2.3
+- @alfalab/core-components-input@17.1.10
+- @alfalab/core-components-number-input@4.0.12
+- @alfalab/core-components-with-suffix@6.0.12
+
+## 9.3.0
+
+### Minor Changes
+
+<sup><time>17.07.2026</time></sup>
+
+#### [#2276](https://github.com/core-ds/core-components/pull/2276)
+
+##### AmountInput
+
+- Добавлен проп `zeroValue` `(false /* @default */ | true)` для обновленной логики работы с нулем `0`:
+    - при фокусе нуль заменяется пустым значением
+    - при потере фокуса пустое значение заменяется нулем
+- Внутренние улучшения работы компонента
+
+## 9.2.8
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.2.2
+- @alfalab/core-components-input@17.1.9
+- @alfalab/core-components-number-input@4.0.11
+- @alfalab/core-components-with-suffix@6.0.11
+
+## 9.2.7
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.1.8
+- @alfalab/core-components-number-input@4.0.10
+- @alfalab/core-components-with-suffix@6.0.10
+
+## 9.2.6
+
+### Patch Changes
+
+<sup><time>05.06.2026</time></sup>
+
+#### [#2234](https://github.com/core-ds/core-components/pull/2234)
+
+##### AmountInput
+
+- Возвращена возможность добавить обработчик `onKeyDown`
+
+<sup><time>05.06.2026</time></sup>
+
+#### [#2242](https://github.com/core-ds/core-components/pull/2242)
+
+##### InternationalPhoneInput, NavigationBarPrivate, InputAutocomplete, KeyboardFocusable, SegmentedControl, DateRangeInput, FileUploadItem, IntlPhoneInput, SelectWithTags, ConfirmationV1, DateTimeInput, CalendarRange, ActionButton, ProductCover, AmountInput, Confirmation, RadioGroup, FilterTag, IconView, PureCell, Calendar, Carousel, Checkbox, Skeleton, Textarea, Gallery, Popover, Spinner, Button, Portal, Select, Shared, Switch, Input, Plate, Radio, Steps, Toast, Link, Tabs, Tag, Mq
+
+- Апдейт версий пакета @alfalab/hooks
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.2.1
+- @alfalab/core-components-input@17.1.7
+- @alfalab/core-components-with-suffix@6.0.9
+- @alfalab/core-components-number-input@4.0.9
+
+## 9.2.5
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.2.0
+- @alfalab/core-components-input@17.1.6
+- @alfalab/core-components-number-input@4.0.8
+- @alfalab/core-components-with-suffix@6.0.8
+
+## 9.2.4
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.1.5
+- @alfalab/core-components-number-input@4.0.7
+- @alfalab/core-components-with-suffix@6.0.7
+
+## 9.2.3
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.1.4
+- @alfalab/core-components-number-input@4.0.6
+- @alfalab/core-components-with-suffix@6.0.6
+
+## 9.2.2
+
+### Patch Changes
+
+<sup><time>30.04.2026</time></sup>
+
+#### [#2192](https://github.com/core-ds/core-components/pull/2192)
+
+##### AmountInput
+
+- Для `view="withZeroMinorPart"` исправлено форматирование пустого значения
+
+<sup><time>30.04.2026</time></sup>
+
+#### [#2196](https://github.com/core-ds/core-components/pull/2196)
+
+##### AmountInput
+
+- Улучшена работа анимации при отклонении ввода
+
+## 9.2.1
+
+### Patch Changes
+
+<sup><time>24.04.2026</time></sup>
+
+#### [#2184](https://github.com/core-ds/core-components/pull/2184)
+
+##### AmountInput
+
+- Для `view="withZeroMinorPart"` исправлено форматирование пустого значения при `blur`
+
+## 9.2.0
+
+### Minor Changes
+
+<sup><time>27.03.2026</time></sup>
+
+#### [#2140](https://github.com/core-ds/core-components/pull/2140)
+
+##### AmountInput
+
+- Уточнен цвет фона при отклоненни ввода
+- Добавленны `css` переменные для настройки цвета фона при отклоненни ввода:
+    - `--amount-input-input-reject-background-color`
+    - `--amount-input-inverted-input-reject-background-color`
+
+## 9.1.3
+
+### Patch Changes
+
+<sup><time>06.03.2026</time></sup>
+
+#### [#2104](https://github.com/core-ds/core-components/pull/2104)
+
+##### AmountInput
+
+- Исправлена некорректная анимация отмены ввода
+
+<sup><time>06.03.2026</time></sup>
+
+#### [#2102](https://github.com/core-ds/core-components/pull/2102)
+
+##### Vars
+
+- Удален файл `no-typography-index.css`
+
+- Обновлены зависимости
+    - @alfalab/core-components-number-input@4.0.5
+    - @alfalab/core-components-with-suffix@6.0.5
+    - @alfalab/core-components-shared@2.1.1
+    - @alfalab/core-components-input@17.1.3
+
+## 9.1.2
+
+### Patch Changes
+
+<sup><time>27.02.2026</time></sup>
+
+#### [#2084](https://github.com/core-ds/core-components/pull/2084)
+
+##### AmountInput
+
+- Исправлена специфичность стилей
+
+<sup><time>27.02.2026</time></sup>
+
+#### [#2053](https://github.com/core-ds/core-components/pull/2053)
+
+##### Input, AmountInput, InputAutocomplete, NumberInput, Select, FormControl, SelectWithTags
+
+- Небольшие улучшения кодовой базы компонентов
+
+- Обновлены зависимости
+    - @alfalab/core-components-input@17.1.2
+    - @alfalab/core-components-number-input@4.0.4
+    - @alfalab/core-components-with-suffix@6.0.4
+
+## 9.1.1
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-input@17.1.1
+    - @alfalab/core-components-number-input@4.0.3
+    - @alfalab/core-components-with-suffix@6.0.3
+
+## 9.1.0
+
+### Minor Changes
+
+<sup><time>20.02.2026</time></sup>
+
+#### [#2076](https://github.com/core-ds/core-components/pull/2076)
+
+##### Input
+
+- Добавлен проп `fontWeight` для управления жирностью шрифта
+- Проп `bold` помечен как `deprecated`. Используйте проп `fontWeight`
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-input@17.1.0
+    - @alfalab/core-components-shared@2.1.0
+    - @alfalab/core-components-number-input@4.0.2
+    - @alfalab/core-components-with-suffix@6.0.2
+
+## 9.0.1
+
+### Patch Changes
+
+<sup><time>05.02.2026</time></sup>
+
+#### [#2047](https://github.com/core-ds/core-components/pull/2047)
+
+- Корректная версия `alfasans`-пакетов в `package.json`
+
+- Обновлены зависимости
+    - @alfalab/core-components-input@17.0.1
+    - @alfalab/core-components-number-input@4.0.1
+    - @alfalab/core-components-shared@2.0.1
+    - @alfalab/core-components-with-suffix@6.0.1
+
+## 9.0.0
+
+### Major Changes
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1638](https://github.com/core-ds/core-components/pull/1638)
+
+##### Button
+
+- Удален `view=link` и `view=ghost`, которые были помечены как `deprecated` в `core-components@45.x.x`
+- Удален `view=filled`, который был помечен как `deprecated` в `core-components@21.x.x`
+- Удалены буквенные размеры компонента, которые были отмечены как `deprecated` в `core-components@44.x.x` (замените `xxs, xs, s, m, l, xl` на `32, 40, 48, 56, 64, 72` соответственно)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1685](https://github.com/core-ds/core-components/pull/1685)
+
+##### FromControl
+
+Удалены буквенные размеры компонента, которые были отмечены как `deprecated` в `core-components@44.x.x` (замените `s, m, l, xl` на `48, 56, 64, 72` соответственно)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1975](https://github.com/core-ds/core-components/pull/1975)
+
+##### Input
+
+- Для `disabled` и `readOnly` состояний добавлено отображение иконки замка
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1961](https://github.com/core-ds/core-components/pull/1961)
+
+##### AmountInput
+
+- Осуществлен переход на [maskito](https://github.com/taiga-family/maskito)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1851](https://github.com/core-ds/core-components/pull/1851)
+
+##### PortalContext
+
+- Удалён глобальный провайдер `PortalContext`, используйте вместо него актуальный пакет `@alfalab/core-components-config` ([инструкция](?path=/docs/portal--docs))
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1620](https://github.com/core-ds/core-components/pull/1620)
+
+##### Shared
+
+- Импорты browser и os утилит заменены с компаунд на атомарные
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1989](https://github.com/core-ds/core-components/pull/1989)
+
+- Добавлен вариант пакета со шрифтом `Alfa Interface Sans`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1975](https://github.com/core-ds/core-components/pull/1975)
+
+##### NumberInput
+
+- Для `disabled` и `readOnly` состояний добавлено отображение иконки замка
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1975](https://github.com/core-ds/core-components/pull/1975)
+
+##### AmountInput
+
+- Для `disabled` и `readOnly` состояний добавлено отображение иконки замка
+
+### Patch Changes
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1898](https://github.com/core-ds/core-components/pull/1898)
+
+- Добавлена поддержка `React@19.0.0`
+
+- Обновлены зависимости
+    - @alfalab/core-components-number-input@4.0.0
+    - @alfalab/core-components-input@17.0.0
+    - @alfalab/core-components-with-suffix@6.0.0
+    - @alfalab/core-components-shared@2.0.0
+
+## 8.1.6
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-input@16.0.5
+    - @alfalab/core-components-number-input@3.0.6
+    - @alfalab/core-components-with-suffix@5.0.5
+
+## 8.1.5
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-input@16.0.4
+    - @alfalab/core-components-number-input@3.0.5
+    - @alfalab/core-components-with-suffix@5.0.4
+
+## 8.1.4
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-number-input@3.0.4
+
+## 8.1.3
+
+### Patch Changes
+
+<sup><time>13.11.2025</time></sup>
+
+#### [#1950](https://github.com/core-ds/core-components/pull/1950)
+
+##### AmountInput
+
+- Откат измнений #1907, #1896 и #1889
+
+- Обновлены зависимости
+    - @alfalab/core-components-shared@1.1.1
+    - @alfalab/core-components-input@16.0.3
+    - @alfalab/core-components-number-input@3.0.3
+    - @alfalab/core-components-with-suffix@5.0.3
+
+## 8.1.2
+
+### Patch Changes
+
+<sup><time>03.10.2025</time></sup>
+
+#### [#1811](https://github.com/core-ds/core-components/pull/1811)
+
+- Добавлена span обертка над значениями `amount-input`
+- Исправлен баг с некорректным отображением при выделении текста на os Windows
+
+<sup><time>03.10.2025</time></sup>
+
+#### [#1905](https://github.com/core-ds/core-components/pull/1905)
+
+- Корректный `inputMode` для `AmountInput`
+
 ## 8.1.1
 
 ### Patch Changes
@@ -928,7 +1477,7 @@
 
 ### [#342](https://github.com/core-ds/core-components/pull/342)
 
-- В компонентах Gallery и Input иконки подгружаемые с 'alfabank.servicecdn.ru' были заменены на иконки из icons-glyph
+- В компонентах Gallery и Input иконки подгружаемые с cdn были заменены на иконки из icons-glyph
 
 ### Patch Changes
 
@@ -1055,8 +1604,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 - Изменена директория расположения индексных файлов в опубликованных пакетах (удалена
   директория dist)
-
-Co-authored-by: Vladimir Gevak <VGevak@alfabank.ru>
 
 ## [5.7.2](https://github.com/core-ds/core-components/compare/@alfalab/core-components-amount-input@5.7.1...@alfalab/core-components-amount-input@5.7.2) (2022-08-17)
 

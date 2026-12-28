@@ -1,4 +1,4 @@
-import React, { forwardRef, type HTMLAttributes } from 'react';
+import React, { type ComponentProps, forwardRef, Fragment, type HTMLAttributes } from 'react';
 import mergeRefs from 'react-merge-refs';
 import cn from 'classnames';
 
@@ -8,7 +8,6 @@ import { type Color } from '../colors';
 import { type TextElementType } from '../types';
 
 import colors from '../colors.module.css';
-import alfasansStyles from './alfasans-index.module.css';
 import styles from './index.module.css';
 
 type NativeProps = HTMLAttributes<HTMLSpanElement>;
@@ -24,7 +23,6 @@ type TextBaseProps = {
         | 'secondary-large'
         | 'secondary-medium'
         | 'secondary-small'
-        | 'component'
         | 'component-primary'
         | 'component-secondary'
         | 'caps'
@@ -87,6 +85,8 @@ type TextBaseProps = {
 
     /**
      * Шрифт текста
+     *
+     * @deprecated
      */
     font?: 'alfasans' | undefined | null;
 };
@@ -97,23 +97,6 @@ type TextPTagProps = Omit<TextBaseProps, 'tag' | 'defaultMargins'> & {
 };
 
 export type TextProps = Omit<NativeProps, 'color'> & (TextBaseProps | TextPTagProps);
-
-const logWarning = (view: Required<TextBaseProps>['view']) => {
-    if (process.env.NODE_ENV !== 'development') {
-        return;
-    }
-
-    const viewsMap: { [key: string]: string } = {
-        component: 'component-primary',
-    };
-
-    // eslint-disable-next-line no-console
-    console.warn(
-        // eslint-disable-next-line prefer-template
-        `@alfalab/core-components/typography: view='${view}' будет удален в следующих мажорных версиях. ` +
-            `Используйте view='${viewsMap[view]}'.`,
-    );
-};
 
 export const Text = forwardRef<TextElementType, TextProps>(
     (
@@ -135,45 +118,45 @@ export const Text = forwardRef<TextElementType, TextProps>(
         },
         ref,
     ) => {
-        if (view === 'component') {
-            logWarning(view);
-        }
-
         const { renderSkeleton, textRef } = useSkeleton(showSkeleton, skeletonProps);
-
-        const skeleton = renderSkeleton({
-            wrapperClassName: cn({
-                [styles.paragraphWithMargins]: Component === 'p' && defaultMargins,
-            }),
-            dataTestId,
-        });
-
-        if (skeleton) {
-            return skeleton;
-        }
+        const Root = showSkeleton ? 'div' : Fragment;
+        const rootProps: ComponentProps<typeof Root> = showSkeleton
+            ? { className: cn(styles.root, className) }
+            : {};
 
         return (
-            <Component
-                className={cn(
-                    {
-                        [styles.paragraph]: Component === 'p' && !defaultMargins,
-                        [styles.paragraphWithMargins]: Component === 'p' && defaultMargins,
-                        [styles.monospace]: monospaceNumbers,
-                        [styles[`rowLimit${rowLimit}`]]: rowLimit,
-                        [styles.transparent]: showSkeleton,
-                        [alfasansStyles.text]: font === 'alfasans',
-                    },
-                    className,
-                    color && colors[color],
-                    (font === 'alfasans' ? alfasansStyles : styles)[view],
-                    weight && (font === 'alfasans' ? alfasansStyles : styles)[weight],
+            <Root {...rootProps}>
+                <Component
+                    className={cn(
+                        {
+                            [styles.paragraph]: Component === 'p' && !defaultMargins,
+                            [styles.paragraphWithMargins]: Component === 'p' && defaultMargins,
+                            [styles.monospace]: monospaceNumbers,
+                            [styles[`rowLimit${rowLimit}`]]: rowLimit,
+                            [styles.transparent]: showSkeleton,
+                        },
+                        !showSkeleton && className,
+                        color && colors[color],
+                        styles[view],
+                        weight && styles[weight],
+                    )}
+                    data-test-id={dataTestId}
+                    ref={mergeRefs([ref, textRef])}
+                    {...restProps}
+                >
+                    {children}
+                </Component>
+                {showSkeleton && (
+                    <div className={styles.skeleton}>
+                        {renderSkeleton({
+                            wrapperClassName: cn({
+                                [styles.paragraphWithMargins]: Component === 'p' && defaultMargins,
+                            }),
+                            dataTestId,
+                        })}
+                    </div>
                 )}
-                data-test-id={dataTestId}
-                ref={mergeRefs([ref, textRef])}
-                {...restProps}
-            >
-                {children}
-            </Component>
+            </Root>
         );
     },
 );

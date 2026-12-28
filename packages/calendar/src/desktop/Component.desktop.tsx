@@ -7,9 +7,7 @@ import React, {
     useState,
 } from 'react';
 import cn from 'classnames';
-import endOfDay from 'date-fns/endOfDay';
-import startOfDay from 'date-fns/startOfDay';
-import startOfMonth from 'date-fns/startOfMonth';
+import { endOfDay, startOfDay, startOfMonth } from 'date-fns';
 
 import { getDataTestId, hooks } from '@alfalab/core-components-shared';
 import { useDidUpdateEffect, useLayoutEffect_SAFE_FOR_SSR } from '@alfalab/hooks';
@@ -359,6 +357,7 @@ export const CalendarDesktop = forwardRef<HTMLDivElement, CalendarDesktopProps>(
             } else {
                 toggleView('days');
             }
+            // eslint-disable-next-line react-hooks/exhaustive-deps
         }, [activeMonth]);
 
         useDidUpdateEffect(() => {
@@ -380,6 +379,7 @@ export const CalendarDesktop = forwardRef<HTMLDivElement, CalendarDesktopProps>(
                 {...getRootProps({ ref })}
                 className={cn('cc-calendar', styles.component, className, {
                     [styles.sixWeeks]: weeks.length === 6,
+                    [styles.monthOnly]: selectorView === 'month-only',
                     [styles.responsive]: responsive,
                 })}
                 data-test-id={dataTestId}

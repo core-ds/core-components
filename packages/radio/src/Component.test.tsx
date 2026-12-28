@@ -69,6 +69,24 @@ describe('Radio', () => {
 
             expect(container.firstElementChild).toHaveClass('size-24');
         });
+
+        it('should set `reversed` class for controlPosition end', () => {
+            const { container } = render(<Radio controlPosition='end' />);
+
+            expect(container.firstElementChild).toHaveClass('reversed');
+        });
+
+        it('should set `compact` class for size 20', () => {
+            const { container } = render(<Radio size={20} compact={true} />);
+
+            expect(container.firstElementChild).toHaveClass('compact');
+        });
+
+        it('should not set `compact` class for size 24', () => {
+            const { container } = render(<Radio size={24} compact={true} />);
+
+            expect(container.firstElementChild).not.toHaveClass('compact');
+        });
     });
 
     describe('Attributes tests', () => {
@@ -151,10 +169,10 @@ describe('Radio', () => {
             expect(cb).not.toHaveBeenCalled();
         });
 
-        test('should not call `onChange` prop if inactive', () => {
+        test('should not call `onChange` prop if disabled', () => {
             const cb = jest.fn();
 
-            const { container } = render(<Radio onChange={cb} inactive={true} />);
+            const { container } = render(<Radio onChange={cb} disabled={true} />);
 
             if (container.firstElementChild) {
                 fireEvent.click(container.firstElementChild);
@@ -163,10 +181,10 @@ describe('Radio', () => {
             expect(cb).not.toHaveBeenCalled();
         });
 
-        test('should not call `onChange` prop if inactive and checked', () => {
+        test('should not call `onChange` prop if disabled and checked', () => {
             const cb = jest.fn();
 
-            const { container } = render(<Radio onChange={cb} checked={true} inactive={true} />);
+            const { container } = render(<Radio onChange={cb} checked={true} disabled={true} />);
 
             if (container.firstElementChild) {
                 fireEvent.click(container.firstElementChild);

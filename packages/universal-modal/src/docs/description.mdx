@@ -153,18 +153,18 @@ const verticalOptions = [
 ];
 
 const heightOptions = [
-    { key: 'hugContent', content: 'Hug Content' },
-    { key: '500', content: '500' },
-    { key: '600', content: '600' },
-    { key: '800', content: '800' },
-    { key: 'fullHeight', content: 'Full' },
+    { key: 'hugContent', content: 'Hug Content', value: 'hugContent' },
+    { key: '500', content: '500', value: 500 },
+    { key: '600', content: '600', value: 600 },
+    { key: '800', content: '800', value: 800 },
+    { key: 'fullHeight', content: 'Full', value: 'fullHeight' },
 ];
 
 const widthOptions = [
-    { key: '500', content: '500' },
-    { key: '600', content: '600' },
-    { key: '800', content: '800' },
-    { key: 'fullWidth', content: 'Full' },
+    { key: '500', content: '500', value: 500 },
+    { key: '600', content: '600', value: 600 },
+    { key: '800', content: '800', value: 800 },
+    { key: 'fullWidth', content: 'Full', value: 'fullWidth' },
 ];
 
 const text = () => {
@@ -182,9 +182,8 @@ const text = () => {
                 Требования 115-ФЗ и связанных с ним документов Банка России часто меняются,
                 предприниматели не всегда успевают за ними следить. Последствия нарушений
                 «антиотмывочного» законодательства всегда неприятны: приходится остановить
-                бизнес-процессы и доказать банку законность операций. Специалисты «Альфа-банка»
-                собрали понятные рекомендации, как сэкономить время на объяснения и предотвратить
-                блокировки
+                бизнес-процессы и доказать банку законность операций. Специалисты собрали понятные
+                рекомендации, как сэкономить время на объяснения и предотвратить блокировки
             </Typography.Text>
         </React.Fragment>
     );
@@ -242,8 +241,10 @@ const collapse = () => {
 render(() => {
     const [open, setOpen] = React.useState(false);
     const [verticalAlign, setVerticalAlign] = React.useState('center');
-    const [modalWidth, setModalWidth] = React.useState('500');
+    const [modalWidth, setModalWidth] = React.useState(500);
+    const [selectedWidth, setSelectedWidth] = React.useState('500');
     const [modalHeight, setModalHeight] = React.useState('hugContent');
+    const [selected, setSelected] = React.useState('hugContent');
 
     const [headerButtonCross, setHeaderButtonCross] = React.useState(true);
     const [headerButtonArrow, setHeaderButtonArrow] = React.useState(false);
@@ -275,20 +276,26 @@ render(() => {
                     <SelectDesktop
                         size={56}
                         options={heightOptions}
-                        selected={modalHeight}
+                        selected={selected}
                         label='Высота'
                         block={true}
-                        onChange={({ selected }) => setModalHeight(selected.key)}
+                        onChange={({ selected }) => {
+                            setModalHeight(selected.value);
+                            setSelected(selected.key);
+                        }}
                     />
                 </div>
                 <div style={{ width: 360 }}>
                     <SelectDesktop
                         size={56}
                         options={widthOptions}
-                        selected={modalWidth}
+                        selected={selectedWidth}
                         label='Ширина'
                         block={true}
-                        onChange={({ selected }) => setModalWidth(selected.key)}
+                        onChange={({ selected }) => {
+                            setModalWidth(selected.value);
+                            setSelectedWidth(selected.key);
+                        }}
                     />
                 </div>
                 <div style={{ width: 360 }}>
@@ -404,7 +411,7 @@ render(() => {
                             !headerButtonArrow && {
                                 align: 'left',
                                 title: 'Почему банк проверяет мои операции?',
-                                bigTitle: modalWidth >= 800,
+                                bigTitle: modalWidth >= 800 || modalWidth === 'fullWidth',
                             })}
                         {...(headerButtonArrow && {
                             hasBackButton: headerButtonArrow,
@@ -412,7 +419,7 @@ render(() => {
                             align: 'center',
                             ...(headerTitle && {
                                 bottomAddons: 'Почему банк проверяет мои операции?',
-                                bigTitle: modalWidth >= 800,
+                                bigTitle: modalWidth >= 800 || modalWidth === 'fullWidth',
                             }),
                         })}
                         hasCloser={headerButtonCross}
@@ -491,9 +498,8 @@ const textMobile = () => {
                 Требования 115-ФЗ и связанных с ним документов Банка России часто меняются,
                 предприниматели не всегда успевают за ними следить. Последствия нарушений
                 «антиотмывочного» законодательства всегда неприятны: приходится остановить
-                бизнес-процессы и доказать банку законность операций. Специалисты «Альфа-банка»
-                собрали понятные рекомендации, как сэкономить время на объяснения и предотвратить
-                блокировки
+                бизнес-процессы и доказать банку законность операций. Специалисты собрали понятные
+                рекомендации, как сэкономить время на объяснения и предотвратить блокировки
             </Typography.Text>
         </React.Fragment>
     );
@@ -662,23 +668,9 @@ render(() => {
                 {(headerTitle || headerButtonArrow || headerButtonCross) && (
                     <UniversalModalMobile.Header
                         sticky={true}
-                        {...(headerButtonArrow && {
-                            leftAddons: (
-                                <ButtonMobile
-                                    shape='rounded'
-                                    size={32}
-                                    leftAddons={
-                                        <ChevronLeftMIcon
-                                            style={{
-                                                fill: 'var(--color-light-neutral-translucent-700)',
-                                            }}
-                                        />
-                                    }
-                                    onClick={() => setOpen(false)}
-                                />
-                            ),
-                        })}
+                        hasBackButton={headerButtonArrow}
                         hasCloser={headerButtonCross}
+                        onBack={() => setOpen(false)}
                         {...(alignment && { align: 'center' })}
                         {...(headerTitle && { title: 'Почему банк проверяет мои операции?' })}
                         {...(subtitle && { subtitle: 'Подпись', titleSize: 'compact' })}
@@ -752,10 +744,10 @@ const horizontalOptions = [
 ];
 
 const widthOptions = [
-    { key: '500', content: '500' },
-    { key: '600', content: '600' },
-    { key: '800', content: '800' },
-    { key: 'fullWidth', content: 'Full' },
+    { key: '500', content: '500', value: 500 },
+    { key: '600', content: '600', value: 600 },
+    { key: '800', content: '800', value: 800 },
+    { key: 'fullWidth', content: 'Full', value: 'fullWidth' },
 ];
 
 const text = () => {
@@ -773,9 +765,8 @@ const text = () => {
                 Требования 115-ФЗ и связанных с ним документов Банка России часто меняются,
                 предприниматели не всегда успевают за ними следить. Последствия нарушений
                 «антиотмывочного» законодательства всегда неприятны: приходится остановить
-                бизнес-процессы и доказать банку законность операций. Специалисты «Альфа-банка»
-                собрали понятные рекомендации, как сэкономить время на объяснения и предотвратить
-                блокировки
+                бизнес-процессы и доказать банку законность операций. Специалисты собрали понятные
+                рекомендации, как сэкономить время на объяснения и предотвратить блокировки
             </Typography.Text>
         </React.Fragment>
     );
@@ -833,7 +824,8 @@ const collapse = () => {
 render(() => {
     const [open, setOpen] = React.useState(false);
     const [horizontalAlign, setHorizontalAlign] = React.useState('end');
-    const [modalWidth, setModalWidth] = React.useState('500');
+    const [modalWidth, setModalWidth] = React.useState(500);
+    const [selectedWidth, setSelectedWidth] = React.useState('500');
 
     const [headerButtonCross, setHeaderButtonCross] = React.useState(true);
     const [headerButtonArrow, setHeaderButtonArrow] = React.useState(false);
@@ -861,10 +853,13 @@ render(() => {
                     <SelectDesktop
                         size={56}
                         options={widthOptions}
-                        selected={modalWidth}
+                        selected={selectedWidth}
                         label='Ширина'
                         block={true}
-                        onChange={({ selected }) => setModalWidth(selected.key)}
+                        onChange={({ selected }) => {
+                            setModalWidth(selected.value);
+                            setSelectedWidth(selected.key);
+                        }}
                     />
                 </div>
                 <div style={{ width: 360 }}>
@@ -968,7 +963,7 @@ render(() => {
                         !headerButtonArrow && {
                             align: 'left',
                             title: 'Почему банк проверяет мои операции?',
-                            bigTitle: modalWidth >= 800,
+                            bigTitle: modalWidth >= 800 || modalWidth === 'fullWidth',
                         })}
                     {...(headerButtonArrow && {
                         hasBackButton: headerButtonArrow,
@@ -976,7 +971,7 @@ render(() => {
                         align: 'center',
                         ...(headerTitle && {
                             bottomAddons: 'Почему банк проверяет мои операции?',
-                            bigTitle: modalWidth >= 800,
+                            bigTitle: modalWidth >= 800 || modalWidth === 'fullWidth',
                         }),
                     })}
                     hasCloser={headerButtonCross}
@@ -1052,9 +1047,8 @@ const textMobile = () => {
                 Требования 115-ФЗ и связанных с ним документов Банка России часто меняются,
                 предприниматели не всегда успевают за ними следить. Последствия нарушений
                 «антиотмывочного» законодательства всегда неприятны: приходится остановить
-                бизнес-процессы и доказать банку законность операций. Специалисты «Альфа-банка»
-                собрали понятные рекомендации, как сэкономить время на объяснения и предотвратить
-                блокировки
+                бизнес-процессы и доказать банку законность операций. Специалисты собрали понятные
+                рекомендации, как сэкономить время на объяснения и предотвратить блокировки
             </Typography.Text>
         </React.Fragment>
     );
@@ -1231,20 +1225,8 @@ render(() => {
                             title: 'Почему банк проверяет мои операции?',
                         })}
                     {...(headerButtonArrow && {
-                        leftAddons: (
-                            <ButtonMobile
-                                shape='rounded'
-                                size={32}
-                                leftAddons={
-                                    <ChevronLeftMIcon
-                                        style={{
-                                            fill: 'var(--color-light-neutral-translucent-700)',
-                                        }}
-                                    />
-                                }
-                                onClick={() => setOpen(false)}
-                            />
-                        ),
+                        hasBackButton: true,
+                        onBack: () => setOpen(false),
                         align: 'left',
                         ...(headerTitle && { title: 'Почему банк проверяет мои операции?' }),
                     })}
@@ -1411,7 +1393,7 @@ render(() => {
             </div>
             <UniversalModalDesktop
                 open={open}
-                width={'500'}
+                width={500}
                 height={'fullHeight'}
                 horizontalAlign={'end'}
                 verticalAlign={'center'}
@@ -1438,9 +1420,9 @@ render(() => {
                         Требования 115-ФЗ и связанных с ним документов Банка России часто меняются,
                         предприниматели не всегда успевают за ними следить. Последствия нарушений
                         «антиотмывочного» законодательства всегда неприятны: приходится остановить
-                        бизнес-процессы и доказать банку законность операций. Специалисты
-                        «Альфа-банка» собрали понятные рекомендации, как сэкономить время на
-                        объяснения и предотвратить блокировки
+                        бизнес-процессы и доказать банку законность операций. Специалисты собрали
+                        понятные рекомендации, как сэкономить время на объяснения и предотвратить
+                        блокировки
                     </Typography.Text>
 
                     <Collapse collapsedLabel='Подробнее' expandedLabel='Скрыть'>
@@ -1573,9 +1555,9 @@ render(() => {
                         Требования 115-ФЗ и связанных с ним документов Банка России часто меняются,
                         предприниматели не всегда успевают за ними следить. Последствия нарушений
                         «антиотмывочного» законодательства всегда неприятны: приходится остановить
-                        бизнес-процессы и доказать банку законность операций. Специалисты
-                        «Альфа-банка» собрали понятные рекомендации, как сэкономить время на
-                        объяснения и предотвратить блокировки
+                        бизнес-процессы и доказать банку законность операций. Специалисты собрали
+                        понятные рекомендации, как сэкономить время на объяснения и предотвратить
+                        блокировки
                     </Typography.Text>
 
                     <Collapse collapsedLabel='Подробнее' expandedLabel='Скрыть'>
@@ -1825,20 +1807,8 @@ render(() => {
                         ),
                     })}
                     {...(step > 1 && {
-                        leftAddons: (
-                            <ButtonMobile
-                                shape='rounded'
-                                size={32}
-                                leftAddons={
-                                    <ChevronLeftMIcon
-                                        style={{
-                                            fill: 'var(--color-light-neutral-translucent-700)',
-                                        }}
-                                    />
-                                }
-                                onClick={() => setStep((prev) => prev - 1)}
-                            />
-                        ),
+                        hasBackButton: true,
+                        onBack: () => setStep((prev) => prev - 1),
                     })}
                     hasCloser={true}
                     align='center'
@@ -1973,7 +1943,7 @@ render(() => {
             <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
             <UniversalModalDesktop
                 open={open}
-                width={'500'}
+                width={500}
                 height={'fullHeight'}
                 horizontalAlign={'end'}
                 verticalAlign={'center'}
@@ -2001,9 +1971,9 @@ render(() => {
                         Требования 115-ФЗ и связанных с ним документов Банка России часто меняются,
                         предприниматели не всегда успевают за ними следить. Последствия нарушений
                         «антиотмывочного» законодательства всегда неприятны: приходится остановить
-                        бизнес-процессы и доказать банку законность операций. Специалисты
-                        «Альфа-банка» собрали понятные рекомендации, как сэкономить время на
-                        объяснения и предотвратить блокировки
+                        бизнес-процессы и доказать банку законность операций. Специалисты собрали
+                        понятные рекомендации, как сэкономить время на объяснения и предотвратить
+                        блокировки
                     </Typography.Text>
 
                     <Collapse collapsedLabel='Подробнее' expandedLabel='Скрыть'>

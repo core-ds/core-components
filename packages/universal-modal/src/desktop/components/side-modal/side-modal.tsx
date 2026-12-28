@@ -1,15 +1,15 @@
-import React, { forwardRef, useRef } from 'react';
+import React, { forwardRef, type MutableRefObject, useRef } from 'react';
 import cn from 'classnames';
 
 import { BaseModal } from '@alfalab/core-components-base-modal';
 
-import { useModalWheel } from '../../hooks/useModalWheel';
+import { useScrollableContainerRef } from '../../hooks/use-scrollable-container-ref';
 import { type UniversalModalDesktopProps } from '../../types/props';
 import { getFullSizeModalTransitions } from '../../utils/get-full-size-modal-transitions';
-import { getHeightStyle } from '../../utils/get-height-style';
+import { getHeightCapStyles } from '../../utils/get-height-cap-styles';
+import { getHeightValue } from '../../utils/get-height-value';
 import { getMarginStyles } from '../../utils/get-margin-styles';
-import { getMaxHeightStyle } from '../../utils/get-max-height-style';
-import { getWidthStyle } from '../../utils/get-width-style';
+import { getWidthCapStyles } from '../../utils/get-width-cap-styles';
 import { ModalContent } from '../modal-content/modal-content';
 
 import { getDefaultTransitionProps } from './get-default-transition-props';
@@ -28,20 +28,25 @@ export const SideModal = forwardRef<HTMLDivElement, UniversalModalDesktopProps>(
         className,
         children,
         margin,
-        scrollableContainerRef,
+        scrollableContainerRef: scrollableContainerRefProp,
         onClose,
+        wrapperClassName,
         ...restProps
     } = props;
     const componentRef = useRef<HTMLDivElement>(null);
     const contentRef = useRef<HTMLDivElement>(null);
-
-    const { wheelDeltaY, handleWheel } = useModalWheel(overlay);
+    const { handleWheel, scrollableContainerRef } = useScrollableContainerRef({
+        overlay,
+        refObject: scrollableContainerRefProp,
+    });
 
     const {
         isFullSizeModal,
         componentTransitions: fullSizeModalContentTransitions,
         backdropTransitions: fullSizeModalBackdropTransitions,
     } = getFullSizeModalTransitions({ verticalAlign, width, height });
+
+    const withoutOverlay = !overlay;
 
     return (
         <BaseModal
@@ -51,18 +56,24 @@ export const SideModal = forwardRef<HTMLDivElement, UniversalModalDesktopProps>(
             ref={ref}
             componentRef={componentRef}
             contentElementRef={contentRef}
-            scrollHandler='content'
-            disableBlockingScroll={!overlay}
-            wrapperClassName={cn(styles.wrapper, {
+            scrollHandler={scrollableContainerRef as MutableRefObject<HTMLDivElement | null>}
+            scrollContainerFillsViewport={false}
+            disableBlockingScroll={withoutOverlay}
+            wrapperClassName={cn(styles.wrapper, styles.baseModalContainer, wrapperClassName, {
                 [styles.wrapperAlignStart]: horizontalAlign === 'start',
                 [styles.wrapperAlignEnd]: horizontalAlign === 'end',
                 [styles.wrapperJustifyCenter]: verticalAlign === 'center',
                 [styles.wrapperJustifyEnd]: verticalAlign === 'bottom',
+                [styles.withoutOverlay]: withoutOverlay,
             })}
-            className={cn(styles.component, className, {
-                [styles.overlayHidden]: !overlay,
-                ...getMarginStyles({ styles, margin }),
-            })}
+            className={cn(
+                styles.component,
+                className,
+                styles.baseModalComponent,
+                getMarginStyles({ styles, margin }),
+                getHeightCapStyles({ styles, margin }),
+                getWidthCapStyles({ styles, margin }),
+            )}
             contentClassName={styles.content}
             transitionProps={{
                 ...getDefaultTransitionProps({
@@ -73,27 +84,20 @@ export const SideModal = forwardRef<HTMLDivElement, UniversalModalDesktopProps>(
                 ...restProps.transitionProps,
             }}
             backdropProps={{
-                transparent: !overlay,
+                shouldRender: overlay,
                 ...(isFullSizeModal && fullSizeModalBackdropTransitions),
                 ...restProps.backdropProps,
             }}
             componentDivProps={{
                 style: {
-                    width: getWidthStyle(width, margin),
-                    height: getHeightStyle(height, margin),
-                    ...(height === 'hugContent' && {
-                        maxHeight: getMaxHeightStyle(margin),
-                    }),
+                    width: width === 'fullWidth' ? '100%' : width,
+                    height: getHeightValue(height),
                 },
             }}
             onWheel={handleWheel}
             onClose={onClose}
         >
-            <ModalContent
-                height={height}
-                wheelDeltaY={wheelDeltaY}
-                scrollableContainerRef={scrollableContainerRef}
-            >
+            <ModalContent height={height} scrollableContainerRef={scrollableContainerRef}>
                 {children}
             </ModalContent>
         </BaseModal>

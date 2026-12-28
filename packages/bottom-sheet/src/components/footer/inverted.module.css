@@ -1,0 +1,12 @@
+@import '@alfalab/core-components-vars/src/index.css';
+@import '../../vars.css';
+
+.highlighted {
+    &:not(:empty) {
+        border-top: var(--bottom-sheet-footer-border-top-inverted);
+    }
+}
+
+.hasContent {
+    color: var(--bottom-sheet-text-color-inverted);
+}

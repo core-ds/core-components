@@ -1,9 +1,12 @@
-import React, { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
-import { ResizeObserver as ResizeObserverPolyfill } from '@juggle/resize-observer';
+import React, { forwardRef, useRef, useState } from 'react';
 import cn from 'classnames';
-import debounce from 'lodash/debounce';
 
 import { Link } from '@alfalab/core-components-link';
+import {
+    collapseSpring,
+    expandSpring,
+    SpringHeadlessCollapse,
+} from '@alfalab/core-components-spring-animation';
 import { ChevronDownSIcon } from '@alfalab/icons-glyph/ChevronDownSIcon';
 
 import styles from './index.module.css';
@@ -67,12 +70,20 @@ export type CollapseProps = {
      * Идентификатор для систем автоматизированного тестирования
      */
     dataTestId?: string;
+
+    /**
+     * Набор цветов для компонента
+     * @default default
+     */
+    colors?: 'default' | 'inverted';
 };
+
+const spring = { enter: expandSpring, exit: collapseSpring };
 
 export const Collapse = forwardRef<HTMLDivElement, CollapseProps>(
     (
         {
-            expanded,
+            expanded: expandedFromProps,
             collapsedLabel,
             expandedLabel,
             children,
@@ -83,72 +94,30 @@ export const Collapse = forwardRef<HTMLDivElement, CollapseProps>(
             onExpandedChange,
             defaultExpanded = false,
             dataTestId,
+            colors = 'default',
         },
         ref,
     ) => {
-        const uncontrolled = expanded === undefined;
-
+        const expandedInProps = expandedFromProps !== undefined;
         const contentRef = useRef<HTMLDivElement>(null);
-        const contentCaseRef = useRef<HTMLDivElement>(null);
-        const [expandedState, setExpandedState] = useState(
-            uncontrolled ? defaultExpanded : expanded,
-        );
+        const [expanded, setExpanded] = useState(expandedFromProps ?? defaultExpanded);
 
-        const isExpanded = uncontrolled ? expandedState : expanded;
+        // getDerivedStateFromProps
+        if (expandedInProps && expanded !== expandedFromProps) {
+            setExpanded(expandedFromProps);
+        }
 
-        const recalculate = useCallback(() => {
-            let contentHeight;
+        const handleTransitionEnd = () => {
+            if (onTransitionEnd) onTransitionEnd(expanded);
+        };
 
-            if (!contentCaseRef.current || !contentRef.current) {
-                return;
+        const handleExpandedChange = () => {
+            onExpandedChange?.(!expanded);
+
+            if (!expandedInProps) {
+                setExpanded(!expanded);
             }
-
-            if (isExpanded) {
-                contentHeight = contentCaseRef.current.offsetHeight;
-            } else {
-                contentHeight = 0;
-            }
-
-            contentRef.current.style.height = `${contentHeight}px`;
-        }, [isExpanded]);
-
-        const handleTransitionEnd = useCallback(() => {
-            if (onTransitionEnd) onTransitionEnd(isExpanded);
-        }, [isExpanded, onTransitionEnd]);
-
-        const handleExpandedChange = useCallback(() => {
-            if (uncontrolled) {
-                setExpandedState(!isExpanded);
-            }
-
-            if (onExpandedChange) onExpandedChange(!isExpanded);
-        }, [isExpanded, onExpandedChange, uncontrolled]);
-
-        useEffect(() => {
-            const handleResize = debounce(() => recalculate(), 300);
-
-            window.addEventListener('resize', handleResize);
-
-            return () => {
-                window.removeEventListener('resize', handleResize);
-                handleResize.cancel();
-            };
-        }, [recalculate]);
-
-        useEffect(() => {
-            const ResizeObserver = window.ResizeObserver || ResizeObserverPolyfill;
-            const observer = new ResizeObserver(recalculate);
-
-            if (contentCaseRef.current) {
-                observer.observe(contentCaseRef.current);
-            }
-
-            return () => {
-                observer.disconnect();
-            };
-        }, [recalculate]);
-
-        useEffect(() => recalculate(), [isExpanded, recalculate]);
+        };
 
         return (
             <div
@@ -157,29 +126,41 @@ export const Collapse = forwardRef<HTMLDivElement, CollapseProps>(
                 id={id}
                 data-test-id={dataTestId}
             >
-                <div
-                    ref={contentRef}
-                    className={cn(styles.content, expandedContentClassName, {
-                        [styles.expandedContent]: isExpanded,
-                    })}
-                    onTransitionEnd={handleTransitionEnd}
+                <SpringHeadlessCollapse
+                    in={expanded}
+                    nodeRef={contentRef}
+                    transition={spring}
+                    onEntered={handleTransitionEnd}
+                    onExited={handleTransitionEnd}
                 >
-                    <div ref={contentCaseRef}>{children}</div>
-                </div>
+                    {(state) => (
+                        <div
+                            ref={contentRef}
+                            className={cn(expandedContentClassName, {
+                                [styles.expanded]: state === 'entered',
+                                [styles.collapsing]: state === 'exiting' || state === 'entering',
+                                [styles.collapsed]: state === 'exited' || state === 'entered',
+                            })}
+                        >
+                            <div>{children}</div>
+                        </div>
+                    )}
+                </SpringHeadlessCollapse>
                 {(expandedLabel || collapsedLabel) && (
                     <Link
-                        className={cn({ [styles.expandedLabel]: isExpanded })}
+                        className={cn({ [styles.expandedLabel]: expanded })}
                         pseudo={true}
                         onClick={handleExpandedChange}
+                        colors={colors}
                         rightAddons={
                             <ChevronDownSIcon
                                 className={cn(styles.toggleIcon, {
-                                    [styles.rotated]: isExpanded,
+                                    [styles.rotated]: expanded,
                                 })}
                             />
                         }
                     >
-                        {isExpanded ? expandedLabel : collapsedLabel}
+                        {expanded ? expandedLabel : collapsedLabel}
                     </Link>
                 )}
             </div>

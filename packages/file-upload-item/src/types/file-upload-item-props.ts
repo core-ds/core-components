@@ -5,9 +5,11 @@ import {
     type ReactNode,
 } from 'react';
 
+import { type Color } from '@alfalab/core-components-typography';
+
 import { type FileUploadItemStatus } from './status';
 
-export type FileUploadItemProps = {
+export interface FileUploadItemProps {
     /**
      * Дополнительный класс
      */
@@ -29,6 +31,12 @@ export type FileUploadItemProps = {
     subtitle?: string;
 
     /**
+     * Цвет подзаголовка (Typography Color)
+     * @default secondary
+     */
+    subtitleColor?: Color;
+
+    /**
      * Размер файла
      */
     size?: string | number;
@@ -39,7 +47,10 @@ export type FileUploadItemProps = {
     uploadDate?: string;
 
     /**
-     * Ссылка на файл. Если прокидывается этот параметр, то появляется кнопка скачивания
+     * Ссылка на файл.
+     * Если передан `downloadLink` или `onDownload`, отображается кнопка скачивания.
+     * По клику на кнопку браузер переходит по ссылке (или скачивает файл, если передан `download`).
+     * Если вместе с `downloadLink` передан `onDownload`, переход по ссылке отменяется и вызывается только `onDownload`.
      */
     downloadLink?: string;
 
@@ -60,6 +71,16 @@ export type FileUploadItemProps = {
     showRestore?: boolean;
 
     /**
+     * Отображает кнопку повторной загрузки.
+     * Принимает `true` или объект с обработчиком клика.
+     */
+    reupload?:
+        | boolean
+        | {
+              onClick?: (id: string) => void;
+          };
+
+    /**
      * Статус загрузки файла
      */
     uploadStatus?: FileUploadItemStatus;
@@ -75,7 +96,9 @@ export type FileUploadItemProps = {
     children?: ReactNode;
 
     /**
-     * Обработчик загрузки файла
+     * Обработчик клика по кнопке скачивания файла.
+     * Если передан `onDownload` или `downloadLink`, отображается кнопка скачивания.
+     * Если вместе с `onDownload` передан `downloadLink`, переход по ссылке отменяется и вызывается только `onDownload`.
      */
     onDownload?: (id: string) => void;
 
@@ -148,4 +171,9 @@ export type FileUploadItemProps = {
      * Фоновое изображение. Имеет приоритет над иконкой и заливкой
      */
     imageUrl?: string;
-};
+
+    /**
+     * Цвет заливки `StatusControl`
+     */
+    backgroundColor?: string;
+}

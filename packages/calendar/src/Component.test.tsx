@@ -1,14 +1,16 @@
 import React from 'react';
 import { render, fireEvent, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import subDays from 'date-fns/subDays';
-import addDays from 'date-fns/addDays';
-import setDate from 'date-fns/setDate';
-import endOfMonth from 'date-fns/endOfMonth';
-import setMonth from 'date-fns/setMonth';
-import addMonths from 'date-fns/addMonths';
-import endOfYear from 'date-fns/endOfYear';
-import subMonths from 'date-fns/subMonths';
+import {
+    subDays,
+    addDays,
+    setDate,
+    endOfMonth,
+    setMonth,
+    addMonths,
+    endOfYear,
+    subMonths,
+} from 'date-fns';
 import { act } from 'react-dom/test-utils';
 import { getCalendarMobileTestIds, monthName, MONTHS } from './utils';
 import { View, SelectorView } from './typings';
@@ -110,6 +112,53 @@ describe('Calendar', () => {
         expect(getByTestId(testIds.btnApply)).toBeInTheDocument();
         expect(getByTestId(testIds.closer)).toBeInTheDocument();
         expect(getByTestId(testIds.btnReset)).toBeInTheDocument();
+    });
+
+    describe('CalendarMobile header', () => {
+        const dti = 'modal-dti';
+        const testIds = getCalendarMobileTestIds(dti);
+
+        it('should render title and closer by default', () => {
+            const { getByTestId } = render(
+                <CalendarMobile open={true} selectorView='month-only' dataTestId={dti} />,
+            );
+
+            expect(getByTestId(`${dti}-header-title`)).toBeInTheDocument();
+            expect(getByTestId(testIds.closer)).toBeInTheDocument();
+        });
+
+        it('should hide closer but keep title and week days', () => {
+            const { getByTestId, queryByTestId, getByText } = render(
+                <CalendarMobile
+                    open={true}
+                    selectorView='month-only'
+                    dataTestId={dti}
+                    hasCloser={false}
+                />,
+            );
+
+            expect(queryByTestId(testIds.closer)).not.toBeInTheDocument();
+            expect(getByTestId(`${dti}-header-title`)).toBeInTheDocument();
+            expect(getByText('Пн')).toBeInTheDocument();
+        });
+
+        it('should hide title but keep closer and week days with empty title', () => {
+            const { getByTestId, queryByTestId, getByText } = render(
+                <CalendarMobile open={true} selectorView='month-only' dataTestId={dti} title='' />,
+            );
+
+            expect(queryByTestId(`${dti}-header-title`)).not.toBeInTheDocument();
+            expect(getByTestId(testIds.closer)).toBeInTheDocument();
+            expect(getByText('Пн')).toBeInTheDocument();
+        });
+
+        it('should render custom title', () => {
+            const { getByTestId } = render(
+                <CalendarMobile open={true} dataTestId={dti} title='Свой заголовок' />,
+            );
+
+            expect(getByTestId(`${dti}-header-title`)).toHaveTextContent('Свой заголовок');
+        });
     });
 
     it('should set custom class', () => {
@@ -417,6 +466,35 @@ describe('Calendar', () => {
 
                 expect(day.parentElement).toHaveClass('range');
             });
+        });
+
+        it('should not highlight range on disabled days when hovering disabled date', () => {
+            const selectedDay = 10;
+            const disabledDay = 20;
+
+            const selectedFrom = setDate(defaultValue, selectedDay);
+            const disabledDate = setDate(defaultValue, disabledDay);
+
+            const { container } = render(
+                <Calendar
+                    defaultMonth={defaultValue}
+                    mode='range'
+                    selectedFrom={selectedFrom.getTime()}
+                    offDays={[disabledDate.getTime()]}
+                />,
+            );
+
+            const days = container.querySelectorAll('td[data-date]');
+
+            fireEvent.mouseEnter(days[disabledDate.getDate() - 1]);
+
+            const disabledButton = days[disabledDate.getDate() - 1].querySelector('button');
+
+            expect(disabledButton).toBeDisabled();
+            expect(disabledButton).not.toHaveClass('highlighted');
+            expect(days[disabledDate.getDate() - 1]).not.toHaveClass('range');
+            expect(days[disabledDate.getDate() - 1]).not.toHaveClass('rangeStart');
+            expect(days[disabledDate.getDate() - 1]).not.toHaveClass('rangeEnd');
         });
     });
 

@@ -1,25 +1,51 @@
-import addDays from 'date-fns/addDays';
-import addMonths from 'date-fns/addMonths';
-import addQuarters from 'date-fns/addQuarters';
-import addWeeks from 'date-fns/addWeeks';
-import addYears from 'date-fns/addYears';
-import differenceInDays from 'date-fns/differenceInDays';
-import endOfMonth from 'date-fns/endOfMonth';
-import endOfQuarter from 'date-fns/endOfQuarter';
-import endOfWeek from 'date-fns/endOfWeek';
-import endOfYear from 'date-fns/endOfYear';
-import getQuarter from 'date-fns/getQuarter';
-import getYear from 'date-fns/getYear';
-import isToday from 'date-fns/isToday';
-import isYesterday from 'date-fns/isYesterday';
-import startOfMonth from 'date-fns/startOfMonth';
-import startOfQuarter from 'date-fns/startOfQuarter';
-import startOfWeek from 'date-fns/startOfWeek';
-import startOfYear from 'date-fns/startOfYear';
+import {
+    addDays,
+    addMonths,
+    addQuarters,
+    addWeeks,
+    addYears,
+    differenceInDays,
+    endOfMonth,
+    endOfQuarter,
+    endOfWeek,
+    endOfYear,
+    getQuarter,
+    getYear,
+    isToday,
+    isYesterday,
+    startOfMonth,
+    startOfQuarter,
+    startOfWeek,
+    startOfYear,
+} from 'date-fns';
 
 import { formatDate, monthName } from '../../utils';
 
 import { type PeriodType } from '.';
+
+export const getPeriodDirection = (
+    previousFrom: Date | undefined,
+    previousTo: Date | undefined,
+    valueFrom: Date | undefined,
+    valueTo: Date | undefined,
+): 'right' | 'left' | undefined => {
+    if (!previousFrom || !previousTo || !valueFrom || !valueTo) {
+        return undefined;
+    }
+
+    const fromDiff = valueFrom.getTime() - previousFrom.getTime();
+    const toDiff = valueTo.getTime() - previousTo.getTime();
+    const diff = fromDiff === 0 ? toDiff : fromDiff;
+
+    if (diff < 0) {
+        return 'right';
+    }
+    if (diff > 0) {
+        return 'left';
+    }
+
+    return undefined;
+};
 
 export const formatPeriod = (
     valueFrom: Date,

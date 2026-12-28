@@ -1,5 +1,8 @@
 import { ArgsTabs } from 'storybook/blocks';
 import { Typography } from '../component';
+import { Source } from '@storybook/addon-docs';
+
+export const CORE_COMPONENTS_SERVICE_CDN = process.env.CORE_COMPONENTS_SERVICE_CDN;
 
 ## Подключение
 
@@ -11,7 +14,7 @@ import { Typography } from '../component';
 
 ```jsx
 // Атомарные импорты
-import { TitleDesktop, TitleMobile, TitleResponsive, Text } from '@alfalab/core-components/typography';
+import { TypographyTitle, TypographyTitleMobile, TypographyTitleResponsive, TypographyText } from '@alfalab/core-components/typography';
 
 // Компаунд импорт
 import { Typography } from '@alfalab/core-components/typography';
@@ -35,35 +38,35 @@ import { Typography } from '@alfalab/core-components/typography';
 Для всех Styrene-элементов должна быть включена настройка `font-feature-settings: 'ss01';`,
 и рекомендуем не забыть про сглаживание `-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;`.
 
-```css
-@font-face {
+<Source
+    language='css'
+    code={`@font-face {
     font-family: 'Styrene UI';
-    src: url('https://alfabank.servicecdn.ru/media/fonts/styrene-ui/styrene-ui_regular.woff2')
-            format('woff2'), url('https://alfabank.servicecdn.ru/media/fonts/styrene-ui/styrene-ui_regular.woff')
-            format('woff');
+    src: url('https://${CORE_COMPONENTS_SERVICE_CDN}/media/fonts/styrene-ui/styrene-ui_regular.woff2') format('woff2'),
+         url('https://${CORE_COMPONENTS_SERVICE_CDN}/media/fonts/styrene-ui/styrene-ui_regular.woff') format('woff');
     font-weight: 400;
     font-style: normal;
 }
 @font-face {
     font-family: 'Styrene UI';
-    src: url('https://alfabank.servicecdn.ru/media/fonts/styrene-ui/styrene-ui_medium.woff2') format('woff2'),
-        url('https://alfabank.servicecdn.ru/media/fonts/styrene-ui/styrene-ui_medium.woff') format('woff');
+    src: url('https://${CORE_COMPONENTS_SERVICE_CDN}/media/fonts/styrene-ui/styrene-ui_medium.woff2') format('woff2'),
+         url('https://${CORE_COMPONENTS_SERVICE_CDN}/media/fonts/styrene-ui/styrene-ui_medium.woff') format('woff');
     font-weight: 500;
     font-style: normal;
 }
 @font-face {
     font-family: 'Styrene UI';
-    src: url('https://alfabank.servicecdn.ru/media/fonts/styrene-ui/styrene-ui_bold.woff2') format('woff2'),
-        url('https://alfabank.servicecdn.ru/media/fonts/styrene-ui/styrene-ui_bold.woff') format('woff');
+    src: url('https://${CORE_COMPONENTS_SERVICE_CDN}/media/fonts/styrene-ui/styrene-ui_bold.woff2') format('woff2'),
+         url('https://${CORE_COMPONENTS_SERVICE_CDN}/media/fonts/styrene-ui/styrene-ui_bold.woff') format('woff');
     font-weight: 700;
     font-style: normal;
-}
-```
+}`}
+/>
 
 ## Хранение
 
 Рекомендуем использовать своё хранилище.
-CDN alfabank.servicecdn.ru — ненадёжный вариант, можно рассматривать только как временное решение.
+Предоставленный CDN — ненадёжный вариант, можно рассматривать только как временное решение.
 
 ## Чтение макетов
 
@@ -71,7 +74,7 @@ CDN alfabank.servicecdn.ru — ненадёжный вариант, можно �
 чтобы получить возможные варианты реализации этого стиля в коде.
 
 <div
-    data-role="wrapper"
+    data-role='wrapper'
     style={{
         display: 'flex',
         justifyContent: 'center',

@@ -1,4 +1,4 @@
-@import '@alfalab/core-components-vars/src/no-typography-index.css';
+@import '@alfalab/core-components-vars/src/index.css';
 @import './vars.css';
 
 .component {
@@ -36,6 +36,7 @@
 
 .switch {
     position: relative;
+    display: block;
     border-radius: var(--border-radius-16);
     width: 36px;
     height: 20px;
@@ -43,9 +44,15 @@
     flex-shrink: 0;
     border: 2px solid var(--switch-border-color);
     transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease;
+        background-color 0.25s cubic-bezier(0.215, 0.61, 0.355, 1),
+        border-color 0.25s cubic-bezier(0.215, 0.61, 0.355, 1);
     box-sizing: border-box;
+}
+
+.switchSkeleton {
+    width: 36px;
+    height: 20px;
+    margin: var(--gap-2);
 }
 
 .switch:before {
@@ -59,7 +66,7 @@
     border-radius: var(--border-radius-circle);
     background-color: var(--switch-icon-color);
     box-sizing: border-box;
-    transition: transform 0.2s ease;
+    transition: transform 0.25s cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
 .content {
@@ -68,22 +75,49 @@
 }
 
 .label {
-    @mixin paragraph_primary_medium;
     display: block;
 }
 
-.label:not(:only-child) {
-    margin-bottom: var(--gap-4);
+.size-24 .label {
+    @mixin paragraph_primary_medium;
+}
+
+.size-24 .hint,
+.size-24 .errorMessage,
+.size-20:not(.compact) .hint,
+.size-20:not(.compact) .errorMessage {
+    @mixin paragraph_component_secondary;
+}
+
+.labelWrap {
+    &:not(:only-child) {
+        margin-bottom: var(--gap-4);
+    }
+
+    &.loading {
+        height: var(--gap-12);
+        margin: var(--gap-6) 0;
+
+        &:not(:only-child) {
+            /* stylelint-disable-next-line */
+            margin-bottom: 14px;
+        }
+    }
 }
 
 .errorMessage {
-    @mixin paragraph_component_secondary;
     color: var(--switch-error-color);
 }
 
 .hint {
-    @mixin paragraph_component_secondary;
     display: block;
+}
+
+.hintWrap {
+    &.loading {
+        height: var(--gap-10);
+        margin-bottom: var(--gap-4);
+    }
 }
 
 /* Reversed state */
@@ -104,11 +138,64 @@
     padding-right: var(--gap-16);
 }
 
+/* Size 20 */
+
+.size-20 .content {
+    margin-left: var(--gap-8);
+}
+
+.size-20.reversed .content {
+    margin-right: var(--gap-8);
+    margin-left: var(--gap-0);
+}
+
+.size-20:not(.compact) .label {
+    @mixin paragraph_component_primary;
+}
+
+.size-20.compact .content .label {
+    @mixin paragraph_primary_small;
+}
+
+.size-20.compact .content .hint,
+.size-20.compact .content .errorMessage {
+    @mixin paragraph_secondary_medium;
+}
+
+.size-20.compact .labelWrap:not(:only-child) {
+    margin-bottom: var(--gap-2);
+}
+
+.size-20 .switch {
+    width: 28px;
+    height: 16px;
+    border-radius: var(--border-radius-16);
+}
+
+.size-20 .switchSkeleton {
+    width: 28px;
+    height: 16px;
+}
+
+.size-20 .switch:before {
+    right: var(--gap-12);
+}
+
 /* Checked state */
 
 .checked .switch:before {
     /* ширина компонента(36px + 2*2px) - отступы(2 * 2px) - размер кружка(20px) */
     transform: translateX(16px);
+    transition-duration: 0.15s;
+}
+
+.checked .switch {
+    transition-duration: 0.15s;
+}
+
+.size-20.checked .switch:before {
+    /* inner 24px - thumb 12px = 12px */
+    transform: translateX(12px);
 }
 
 /* Disabled state */

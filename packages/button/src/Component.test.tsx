@@ -8,8 +8,8 @@ import {
 } from '@testing-library/react';
 import { getButtonTestIds } from './utils';
 
-import { LOADER_MIN_DISPLAY_INTERVAL } from './components/base-button';
 import { ButtonDesktop as Button, ButtonDesktopProps as ButtonProps } from './desktop';
+import { LOADER_MIN_DISPLAY_INTERVAL } from './constants/loader-min-display-interval';
 
 const dataTestId = 'test-id';
 
@@ -102,7 +102,7 @@ describe('Button', () => {
 
         it('should set disabled attribute to <a>', () => {
             const { container } = render(<Button href='test' disabled={true} />);
-            expect(container.firstElementChild).toHaveAttribute('disabled');
+            expect(container.firstElementChild).toHaveAttribute('aria-disabled', 'true');
         });
     });
 
@@ -126,6 +126,32 @@ describe('Button', () => {
             expect(spinner).toHaveClass(className);
         });
 
+        it('should set `labelClassName` class', () => {
+            const className = 'test-class';
+            const text = 'Label';
+
+            const { queryByText } = render(<Button labelClassName={className}>{text}</Button>);
+
+            const label = queryByText(text);
+
+            expect(label).toHaveClass(className);
+        });
+
+        it('should set `hintClassName` class', () => {
+            const className = 'test-class';
+            const text = 'Label';
+
+            const { getByText } = render(
+                <Button hintClassName={className} hint='hint'>
+                    {text}
+                </Button>,
+            );
+
+            const label = getByText(text);
+
+            expect(label.firstElementChild).toHaveClass(className);
+        });
+
         it('should set `size` class', () => {
             const size = 56;
             const { container } = render(<Button size={size} />);
@@ -146,10 +172,10 @@ describe('Button', () => {
             expect(container.firstElementChild).toHaveClass(view);
         });
 
-        it('should set `iconOnly` class', () => {
+        it('should set `minWidth` class', () => {
             const { container } = render(<Button />);
 
-            expect(container.firstElementChild).toHaveClass('iconOnly');
+            expect(container.firstElementChild).toHaveClass('minWidth');
         });
 
         it('should set `nowrap` class', () => {

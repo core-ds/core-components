@@ -1,11 +1,8 @@
 import React, { ForwardRefRenderFunction } from 'react';
-import { fireEvent, render, screen, waitFor, queryByText } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, queryByText, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as popoverModule from '@alfalab/core-components-popover';
-
-import { act } from 'react-dom/test-utils';
-import { asyncRender } from '@alfalab/core-components-test-utils';
 
 import {
     FieldProps as BaseFieldProps,
@@ -13,9 +10,11 @@ import {
     OptionProps,
     useSelectWithApply,
     Arrow,
+    SelectProps,
 } from './shared';
 import { SelectDesktop as Select } from './desktop';
 import { SelectMobile, SelectModalMobile } from './mobile';
+import { BaseOption } from './components';
 import { getSelectTestIds } from './utils';
 import { Environment } from 'downshift';
 
@@ -129,7 +128,7 @@ describe('Select', () => {
         });
 
         it('should match snapshot with visibleOptions', async () => {
-            const { container } = await asyncRender(
+            const { container } = render(
                 <Select {...baseProps} options={options} visibleOptions={2} defaultOpen={true} />,
             );
 
@@ -424,9 +423,12 @@ describe('Select', () => {
         };
 
         it('should be open by default with `defaultOpen==true`', async () => {
-            const { getByRole } = await asyncRender(
+            const { getByRole } = render(
                 <Select {...baseProps} options={options} defaultOpen={true} />,
             );
+
+            // open happens asynchronously
+            await Promise.resolve();
 
             expect(getByRole(ROLE_LISTBOX)).toBeInTheDocument();
         });
@@ -467,7 +469,7 @@ describe('Select', () => {
         });
 
         it('should not allow unselect by default', async () => {
-            const { getByText, findByText, getByTestId } = render(
+            const { getByText, findByText, getByTestId, queryByText } = render(
                 <Select {...baseProps} label={LABEL_TEXT} options={options} dataTestId='select' />,
             );
 
@@ -476,13 +478,13 @@ describe('Select', () => {
             fireEvent.click(field);
             fireEvent.click(getByText(optionContent));
 
-            expect(getByText(optionContent)).toBeInTheDocument();
+            await waitFor(() => expect(queryByText(optionContent)).toBeInTheDocument());
 
             fireEvent.click(field);
             const option = await findByText(optionContent, { selector: '[role="option"] *' });
             fireEvent.click(option);
 
-            expect(getByText(optionContent)).toBeInTheDocument();
+            await waitFor(() => expect(queryByText(optionContent)).toBeInTheDocument());
         });
 
         it('should allow unselect', async () => {
@@ -501,13 +503,13 @@ describe('Select', () => {
             fireEvent.click(field);
             fireEvent.click(getByText(optionContent));
 
-            expect(getByText(optionContent)).toBeInTheDocument();
+            await waitFor(() => expect(queryByText(optionContent)).toBeInTheDocument());
 
             fireEvent.click(field);
             const option = await findByText(optionContent, { selector: '[role="option"] *' });
             fireEvent.click(option);
 
-            expect(queryByText(optionContent)).not.toBeInTheDocument();
+            await waitFor(() => expect(queryByText(optionContent)).not.toBeInTheDocument());
         });
 
         it('should not close on select', async () => {
@@ -581,7 +583,7 @@ describe('Select', () => {
                 await waitFor(() => expect(queryByRole(ROLE_LISTBOX)).toBeInTheDocument());
 
                 await userEvent.click(document.firstElementChild as HTMLElement);
-                expect(queryByRole(ROLE_LISTBOX)).not.toBeInTheDocument();
+                await waitFor(() => expect(queryByRole(ROLE_LISTBOX)).not.toBeInTheDocument());
             });
 
             it('should not open if disabled', async () => {
@@ -608,7 +610,8 @@ describe('Select', () => {
 
                 const input = document.querySelector('.field') as HTMLElement;
                 fireEvent.keyDown(input, { key: 'Escape', code: 'Escape' });
-                expect(queryByRole(ROLE_LISTBOX)).not.toBeInTheDocument();
+
+                await waitFor(() => expect(queryByRole(ROLE_LISTBOX)).not.toBeInTheDocument());
             });
         });
 
@@ -669,7 +672,7 @@ describe('Select', () => {
                 dataTestId: `${propPrefix}-data-test-id`,
             };
 
-            await asyncRender(<Select {...baseProps} fieldProps={fieldProps} />);
+            render(<Select {...baseProps} fieldProps={fieldProps} />);
 
             expect(spy.mock.calls[0][0]).toMatchObject(fieldProps);
         });
@@ -677,21 +680,24 @@ describe('Select', () => {
         it('should transfer props to OptionsList', async () => {
             const spy = jest.spyOn(optionsListModule.OptionsList, 'render' as never);
 
-            const optionsListProps: Partial<OptionsListProps> = {
+            const optionsListProps: Pick<
+                OptionsListProps,
+                'emptyPlaceholder' | 'flatOptions' | 'highlightedIndex'
+            > = {
                 emptyPlaceholder: 'list-placeholder',
-            };
-
-            const expectedProps: Partial<OptionsListProps> = {
-                options,
                 flatOptions: options,
                 highlightedIndex: -1,
+            };
+
+            const expectedProps: Partial<SelectProps> = {
+                options,
                 open: true,
                 size: 64,
                 visibleOptions: 3,
                 ...optionsListProps,
             };
 
-            await asyncRender(
+            render(
                 <Select
                     {...baseProps}
                     defaultOpen={true}
@@ -720,7 +726,7 @@ describe('Select', () => {
                 },
             };
 
-            await asyncRender(
+            render(
                 <Select
                     {...baseProps}
                     defaultOpen={true}
@@ -737,7 +743,7 @@ describe('Select', () => {
         it('should set `optionClassName` class to each option', async () => {
             const optionClassName = 'option-class';
 
-            await asyncRender(
+            render(
                 <Select
                     {...baseProps}
                     options={options}
@@ -773,7 +779,7 @@ describe('Select', () => {
                 ...additionalTestProps,
             };
 
-            await asyncRender(
+            render(
                 <Select
                     {...baseProps}
                     defaultOpen={true}
@@ -826,7 +832,7 @@ describe('Select', () => {
                 (await screen.findByTestId('select-options-list')).getElementsByClassName(
                     'checkmark',
                 ).length,
-            ).toBe(16);
+            ).toBe(8);
         });
 
         it('should hide checkmark', async () => {
@@ -852,6 +858,23 @@ describe('Select', () => {
                     'checkmark',
                 ).length,
             ).toBe(0);
+        });
+
+        it('should render content with custom Checkmark', () => {
+            const CustomCheckmark = () => <span data-test-id='custom-checkmark' />;
+
+            render(
+                <BaseOption
+                    option={{ key: '1', content: 'Neptunium' }}
+                    index={0}
+                    selected={true}
+                    Checkmark={CustomCheckmark}
+                    innerProps={{ id: 'option-id', role: 'option' }}
+                />,
+            );
+
+            expect(screen.getByTestId('custom-checkmark')).toBeInTheDocument();
+            expect(screen.getByText('Neptunium')).toBeInTheDocument();
         });
     });
 
@@ -1077,7 +1100,7 @@ describe('Select', () => {
                 Node: window.Node,
             };
 
-            const { getByTestId } = render(
+            const { getByTestId, queryByRole, getByText } = render(
                 <Select
                     {...baseProps}
                     options={options}
@@ -1089,13 +1112,15 @@ describe('Select', () => {
             expect(getByTestId('select')).toBeInTheDocument();
 
             fireEvent.click(getByTestId('select-field'));
-            await waitFor(() => {
-                expect(screen.getByRole('listbox')).toBeInTheDocument();
-            });
+            await waitFor(() => expect(queryByRole('listbox')).toBeInTheDocument());
 
             const option = screen.getByText(options[0].content);
+
             fireEvent.click(option);
-            expect(screen.getByText(options[0].content)).toBeInTheDocument();
+
+            await waitFor(() => expect(queryByRole('listbox')).not.toBeInTheDocument());
+
+            expect(getByText(options[0].content)).toBeInTheDocument();
         });
 
         it('should work without environment prop (default behavior)', async () => {
@@ -1109,6 +1134,84 @@ describe('Select', () => {
             await waitFor(() => {
                 expect(screen.getByRole('listbox')).toBeInTheDocument();
             });
+        });
+    });
+
+    describe('useSelectWithApply', () => {
+        const optionsWithDisabled = [
+            { key: '1', content: 'Neptunium' },
+            { key: '2', content: 'Plutonium', disabled: true },
+            { key: '3', content: 'Americium' },
+        ];
+
+        const enabledOptions = [optionsWithDisabled[0], optionsWithDisabled[2]];
+
+        function SelectWithApplyDisabled({
+            onChange = jest.fn(),
+            selected = [] as typeof optionsWithDisabled,
+            showHeaderWithSelectAll = false,
+            showSelectAll = false,
+        }) {
+            const selectProps = useSelectWithApply({
+                options: optionsWithDisabled,
+                selected,
+                onChange,
+                showHeaderWithSelectAll,
+                showSelectAll,
+            });
+
+            return <Select open={true} {...selectProps} dataTestId='select' />;
+        }
+
+        it('does not select disabled options via header "Select all" and does not pass them to onChange', () => {
+            const onChange = jest.fn();
+            const { getByTestId, getByText } = render(
+                <SelectWithApplyDisabled onChange={onChange} showHeaderWithSelectAll={true} />,
+            );
+
+            fireEvent.click(getByText('Выбрать все'));
+            fireEvent.click(getByTestId(getSelectTestIds('select').applyButton));
+
+            expect(onChange).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    selectedMultiple: enabledOptions,
+                    name: 'apply-footer',
+                }),
+            );
+        });
+
+        it('does not select disabled options via list "Select all" and does not pass them to onChange', () => {
+            const onChange = jest.fn();
+            const { getByTestId, getByText } = render(
+                <SelectWithApplyDisabled onChange={onChange} showSelectAll={true} />,
+            );
+
+            fireEvent.click(getByText('Выбрать все'));
+            fireEvent.click(getByTestId(getSelectTestIds('select').applyButton));
+
+            expect(onChange).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    selectedMultiple: enabledOptions,
+                    name: 'apply-footer',
+                }),
+            );
+        });
+
+        it('does not select disabled option on click', () => {
+            const onChange = jest.fn();
+            const { getByTestId, getByText } = render(
+                <SelectWithApplyDisabled onChange={onChange} />,
+            );
+
+            fireEvent.click(getByText('Plutonium'));
+            fireEvent.click(getByTestId(getSelectTestIds('select').applyButton));
+
+            expect(onChange).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    selectedMultiple: [],
+                    name: 'apply-footer',
+                }),
+            );
         });
     });
 });

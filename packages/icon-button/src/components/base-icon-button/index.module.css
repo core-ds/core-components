@@ -1,0 +1,57 @@
+@import '@alfalab/core-components-vars/src/index.css';
+@import '@alfalab/core-components-button/src/shared/base-button/loader.module.css';
+@import '@alfalab/core-components-icon-button/src/vars.css';
+@import '@alfalab/core-components-button/src/vars.css';
+
+.component {
+    @mixin button-component;
+    position: relative;
+    background: transparent;
+    border: none;
+}
+
+/* prettier-ignore */
+@each $size, $variable in
+    (24, --icon-button-xxs-size),
+    (32, --icon-button-xs-size),
+    (40, --icon-button-40-size),
+    (48, --icon-button-s-size),
+    (56, --icon-button-56-size) {
+    .size-$(size) {
+        width: var($(variable));
+        height: var($(variable));
+    }
+}
+
+.iconWrapper {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+
+    &.center {
+        justify-content: center;
+        margin: var(--gap-0) auto;
+    }
+
+    &.left {
+        justify-content: left;
+    }
+
+    &.right {
+        justify-content: right;
+    }
+}
+
+.icon {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* Для иконок с заливкой (icons-classic) */
+.icon *[fill-rule] {
+    fill: currentColor;
+}
+
+.focused {
+    @mixin focus-outline;
+}

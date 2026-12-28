@@ -1,5 +1,125 @@
 # @alfalab/core-components-collapse
 
+## 6.1.0
+
+### Minor Changes
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2417](https://github.com/core-ds/core-components/pull/2417)
+
+##### Collapse
+
+- Изменены `transition` анимации компонента на `spring`
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-spring-animation@0.0.1
+
+## 6.0.4
+
+### Patch Changes
+
+<sup><time>27.10.2026</time></sup>
+
+#### [#2351](https://github.com/core-ds/core-components/pull/2351)
+
+##### Accordion, Collapse
+
+- Внутренние улучшения работы компонента
+
+<sup><time>27.10.2026</time></sup>
+
+#### [#2428](https://github.com/core-ds/core-components/pull/2428)
+
+##### InternationalPhoneInput, NavigationBarPrivate, UniversalDateInput, FileUploadItemV1, DateRangeInput, FileUploadItem, IntlPhoneInput, SelectWithTags, ConfirmationV1, DateTimeInput, CalendarInput, NavigationBar, PasswordInput, PickerButton, ProductCover, SortableList, NumberInput, PassCodeV1, StatusBadge, ToastPlate, FilterTag, Pagination, Accordion, BankCard, PassCode, Calendar, Carousel, Collapse, Dropzone, Gallery, Attach, Select, Input, Plate, Tabs, Tag
+
+- Обновление зависимостей
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-headless-collapse@0.0.1
+
+## 6.0.3
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-link@7.0.3
+
+## 6.0.2
+
+### Patch Changes
+
+<sup><time>06.03.2026</time></sup>
+
+#### [#2102](https://github.com/core-ds/core-components/pull/2102)
+
+##### Vars
+
+- Удален файл `no-typography-index.css`
+
+- Обновлены зависимости
+    - @alfalab/core-components-link@7.0.2
+
+## 6.0.1
+
+### Patch Changes
+
+<sup><time>05.02.2026</time></sup>
+
+#### [#2047](https://github.com/core-ds/core-components/pull/2047)
+
+- Корректная версия `alfasans`-пакетов в `package.json`
+
+- Обновлены зависимости
+    - @alfalab/core-components-link@7.0.1
+
+## 6.0.0
+
+### Major Changes
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1989](https://github.com/core-ds/core-components/pull/1989)
+
+- Добавлен вариант пакета со шрифтом `Alfa Interface Sans`
+
+### Patch Changes
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1898](https://github.com/core-ds/core-components/pull/1898)
+
+- Обновление `@alfalab/icons-*` библиотек
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1898](https://github.com/core-ds/core-components/pull/1898)
+
+- Добавлена поддержка `React@19.0.0`
+
+- Обновлены зависимости
+    - @alfalab/core-components-link@7.0.0
+
+## 5.1.0
+
+### Minor Changes
+
+<sup><time>05.11.2025</time></sup>
+
+#### [#1923](https://github.com/core-ds/core-components/pull/1923)
+
+- Добавлен проброс prop `colors` через компонент `Collapse` в `Link`
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-link@6.1.0
+
 ## 5.0.1
 
 ### Patch Changes
@@ -325,8 +445,6 @@ Co-authored-by: crybabydanchan <crysiscaramel@gmal.com>
 
 - Изменена директория расположения индексных файлов в опубликованных пакетах (удалена
   директория dist)
-
-Co-authored-by: Vladimir Gevak <VGevak@alfabank.ru>
 
 ## [2.3.1](https://github.com/core-ds/core-components/compare/@alfalab/core-components-collapse@2.3.0...@alfalab/core-components-collapse@2.3.1) (2022-08-17)
 

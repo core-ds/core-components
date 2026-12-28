@@ -1,22 +1,26 @@
 import depcheck from 'depcheck';
-import { cwd, exit } from 'node:process';
+import fse from 'fs-extra';
+import * as process from 'node:process';
 
 const { detector, parser } = depcheck;
 
 async function main() {
+    const pkg = await fse.readJson('package.json', { encoding: 'utf8' });
+
     /**
      * @type {depcheck.Options}
      */
     const depcheckOptions = {
         ignorePatterns: [
             // files matching these patterns will be ignored
-            'dist',
-            'node_modules',
+            '**/dist/**',
+            '**/ts-dist/**',
+            '**/node_modules/**',
             '**/*.test.ts',
             '**/*.test.tsx',
             '**/*.stories.tsx',
         ],
-        ignoreMatches: ['tslib'],
+        ignoreMatches: ['tslib', pkg.name],
         parsers: {
             // the target parsers
             '**/*.js': parser.es6,
@@ -32,7 +36,7 @@ async function main() {
         ],
     };
 
-    const { dependencies, missing } = await depcheck(cwd(), depcheckOptions);
+    const { dependencies, missing } = await depcheck(process.cwd(), depcheckOptions);
 
     if ([dependencies, Object.keys(missing)].every((deps) => deps.length === 0)) {
         return;
@@ -57,7 +61,7 @@ async function main() {
         });
     }
 
-    exit(1);
+    process.exit(1);
 }
 
 await main();

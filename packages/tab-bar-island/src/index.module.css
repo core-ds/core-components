@@ -1,0 +1,19 @@
+@import '@alfalab/core-components-tab-bar-island/src/vars.css';
+
+.component {
+    display: flex;
+    justify-content: center;
+    padding: var(--tab-bar-island-padding);
+}
+
+.bypass {
+    pointer-events: none;
+
+    & > * {
+        pointer-events: auto;
+    }
+}
+
+.gradient {
+    background: var(--tab-bar-island-gradient);
+}

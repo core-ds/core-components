@@ -171,6 +171,7 @@ describe(
         screenshotOpts: {
             fullPage: true,
         },
+        evaluate: (p) => p.waitForTimeout(300),
     }),
 );
 

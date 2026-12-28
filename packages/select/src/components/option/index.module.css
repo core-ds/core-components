@@ -1,8 +1,8 @@
-@import '@alfalab/core-components-vars/src/no-typography-index.css';
+@import '@alfalab/core-components-vars/src/index.css';
 @import '../../vars.css';
 
 .option {
-    @mixin paragraph_component;
+    @mixin paragraph_component_primary;
 
     display: flex;
     align-items: center;
@@ -35,6 +35,10 @@
     &:first-child:before {
         display: none;
     }
+}
+
+.size-40 {
+    min-height: var(--size-xs-height);
 }
 
 .size-48 {
@@ -83,9 +87,11 @@
 }
 
 .content {
-    overflow: hidden;
     flex: 1;
-    text-overflow: ellipsis;
+}
+
+.textNoWrap {
+    white-space: nowrap;
 }
 
 .textContent {

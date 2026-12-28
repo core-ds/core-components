@@ -1,4 +1,10 @@
-import { type ElementType, type HTMLAttributes, type ReactNode } from 'react';
+import {
+    type ComponentProps,
+    type CSSProperties,
+    type ElementType,
+    type HTMLAttributes,
+    type ReactNode,
+} from 'react';
 
 export type Size = 16 | 32 | 40 | 48 | 96 | 128 | 164;
 
@@ -14,6 +20,7 @@ export type OverlayProps = {
     visible?: boolean;
 };
 
+// FIXME объединить пропсы iconColor, backgroundColor, borderColor, textColor в единый цветовой пропс
 export type SingleCommonProps = {
     /**
      * Размер
@@ -28,7 +35,6 @@ export type SingleCommonProps = {
 
     /**
      * Базовый URL сервиса с изображениями
-     * (например: https://online.alfabank.ru/cards-images/cards/)
      */
     baseUrl?: string;
 
@@ -37,6 +43,11 @@ export type SingleCommonProps = {
      * (полный набор: BACKGROUND,CARD_NUMBER,CARD_HOLDER,PAY_PASS,CHIP,LOGO,PAYMENT_SYSTEM,RESERVED_1,RESERVED_2,VALID_DATE)
      */
     layers?: string;
+
+    /**
+     * Атрибуты изображения. При передаче ссылка используется как есть, параметры для построения игнорируются
+     */
+    imageProps?: Pick<ComponentProps<'img'>, 'src' | 'srcSet'>;
 
     /**
      * Слот для иконки с оверлеем
@@ -62,6 +73,11 @@ export type SingleCommonProps = {
      * Бордер для компонента
      */
     borderColor?: string;
+
+    /**
+     * Цвет текстового контента
+     */
+    textColor?: CSSProperties['color'];
 
     /**
      * Настройки оверлея
@@ -128,6 +144,13 @@ export type SingleCommonProps = {
      * Идентификатор для систем автоматизированного тестирования
      */
     dataTestId?: string;
+
+    /**
+     * Задает различные эффекты при наведении на компонент (затемнение, осветление)
+     *
+     * @default false
+     */
+    stateType?: 'darkening' | 'lightening' | 'static-darkening' | 'static-lightening' | false;
 };
 
 // eslint-disable-next-line no-restricted-syntax
@@ -159,35 +182,36 @@ export type ConditionalProps =
       }
     | { size?: 40; align?: 'bottom' | 'default' };
 
-export type StackProps = ConditionalProps & {
-    /**
-     * Дополнительный класс
-     */
-    className?: string;
+export type StackProps = ConditionalProps &
+    Pick<SingleCommonProps, 'textColor'> & {
+        /**
+         * Дополнительный класс
+         */
+        className?: string;
 
-    /**
-     * Свойства для первой карты
-     */
-    firstCard?: BankCardImageProps;
+        /**
+         * Свойства для первой карты
+         */
+        firstCard?: BankCardImageProps;
 
-    /**
-     * Свойства для второй карты
-     */
-    secondCard?: BankCardImageProps;
+        /**
+         * Свойства для второй карты
+         */
+        secondCard?: BankCardImageProps;
 
-    /**
-     * (Устаревший) Количество карт
-     * @deprecated Используйте 'numberOfCards'
-     */
-    numberOfСards?: number;
+        /**
+         * (Устаревший) Количество карт
+         * @deprecated Используйте 'numberOfCards'
+         */
+        numberOfСards?: number;
 
-    /**
-     * Количество карт
-     */
-    numberOfCards?: number;
+        /**
+         * Количество карт
+         */
+        numberOfCards?: number;
 
-    /**
-     * Идентификатор для систем автоматизированного тестирования
-     */
-    dataTestId?: string;
-};
+        /**
+         * Идентификатор для систем автоматизированного тестирования
+         */
+        dataTestId?: string;
+    };

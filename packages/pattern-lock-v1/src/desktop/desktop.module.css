@@ -1,4 +1,4 @@
-@import '@alfalab/core-components-vars/src/no-typography-index.css';
+@import '@alfalab/core-components-vars/src/index.css';
 @import '../vars.css';
 
 .component {
@@ -6,7 +6,7 @@
     margin: var(--gap-8) var(--gap-0) var(--gap-24) var(--gap-0);
 }
 
-.forgotBtn {
+.forgotBtnContainer {
     margin: var(--gap-24) auto var(--gap-0);
 }
 

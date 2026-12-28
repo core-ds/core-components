@@ -1,5 +1,549 @@
 # @alfalab/core-components-calendar-range
 
+## 9.1.17
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.3.0
+- @alfalab/core-components-calendar-input@12.0.31
+- @alfalab/core-components-universal-date-input@4.0.31
+
+## 9.1.16
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.2.0
+- @alfalab/core-components-calendar-input@12.0.30
+- @alfalab/core-components-universal-date-input@4.0.30
+
+## 9.1.15
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.1.22
+- @alfalab/core-components-calendar-input@12.0.29
+- @alfalab/core-components-universal-date-input@4.0.29
+- @alfalab/core-components-date-input@6.0.20
+
+## 9.1.14
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar-input@12.0.28
+- @alfalab/core-components-universal-date-input@4.0.28
+
+## 9.1.13
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.1.21
+- @alfalab/core-components-date-input@6.0.19
+- @alfalab/core-components-universal-date-input@4.0.27
+- @alfalab/core-components-calendar-input@12.0.27
+
+## 9.1.12
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.1.20
+- @alfalab/core-components-date-input@6.0.18
+- @alfalab/core-components-universal-date-input@4.0.26
+- @alfalab/core-components-calendar-input@12.0.26
+
+## 9.1.11
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.1.19
+- @alfalab/core-components-calendar-input@12.0.25
+- @alfalab/core-components-universal-date-input@4.0.25
+- @alfalab/core-components-date-input@6.0.17
+
+## 9.1.10
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.1.18
+- @alfalab/core-components-calendar-input@12.0.24
+- @alfalab/core-components-universal-date-input@4.0.24
+
+## 9.1.9
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.4.0
+- @alfalab/core-components-universal-date-input@4.0.23
+- @alfalab/core-components-calendar-input@12.0.23
+- @alfalab/core-components-calendar@9.1.17
+- @alfalab/core-components-date-input@6.0.16
+
+## 9.1.8
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.3.0
+- @alfalab/core-components-calendar-input@12.0.22
+- @alfalab/core-components-universal-date-input@4.0.22
+- @alfalab/core-components-calendar@9.1.16
+- @alfalab/core-components-date-input@6.0.15
+
+## 9.1.7
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.2.4
+- @alfalab/core-components-calendar@9.1.15
+- @alfalab/core-components-universal-date-input@4.0.21
+- @alfalab/core-components-calendar-input@12.0.21
+- @alfalab/core-components-date-input@6.0.14
+
+## 9.1.6
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.1.14
+- @alfalab/core-components-calendar-input@12.0.20
+- @alfalab/core-components-universal-date-input@4.0.20
+
+## 9.1.5
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.1.13
+- @alfalab/core-components-calendar-input@12.0.19
+- @alfalab/core-components-universal-date-input@4.0.19
+
+## 9.1.4
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.1.12
+- @alfalab/core-components-calendar-input@12.0.18
+- @alfalab/core-components-universal-date-input@4.0.18
+
+## 9.1.3
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-date-input@6.0.13
+- @alfalab/core-components-universal-date-input@4.0.17
+- @alfalab/core-components-calendar-input@12.0.17
+
+## 9.1.2
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.2.3
+- @alfalab/core-components-calendar@9.1.11
+- @alfalab/core-components-universal-date-input@4.0.16
+- @alfalab/core-components-calendar-input@12.0.16
+- @alfalab/core-components-date-input@6.0.12
+
+## 9.1.1
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.2.2
+- @alfalab/core-components-calendar@9.1.10
+- @alfalab/core-components-universal-date-input@4.0.15
+- @alfalab/core-components-calendar-input@12.0.15
+- @alfalab/core-components-date-input@6.0.11
+
+## 9.1.0
+
+### Minor Changes
+
+<sup><time>23.06.2026</time></sup>
+
+#### [#1702](https://github.com/core-ds/core-components/pull/1702)
+
+##### CalendarRange
+
+- Добавлено переключение фокуса при обмене датами между инпутами
+- Добавлен обмен датами между инпутами при изменении правого инпута
+- Отключена автокоррекция даты
+- Исправлен баг с мигающими датами
+- Исправлен баг с датой в демо
+
+## 9.0.14
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.1.9
+- @alfalab/core-components-calendar-input@12.0.14
+- @alfalab/core-components-date-input@6.0.10
+
+## 9.0.13
+
+### Patch Changes
+
+<sup><time>05.06.2026</time></sup>
+
+#### [#2242](https://github.com/core-ds/core-components/pull/2242)
+
+##### InternationalPhoneInput, NavigationBarPrivate, InputAutocomplete, KeyboardFocusable, SegmentedControl, DateRangeInput, FileUploadItem, IntlPhoneInput, SelectWithTags, ConfirmationV1, DateTimeInput, CalendarRange, ActionButton, ProductCover, AmountInput, Confirmation, RadioGroup, FilterTag, IconView, PureCell, Calendar, Carousel, Checkbox, Skeleton, Textarea, Gallery, Popover, Spinner, Button, Portal, Select, Shared, Switch, Input, Plate, Radio, Steps, Toast, Link, Tabs, Tag, Mq
+
+- Апдейт версий пакета @alfalab/hooks
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.1.8
+- @alfalab/core-components-shared@2.2.1
+- @alfalab/core-components-calendar-input@12.0.13
+- @alfalab/core-components-date-input@6.0.9
+
+## 9.0.12
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.1.7
+- @alfalab/core-components-calendar-input@12.0.12
+
+## 9.0.11
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.2.0
+- @alfalab/core-components-calendar@9.1.6
+- @alfalab/core-components-calendar-input@12.0.11
+- @alfalab/core-components-date-input@6.0.8
+
+## 9.0.10
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.1.5
+- @alfalab/core-components-calendar-input@12.0.10
+- @alfalab/core-components-date-input@6.0.7
+
+## 9.0.9
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.1.4
+- @alfalab/core-components-calendar-input@12.0.9
+- @alfalab/core-components-date-input@6.0.6
+
+## 9.0.8
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-calendar@9.1.3
+    - @alfalab/core-components-calendar-input@12.0.8
+
+## 9.0.7
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-calendar@9.1.2
+    - @alfalab/core-components-calendar-input@12.0.7
+
+## 9.0.6
+
+### Patch Changes
+
+<sup><time>06.03.2026</time></sup>
+
+#### [#2102](https://github.com/core-ds/core-components/pull/2102)
+
+##### Vars
+
+- Удален файл `no-typography-index.css`
+
+- Обновлены зависимости
+    - @alfalab/core-components-calendar-input@12.0.6
+    - @alfalab/core-components-date-input@6.0.5
+    - @alfalab/core-components-calendar@9.1.1
+    - @alfalab/core-components-shared@2.1.1
+
+## 9.0.5
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-calendar@9.1.0
+    - @alfalab/core-components-date-input@6.0.4
+    - @alfalab/core-components-calendar-input@12.0.5
+
+## 9.0.4
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-date-input@6.0.3
+    - @alfalab/core-components-calendar-input@12.0.4
+
+## 9.0.3
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-shared@2.1.0
+    - @alfalab/core-components-date-input@6.0.2
+    - @alfalab/core-components-calendar@9.0.3
+    - @alfalab/core-components-calendar-input@12.0.3
+
+## 9.0.2
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-calendar@9.0.2
+    - @alfalab/core-components-calendar-input@12.0.2
+
+## 9.0.1
+
+### Patch Changes
+
+<sup><time>05.02.2026</time></sup>
+
+#### [#2047](https://github.com/core-ds/core-components/pull/2047)
+
+- Корректная версия `alfasans`-пакетов в `package.json`
+
+- Обновлены зависимости
+    - @alfalab/core-components-calendar@9.0.1
+    - @alfalab/core-components-calendar-input@12.0.1
+    - @alfalab/core-components-date-input@6.0.1
+    - @alfalab/core-components-shared@2.0.1
+
+## 9.0.0
+
+### Major Changes
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1638](https://github.com/core-ds/core-components/pull/1638)
+
+##### Button
+
+- Удален `view=link` и `view=ghost`, которые были помечены как `deprecated` в `core-components@45.x.x`
+- Удален `view=filled`, который был помечен как `deprecated` в `core-components@21.x.x`
+- Удалены буквенные размеры компонента, которые были отмечены как `deprecated` в `core-components@44.x.x` (замените `xxs, xs, s, m, l, xl` на `32, 40, 48, 56, 64, 72` соответственно)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1689](https://github.com/core-ds/core-components/pull/1689)
+
+##### Modal
+
+- Удалены буквенные размеры компонента, которые были отмечены как `deprecated` в `core-components@44.x.x` (замените `s, m, l, xl` на `500, 600, 800, 1140` соответственно)
+- Удален пропс `fullscreen`, который был отмечен как `deprecated` в `core-components@25.x.x`. Вместо него передавайте `fullscreen` в пропс `size`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1685](https://github.com/core-ds/core-components/pull/1685)
+
+##### FromControl
+
+Удалены буквенные размеры компонента, которые были отмечены как `deprecated` в `core-components@44.x.x` (замените `s, m, l, xl` на `48, 56, 64, 72` соответственно)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1635](https://github.com/core-ds/core-components/pull/1635)
+
+##### BaseModal
+
+- Удалён matches полифил для поддержки работы focusLock в ie 11
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1975](https://github.com/core-ds/core-components/pull/1975)
+
+##### Input
+
+- Для `disabled` и `readOnly` состояний добавлено отображение иконки замка
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1989](https://github.com/core-ds/core-components/pull/1989)
+
+##### Typography.{Text,Title,TitleMobile}
+
+- Проп `font` помечен как `deprecated`
+- Проп `font`, значения которого включает в себя `"alfasans"`, не имеет эффекта для шрифта `Alfa Interface Sans`, но для него сохраняется обратная совместимость по следующему принципу:
+    - для компонента `Text`:
+        1. для значения `font="alfasans"` соотвествует системный шрифт
+    - для компонентов `Title` и `TitleMobile`:
+        1. для значения `font="alfasans"` соотвествует шрифт `Styrene`
+        2. для значения `font={ font: 'alfasans', systemCompat: boolean }` в зависимости от значения параметра `systemCompat`: `true` - системный шрифт, `false` - шрифт `Styrene`
+- Для использования компонентов `Typography.{Text,Title,TitleMobile}` со шрифтом `Alfa Interface Sans` необходимо установить соответствующий пакет (пакеты)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1853](https://github.com/core-ds/core-components/pull/1853)
+
+##### Typography
+
+- Исправление атомарного экспорта Text => TypographyText
+- Исправление атомарного экспорта Title => TypographyTitle
+- Исправление атомарного экспорта TitleResponsive => TypographyTitleResponsive
+- Исправление атомарного экспорта TitleMobile => TypographyTitleMobile
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1851](https://github.com/core-ds/core-components/pull/1851)
+
+##### PortalContext
+
+- Удалён глобальный провайдер `PortalContext`, используйте вместо него актуальный пакет `@alfalab/core-components-config` ([инструкция](?path=/docs/portal--docs))
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1620](https://github.com/core-ds/core-components/pull/1620)
+
+##### Shared
+
+- Импорты browser и os утилит заменены с компаунд на атомарные
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1575](https://github.com/core-ds/core-components/pull/1575)
+
+##### Typography
+
+- Удален тип пропса `view` - `component`. Используйте `component-primary`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1989](https://github.com/core-ds/core-components/pull/1989)
+
+- Добавлен вариант пакета со шрифтом `Alfa Interface Sans`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1841](https://github.com/core-ds/core-components/pull/1841)
+
+- Обновлен `date-fns` до `4` версии
+
+### Patch Changes
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1898](https://github.com/core-ds/core-components/pull/1898)
+
+- Добавлена поддержка `React@19.0.0`
+
+- Обновлены зависимости
+    - @alfalab/core-components-calendar-input@12.0.0
+    - @alfalab/core-components-calendar@9.0.0
+    - @alfalab/core-components-date-input@6.0.0
+    - @alfalab/core-components-shared@2.0.0
+
+## 8.0.11
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-calendar@8.0.10
+    - @alfalab/core-components-calendar-input@11.0.11
+    - @alfalab/core-components-date-input@5.0.5
+
+## 8.0.10
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-date-input@5.0.4
+    - @alfalab/core-components-calendar@8.0.9
+    - @alfalab/core-components-calendar-input@11.0.10
+
+## 8.0.9
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-calendar@8.0.8
+    - @alfalab/core-components-calendar-input@11.0.9
+
+## 8.0.8
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-calendar@8.0.7
+    - @alfalab/core-components-calendar-input@11.0.8
+
+## 8.0.7
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-calendar@8.0.6
+    - @alfalab/core-components-calendar-input@11.0.7
+
+## 8.0.6
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-calendar@8.0.5
+    - @alfalab/core-components-calendar-input@11.0.6
+
+## 8.0.5
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-shared@1.1.1
+    - @alfalab/core-components-calendar@8.0.4
+    - @alfalab/core-components-calendar-input@11.0.5
+    - @alfalab/core-components-date-input@5.0.3
+
+## 8.0.4
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-calendar@8.0.3
+    - @alfalab/core-components-calendar-input@11.0.4
+
 ## 8.0.3
 
 ### Patch Changes
@@ -1388,8 +1932,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 - Изменена директория расположения индексных файлов в опубликованных пакетах (удалена
   директория dist)
-
-Co-authored-by: Vladimir Gevak <VGevak@alfabank.ru>
 
 ## [5.7.3](https://github.com/core-ds/core-components/compare/@alfalab/core-components-calendar-range@5.7.2...@alfalab/core-components-calendar-range@5.7.3) (2022-08-17)
 

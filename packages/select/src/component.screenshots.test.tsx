@@ -6,6 +6,7 @@ import {
     openBrowserPage,
     createSpriteStorybookUrl,
     createPreview,
+    generateTestCases,
 } from '@alfalab/core-components-screenshot-utils';
 
 const screenshotTesting = setupScreenshotTesting({
@@ -22,25 +23,6 @@ const options = [
     { key: '4', content: 'Curium' },
     { key: '5', content: 'Berkelium' },
     { key: '6', content: 'Californium' },
-];
-
-const groups = [
-    {
-        label: 'Группа №1',
-        options: [
-            { key: '1', content: 'Neptunium' },
-            { key: '2', content: 'Plutonium' },
-            { key: '3', content: 'Berkelium' },
-            { key: '4', content: 'Californium' },
-        ],
-    },
-    {
-        label: 'Группа №2',
-        options: [
-            { key: '5', content: 'Americium' },
-            { key: '6', content: 'Curium' },
-        ],
-    },
 ];
 
 describe('Select', () => {
@@ -314,35 +296,72 @@ describe('Select | interactions tests', () => {
             await closeBrowser({ browser, context, page });
         }
     });
-});
 
-describe('Select | optgroup', () => {
-    const testCase = (theme: string) =>
-        screenshotTesting({
-            cases: [
-                [
-                    `${theme}`,
-                    createStorybookUrl({
-                        packageName: 'select',
-                        componentName: 'SelectDesktop',
-                        knobs: {
-                            options: JSON.stringify(groups),
-                            selected: JSON.stringify(groups[0].options[1].key),
-                            size: 64,
-                            defaultOpen: true,
-                            block: true,
-                            placeholder: 'Выберите элемент',
-                        },
-                    }),
-                ],
-            ],
-            screenshotOpts: {
-                fullPage: true,
+    test('text ellipsis', async () => {
+        const pageUrl = createStorybookUrl({
+            packageName: 'select',
+            componentName: 'SelectDesktop',
+            knobs: {
+                block: true,
+                label: 'Элемент Элемент Элемент',
+                placeholder: 'Выберите элемент',
+                optionsListWidth: 'field',
+                options: JSON.stringify([{ key: '1', content: 'Option 1' }]),
             },
-            theme,
-        })();
+        });
+        const { browser, context, page } = await openBrowserPage(pageUrl);
 
-    ['default', 'click'].map(testCase);
+        const viewport = { width: 200, height: 500 };
+        const screenshotOpts = {
+            clip: { x: 0, y: 0, width: 200, height: 120 },
+        };
+        const matchImageSnapshotOptions = {
+            failureThreshold: 10 as const,
+            failureThresholdType: 'pixel' as const,
+        };
+
+        await page.setViewportSize(viewport);
+
+        try {
+            await matchHtml({
+                context,
+                page,
+                expect,
+                viewport,
+                screenshotOpts,
+                matchImageSnapshotOptions,
+            });
+
+            await page.click('[role="combobox"]');
+
+            await matchHtml({
+                context,
+                page,
+                expect,
+                viewport,
+                screenshotOpts,
+                matchImageSnapshotOptions,
+            });
+
+            await page.click('[role="option"]');
+
+            await matchHtml({
+                context,
+                page,
+                expect,
+                viewport,
+                screenshotOpts,
+                matchImageSnapshotOptions,
+            });
+        } catch (error) {
+            // eslint-disable-next-line no-console
+            console.error((error as Error).message);
+
+            throw error;
+        } finally {
+            await closeBrowser({ browser, context, page });
+        }
+    });
 });
 
 describe('Select | multiple', () => {
@@ -409,6 +428,22 @@ describe('SelectDesktop | screenshots addons', () => {
                         },
                     }),
                 ],
+                [
+                    `${theme} theme | disabled addon`,
+                    createSpriteStorybookUrl({
+                        packageName: 'select',
+                        componentName: 'SelectDesktop',
+                        knobs: {
+                            options: JSON.stringify([{ key: '1', content: 'Neptunium' }]),
+                            selected: JSON.stringify(['1']),
+                            block: true,
+                            clear: true,
+                            fieldProps: ['{"rightAddons":"right"}'],
+                            size: [40, 48],
+                            disabled: [false, true],
+                        },
+                    }),
+                ],
             ],
             screenshotOpts: {
                 fullPage: true,
@@ -421,6 +456,30 @@ describe('SelectDesktop | screenshots addons', () => {
 
     ['default', 'site'].forEach((theme) => testCase(theme));
 });
+
+describe(
+    'SelectDesktop optionsListWidth',
+    screenshotTesting({
+        cases: generateTestCases({
+            packageName: 'select',
+            componentName: 'SelectDesktop',
+            knobs: {
+                options: JSON.stringify([
+                    { key: '1', content: 'Neptunium Neptunium Neptunium Neptunium Neptunium' },
+                    { key: '2', content: 'Plutonium' },
+                    { key: '3', content: 'Americium' },
+                    { key: '4', content: 'Curium' },
+                    { key: '5', content: 'Berkelium' },
+                    { key: '6', content: 'Californium' },
+                ]),
+                label: 'Элемент',
+                placeholder: 'Выберите элемент',
+                open: true,
+                optionsListWidth: ['field', 'content'],
+            },
+        }),
+    }),
+);
 
 describe('SelectMobile | screenshots addons', () => {
     const testCase = (theme: string) =>
@@ -454,6 +513,22 @@ describe('SelectMobile | screenshots addons', () => {
                             error: true,
                             fieldProps: ['{"rightAddons":"right"}'],
                             size: [40, 48, 56, 64, 72],
+                        },
+                    }),
+                ],
+                [
+                    `${theme} theme | disabled addon`,
+                    createSpriteStorybookUrl({
+                        packageName: 'select',
+                        componentName: 'SelectMobile',
+                        knobs: {
+                            options: JSON.stringify([{ key: '1', content: 'Neptunium' }]),
+                            selected: JSON.stringify(['1']),
+                            block: true,
+                            clear: true,
+                            fieldProps: ['{"rightAddons":"right"}'],
+                            size: [40, 48],
+                            disabled: [false, true],
                         },
                     }),
                 ],

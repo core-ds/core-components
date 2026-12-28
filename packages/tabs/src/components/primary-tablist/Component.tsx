@@ -15,6 +15,8 @@ export const PrimaryTabList = ({
     styles = {},
     className,
     containerClassName,
+    scrollControlsContainerClassName,
+    scrollControlsButtonClassName,
     titles = [],
     selectedId = titles.length ? titles[0].id : undefined,
     scrollable = true,
@@ -82,6 +84,7 @@ export const PrimaryTabList = ({
                             showSkeleton={showSkeleton}
                             skeletonProps={skeletonProps}
                             onResize={handleTitleResize}
+                            className={cn({ [styles.noTextStyle]: !textStyle })}
                         />
                     )}
                 </KeyboardFocusable>
@@ -98,7 +101,11 @@ export const PrimaryTabList = ({
             containerWrapperClassName={wrapperClassName}
             activeChild={focusedTab || selectedTab}
             containerClassName={containerClassName}
-            scrollControlsClassName={cn(textStyle && styles.scrollControls)}
+            scrollControlsClassName={cn(
+                textStyle && styles.scrollControls,
+                scrollControlsContainerClassName,
+            )}
+            scrollControlsButtonClassName={scrollControlsButtonClassName}
             fullWidthScroll={fullWidthScroll}
             view='primary'
             size={textStyle ? undefined : size}

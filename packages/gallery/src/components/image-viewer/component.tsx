@@ -1,22 +1,19 @@
 import React, { type FC, type KeyboardEventHandler, useCallback, useContext, useMemo } from 'react';
 import cn from 'classnames';
-import SwiperCore, { A11y, Controller, Lazy, Zoom } from 'swiper';
-import { Swiper, SwiperSlide } from 'swiper/react';
+import { A11y, Controller, Zoom } from 'swiper/modules';
+import { Swiper, type SwiperProps, SwiperSlide } from 'swiper/react';
 
 import { useFocus } from '@alfalab/hooks';
 import { ChevronBackHeavyMIcon } from '@alfalab/icons-glyph/ChevronBackHeavyMIcon';
 import { ChevronForwardHeavyMIcon } from '@alfalab/icons-glyph/ChevronForwardHeavyMIcon';
 
 import { GalleryContext } from '../../context';
-import { getImageAlt, getImageKey, isVideo, TestIds } from '../../utils';
+import { getImageKey, isVideo, TestIds } from '../../utils';
 
 import { useHandleImageViewer } from './hooks';
 import { Slide } from './slide';
 
-import 'swiper/swiper.min.css';
 import styles from './index.module.css';
-
-SwiperCore.use([A11y, Controller, Zoom, Lazy]);
 
 export const ImageViewer: FC = () => {
     const {
@@ -66,10 +63,11 @@ export const ImageViewer: FC = () => {
         }
     };
 
-    const swiperProps = useMemo<Swiper>(
+    const swiperProps = useMemo<SwiperProps>(
         () => ({
             slidesPerView: 1,
             resizeObserver: true,
+            effect: 'slide',
             className: cn(styles.swiper, {
                 [styles.hidden]: fullScreen && !isVideo(currentImage?.src),
                 [styles.fullScreenVideo]: fullScreen && isVideo(currentImage?.src),
@@ -77,6 +75,7 @@ export const ImageViewer: FC = () => {
                 [styles.mobileVideo]: isMobile && isVideo(currentImage?.src),
                 [styles.hiddenNavigation]: hideNavigation,
             }),
+            modules: [A11y, Controller, Zoom],
             controller: { control: swiper },
             a11y: {
                 slideRole: 'img',
@@ -92,7 +91,7 @@ export const ImageViewer: FC = () => {
             },
             onSwiper: setSwiper,
             onSlideChange: handleSlideChange,
-            lazy: { loadPrevNext: true },
+            lazyPreloadPrevNext: 1,
         }),
         [
             fullScreen,
@@ -135,41 +134,56 @@ export const ImageViewer: FC = () => {
                 </div>
             )}
 
-            {fullScreen && !isVideo(currentImage?.src) && (
-                <img
-                    src={currentImage?.src}
-                    alt={currentImage ? getImageAlt(currentImage, currentSlideIndex) : ''}
-                    className={styles.fullScreenImage}
-                />
+            {fullScreen && currentImage && !isVideo(currentImage.src) && (
+                <div className={styles.fullScreenFrame}>
+                    <Slide
+                        isActive={true}
+                        image={currentImage}
+                        meta={imagesMeta[currentSlideIndex]}
+                        index={currentSlideIndex}
+                        slideVisible={false}
+                        fullScreen={true}
+                    />
+                </div>
             )}
 
-            <Swiper {...swiperProps}>
-                {images.map((image, index) => {
-                    const meta = imagesMeta[index];
-
-                    const slideVisible = index === currentSlideIndex;
-
-                    return (
-                        <SwiperSlide
-                            key={getImageKey(image, index)}
-                            style={{
-                                pointerEvents: slideVisible ? 'auto' : 'none',
-                                transitionProperty: 'opacity',
-                            }}
-                        >
-                            {({ isActive }) => (
-                                <Slide
-                                    isActive={isActive}
-                                    image={image}
-                                    meta={meta}
-                                    index={index}
-                                    slideVisible={slideVisible}
-                                />
-                            )}
-                        </SwiperSlide>
-                    );
+            <div
+                className={cn(styles.swiperFrame, {
+                    [styles.mobile]: isMobile,
+                    [styles.mobileVideo]: isMobile && isVideo(currentImage?.src),
+                    [styles.fullScreenFrame]: fullScreen,
+                    [styles.hiddenFrame]: fullScreen && !isVideo(currentImage?.src),
                 })}
-            </Swiper>
+            >
+                <Swiper {...swiperProps}>
+                    {images.map((image, index) => {
+                        const meta = imagesMeta[index];
+
+                        const slideVisible = index === currentSlideIndex;
+
+                        return (
+                            <SwiperSlide
+                                key={getImageKey(image, index)}
+                                style={{
+                                    pointerEvents: slideVisible ? 'auto' : 'none',
+                                    transitionProperty: 'opacity',
+                                }}
+                            >
+                                {({ isActive }) => (
+                                    <Slide
+                                        isActive={isActive}
+                                        image={image}
+                                        meta={meta}
+                                        index={index}
+                                        slideVisible={slideVisible}
+                                        fullScreen={fullScreen && isVideo(image.src)}
+                                    />
+                                )}
+                            </SwiperSlide>
+                        );
+                    })}
+                </Swiper>
+            </div>
 
             {showControls && (
                 <div

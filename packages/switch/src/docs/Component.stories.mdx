@@ -17,9 +17,8 @@ import Changelog from '../../CHANGELOG.md?raw';
         const [checked, setChecked] = React.useState(false);
         const handleChange = () => setChecked(!checked);
         const disabled = boolean('disabled', false);
-        const inactive = boolean('inactive', false);
         const checkedKnob = boolean('checked', false);
-        const reversed = boolean('reversed', false);
+        const controlPosition = select('controlPosition', ['start', 'end'], 'start');
         const block = boolean('block', false);
         const addons = text('addons');
         const align = select('align', ['start', 'center']);
@@ -28,23 +27,43 @@ import Changelog from '../../CHANGELOG.md?raw';
         const label = text('label', 'Условие тоггла');
         const hint = text('hint', 'Описание пункта');
         const error = text('error', '');
+        const showSkeleton = boolean('showSkeleton', false);
+        const size = select('size', [20, 24], 24);
+        const compact = boolean('compact', false);
         return (
-            <Switch
-                disabled={disabled}
-                inactive={inactive}
-                checked={checked || checkedKnob}
-                reversed={reversed}
-                block={block}
-                addons={addons}
-                align={align}
-                className={className}
-                dataTestId={dataTestId}
-                label={label}
-                hint={hint}
-                error={error}
-                colors={colors}
-                onChange={handleChange}
-            />
+            <div
+                style={{
+                    backgroundColor:
+                        colors === 'inverted'
+                            ? 'var(--color-light-base-bg-primary-inverted)'
+                            : 'transparent',
+                    padding: '8px',
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                }}
+            >
+                <Switch
+                    disabled={disabled}
+                    checked={checked || checkedKnob}
+                    controlPosition={controlPosition}
+                    block={block}
+                    addons={addons}
+                    align={align}
+                    className={className}
+                    dataTestId={dataTestId}
+                    label={label}
+                    hint={hint}
+                    error={error}
+                    colors={colors}
+                    showSkeleton={showSkeleton}
+                    size={size}
+                    compact={compact}
+                    onChange={handleChange}
+                />
+            </div>
         );
     })}
 </Story>

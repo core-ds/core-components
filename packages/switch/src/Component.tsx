@@ -1,5 +1,8 @@
 import React, {
     type ChangeEvent,
+    type ComponentProps,
+    type ComponentPropsWithoutRef,
+    type ElementType,
     forwardRef,
     type InputHTMLAttributes,
     type ReactNode,
@@ -8,7 +11,14 @@ import React, {
 import mergeRefs from 'react-merge-refs';
 import cn from 'classnames';
 
+import {
+    type ComposedPolymorphicProps,
+    passCustomProps,
+    type PolymorphicComponentProps,
+    PolymorphicInput,
+} from '@alfalab/core-components-polymorphic';
 import { dom } from '@alfalab/core-components-shared';
+import { Skeleton } from '@alfalab/core-components-skeleton';
 import { useFocus } from '@alfalab/hooks';
 
 import { type Colors } from './types/colors';
@@ -24,10 +34,14 @@ const colorStyles = {
 
 type Align = 'start' | 'center';
 
-export type SwitchProps = Omit<
-    InputHTMLAttributes<HTMLInputElement>,
-    'type' | 'hint' | 'onChange' | 'disabled' | 'enterKeyHint'
-> & {
+export interface SwitchProps
+    extends Omit<
+            ComponentPropsWithoutRef<'input'>,
+            'type' | 'hint' | 'onChange' | 'disabled' | 'enterKeyHint' | 'size'
+        >,
+        PolymorphicComponentProps<
+            ElementType<ComposedPolymorphicProps<ComponentProps<'input'>>, 'input'>
+        > {
     /**
      * Управление состоянием вкл/выкл компонента
      */
@@ -44,7 +58,26 @@ export type SwitchProps = Omit<
     hint?: ReactNode;
 
     /**
+     * Размер компонента
+     * @default 24
+     */
+    size?: 20 | 24;
+
+    /**
+     * Компактный текст подписи . Только для `size=20`
+     * @default false
+     */
+    compact?: boolean;
+
+    /**
+     * Положение переключателя относительно контента
+     * @default start
+     */
+    controlPosition?: 'start' | 'end';
+
+    /**
      * Переключатель будет отрисован справа от контента
+     * @deprecated Используйте prop controlPosition`
      */
     reversed?: boolean;
 
@@ -67,13 +100,6 @@ export type SwitchProps = Omit<
      * Управление состоянием включен / выключен
      */
     disabled?: boolean;
-
-    /**
-     * @deprecated данный проп больше не используется, временно оставлен для обратной совместимости
-     * Используйте props disabled
-     * Управление состоянием активен / неактивен
-     */
-    inactive?: boolean;
 
     /**
      * Отображение ошибки
@@ -101,18 +127,24 @@ export type SwitchProps = Omit<
      * @default default
      */
     colors?: Colors;
-};
+
+    /**
+     * Показать скелетон
+     * @default false
+     */
+    showSkeleton?: boolean;
+}
 
 export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(
     (
         {
+            controlPosition,
             reversed = false,
             checked = false,
             align = 'start',
             addons,
             block,
             disabled,
-            inactive,
             error,
             label,
             hint,
@@ -122,6 +154,11 @@ export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(
             onChange,
             dataTestId,
             colors = 'default',
+            showSkeleton = false,
+            size = 24,
+            compact = false,
+            as: Component = PolymorphicInput,
+            customProps,
             ...restProps
         },
         ref,
@@ -137,26 +174,29 @@ export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(
         };
 
         const errorMessage = typeof error === 'boolean' ? '' : error;
+        const isControlAtEnd = (controlPosition ?? (reversed ? 'end' : 'start')) === 'end';
 
         return (
             <label
-                className={cn(styles.component, styles[align], className, {
-                    [styles.disabled]: disabled || inactive,
-                    [colorStyles[colors].disabled]: disabled || inactive,
+                className={cn(styles.component, styles[align], styles[`size-${size}`], className, {
+                    [styles.disabled]: disabled,
+                    [colorStyles[colors].disabled]: disabled,
 
                     [styles.checked]: checked,
                     [colorStyles[colors].checked]: checked,
 
-                    [styles.reversed]: reversed,
+                    [styles.reversed]: isControlAtEnd,
                     [styles.focused]: focused,
                     [styles.block]: block,
+                    [styles.compact]: compact && size === 20,
                 })}
                 ref={mergeRefs([labelRef, ref])}
             >
-                <input
+                <Component
+                    {...passCustomProps(customProps)}
                     type='checkbox'
                     onChange={handleChange}
-                    disabled={disabled || inactive}
+                    disabled={disabled}
                     checked={checked}
                     name={name}
                     value={value}
@@ -164,19 +204,47 @@ export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(
                     {...restProps}
                 />
 
-                <span className={cn(styles.switch, colorStyles[colors].switch)} />
+                <Skeleton
+                    visible={showSkeleton}
+                    borderRadius='pill'
+                    colors={colors}
+                    className={cn({
+                        [styles.switchSkeleton]: showSkeleton,
+                    })}
+                >
+                    <span className={cn(styles.switch, colorStyles[colors].switch)} />
+                </Skeleton>
 
                 {(label || hint || errorMessage) && (
                     <span className={styles.content}>
                         {label && (
-                            <span className={cn(styles.label, colorStyles[colors].label)}>
-                                {label}
-                            </span>
+                            <Skeleton
+                                visible={showSkeleton}
+                                borderRadius='pill'
+                                colors={colors}
+                                className={cn(styles.labelWrap, {
+                                    [styles.loading]: showSkeleton,
+                                })}
+                            >
+                                <span className={cn(styles.label, colorStyles[colors].label)}>
+                                    {label}
+                                </span>
+                            </Skeleton>
                         )}
+
                         {hint && !errorMessage && (
-                            <span className={cn(styles.hint, colorStyles[colors].hint)}>
-                                {hint}
-                            </span>
+                            <Skeleton
+                                visible={showSkeleton}
+                                borderRadius='pill'
+                                colors={colors}
+                                className={cn(styles.hintWrap, {
+                                    [styles.loading]: showSkeleton,
+                                })}
+                            >
+                                <span className={cn(styles.hint, colorStyles[colors].hint)}>
+                                    {hint}
+                                </span>
+                            </Skeleton>
                         )}
 
                         {errorMessage && (

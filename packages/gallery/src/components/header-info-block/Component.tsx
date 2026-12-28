@@ -1,6 +1,6 @@
 import React, { type FC } from 'react';
 
-import { Text, TitleDesktop } from '@alfalab/core-components-typography';
+import { TypographyText, TypographyTitle } from '@alfalab/core-components-typography';
 
 import { splitFilename } from '../../utils';
 
@@ -17,30 +17,30 @@ export const HeaderInfoBlock: FC<HeaderInfoBlockProps> = ({ filename, descriptio
     return (
         <div className={styles.info}>
             <div className={styles.filenameContainer}>
-                <TitleDesktop
-                    tag='h1'
+                <TypographyTitle
+                    tag='h2'
                     className={styles.filenameHead}
-                    view='xsmall'
+                    view='small'
                     font='system'
                     color='static-primary-light'
                 >
                     {head}
-                </TitleDesktop>
+                </TypographyTitle>
 
-                <TitleDesktop tag='h1' view='xsmall' font='system' color='static-primary-light'>
+                <TypographyTitle tag='h1' view='xsmall' font='system' color='static-primary-light'>
                     {tail}
-                </TitleDesktop>
+                </TypographyTitle>
             </div>
 
             {description ? (
-                <Text
+                <TypographyText
                     className={styles.description}
                     tag='div'
                     view='primary-medium'
                     color='static-secondary-light'
                 >
                     {description}
-                </Text>
+                </TypographyText>
             ) : null}
         </div>
     );

@@ -15,10 +15,12 @@ export const Single: FC<SingleCommonProps> = ({
     cardId,
     layers,
     baseUrl,
+    imageProps,
     shadow,
     iconColor,
     backgroundColor,
     borderColor,
+    textColor,
     overlayProps = { colors: 'default', visible: false },
     eyeButton,
     cardholderNameUppercase,
@@ -32,13 +34,19 @@ export const Single: FC<SingleCommonProps> = ({
     contentAddonsProps,
     onEyeIconClick,
     dataTestId,
+    stateType = false,
 }) => {
     const hasContent = Boolean(cardNumber || cardholderName || numberOfCards);
     const showContent = hasContent && size !== 16 && !contentAddons;
 
     return (
         <div
-            className={cn(styles.component, styles[`size-${size}`], className)}
+            className={cn(
+                styles.component,
+                styles[`size-${size}`],
+                stateType && styles[stateType],
+                className,
+            )}
             style={{
                 width: WIDTH_TO_SIZE[size],
                 height: size,
@@ -63,6 +71,7 @@ export const Single: FC<SingleCommonProps> = ({
                 cardId={cardId}
                 layers={layers}
                 baseUrl={baseUrl}
+                imageProps={imageProps}
                 numberOfCards={numberOfCards}
             />
 
@@ -77,6 +86,7 @@ export const Single: FC<SingleCommonProps> = ({
                     size={size}
                     onEyeIconClick={onEyeIconClick}
                     dataTestId={getDataTestId(dataTestId, 'user-info')}
+                    textColor={textColor}
                 />
             )}
 
@@ -88,6 +98,8 @@ export const Single: FC<SingleCommonProps> = ({
                     {contentAddons}
                 </div>
             )}
+            {stateType && <div className={cn(styles.state, styles.hover)} />}
+            {stateType && <div className={cn(styles.state, styles.active)} />}
         </div>
     );
 };

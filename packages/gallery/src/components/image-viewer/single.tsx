@@ -2,7 +2,7 @@ import React, { type FC, useContext } from 'react';
 import cn from 'classnames';
 
 import { GalleryContext } from '../../context';
-import { getImageAlt, isVideo } from '../../utils';
+import { isVideo } from '../../utils';
 
 import { useHandleImageViewer } from './hooks';
 import { Slide } from './slide';
@@ -27,11 +27,16 @@ export const Single: FC = () => {
             onClick={handleWrapperClick}
         >
             {fullScreen && !isVideo(currentImage?.src) ? (
-                <img
-                    src={currentImage?.src}
-                    alt={currentImage ? getImageAlt(currentImage, currentSlideIndex) : ''}
-                    className={styles.fullScreenImage}
-                />
+                <div className={styles.fullScreenFrame}>
+                    <Slide
+                        isActive={true}
+                        image={currentImage}
+                        meta={currentImageMeta}
+                        index={currentSlideIndex}
+                        slideVisible={false}
+                        fullScreen={true}
+                    />
+                </div>
             ) : (
                 <div
                     className={cn(styles.singleSlideContainer, {

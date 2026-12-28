@@ -1,4 +1,4 @@
-@import '@alfalab/core-components-vars/src/no-typography-index.css';
+@import '@alfalab/core-components-vars/src/index.css';
 
 .accent-caps {
     @mixin accent_caps;
@@ -289,13 +289,25 @@
 }
 
 .accent-component {
-    @mixin accent_component;
+    @mixin accent_component_primary;
 }
 
 .action-component {
-    @mixin action_component;
+    @mixin action_component_primary;
 }
 
 .paragraph-component {
-    @mixin paragraph_component;
+    @mixin paragraph_component_primary;
+}
+
+.accent-tagline {
+    @mixin accent_tagline;
+}
+
+.action-tagline {
+    @mixin action_tagline;
+}
+
+.paragraph-tagline {
+    @mixin paragraph_tagline;
 }

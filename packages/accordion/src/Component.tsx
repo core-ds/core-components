@@ -3,15 +3,24 @@ import React, {
     type FC,
     type KeyboardEvent,
     type ReactNode,
-    useCallback,
+    useRef,
     useState,
 } from 'react';
 import cn from 'classnames';
 
-import { Text } from '@alfalab/core-components-typography';
+import {
+    SpringHeadlessCollapse,
+    SpringTransition,
+} from '@alfalab/core-components-spring-animation';
+import { TypographyText } from '@alfalab/core-components-typography';
 
+import {
+    bodyAnimation,
+    contentCollapsed,
+    contentExpanded,
+    getContentAnimation,
+} from './utils/animation';
 import { DefaultControlIcon } from './components';
-import { useMeasureHeight } from './hooks';
 import { type ControlPosition } from './typings';
 
 import styles from './index.module.css';
@@ -89,7 +98,7 @@ export type AccordionProps = {
 } & AnchorHTMLAttributes<HTMLDivElement>;
 
 export const Accordion: FC<AccordionProps> = ({
-    expanded,
+    expanded: expandedFromProps,
     defaultExpanded = false,
     header,
     control,
@@ -105,40 +114,48 @@ export const Accordion: FC<AccordionProps> = ({
     bodyContentClassName,
     ...rest
 }) => {
-    const uncontrolled = expanded === undefined;
-    const [expandedState, setExpanded] = useState(uncontrolled ? defaultExpanded : expanded);
-    const isExpanded = uncontrolled ? expandedState : expanded;
-
+    const expandedInProps = expandedFromProps !== undefined;
+    const [expanded, setExpanded] = useState(expandedFromProps ?? defaultExpanded);
     const isStartPosition = controlPosition === 'start';
+    const bodyRef = useRef<HTMLDivElement>(null);
+    const bodyContentRef = useRef<HTMLDivElement>(null);
 
-    const [contentHeight, contentRef] = useMeasureHeight();
+    // getDerivedStateFromProps
+    if (expandedInProps && expanded !== expandedFromProps) {
+        setExpanded(expandedFromProps);
+    }
 
     const controlContent =
         control === undefined ? (
-            <DefaultControlIcon expanded={isExpanded} startPosition={isStartPosition} />
+            <DefaultControlIcon expanded={expanded} startPosition={isStartPosition} />
         ) : (
             control
         );
 
     const headerContent =
         typeof header === 'string' ? (
-            <Text view='primary-large' weight='medium'>
+            <TypographyText view='primary-large' weight='medium'>
                 {header}
-            </Text>
+            </TypographyText>
         ) : (
             header
         );
 
     const bodyContent =
-        typeof children === 'string' ? <Text view='primary-medium'>{children}</Text> : children;
+        typeof children === 'string' ? (
+            <TypographyText view='primary-medium'>{children}</TypographyText>
+        ) : (
+            children
+        );
 
-    const handleExpandedChange = useCallback(() => {
-        if (uncontrolled) {
-            setExpanded(!isExpanded);
+    const handleExpandedChange = () => {
+        const nextExpanded = !expanded;
+
+        onExpandedChange?.(nextExpanded);
+        if (!expandedInProps) {
+            setExpanded(nextExpanded);
         }
-
-        onExpandedChange?.(!isExpanded);
-    }, [isExpanded, onExpandedChange, uncontrolled]);
+    };
 
     const handleKeyDown = (event: KeyboardEvent) => {
         if (event.key === 'Enter') {
@@ -151,7 +168,7 @@ export const Accordion: FC<AccordionProps> = ({
             <div
                 role='button'
                 tabIndex={0}
-                aria-expanded={isExpanded}
+                aria-expanded={expanded}
                 onClick={handleExpandedChange}
                 onKeyDown={handleKeyDown}
                 className={cn(styles.container, containerClassName)}
@@ -172,15 +189,37 @@ export const Accordion: FC<AccordionProps> = ({
                     {controlContent}
                 </div>
             </div>
-
-            <div
-                className={cn(styles.body, bodyClassName, { [styles.expandedBody]: isExpanded })}
-                style={{ height: isExpanded ? contentHeight : 0 }}
-            >
-                <div className={cn(styles.bodyContent, bodyContentClassName)} ref={contentRef}>
-                    {bodyContent}
-                </div>
-            </div>
+            <SpringHeadlessCollapse in={expanded} nodeRef={bodyRef} transition={bodyAnimation}>
+                {(state) => (
+                    <div
+                        ref={bodyRef}
+                        className={cn(bodyClassName, {
+                            [styles.expanded]: state === 'entered',
+                            [styles.collapsing]: state === 'exiting' || state === 'entering',
+                            [styles.collapse]: state === 'exited' || state === 'entered',
+                        })}
+                    >
+                        <SpringTransition
+                            in={expanded && state !== 'exited'}
+                            nodeRef={bodyContentRef}
+                            enter={contentExpanded}
+                            exit={contentCollapsed}
+                            transition={getContentAnimation(state === 'exiting')}
+                        >
+                            {(contentStatus) => (
+                                <div
+                                    ref={bodyContentRef}
+                                    className={cn(styles.bodyContent, bodyContentClassName, {
+                                        [styles.bodyContentEnter]: contentStatus === 'entered',
+                                    })}
+                                >
+                                    {bodyContent}
+                                </div>
+                            )}
+                        </SpringTransition>
+                    </div>
+                )}
+            </SpringHeadlessCollapse>
         </div>
     );
 };

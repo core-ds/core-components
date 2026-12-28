@@ -1,8 +1,14 @@
-@import '@alfalab/core-components-vars/src/no-typography-index.css';
+@import '@alfalab/core-components-vars/src/index.css';
+
+@define-mixin indent-correction $value {
+    margin-left: calc(-1 * $value);
+    padding-left: $value;
+}
 
 .component.size-72 {
     & .contentWrapper {
-        padding: 18px var(--gap-2s);
+        /* stylelint-disable-next-line */
+        padding: 18px 14px;
     }
 
     & .placeholder {
@@ -11,12 +17,17 @@
 
     & .input {
         margin-left: var(--gap-2);
+    }
+
+    & .rightAddons:not(:empty) {
+        @mixin indent-correction 14px;
     }
 }
 
 .component.size-64 {
     & .contentWrapper {
-        padding: var(--gap-2s) 10px;
+        /* stylelint-disable-next-line */
+        padding: 14px var(--gap-10);
     }
 
     & .placeholder {
@@ -25,12 +36,16 @@
 
     & .input {
         margin-left: var(--gap-2);
+    }
+
+    & .rightAddons:not(:empty) {
+        @mixin indent-correction var(--gap-10);
     }
 }
 
 .component.size-56 {
     & .contentWrapper {
-        padding: 10px;
+        padding: var(--gap-10);
     }
 
     & .placeholder {
@@ -40,19 +55,27 @@
     & .input {
         margin-left: var(--gap-2);
     }
+
+    & .rightAddons:not(:empty) {
+        @mixin indent-correction var(--gap-10);
+    }
 }
 
 .component.size-48 {
     & .contentWrapper {
-        padding: 6px;
+        padding: var(--gap-6);
     }
 
     & .placeholder {
-        padding-left: 6px;
+        padding-left: var(--gap-6);
     }
 
     & .input {
-        margin-left: 6px;
+        margin-left: var(--gap-6);
+    }
+
+    & .rightAddons:not(:empty) {
+        @mixin indent-correction var(--gap-6);
     }
 }
 
@@ -85,7 +108,7 @@
 }
 
 .input {
-    @mixin paragraph_component;
+    @mixin paragraph_component_primary;
     flex-grow: 1;
     flex-basis: 50px;
     min-width: 50px;
@@ -157,7 +180,7 @@
 }
 
 .component.size-64.label {
-    top: 10px;
+    top: var(--gap-10);
     left: var(--gap-16);
 }
 

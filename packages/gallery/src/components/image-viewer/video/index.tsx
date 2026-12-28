@@ -5,9 +5,10 @@ import React, {
     useContext,
     useEffect,
     useRef,
+    useState,
 } from 'react';
 import cn from 'classnames';
-import Hls from 'hls.js';
+import type Hls from 'hls.js';
 
 import { Circle } from '@alfalab/core-components-icon-view/circle';
 import PlayCompactMIcon from '@alfalab/icons-glyph/PlayCompactMIcon';
@@ -26,8 +27,12 @@ type Props = {
 };
 
 export const Video = ({ url, index, className, isActive }: Props) => {
+    const [videoLoaded, setVideoLoaded] = useState(false);
     const playerRef = useRef<HTMLVideoElement>(null);
     const timer = useRef<ReturnType<typeof setTimeout>>();
+    const [hlsSupported, setHlsSupported] = useState<boolean>(true);
+    const abortController = useRef(new AbortController());
+    const [videoError, setVideoError] = useState(false);
 
     const {
         setImageMeta,
@@ -49,32 +54,127 @@ export const Video = ({ url, index, className, isActive }: Props) => {
         /* eslint-disable-next-line react-hooks/exhaustive-deps */
     }, [index]);
 
-    useEffect(() => {
-        const hls = new Hls();
+    const loadHlsLibrary = useCallback(
+        async (attempt = 1, maxAttempts = 3): Promise<typeof Hls | null> => {
+            try {
+                const { default: HlsLib } = await import(
+                    /* webpackChunkName: "hls-js-gallery" */ 'hls.js'
+                );
 
-        if (Hls.isSupported()) {
-            hls.on(Hls.Events.ERROR, (_, data) => {
-                if (data.fatal) {
-                    switch (data.type) {
-                        case Hls.ErrorTypes.MEDIA_ERROR:
-                            hls.recoverMediaError();
-                            break;
-                        case Hls.ErrorTypes.NETWORK_ERROR:
-                            setImageMeta({ player: { current: null }, broken: true }, index);
-                            break;
-                        default:
-                            hls.destroy();
-                            break;
-                    }
+                return HlsLib;
+            } catch {
+                if (attempt < maxAttempts) {
+                    /* Экспоненциальная задержка ретрая: 300ms, 600ms, 1200ms */
+                    await new Promise<void>((resolve) => {
+                        setTimeout(
+                            () => {
+                                resolve();
+                            },
+                            300 * 2 ** (attempt - 1),
+                        );
+                    });
+
+                    return loadHlsLibrary(attempt + 1, maxAttempts);
                 }
-            });
 
-            hls.loadSource(url);
-            if (playerRef.current) {
-                hls.attachMedia(playerRef.current);
-                hls.subtitleDisplay = false;
+                setHlsSupported(false);
+                setImageMeta({ player: { current: null }, broken: true }, index);
+
+                return null;
             }
+        },
+        [setImageMeta, index],
+    );
+
+    useEffect(() => () => abortController.current.abort(), []);
+
+    useEffect(() => {
+        const video = playerRef.current;
+
+        if (!video) {
+            return;
         }
+
+        const { signal } = abortController.current;
+
+        const handleCanPlay = () => {
+            setVideoLoaded(true);
+            setVideoError(false);
+            setImageMeta(
+                {
+                    player: playerRef,
+                    width: video.videoWidth || 1920,
+                    height: video.videoHeight || 1080,
+                    loaded: true,
+                },
+                index,
+            );
+        };
+
+        const handleError = () => {
+            setVideoError(true);
+            setVideoLoaded(false);
+            setImageMeta({ player: { current: null }, broken: true, loaded: true }, index);
+        };
+
+        const handleLoadStart = () => {
+            setVideoLoaded(false);
+            setVideoError(false);
+        };
+
+        video.addEventListener('canplay', handleCanPlay, { signal });
+        video.addEventListener('error', handleError, { signal });
+        video.addEventListener('loadstart', handleLoadStart, { signal });
+    }, [setImageMeta, index]);
+
+    useEffect(() => {
+        let hls: Hls | null = null;
+
+        const initHls = async () => {
+            try {
+                const HlsLib = await loadHlsLibrary();
+
+                if (!HlsLib || !playerRef.current) {
+                    return;
+                }
+
+                if (!HlsLib.isSupported()) {
+                    setHlsSupported(false);
+
+                    return;
+                }
+
+                hls = new HlsLib();
+
+                hls.on(HlsLib.Events.ERROR, (_, data) => {
+                    if (data.fatal && hls) {
+                        switch (data.type) {
+                            case HlsLib.ErrorTypes.MEDIA_ERROR:
+                                hls.recoverMediaError();
+                                break;
+                            case HlsLib.ErrorTypes.NETWORK_ERROR:
+                                setImageMeta({ player: { current: null }, broken: true }, index);
+                                break;
+                            default:
+                                hls.destroy();
+                                break;
+                        }
+                    }
+                });
+
+                hls.loadSource(url);
+
+                if (playerRef.current) {
+                    hls.attachMedia(playerRef.current);
+                    hls.subtitleDisplay = false;
+                }
+            } catch {
+                setHlsSupported(false);
+                setImageMeta({ player: { current: null }, broken: true }, index);
+            }
+        };
+
+        initHls();
 
         return () => {
             if (hls) {
@@ -102,8 +202,12 @@ export const Video = ({ url, index, className, isActive }: Props) => {
     }, [isActive, playingVideo]);
 
     useEffect(() => {
+        const { signal } = abortController.current;
+
         const handleSpacePress = (e: KeyboardEvent) => {
             if ((e.key === ' ' || e.code === 'Space') && isActive) {
+                e.preventDefault();
+                e.stopPropagation();
                 if (playingVideo) {
                     setPlayingVideo(false);
                 } else {
@@ -112,11 +216,7 @@ export const Video = ({ url, index, className, isActive }: Props) => {
             }
         };
 
-        document.addEventListener('keyup', handleSpacePress);
-
-        return () => {
-            document.removeEventListener('keyup', handleSpacePress);
-        };
+        document.addEventListener('keydown', handleSpacePress, { signal });
     }, [isActive, playingVideo, setPlayingVideo]);
 
     const handleWrapperClick = (e: MouseEvent) => {
@@ -133,11 +233,9 @@ export const Video = ({ url, index, className, isActive }: Props) => {
                     setHideNavigation(true);
                 }, 3000);
             }
-
-            return;
+        } else {
+            setPlayingVideo(!playingVideo);
         }
-
-        setPlayingVideo(!playingVideo);
     };
 
     const handleBottomButtonClick = useCallback(
@@ -174,8 +272,15 @@ export const Video = ({ url, index, className, isActive }: Props) => {
     };
 
     return (
-        // eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions
-        <div onClick={handleWrapperClick} className={styles.videoWrapper}>
+        <div
+            aria-hidden={true}
+            onClick={handleWrapperClick}
+            data-content-area='true'
+            className={cn(styles.videoWrapper, {
+                [styles.loading]: !videoLoaded && !videoError,
+                [styles.mobileWrapper]: isMobile,
+            })}
+        >
             <video
                 onPlay={onPlay}
                 onPause={onPause}
@@ -183,12 +288,12 @@ export const Video = ({ url, index, className, isActive }: Props) => {
                 playsInline={true}
                 muted={mutedVideo}
                 loop={true}
-                src={Hls.isSupported() ? undefined : url}
+                src={hlsSupported ? undefined : url}
                 className={cn(styles.video, { [styles.mobile]: view === 'mobile' }, className)}
             >
                 <track kind='captions' />
             </video>
-            {isDesktop && !playingVideo && (
+            {isDesktop && !playingVideo && videoLoaded && (
                 <div className={styles.videoButton}>
                     <Circle size={64} shapeClassName={styles.iconShape}>
                         <PlayCompactMIcon className={styles.icon} />
@@ -196,7 +301,7 @@ export const Video = ({ url, index, className, isActive }: Props) => {
                 </div>
             )}
             {isDesktop && <Subtitles />}
-            {isDesktop && image?.bottomButton && (
+            {isDesktop && image?.bottomButton && videoLoaded && (
                 <BottomButton
                     bottomButton={image.bottomButton}
                     onClick={handleBottomButtonClick}

@@ -1,7 +1,6 @@
 /* eslint-disable import/no-extraneous-dependencies, no-nested-ternary */
 
 import json from '@rollup/plugin-json';
-import replace from '@rollup/plugin-replace';
 import typescript from '@rollup/plugin-typescript';
 import fse from 'fs-extra';
 import path from 'node:path';
@@ -12,6 +11,7 @@ import copy from 'rollup-plugin-copy';
 import { globSync } from 'tinyglobby';
 import ts from 'typescript';
 
+import { createRollupPlugin } from '../env-manager.mjs';
 import { readPackagesFileSync } from '../read-packages-file.cjs';
 
 import { coreComponentsResolver, externalsResolver } from './core-components-resolver.mjs';
@@ -39,13 +39,7 @@ const baseConfig = () =>
         input: globSync('src/**/*.{ts,tsx}', {
             ignore: ['src/**/*.{test,stories}.{ts,tsx}', 'src/**/*.mdx', 'src/**/*.d.ts'],
         }),
-        plugins: [
-            json(),
-            replace({
-                values: { 'process.env.CORE_COMPONENTS_ENV': JSON.stringify('production') },
-                preventAssignment: true,
-            }),
-        ],
+        plugins: [json(), createRollupPlugin()],
     });
 
 const assetsCopyPlugin = (dest) =>
@@ -99,6 +93,7 @@ const es5 = () => {
                 outDir: IS_ROOT_PACKAGE ? 'dist/es5' : 'dist',
                 declarationDir: IS_ROOT_PACKAGE ? 'dist/es5' : 'dist',
                 outputToFilesystem: false,
+                stripInternal: true,
             }),
             processCss(),
             assetsCopyPlugin('dist'),
@@ -142,6 +137,7 @@ const cssm = () => {
                 declarationDir: 'dist/cssm',
                 outputToFilesystem: false,
                 transformers: transformDeclarations('cssm'),
+                stripInternal: true,
             }),
             processCss({ modules: false }),
             assetsCopyPlugin('dist/cssm'),
@@ -180,10 +176,9 @@ const modern = () => {
                 declarationDir: 'dist/modern',
                 outputToFilesystem: false,
                 transformers: transformDeclarations('modern'),
+                stripInternal: true,
             }),
-            processCss({
-                preserveVars: !(env.BUILD_WITHOUT_CSS_VARS === 'true'),
-            }),
+            processCss(),
             assetsCopyPlugin('dist/modern'),
         ],
     });
@@ -222,6 +217,7 @@ const moderncssm = () => {
                 declaration: 'dist/moderncssm',
                 outputToFilesystem: false,
                 transformers: transformDeclarations('moderncssm'),
+                stripInternal: true,
             }),
             processCss({
                 noCommonVars: true,
@@ -262,6 +258,7 @@ const esm = () => {
                 declarationDir: 'dist/esm',
                 outputToFilesystem: false,
                 transformers: transformDeclarations('esm'),
+                stripInternal: true,
             }),
             processCss(),
             assetsCopyPlugin('dist/esm'),

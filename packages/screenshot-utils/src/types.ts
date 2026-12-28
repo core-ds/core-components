@@ -1,5 +1,5 @@
 import { type MatchImageSnapshotOptions } from 'jest-image-snapshot';
-import { type BrowserContext, type Page } from 'playwright';
+import { type BrowserContext, type BrowserContextOptions, type Page } from 'playwright';
 
 export type EvaluateFn = (page: Page) => void;
 
@@ -42,4 +42,6 @@ export type ScreenshotTestingParams = Omit<
 > & {
     cases: Array<[string, string]>;
     theme?: string;
+    /** Устанавливает системную настройку движения до первого рендера истории. */
+    reducedMotion?: BrowserContextOptions['reducedMotion'];
 };

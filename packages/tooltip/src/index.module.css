@@ -1,4 +1,4 @@
-@import '@alfalab/core-components-vars/src/no-typography-index.css';
+@import '@alfalab/core-components-vars/src/index.css';
 
 :root {
     --tooltip-max-width: 368px;
@@ -13,6 +13,32 @@
 .popper {
     border-radius: var(--border-radius-8);
     box-sizing: border-box;
+}
+
+.enter > .popper {
+    opacity: 0;
+    transform: scale(0.95);
+    filter: blur(3px);
+}
+
+.enterActive > .popper,
+.exit > .popper {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+}
+
+.exitActive > .popper {
+    opacity: 0;
+    transform: scale(0.95);
+    filter: blur(3px);
+}
+
+.enterActive > .popper,
+.exitActive > .popper {
+    transition-property: opacity, transform, filter;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
 .hint .component {

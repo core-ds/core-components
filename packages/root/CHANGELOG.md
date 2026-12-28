@@ -1,5 +1,6543 @@
 # @alfalab/core-components
 
+## 50.48.0
+
+### Minor Changes
+
+<sup><time>16.12.2026</time></sup>
+
+#### [#2498](https://github.com/core-ds/core-components/pull/2498)
+
+##### Checkbox
+
+- Обновлена анимация появления галочки и черты частичного выбора
+
+<sup><time>16.12.2026</time></sup>
+
+#### [#1754](https://github.com/core-ds/core-components/pull/1754)
+
+##### AccountSelect
+
+- Добавлен новый компонент AccountSelect
+
+<sup><time>16.12.2026</time></sup>
+
+#### [#2497](https://github.com/core-ds/core-components/pull/2497)
+
+##### Backdrop
+
+- Изменена стандартная анимация
+
+<sup><time>16.12.2026</time></sup>
+
+#### [#2496](https://github.com/core-ds/core-components/pull/2496)
+
+##### Calendar
+
+- Добавлен проп `hasCloser` в `CalendarMobile`. Позволяет скрыть крестик, оставив заголовок и дни недели
+- Пустая строка в `title` скрывает заголовок
+
+<sup><time>16.12.2026</time></sup>
+
+#### [#2502](https://github.com/core-ds/core-components/pull/2502)
+
+##### Tooltip
+
+- Обновлена анимация появления и скрытия Tooltip десктопной версии
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-checkbox@6.5.0
+- @alfalab/core-components-account-select@1.0.0
+- @alfalab/core-components-backdrop@5.1.0
+- @alfalab/core-components-calendar@9.3.0
+- @alfalab/core-components-tooltip@9.1.0
+- @alfalab/core-components-select@19.2.21
+- @alfalab/core-components-base-modal@7.2.4
+- @alfalab/core-components-bottom-sheet@8.1.26
+- @alfalab/core-components-popup-sheet@3.0.26
+- @alfalab/core-components-universal-modal@3.2.15
+- @alfalab/core-components-calendar-input@12.0.31
+- @alfalab/core-components-calendar-range@9.1.17
+- @alfalab/core-components-calendar-with-skeleton@7.0.28
+- @alfalab/core-components-date-range-input@5.0.31
+- @alfalab/core-components-date-time-input@6.0.31
+- @alfalab/core-components-universal-date-input@4.0.31
+- @alfalab/core-components-gallery@7.4.14
+- @alfalab/core-components-custom-picker-button@4.1.34
+- @alfalab/core-components-input-autocomplete@14.0.39
+- @alfalab/core-components-international-phone-input@4.0.39
+- @alfalab/core-components-intl-phone-input@11.0.39
+- @alfalab/core-components-picker-button@13.1.17
+- @alfalab/core-components-select-with-tags@10.1.34
+- @alfalab/core-components-table@4.0.40
+- @alfalab/core-components-drawer@7.0.15
+- @alfalab/core-components-modal@11.0.26
+- @alfalab/core-components-side-panel@7.1.11
+- @alfalab/core-components-tabs@10.1.14
+
+## 50.47.0
+
+### Minor Changes
+
+<sup><time>11.12.2026</time></sup>
+
+#### [#2488](https://github.com/core-ds/core-components/pull/2488)
+
+##### Calendar
+
+- Обновлена анимация смены месяца и добавлена анимация смены периода в десктопной версии
+- Обновлена анимация открытия и закрытия мобильного календаря
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar@9.2.0
+- @alfalab/core-components-calendar-input@12.0.30
+- @alfalab/core-components-calendar-range@9.1.16
+- @alfalab/core-components-calendar-with-skeleton@7.0.27
+- @alfalab/core-components-date-range-input@5.0.30
+- @alfalab/core-components-date-time-input@6.0.30
+- @alfalab/core-components-universal-date-input@4.0.30
+
+## 50.46.0
+
+### Minor Changes
+
+<sup><time>09.12.2026</time></sup>
+
+#### [#2477](https://github.com/core-ds/core-components/pull/2477)
+
+##### Checkbox, Switch
+
+- Добавлена возможность использовать кастомные компоненты поля ввода через проп `as`
+
+<sup><time>09.12.2026</time></sup>
+
+#### [#2477](https://github.com/core-ds/core-components/pull/2477)
+
+##### Button
+
+- Добавлен проп `PComponent` для внутреннего использования
+
+### Patch Changes
+
+<sup><time>09.12.2026</time></sup>
+
+#### [#2477](https://github.com/core-ds/core-components/pull/2477)
+
+##### Checkbox
+
+- Исправлено изменение фона при нажатии на лэйбл в Safari
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-checkbox@6.4.0
+- @alfalab/core-components-switch@6.3.0
+- @alfalab/core-components-button@13.4.0
+- @alfalab/core-components-select@19.2.20
+- @alfalab/core-components-action-button@3.0.14
+- @alfalab/core-components-attach@8.0.16
+- @alfalab/core-components-calendar@9.1.22
+- @alfalab/core-components-calendar-with-skeleton@7.0.26
+- @alfalab/core-components-confirmation@15.3.4
+- @alfalab/core-components-confirmation-v1@3.0.16
+- @alfalab/core-components-custom-button@5.1.2
+- @alfalab/core-components-gallery@7.4.13
+- @alfalab/core-components-icon-button@8.0.17
+- @alfalab/core-components-input@17.3.1
+- @alfalab/core-components-navigation-bar@3.0.20
+- @alfalab/core-components-navigation-bar-private@2.0.22
+- @alfalab/core-components-pass-code@4.0.18
+- @alfalab/core-components-pass-code-v1@3.0.16
+- @alfalab/core-components-pattern-lock@4.0.16
+- @alfalab/core-components-pattern-lock-v1@3.0.16
+- @alfalab/core-components-picker-button@13.1.16
+- @alfalab/core-components-plate@9.0.18
+- @alfalab/core-components-product-cover@3.3.5
+- @alfalab/core-components-pure-cell@6.1.6
+- @alfalab/core-components-table@4.0.39
+- @alfalab/core-components-tooltip@9.0.31
+- @alfalab/core-components-custom-picker-button@4.1.33
+- @alfalab/core-components-input-autocomplete@14.0.38
+- @alfalab/core-components-international-phone-input@4.0.38
+- @alfalab/core-components-intl-phone-input@11.0.38
+- @alfalab/core-components-select-with-tags@10.1.33
+- @alfalab/core-components-calendar-input@12.0.29
+- @alfalab/core-components-calendar-range@9.1.15
+- @alfalab/core-components-date-range-input@5.0.29
+- @alfalab/core-components-date-time-input@6.0.29
+- @alfalab/core-components-universal-date-input@4.0.29
+- @alfalab/core-components-file-upload-item@8.2.10
+- @alfalab/core-components-file-upload-item-v1@3.0.17
+- @alfalab/core-components-number-input@4.0.21
+- @alfalab/core-components-password-input@7.0.21
+- @alfalab/core-components-steps@3.1.4
+- @alfalab/core-components-tabs@10.1.13
+- @alfalab/core-components-toast-plate@9.1.13
+- @alfalab/core-components-amount-input@9.4.7
+- @alfalab/core-components-date-input@6.0.20
+- @alfalab/core-components-masked-input@8.0.21
+- @alfalab/core-components-slider-input@11.1.15
+- @alfalab/core-components-textarea@10.2.3
+- @alfalab/core-components-time-input@4.0.20
+- @alfalab/core-components-with-suffix@6.1.1
+- @alfalab/core-components-bottom-sheet@8.1.25
+- @alfalab/core-components-modal@11.0.25
+- @alfalab/core-components-popup-sheet@3.0.25
+- @alfalab/core-components-side-panel@7.1.10
+- @alfalab/core-components-universal-modal@3.2.14
+- @alfalab/core-components-alert@6.0.18
+- @alfalab/core-components-notification@9.0.19
+- @alfalab/core-components-toast@8.0.21
+- @alfalab/core-components-bank-card@7.0.22
+- @alfalab/core-components-phone-input@9.0.22
+- @alfalab/core-components-notification-manager@7.0.19
+
+## 50.45.0
+
+### Minor Changes
+
+<sup><time>04.12.2026</time></sup>
+
+#### [#2418](https://github.com/core-ds/core-components/pull/2418)
+
+##### Spoiler
+
+- Добавлен новый компонент `Spoiler`
+
+### Patch Changes
+
+<sup><time>04.12.2026</time></sup>
+
+#### [#2485](https://github.com/core-ds/core-components/pull/2485)
+
+##### AmountInput
+
+- Токены `AmountInput` вынесены в `src/vars.css`
+
+<sup><time>04.12.2026</time></sup>
+
+#### [#2483](https://github.com/core-ds/core-components/pull/2483)
+
+##### Notification
+
+- Исправлено направление анимации появления уведомления с `position="bottom"` на мобильных устройствах
+
+<sup><time>04.12.2026</time></sup>
+
+#### [#2482](https://github.com/core-ds/core-components/pull/2482)
+
+##### Popover
+
+- Исправлено положение стрелки при выравнивании поповера по краю маленького якоря
+
+<sup><time>04.12.2026</time></sup>
+
+#### [#2479](https://github.com/core-ds/core-components/pull/2479)
+
+##### BottomSheet
+
+- Исправлен скачок при появлении `magneticAreas` у открытой шторки с высотой по контенту. Исправление заменяет #2058
+- При замене `magneticAreas` шторка сохраняет индекс активной зоны. Если в новом массиве такого индекса нет, шторка переходит в последнюю зону
+- Исправлена ошибка, из-за которой начальное смещение шторки могло принимать значение `NaN`
+- Исправлен расчёт смещения для зон высотой `0`
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-amount-input@9.4.6
+- @alfalab/core-components-notification@9.0.18
+- @alfalab/core-components-popover@8.1.7
+- @alfalab/core-components-spoiler@1.0.0
+- @alfalab/core-components-bottom-sheet@8.1.24
+- @alfalab/core-components-notification-manager@7.0.18
+- @alfalab/core-components-calendar-input@12.0.28
+- @alfalab/core-components-date-range-input@5.0.28
+- @alfalab/core-components-date-time-input@6.0.28
+- @alfalab/core-components-input-autocomplete@14.0.37
+- @alfalab/core-components-picker-button@13.1.15
+- @alfalab/core-components-select@19.2.19
+- @alfalab/core-components-select-with-tags@10.1.32
+- @alfalab/core-components-toast@8.0.20
+- @alfalab/core-components-tooltip@9.0.30
+- @alfalab/core-components-universal-date-input@4.0.28
+- @alfalab/core-components-calendar-range@9.1.14
+- @alfalab/core-components-international-phone-input@4.0.37
+- @alfalab/core-components-intl-phone-input@11.0.37
+- @alfalab/core-components-custom-picker-button@4.1.32
+- @alfalab/core-components-tabs@10.1.12
+- @alfalab/core-components-table@4.0.38
+- @alfalab/core-components-gallery@7.4.12
+
+## 50.44.0
+
+### Minor Changes
+
+<sup><time>28.11.2026</time></sup>
+
+#### [#2478](https://github.com/core-ds/core-components/pull/2478)
+
+##### Input
+
+- Добавлена возможность использовать кастомные компоненты поля ввода через проп `as`
+
+<sup><time>28.11.2026</time></sup>
+
+#### [#2478](https://github.com/core-ds/core-components/pull/2478)
+
+##### WithSuffix
+
+- Добавлен компонент `SuffixInput`
+- `withSuffix` и `withSuffixProps` помечены как `deprecated` и будет удалены в следующем мажорном релизе
+
+### Patch Changes
+
+<sup><time>28.11.2026</time></sup>
+
+#### [#2476](https://github.com/core-ds/core-components/pull/2476)
+
+##### Calendar
+
+- Исправлен цвет текста выбранной даты при наведении
+
+<sup><time>28.11.2026</time></sup>
+
+#### [#2478](https://github.com/core-ds/core-components/pull/2478)
+
+##### AmountInput
+
+- Исправлено исчезновение значения из поля ввода при переключении `desktop/mobile`
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.3.0
+- @alfalab/core-components-with-suffix@6.1.0
+- @alfalab/core-components-calendar@9.1.21
+- @alfalab/core-components-amount-input@9.4.5
+- @alfalab/core-components-button@13.3.1
+- @alfalab/core-components-custom-button@5.1.1
+- @alfalab/core-components-date-input@6.0.19
+- @alfalab/core-components-date-range-input@5.0.27
+- @alfalab/core-components-date-time-input@6.0.27
+- @alfalab/core-components-input-autocomplete@14.0.36
+- @alfalab/core-components-international-phone-input@4.0.36
+- @alfalab/core-components-masked-input@8.0.20
+- @alfalab/core-components-number-input@4.0.20
+- @alfalab/core-components-password-input@7.0.20
+- @alfalab/core-components-select@19.2.18
+- @alfalab/core-components-select-with-tags@10.1.31
+- @alfalab/core-components-slider-input@11.1.14
+- @alfalab/core-components-textarea@10.2.2
+- @alfalab/core-components-time-input@4.0.19
+- @alfalab/core-components-universal-date-input@4.0.27
+- @alfalab/core-components-calendar-input@12.0.27
+- @alfalab/core-components-calendar-range@9.1.13
+- @alfalab/core-components-calendar-with-skeleton@7.0.25
+- @alfalab/core-components-action-button@3.0.13
+- @alfalab/core-components-attach@8.0.15
+- @alfalab/core-components-confirmation@15.3.3
+- @alfalab/core-components-confirmation-v1@3.0.15
+- @alfalab/core-components-gallery@7.4.11
+- @alfalab/core-components-icon-button@8.0.16
+- @alfalab/core-components-navigation-bar@3.0.19
+- @alfalab/core-components-navigation-bar-private@2.0.21
+- @alfalab/core-components-pass-code@4.0.17
+- @alfalab/core-components-pass-code-v1@3.0.15
+- @alfalab/core-components-pattern-lock@4.0.15
+- @alfalab/core-components-pattern-lock-v1@3.0.15
+- @alfalab/core-components-picker-button@13.1.14
+- @alfalab/core-components-plate@9.0.17
+- @alfalab/core-components-product-cover@3.3.4
+- @alfalab/core-components-pure-cell@6.1.5
+- @alfalab/core-components-table@4.0.37
+- @alfalab/core-components-tooltip@9.0.29
+- @alfalab/core-components-custom-picker-button@4.1.31
+- @alfalab/core-components-intl-phone-input@11.0.36
+- @alfalab/core-components-bank-card@7.0.21
+- @alfalab/core-components-phone-input@9.0.21
+- @alfalab/core-components-file-upload-item@8.2.9
+- @alfalab/core-components-file-upload-item-v1@3.0.16
+- @alfalab/core-components-steps@3.1.3
+- @alfalab/core-components-tabs@10.1.11
+- @alfalab/core-components-toast-plate@9.1.12
+- @alfalab/core-components-bottom-sheet@8.1.23
+- @alfalab/core-components-modal@11.0.24
+- @alfalab/core-components-popup-sheet@3.0.24
+- @alfalab/core-components-side-panel@7.1.9
+- @alfalab/core-components-universal-modal@3.2.13
+- @alfalab/core-components-alert@6.0.17
+- @alfalab/core-components-notification@9.0.17
+- @alfalab/core-components-toast@8.0.19
+- @alfalab/core-components-notification-manager@7.0.17
+
+## 50.43.2
+
+### Patch Changes
+
+<sup><time>20.11.2026</time></sup>
+
+#### [#2473](https://github.com/core-ds/core-components/pull/2473)
+
+##### SliderInput
+
+- Исправлен проброс пропа `bold` во внутренний инпут — как в стандартный `Input`, так и в компонент, переданный через проп `Input`
+- Начертание задаётся пропом `fontWeight`, как в `Input`. Проп `bold` помечен устаревшим, используйте `fontWeight`
+
+<sup><time>20.11.2026</time></sup>
+
+#### [#2464](https://github.com/core-ds/core-components/pull/2464)
+
+##### NavigationBarPrivate, InputAutocomplete, SelectWithTags, FormControl, SliderInput, Typography, PassCode, Checkbox, Textarea, Select, Switch, Input, Radio, Text, Vars
+
+- Актуализация цветовых токенов
+
+<sup><time>20.11.2026</time></sup>
+
+#### [#2455](https://github.com/core-ds/core-components/pull/2455)
+
+##### UniversalModal
+
+- В мобильной версии стандартная кнопка «Назад» в шапке приведена в соответствие с дизайном (убран текст, обновлена иконка)
+- Исправлена высота шапки в мобильной версии
+- Исправлено выравнивание заголовка в мобильной версии
+
+<sup><time>20.11.2026</time></sup>
+
+#### [#2473](https://github.com/core-ds/core-components/pull/2473)
+
+##### Input
+
+- Исправлено значение пропа `fontWeight` по умолчанию
+
+<sup><time>20.11.2026</time></sup>
+
+#### [#2455](https://github.com/core-ds/core-components/pull/2455)
+
+##### NavigationBarPrivate
+
+- Изменения, не влияющие на работу компонента
+
+<sup><time>20.11.2026</time></sup>
+
+#### [#2471](https://github.com/core-ds/core-components/pull/2471)
+
+##### BottomSheet
+
+- Изменена блочная модель, размеры компонента рассчитываются с учетом отступов
+- На iOS высота шторки с `magneticAreas` рассчитывается так же, как без них
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-slider-input@11.1.13
+- @alfalab/core-components-navigation-bar-private@2.0.20
+- @alfalab/core-components-input-autocomplete@14.0.35
+- @alfalab/core-components-select-with-tags@10.1.30
+- @alfalab/core-components-form-control@14.0.13
+- @alfalab/core-components-typography@6.0.15
+- @alfalab/core-components-pass-code@4.0.16
+- @alfalab/core-components-checkbox@6.3.4
+- @alfalab/core-components-textarea@10.2.1
+- @alfalab/core-components-select@19.2.17
+- @alfalab/core-components-switch@6.2.5
+- @alfalab/core-components-input@17.2.5
+- @alfalab/core-components-radio@6.1.4
+- @alfalab/core-components-text@3.0.4
+- @alfalab/core-components-vars@11.6.1
+- @alfalab/core-components-universal-modal@3.2.12
+- @alfalab/core-components-bottom-sheet@8.1.22
+- @alfalab/core-components-modal@11.0.23
+- @alfalab/core-components-popup-sheet@3.0.23
+- @alfalab/core-components-side-panel@7.1.8
+- @alfalab/core-components-international-phone-input@4.0.35
+- @alfalab/core-components-intl-phone-input@11.0.35
+- @alfalab/core-components-accordion@3.1.1
+- @alfalab/core-components-calendar@9.1.20
+- @alfalab/core-components-chart@5.0.15
+- @alfalab/core-components-circular-progress-bar@5.0.15
+- @alfalab/core-components-comment@4.0.15
+- @alfalab/core-components-confirmation@15.3.2
+- @alfalab/core-components-file-upload-item@8.2.8
+- @alfalab/core-components-gallery@7.4.10
+- @alfalab/core-components-list@5.0.16
+- @alfalab/core-components-list-header@5.0.15
+- @alfalab/core-components-markdown@3.2.1
+- @alfalab/core-components-navigation-bar@3.0.18
+- @alfalab/core-components-product-cover@3.3.3
+- @alfalab/core-components-pure-cell@6.1.4
+- @alfalab/core-components-stepped-progress-bar@4.0.15
+- @alfalab/core-components-tab-bar@4.0.16
+- @alfalab/core-components-custom-picker-button@4.1.30
+- @alfalab/core-components-picker-button@13.1.13
+- @alfalab/core-components-table@4.0.36
+- @alfalab/core-components-amount-input@9.4.4
+- @alfalab/core-components-date-input@6.0.18
+- @alfalab/core-components-date-range-input@5.0.26
+- @alfalab/core-components-date-time-input@6.0.26
+- @alfalab/core-components-masked-input@8.0.19
+- @alfalab/core-components-number-input@4.0.19
+- @alfalab/core-components-password-input@7.0.19
+- @alfalab/core-components-time-input@4.0.18
+- @alfalab/core-components-universal-date-input@4.0.26
+- @alfalab/core-components-with-suffix@6.0.19
+- @alfalab/core-components-tooltip@9.0.28
+- @alfalab/core-components-calendar-input@12.0.26
+- @alfalab/core-components-calendar-range@9.1.12
+- @alfalab/core-components-calendar-with-skeleton@7.0.24
+- @alfalab/core-components-tabs@10.1.10
+- @alfalab/core-components-bank-card@7.0.20
+- @alfalab/core-components-phone-input@9.0.20
+
+## 50.43.1
+
+### Patch Changes
+
+<sup><time>18.11.2026</time></sup>
+
+#### [#2466](https://github.com/core-ds/core-components/pull/2466)
+
+##### BottomSheet
+
+- Исправлен регресс из #1923 — при первом открытии шторки контент просвечивал под закрепленным футером
+- Фон футера наследуется от шторки. Для переопределения используйте `footerClassName`
+- Переменные `--bottom-sheet-footer-background-color` и `--bottom-sheet-footer-background-color-inverted` больше не используются
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-bottom-sheet@8.1.21
+- @alfalab/core-components-select@19.2.16
+- @alfalab/core-components-select-with-tags@10.1.29
+- @alfalab/core-components-tooltip@9.0.27
+- @alfalab/core-components-custom-picker-button@4.1.29
+- @alfalab/core-components-input-autocomplete@14.0.34
+- @alfalab/core-components-international-phone-input@4.0.34
+- @alfalab/core-components-intl-phone-input@11.0.34
+- @alfalab/core-components-picker-button@13.1.12
+- @alfalab/core-components-table@4.0.35
+- @alfalab/core-components-gallery@7.4.9
+- @alfalab/core-components-tabs@10.1.9
+
+## 50.43.0
+
+### Minor Changes
+
+<sup><time>18.11.2026</time></sup>
+
+#### [#2468](https://github.com/core-ds/core-components/pull/2468)
+
+##### Carousel
+
+- Добавлена возможность указать дополнительный класс контейнера карусели
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-carousel@1.3.0
+
+## 50.42.0
+
+### Minor Changes
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2417](https://github.com/core-ds/core-components/pull/2417)
+
+##### Collapse
+
+- Изменены `transition` анимации компонента на `spring`
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2460](https://github.com/core-ds/core-components/pull/2460)
+
+##### Vars
+
+- Добавлены миксины `disabled` и `not-disabled`
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2417](https://github.com/core-ds/core-components/pull/2417)
+
+##### Accordion
+
+- Изменены `transition` анимации компонента на `spring`
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2453](https://github.com/core-ds/core-components/pull/2453)
+
+##### CustomButton
+
+- В проп `stateType` добавлен вариант `none`. Это значение отключает встроенные состояния, их нужно определить самостоятельно через className
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2457](https://github.com/core-ds/core-components/pull/2457)
+
+##### Carousel
+
+- Добавлена возможность передавать inline стили в Carousel и HeadlessCarousel через props style.
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2450](https://github.com/core-ds/core-components/pull/2450)
+
+##### Textarea
+
+- Добавлена кнопка очистки поля по аналогии с Input
+- `clear` — режим отображения кнопки: `auto` — при наведении или фокусе, `always` — для непустого поля, `never` — скрыта (по умолчанию).
+- `onClear` — обработчик нажатия на кнопку очистки. При использовании `value` значение нужно сбросить в этом обработчике.
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2451](https://github.com/core-ds/core-components/pull/2451)
+
+##### Button
+
+- Добавлена возможность задать _полностью_ кастомный компонент для рендера через проп `as`. Использование данного проп не накладывает ограничения на компонент, такие как маппинг пропса `href` на `to`
+- Проп `Component`, так же используемый для задания кастомного компонент для рендера, помечен `deprecated` и будет удален в следующей мажорной версии
+
+### Patch Changes
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2448](https://github.com/core-ds/core-components/pull/2448)
+
+##### Select
+
+- Изменены отступы заголовков группированных опций
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2454](https://github.com/core-ds/core-components/pull/2454)
+
+##### AmountInput, CodeInput, Calendar, Popover, Input, SelectWithTags, UniversalModal, Tabs
+
+- Внутренние улучшения, не влияющие на работу компонента
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2451](https://github.com/core-ds/core-components/pull/2451)
+
+##### ActionButton, CustomButton, IconButton, Button, PatternLockV1
+
+- Рефакторинг, не влияющий на работу компонента
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2451](https://github.com/core-ds/core-components/pull/2451)
+
+##### PatternLock
+
+- Незначительные визуальные исправления
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2443](https://github.com/core-ds/core-components/pull/2443)
+
+##### InputAutocomplete
+
+- В мобильной версии поле не выделяется после закрытия шторки или модального окна
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2451](https://github.com/core-ds/core-components/pull/2451)
+
+##### ActionButton
+
+- Исправлено состояние `loading`
+
+<sup><time>16.11.2026</time></sup>
+
+#### [#2451](https://github.com/core-ds/core-components/pull/2451)
+
+##### CustomButton
+
+- Исправлено состояние `disabled`
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-collapse@6.1.0
+- @alfalab/core-components-vars@11.6.0
+- @alfalab/core-components-select@19.2.15
+- @alfalab/core-components-accordion@3.1.0
+- @alfalab/core-components-amount-input@9.4.3
+- @alfalab/core-components-code-input@5.1.7
+- @alfalab/core-components-calendar@9.1.19
+- @alfalab/core-components-popover@8.1.6
+- @alfalab/core-components-input@17.2.4
+- @alfalab/core-components-select-with-tags@10.1.28
+- @alfalab/core-components-universal-modal@3.2.11
+- @alfalab/core-components-tabs@10.1.8
+- @alfalab/core-components-action-button@3.0.12
+- @alfalab/core-components-custom-button@5.1.0
+- @alfalab/core-components-icon-button@8.0.15
+- @alfalab/core-components-button@13.3.0
+- @alfalab/core-components-pattern-lock-v1@3.0.14
+- @alfalab/core-components-carousel@1.2.0
+- @alfalab/core-components-textarea@10.2.0
+- @alfalab/core-components-pattern-lock@4.0.14
+- @alfalab/core-components-input-autocomplete@14.0.33
+- @alfalab/core-components-custom-picker-button@4.1.28
+- @alfalab/core-components-international-phone-input@4.0.33
+- @alfalab/core-components-intl-phone-input@11.0.33
+- @alfalab/core-components-picker-button@13.1.11
+- @alfalab/core-components-table@4.0.34
+- @alfalab/core-components-confirmation@15.3.1
+- @alfalab/core-components-calendar-input@12.0.25
+- @alfalab/core-components-calendar-range@9.1.11
+- @alfalab/core-components-calendar-with-skeleton@7.0.23
+- @alfalab/core-components-date-range-input@5.0.25
+- @alfalab/core-components-date-time-input@6.0.25
+- @alfalab/core-components-universal-date-input@4.0.25
+- @alfalab/core-components-toast@8.0.18
+- @alfalab/core-components-tooltip@9.0.26
+- @alfalab/core-components-date-input@6.0.17
+- @alfalab/core-components-masked-input@8.0.18
+- @alfalab/core-components-number-input@4.0.18
+- @alfalab/core-components-password-input@7.0.18
+- @alfalab/core-components-slider-input@11.1.12
+- @alfalab/core-components-time-input@4.0.17
+- @alfalab/core-components-with-suffix@6.0.18
+- @alfalab/core-components-file-upload-item@8.2.7
+- @alfalab/core-components-file-upload-item-v1@3.0.15
+- @alfalab/core-components-gallery@7.4.8
+- @alfalab/core-components-navigation-bar-private@2.0.19
+- @alfalab/core-components-plate@9.0.16
+- @alfalab/core-components-steps@3.1.2
+- @alfalab/core-components-toast-plate@9.1.11
+- @alfalab/core-components-attach@8.0.14
+- @alfalab/core-components-confirmation-v1@3.0.14
+- @alfalab/core-components-navigation-bar@3.0.17
+- @alfalab/core-components-pass-code@4.0.15
+- @alfalab/core-components-pass-code-v1@3.0.14
+- @alfalab/core-components-product-cover@3.3.2
+- @alfalab/core-components-pure-cell@6.1.3
+- @alfalab/core-components-bank-card@7.0.19
+- @alfalab/core-components-phone-input@9.0.19
+- @alfalab/core-components-bottom-sheet@8.1.20
+- @alfalab/core-components-modal@11.0.22
+- @alfalab/core-components-popup-sheet@3.0.22
+- @alfalab/core-components-side-panel@7.1.7
+- @alfalab/core-components-alert@6.0.16
+- @alfalab/core-components-notification@9.0.16
+- @alfalab/core-components-notification-manager@7.0.16
+
+## 50.41.0
+
+### Minor Changes
+
+<sup><time>06.11.2026</time></sup>
+
+#### [#2441](https://github.com/core-ds/core-components/pull/2441)
+
+##### Markdown
+
+- Добавлено оформление h5–h6 и пропса `rehypePlugins` для подключения HTML-плагинов.
+
+### Patch Changes
+
+<sup><time>06.11.2026</time></sup>
+
+#### [#2445](https://github.com/core-ds/core-components/pull/2445)
+
+##### Plate
+
+- В компоненте `Plate` добавлен отступ в 4px слева от кнопок `subAddons` в соответствии с макетом в фигма.
+
+<sup><time>06.11.2026</time></sup>
+
+#### [#2442](https://github.com/core-ds/core-components/pull/2442)
+
+##### BottomSheet
+
+- Добавлены отдельные токены цвета заголовка и подзаголовка:
+    - `--bottom-sheet-title-color`
+    - `--bottom-sheet-subtitle-color`
+    - `--bottom-sheet-title-color-inverted`
+    - `--bottom-sheet-subtitle-color-inverted`
+- Изменены цвета подзаголовка:
+    - `--color-light-text-primary` → `--color-light-text-secondary`
+    - `--color-light-text-primary-inverted` → `--color-light-text-secondary-inverted`
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-plate@9.0.15
+- @alfalab/core-components-markdown@3.2.0
+- @alfalab/core-components-bottom-sheet@8.1.19
+- @alfalab/core-components-alert@6.0.15
+- @alfalab/core-components-select@19.2.14
+- @alfalab/core-components-select-with-tags@10.1.27
+- @alfalab/core-components-tooltip@9.0.25
+- @alfalab/core-components-custom-picker-button@4.1.27
+- @alfalab/core-components-input-autocomplete@14.0.32
+- @alfalab/core-components-international-phone-input@4.0.32
+- @alfalab/core-components-intl-phone-input@11.0.32
+- @alfalab/core-components-picker-button@13.1.10
+- @alfalab/core-components-table@4.0.33
+- @alfalab/core-components-gallery@7.4.7
+- @alfalab/core-components-tabs@10.1.7
+
+## 50.40.0
+
+### Minor Changes
+
+<sup><time>30.10.2026</time></sup>
+
+#### [#2431](https://github.com/core-ds/core-components/pull/2431)
+
+##### Confirmation
+
+- Добавлена возможность изменения текста у подзаголовка
+
+### Patch Changes
+
+<sup><time>30.10.2026</time></sup>
+
+#### [#2439](https://github.com/core-ds/core-components/pull/2439)
+
+##### ActionButton, Gallery, PureCell, Calendar, Underlay, BottomSheet
+
+- Цвета компонентов приведены в соответствие с дизайном
+
+<sup><time>30.10.2026</time></sup>
+
+#### [#2433](https://github.com/core-ds/core-components/pull/2433)
+
+##### Themes
+
+- Удалена темизация `site` для `CalendarInput`
+- Удалена темизация `site` для `UniversalDateInput`
+
+<sup><time>30.10.2026</time></sup>
+
+#### [#2436](https://github.com/core-ds/core-components/pull/2436)
+
+##### SidePanel
+
+- Исправлен нижний safe-area отступ мобильной SidePanel без футера в PWA
+
+<sup><time>30.10.2026</time></sup>
+
+#### [#2434](https://github.com/core-ds/core-components/pull/2434)
+
+##### IconButton
+
+- Исправлен цвет спиннера в инвертированной палитре
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-action-button@3.0.11
+- @alfalab/core-components-gallery@7.4.6
+- @alfalab/core-components-pure-cell@6.1.2
+- @alfalab/core-components-calendar@9.1.18
+- @alfalab/core-components-underlay@3.2.1
+- @alfalab/core-components-bottom-sheet@8.1.18
+- @alfalab/core-components-themes@15.2.2
+- @alfalab/core-components-confirmation@15.3.0
+- @alfalab/core-components-side-panel@7.1.6
+- @alfalab/core-components-icon-button@8.0.14
+- @alfalab/core-components-calendar-input@12.0.24
+- @alfalab/core-components-calendar-range@9.1.10
+- @alfalab/core-components-calendar-with-skeleton@7.0.22
+- @alfalab/core-components-date-range-input@5.0.24
+- @alfalab/core-components-date-time-input@6.0.24
+- @alfalab/core-components-universal-date-input@4.0.24
+- @alfalab/core-components-select@19.2.13
+- @alfalab/core-components-select-with-tags@10.1.26
+- @alfalab/core-components-tooltip@9.0.24
+- @alfalab/core-components-file-upload-item@8.2.6
+- @alfalab/core-components-file-upload-item-v1@3.0.14
+- @alfalab/core-components-navigation-bar-private@2.0.18
+- @alfalab/core-components-number-input@4.0.17
+- @alfalab/core-components-password-input@7.0.17
+- @alfalab/core-components-plate@9.0.14
+- @alfalab/core-components-steps@3.1.1
+- @alfalab/core-components-tabs@10.1.6
+- @alfalab/core-components-toast-plate@9.1.10
+- @alfalab/core-components-custom-picker-button@4.1.26
+- @alfalab/core-components-input-autocomplete@14.0.31
+- @alfalab/core-components-international-phone-input@4.0.31
+- @alfalab/core-components-intl-phone-input@11.0.31
+- @alfalab/core-components-picker-button@13.1.9
+- @alfalab/core-components-table@4.0.32
+- @alfalab/core-components-modal@11.0.21
+- @alfalab/core-components-popup-sheet@3.0.21
+- @alfalab/core-components-universal-modal@3.2.10
+- @alfalab/core-components-amount-input@9.4.2
+- @alfalab/core-components-alert@6.0.14
+- @alfalab/core-components-notification@9.0.15
+- @alfalab/core-components-toast@8.0.17
+- @alfalab/core-components-notification-manager@7.0.15
+
+## 50.39.0
+
+### Minor Changes
+
+<sup><time>27.10.2026</time></sup>
+
+#### [#2408](https://github.com/core-ds/core-components/pull/2408)
+
+##### Vars
+
+- Добавлен mixin `hidden-scrollbar` для скрытия полосы скролла
+
+<sup><time>27.10.2026</time></sup>
+
+#### [#2408](https://github.com/core-ds/core-components/pull/2408)
+
+##### Shared
+
+- Добавлены проверки `isStartScrollPosition` и `isEndScrollPosition`
+
+<sup><time>27.10.2026</time></sup>
+
+#### [#2408](https://github.com/core-ds/core-components/pull/2408)
+
+##### Steps
+
+- Добавлен скролл для горизонатльных шагов
+
+<sup><time>27.10.2026</time></sup>
+
+#### [#2391](https://github.com/core-ds/core-components/pull/2391)
+
+##### SegmentedControl
+
+- Изменены скругления и типографика компонента
+- Добавлен размер `48`
+- Добавлен пропс `view` (`'default' | 'muted'`, по умолчанию `'default'`)
+- Добавлен пропс `segmentWidth` (`'equal' | 'content'`, по умолчанию `'equal'`). В режиме `content` ширина сегментов подстраивается под контент
+- Добавлены пропсы `leftAddons` и `rightAddons` у `Segment` для отображения элементов слева и справа от заголовка
+- Исправлено отображение скелетона при `colors='inverted'`
+
+<sup><time>27.10.2026</time></sup>
+
+#### [#2427](https://github.com/core-ds/core-components/pull/2427)
+
+##### Lottie
+
+- Добавлена возможность префиксировать ID внутри компонента через `setIDPrefix`
+
+<sup><time>27.10.2026</time></sup>
+
+#### [#2351](https://github.com/core-ds/core-components/pull/2351)
+
+##### Shared
+
+- Добавлена утилита `triggerReflow`
+
+### Patch Changes
+
+<sup><time>27.10.2026</time></sup>
+
+#### [#2351](https://github.com/core-ds/core-components/pull/2351)
+
+##### Typography, Skeleton
+
+- Исправлена работа `skeleton` внутри анимации
+
+<sup><time>27.10.2026</time></sup>
+
+#### [#2351](https://github.com/core-ds/core-components/pull/2351)
+
+##### Accordion, Collapse
+
+- Внутренние улучшения работы компонента
+
+<sup><time>27.10.2026</time></sup>
+
+#### [#2428](https://github.com/core-ds/core-components/pull/2428)
+
+##### InternationalPhoneInput, NavigationBarPrivate, UniversalDateInput, FileUploadItemV1, DateRangeInput, FileUploadItem, IntlPhoneInput, SelectWithTags, ConfirmationV1, DateTimeInput, CalendarInput, NavigationBar, PasswordInput, PickerButton, ProductCover, SortableList, NumberInput, PassCodeV1, StatusBadge, ToastPlate, FilterTag, Pagination, Accordion, BankCard, PassCode, Calendar, Carousel, Collapse, Dropzone, Gallery, Attach, Select, Input, Plate, Tabs, Tag
+
+- Обновление зависимостей
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-typography@6.0.14
+- @alfalab/core-components-skeleton@7.0.6
+- @alfalab/core-components-vars@11.5.0
+- @alfalab/core-components-shared@2.4.0
+- @alfalab/core-components-steps@3.1.0
+- @alfalab/core-components-accordion@3.0.14
+- @alfalab/core-components-collapse@6.0.4
+- @alfalab/core-components-segmented-control@3.2.0
+- @alfalab/core-components-lottie@1.2.0
+- @alfalab/core-components-international-phone-input@4.0.30
+- @alfalab/core-components-navigation-bar-private@2.0.17
+- @alfalab/core-components-universal-date-input@4.0.23
+- @alfalab/core-components-file-upload-item-v1@3.0.13
+- @alfalab/core-components-date-range-input@5.0.23
+- @alfalab/core-components-file-upload-item@8.2.5
+- @alfalab/core-components-intl-phone-input@11.0.30
+- @alfalab/core-components-select-with-tags@10.1.25
+- @alfalab/core-components-confirmation-v1@3.0.13
+- @alfalab/core-components-date-time-input@6.0.23
+- @alfalab/core-components-calendar-input@12.0.23
+- @alfalab/core-components-navigation-bar@3.0.16
+- @alfalab/core-components-password-input@7.0.16
+- @alfalab/core-components-picker-button@13.1.8
+- @alfalab/core-components-product-cover@3.3.1
+- @alfalab/core-components-sortable-list@3.0.11
+- @alfalab/core-components-number-input@4.0.16
+- @alfalab/core-components-pass-code-v1@3.0.13
+- @alfalab/core-components-status-badge@3.0.3
+- @alfalab/core-components-toast-plate@9.1.9
+- @alfalab/core-components-filter-tag@7.1.4
+- @alfalab/core-components-pagination@4.0.13
+- @alfalab/core-components-bank-card@7.0.18
+- @alfalab/core-components-pass-code@4.0.14
+- @alfalab/core-components-calendar@9.1.17
+- @alfalab/core-components-carousel@1.1.7
+- @alfalab/core-components-dropzone@6.0.3
+- @alfalab/core-components-gallery@7.4.5
+- @alfalab/core-components-attach@8.0.13
+- @alfalab/core-components-select@19.2.12
+- @alfalab/core-components-input@17.2.3
+- @alfalab/core-components-plate@9.0.13
+- @alfalab/core-components-tabs@10.1.5
+- @alfalab/core-components-tag@10.3.3
+- @alfalab/core-components-chart@5.0.14
+- @alfalab/core-components-circular-progress-bar@5.0.14
+- @alfalab/core-components-comment@4.0.14
+- @alfalab/core-components-confirmation@15.2.6
+- @alfalab/core-components-list@5.0.15
+- @alfalab/core-components-list-header@5.0.14
+- @alfalab/core-components-markdown@3.1.1
+- @alfalab/core-components-pure-cell@6.1.1
+- @alfalab/core-components-stepped-progress-bar@4.0.14
+- @alfalab/core-components-tab-bar@4.0.15
+- @alfalab/core-components-calendar-with-skeleton@7.0.21
+- @alfalab/core-components-switch@6.2.4
+- @alfalab/core-components-action-button@3.0.10
+- @alfalab/core-components-amount-input@9.4.1
+- @alfalab/core-components-base-modal@7.2.3
+- @alfalab/core-components-bottom-sheet@8.1.17
+- @alfalab/core-components-button@13.2.5
+- @alfalab/core-components-calendar-range@9.1.9
+- @alfalab/core-components-cdn-icon@7.1.10
+- @alfalab/core-components-checkbox@6.3.3
+- @alfalab/core-components-checkbox-group@6.0.11
+- @alfalab/core-components-code-input@5.1.6
+- @alfalab/core-components-form-control@14.0.12
+- @alfalab/core-components-input-autocomplete@14.0.30
+- @alfalab/core-components-masked-input@8.0.17
+- @alfalab/core-components-modal@11.0.20
+- @alfalab/core-components-mq@6.0.10
+- @alfalab/core-components-notification@9.0.14
+- @alfalab/core-components-page-indicator@3.0.10
+- @alfalab/core-components-pattern-lock@4.0.13
+- @alfalab/core-components-pattern-lock-v1@3.0.13
+- @alfalab/core-components-popover@8.1.5
+- @alfalab/core-components-popup-sheet@3.0.20
+- @alfalab/core-components-portal@5.0.7
+- @alfalab/core-components-radio@6.1.3
+- @alfalab/core-components-radio-group@6.0.11
+- @alfalab/core-components-scrollbar@5.0.9
+- @alfalab/core-components-side-panel@7.1.5
+- @alfalab/core-components-spinner@6.0.10
+- @alfalab/core-components-system-message@4.0.11
+- @alfalab/core-components-textarea@10.1.5
+- @alfalab/core-components-toast@8.0.16
+- @alfalab/core-components-tooltip@9.0.23
+- @alfalab/core-components-universal-modal@3.2.9
+- @alfalab/core-components-with-suffix@6.0.17
+- @alfalab/core-components-custom-picker-button@4.1.25
+- @alfalab/core-components-table@4.0.31
+- @alfalab/core-components-date-input@6.0.16
+- @alfalab/core-components-slider-input@11.1.11
+- @alfalab/core-components-time-input@4.0.16
+- @alfalab/core-components-alert@6.0.13
+- @alfalab/core-components-drawer@7.0.14
+- @alfalab/core-components-custom-button@5.0.14
+- @alfalab/core-components-icon-button@8.0.13
+- @alfalab/core-components-phone-input@9.0.18
+- @alfalab/core-components-notification-manager@7.0.14
+
+## 50.38.0
+
+### Minor Changes
+
+<sup><time>23.10.2026</time></sup>
+
+#### [#2400](https://github.com/core-ds/core-components/pull/2400)
+
+##### AmountInput
+
+- Для пропа `view` добавлено значение `shortMinorPart`: работает как `default`, но не дополняет копейки нулями (`1,2` вместо `1,20`)
+- Для пропа `currency` добавлена поддержка `null`
+
+### Patch Changes
+
+<sup><time>23.10.2026</time></sup>
+
+#### [#2400](https://github.com/core-ds/core-components/pull/2400)
+
+##### AmountInput
+
+- Исправлено изменение значение в режиме `readOnly`
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-amount-input@9.4.0
+
+## 50.37.0
+
+### Minor Changes
+
+<sup><time>20.10.2026</time></sup>
+
+#### [#2410](https://github.com/core-ds/core-components/pull/2410)
+
+##### ProductCover
+
+- Добавлен проп `imageProps` для передачи атрибутов изображения (`src`, `srcSet`)
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-product-cover@3.3.0
+
+## 50.36.0
+
+### Minor Changes
+
+<sup><time>19.10.2026</time></sup>
+
+#### [#2419](https://github.com/core-ds/core-components/pull/2419)
+
+##### Lottie
+
+- Добавлен проп `onLoadingSuccess` - callback, вызываемый при успешной загрузке лотти
+- Добавлен проп `onLoadingError` - callback, вызываемый при ошибке загрузки лотти
+
+### Patch Changes
+
+<sup><time>19.10.2026</time></sup>
+
+#### [#2409](https://github.com/core-ds/core-components/pull/2409)
+
+##### CustomButton
+
+- Исправлена подсветка в состояниях hover/active, сломавшаяся в результате регресса ([#1669](https://github.com/core-ds/core-components/pull/1669))
+- Убран класс `undefined`, добавлявшийся кнопке в состоянии `loading`
+
+<sup><time>19.10.2026</time></sup>
+
+#### [#2411](https://github.com/core-ds/core-components/pull/2411)
+
+##### FileUploadItem
+
+- Уточнено описание пропсов `downloadLink` и `onDownload`
+
+<sup><time>19.10.2026</time></sup>
+
+#### [#2413](https://github.com/core-ds/core-components/pull/2413)
+
+##### Status
+
+- Исправлен `letter-spacing` для `uppercase` компонентов c размерами `20/24`
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-custom-button@5.0.13
+- @alfalab/core-components-file-upload-item@8.2.4
+- @alfalab/core-components-lottie@1.1.0
+- @alfalab/core-components-status@5.1.1
+- @alfalab/core-components-custom-picker-button@4.1.24
+
+## 50.35.1
+
+### Patch Changes
+
+<sup><time>07.10.2026</time></sup>
+
+#### [#2403](https://github.com/core-ds/core-components/pull/2403)
+
+##### Vars
+
+- Обновлены тёмные фоны поверхностей superapp в `colors-superapp.css` (ui-primitives 36.8.0): `--color-dark-superapp-surface-bg-primary` — `#151517`, `--color-dark-superapp-surface-bg-secondary` — `#212124`
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-vars@11.4.1
+
+## 50.35.0
+
+### Minor Changes
+
+<sup><time>02.10.2026</time></sup>
+
+#### [#2390](https://github.com/core-ds/core-components/pull/2390)
+
+##### Underlay
+
+- Добавлено значение `between` для `contentProps.justifyContent` (`justify-content: space-between`)
+
+<sup><time>02.10.2026</time></sup>
+
+#### [#2392](https://github.com/core-ds/core-components/pull/2392)
+
+##### Markdown
+
+- Добавлен пропс `remarkPlugins` для подключения дополнительных remark-плагинов и их опций с сохранением встроенного плагина зачёркивания.
+
+<sup><time>02.10.2026</time></sup>
+
+#### [#2364](https://github.com/core-ds/core-components/pull/2364)
+
+##### PureCell
+
+- В пропс `horizontalPadding` добавлена возможность передать объект `{ left, right }` с размером отступа `0 | 16 | 20` для каждой стороны
+
+<sup><time>02.10.2026</time></sup>
+
+#### [#2394](https://github.com/core-ds/core-components/pull/2394)
+
+##### Shared
+
+- Добавлены утилиты `mergeAutoFocus` и `programmaticFocus` для автофокуса и программного фокуса текстовых полей. Использование этих утилит позволяет избегать некоторых ошибок возникающих на iOS.
+
+### Patch Changes
+
+<sup><time>02.10.2026</time></sup>
+
+#### [#2396](https://github.com/core-ds/core-components/pull/2396)
+
+##### Popover
+
+- Исправлены случаи, когда контент не появлялся с первого раза
+
+<sup><time>02.10.2026</time></sup>
+
+#### [#2394](https://github.com/core-ds/core-components/pull/2394)
+
+##### Select
+
+- В мобильной версии на iOS отключен автофокус в поле поиска при открытии шторки/модального окна. Программный фокус вне пользовательского события не открывает клавиатуру в iOS, но поле при этом окрашивалось в фокусные цвета
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-underlay@3.2.0
+- @alfalab/core-components-markdown@3.1.0
+- @alfalab/core-components-popover@8.1.4
+- @alfalab/core-components-pure-cell@6.1.0
+- @alfalab/core-components-select@19.2.11
+- @alfalab/core-components-shared@2.3.0
+- @alfalab/core-components-calendar-input@12.0.22
+- @alfalab/core-components-date-range-input@5.0.22
+- @alfalab/core-components-date-time-input@6.0.22
+- @alfalab/core-components-input-autocomplete@14.0.29
+- @alfalab/core-components-picker-button@13.1.7
+- @alfalab/core-components-select-with-tags@10.1.24
+- @alfalab/core-components-toast@8.0.15
+- @alfalab/core-components-tooltip@9.0.22
+- @alfalab/core-components-universal-date-input@4.0.22
+- @alfalab/core-components-custom-picker-button@4.1.23
+- @alfalab/core-components-international-phone-input@4.0.29
+- @alfalab/core-components-intl-phone-input@11.0.29
+- @alfalab/core-components-table@4.0.30
+- @alfalab/core-components-accordion@3.0.13
+- @alfalab/core-components-action-button@3.0.9
+- @alfalab/core-components-amount-input@9.3.5
+- @alfalab/core-components-base-modal@7.2.2
+- @alfalab/core-components-bottom-sheet@8.1.16
+- @alfalab/core-components-button@13.2.4
+- @alfalab/core-components-calendar@9.1.16
+- @alfalab/core-components-calendar-range@9.1.8
+- @alfalab/core-components-carousel@1.1.6
+- @alfalab/core-components-cdn-icon@7.1.9
+- @alfalab/core-components-checkbox@6.3.2
+- @alfalab/core-components-checkbox-group@6.0.10
+- @alfalab/core-components-circular-progress-bar@5.0.13
+- @alfalab/core-components-code-input@5.1.5
+- @alfalab/core-components-file-upload-item@8.2.3
+- @alfalab/core-components-file-upload-item-v1@3.0.12
+- @alfalab/core-components-form-control@14.0.11
+- @alfalab/core-components-gallery@7.4.4
+- @alfalab/core-components-input@17.2.2
+- @alfalab/core-components-lottie@1.0.2
+- @alfalab/core-components-masked-input@8.0.16
+- @alfalab/core-components-modal@11.0.19
+- @alfalab/core-components-mq@6.0.9
+- @alfalab/core-components-navigation-bar@3.0.15
+- @alfalab/core-components-navigation-bar-private@2.0.16
+- @alfalab/core-components-notification@9.0.13
+- @alfalab/core-components-number-input@4.0.15
+- @alfalab/core-components-page-indicator@3.0.9
+- @alfalab/core-components-pass-code@4.0.13
+- @alfalab/core-components-pass-code-v1@3.0.12
+- @alfalab/core-components-pattern-lock@4.0.12
+- @alfalab/core-components-pattern-lock-v1@3.0.12
+- @alfalab/core-components-plate@9.0.12
+- @alfalab/core-components-popup-sheet@3.0.19
+- @alfalab/core-components-portal@5.0.6
+- @alfalab/core-components-product-cover@3.2.8
+- @alfalab/core-components-radio@6.1.2
+- @alfalab/core-components-radio-group@6.0.10
+- @alfalab/core-components-scrollbar@5.0.8
+- @alfalab/core-components-side-panel@7.1.4
+- @alfalab/core-components-sortable-list@3.0.10
+- @alfalab/core-components-spinner@6.0.9
+- @alfalab/core-components-steps@3.0.11
+- @alfalab/core-components-switch@6.2.3
+- @alfalab/core-components-system-message@4.0.10
+- @alfalab/core-components-tab-bar@4.0.14
+- @alfalab/core-components-tabs@10.1.4
+- @alfalab/core-components-tag@10.3.2
+- @alfalab/core-components-textarea@10.1.4
+- @alfalab/core-components-toast-plate@9.1.8
+- @alfalab/core-components-typography@6.0.13
+- @alfalab/core-components-universal-modal@3.2.8
+- @alfalab/core-components-with-suffix@6.0.16
+- @alfalab/core-components-drawer@7.0.13
+- @alfalab/core-components-attach@8.0.12
+- @alfalab/core-components-calendar-with-skeleton@7.0.20
+- @alfalab/core-components-confirmation@15.2.5
+- @alfalab/core-components-confirmation-v1@3.0.12
+- @alfalab/core-components-custom-button@5.0.12
+- @alfalab/core-components-icon-button@8.0.12
+- @alfalab/core-components-date-input@6.0.15
+- @alfalab/core-components-password-input@7.0.15
+- @alfalab/core-components-slider-input@11.1.10
+- @alfalab/core-components-time-input@4.0.15
+- @alfalab/core-components-bank-card@7.0.17
+- @alfalab/core-components-phone-input@9.0.17
+- @alfalab/core-components-filter-tag@7.1.3
+- @alfalab/core-components-notification-manager@7.0.13
+- @alfalab/core-components-alert@6.0.12
+- @alfalab/core-components-pagination@4.0.12
+- @alfalab/core-components-chart@5.0.13
+- @alfalab/core-components-comment@4.0.13
+- @alfalab/core-components-list@5.0.14
+- @alfalab/core-components-list-header@5.0.13
+- @alfalab/core-components-stepped-progress-bar@4.0.13
+
+## 50.34.0
+
+### Minor Changes
+
+<sup><time>25.09.2026</time></sup>
+
+#### [#2386](https://github.com/core-ds/core-components/pull/2386)
+
+##### Vars
+
+- Добавлена палитра `colors-corp.css` из ui-primitives: 7 корпоративных цветов `--color-static-corp-*` и их прозрачные пары `-transparent` (альфа 0) для градиентов
+
+<sup><time>25.09.2026</time></sup>
+
+#### [#2387](https://github.com/core-ds/core-components/pull/2387)
+
+##### Underlay, Types
+
+- Добавлена поддержка теней `superapp-shadow-default` и `superapp-shadow-promo`
+
+### Patch Changes
+
+<sup><time>25.09.2026</time></sup>
+
+#### [#2375](https://github.com/core-ds/core-components/pull/2375)
+
+##### UniversalModal, FilterTag, PassCode
+
+- Рефакторинг, связанный с улучшениями проверок стилей
+
+<sup><time>25.09.2026</time></sup>
+
+#### [#2384](https://github.com/core-ds/core-components/pull/2384)
+
+##### Carousel
+
+- Исправлен вызов события `click` при свайпе
+
+<sup><time>25.09.2026</time></sup>
+
+#### [#2382](https://github.com/core-ds/core-components/pull/2382)
+
+##### Carousel
+
+- Исправлено переключение на первый элемент в режиме зацикливания
+
+<sup><time>25.09.2026</time></sup>
+
+#### [#2363](https://github.com/core-ds/core-components/pull/2363)
+
+##### SliderInput
+
+- Крайние подписи шкалы `pips` выровнены по краям трека.
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-vars@11.4.0
+- @alfalab/core-components-underlay@3.1.0
+- @alfalab/core-components-types@2.1.0
+- @alfalab/core-components-universal-modal@3.2.7
+- @alfalab/core-components-filter-tag@7.1.2
+- @alfalab/core-components-pass-code@4.0.12
+- @alfalab/core-components-carousel@1.1.5
+- @alfalab/core-components-slider-input@11.1.9
+- @alfalab/core-components-badge@7.0.3
+- @alfalab/core-components-bottom-sheet@8.1.15
+- @alfalab/core-components-international-phone-input@4.0.28
+- @alfalab/core-components-popup-sheet@3.0.18
+- @alfalab/core-components-shared@2.2.4
+- @alfalab/core-components-system-message@4.0.9
+- @alfalab/core-components-tabs@10.1.3
+- @alfalab/core-components-text@3.0.3
+- @alfalab/core-components-steps@3.0.10
+- @alfalab/core-components-select@19.2.10
+- @alfalab/core-components-select-with-tags@10.1.23
+- @alfalab/core-components-tooltip@9.0.21
+- @alfalab/core-components-accordion@3.0.12
+- @alfalab/core-components-action-button@3.0.8
+- @alfalab/core-components-amount-input@9.3.4
+- @alfalab/core-components-base-modal@7.2.1
+- @alfalab/core-components-button@13.2.3
+- @alfalab/core-components-calendar@9.1.15
+- @alfalab/core-components-calendar-range@9.1.7
+- @alfalab/core-components-cdn-icon@7.1.8
+- @alfalab/core-components-checkbox@6.3.1
+- @alfalab/core-components-checkbox-group@6.0.9
+- @alfalab/core-components-circular-progress-bar@5.0.12
+- @alfalab/core-components-code-input@5.1.4
+- @alfalab/core-components-file-upload-item@8.2.2
+- @alfalab/core-components-file-upload-item-v1@3.0.11
+- @alfalab/core-components-form-control@14.0.10
+- @alfalab/core-components-gallery@7.4.3
+- @alfalab/core-components-input@17.2.1
+- @alfalab/core-components-input-autocomplete@14.0.28
+- @alfalab/core-components-intl-phone-input@11.0.28
+- @alfalab/core-components-lottie@1.0.1
+- @alfalab/core-components-masked-input@8.0.15
+- @alfalab/core-components-modal@11.0.18
+- @alfalab/core-components-mq@6.0.8
+- @alfalab/core-components-navigation-bar@3.0.14
+- @alfalab/core-components-navigation-bar-private@2.0.15
+- @alfalab/core-components-notification@9.0.12
+- @alfalab/core-components-number-input@4.0.14
+- @alfalab/core-components-page-indicator@3.0.8
+- @alfalab/core-components-pass-code-v1@3.0.11
+- @alfalab/core-components-pattern-lock@4.0.11
+- @alfalab/core-components-pattern-lock-v1@3.0.11
+- @alfalab/core-components-picker-button@13.1.6
+- @alfalab/core-components-plate@9.0.11
+- @alfalab/core-components-popover@8.1.3
+- @alfalab/core-components-portal@5.0.5
+- @alfalab/core-components-product-cover@3.2.7
+- @alfalab/core-components-pure-cell@6.0.15
+- @alfalab/core-components-radio@6.1.1
+- @alfalab/core-components-radio-group@6.0.9
+- @alfalab/core-components-scrollbar@5.0.7
+- @alfalab/core-components-side-panel@7.1.3
+- @alfalab/core-components-sortable-list@3.0.9
+- @alfalab/core-components-spinner@6.0.8
+- @alfalab/core-components-switch@6.2.2
+- @alfalab/core-components-tab-bar@4.0.13
+- @alfalab/core-components-tag@10.3.1
+- @alfalab/core-components-textarea@10.1.3
+- @alfalab/core-components-toast@8.0.14
+- @alfalab/core-components-toast-plate@9.1.7
+- @alfalab/core-components-typography@6.0.12
+- @alfalab/core-components-universal-date-input@4.0.21
+- @alfalab/core-components-with-suffix@6.0.15
+- @alfalab/core-components-custom-picker-button@4.1.22
+- @alfalab/core-components-table@4.0.29
+- @alfalab/core-components-drawer@7.0.12
+- @alfalab/core-components-attach@8.0.11
+- @alfalab/core-components-calendar-with-skeleton@7.0.19
+- @alfalab/core-components-confirmation@15.2.4
+- @alfalab/core-components-confirmation-v1@3.0.11
+- @alfalab/core-components-custom-button@5.0.11
+- @alfalab/core-components-icon-button@8.0.11
+- @alfalab/core-components-calendar-input@12.0.21
+- @alfalab/core-components-date-range-input@5.0.21
+- @alfalab/core-components-date-time-input@6.0.21
+- @alfalab/core-components-date-input@6.0.14
+- @alfalab/core-components-password-input@7.0.14
+- @alfalab/core-components-time-input@4.0.14
+- @alfalab/core-components-bank-card@7.0.16
+- @alfalab/core-components-phone-input@9.0.16
+- @alfalab/core-components-markdown@3.0.17
+- @alfalab/core-components-notification-manager@7.0.12
+- @alfalab/core-components-alert@6.0.11
+- @alfalab/core-components-pagination@4.0.11
+- @alfalab/core-components-chart@5.0.12
+- @alfalab/core-components-comment@4.0.12
+- @alfalab/core-components-list@5.0.13
+- @alfalab/core-components-list-header@5.0.12
+- @alfalab/core-components-stepped-progress-bar@4.0.12
+
+## 50.33.0
+
+### Minor Changes
+
+<sup><time>18.09.2026</time></sup>
+
+#### [#2350](https://github.com/core-ds/core-components/pull/2350)
+
+##### BaseModal
+
+- Добавлен проп `scrollContainerFillsViewport` (по умолчанию `true`) — если scroll-контейнер (`scrollHandler`) не совпадает с внешней областью модалки и не заполняет вьюпорт, позволяет отключить сверку позиции модалки с границами экрана при расчёте подсветки хедера/футера.
+
+### Patch Changes
+
+<sup><time>18.09.2026</time></sup>
+
+#### [#2372](https://github.com/core-ds/core-components/pull/2372)
+
+##### UniversalModal
+
+- В публичные типы `UniversalModalDesktop` и `UniversalModalMobile` добавлен проп `zIndex`
+- Исправлен проп `wrapperClassName` в `UniversalModalDesktop`: переданный класс не применялся к DOM
+- В публичные типы `UniversalModalMobile` добавлен проп `scrollLock`
+
+<sup><time>18.09.2026</time></sup>
+
+#### [#2350](https://github.com/core-ds/core-components/pull/2350)
+
+##### UniversalModal
+
+- Desktop-версия модалки больше не считает подсветку хедера/футера при скролле собственным обработчиком — теперь это делает `base-modal`. Внешнее поведение не изменилось.
+- Исправлено некорректное состояние `hasScroll` в контексте модалки на desktop — теперь считается по реальному scroll-контейнеру.
+- Удалён неиспользуемый проп `size` из десктоп-версии футера. Он остался как артефакт от промежуточных реализаций и не влиял на работу компонента.
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-universal-modal@3.2.6
+- @alfalab/core-components-base-modal@7.2.0
+- @alfalab/core-components-bottom-sheet@8.1.14
+- @alfalab/core-components-drawer@7.0.11
+- @alfalab/core-components-gallery@7.4.2
+- @alfalab/core-components-modal@11.0.17
+- @alfalab/core-components-popup-sheet@3.0.17
+- @alfalab/core-components-select@19.2.9
+- @alfalab/core-components-side-panel@7.1.2
+- @alfalab/core-components-select-with-tags@10.1.22
+- @alfalab/core-components-tooltip@9.0.20
+- @alfalab/core-components-calendar@9.1.14
+- @alfalab/core-components-custom-picker-button@4.1.21
+- @alfalab/core-components-input-autocomplete@14.0.27
+- @alfalab/core-components-international-phone-input@4.0.27
+- @alfalab/core-components-intl-phone-input@11.0.27
+- @alfalab/core-components-picker-button@13.1.5
+- @alfalab/core-components-table@4.0.28
+- @alfalab/core-components-calendar-input@12.0.20
+- @alfalab/core-components-calendar-range@9.1.6
+- @alfalab/core-components-calendar-with-skeleton@7.0.18
+- @alfalab/core-components-date-range-input@5.0.20
+- @alfalab/core-components-date-time-input@6.0.20
+- @alfalab/core-components-universal-date-input@4.0.20
+- @alfalab/core-components-tabs@10.1.2
+
+## 50.32.0
+
+### Minor Changes
+
+<sup><time>18.09.2026</time></sup>
+
+#### [#2035](https://github.com/core-ds/core-components/pull/2035)
+
+##### Lottie
+
+- Добавлен новый компонент `Lottie`
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-lottie@1.0.0
+
+## 50.31.0
+
+### Minor Changes
+
+<sup><time>16.09.2026</time></sup>
+
+#### [#2368](https://github.com/core-ds/core-components/pull/2368)
+
+##### Vars
+
+- Добавлены новые палитры:
+    - `colors-superapp.css`
+    - `colors-superapp-dark.css`
+
+- Добавлены новые стили типографики `Alfa Interface Sans` (доступны в `alfasans`-варианте пакета):
+    - `superapp_headline_24_32_bold`
+    - `superapp_headline_44_52_bold`
+
+<sup><time>16.09.2026</time></sup>
+
+#### [#2369](https://github.com/core-ds/core-components/pull/2369)
+
+##### Vars
+
+- Добавлен набор теней superapp `shadows-superapp.css` из ui-primitives: `--shadow-default` и `--shadow-promo`
+
+### Patch Changes
+
+<sup><time>16.09.2026</time></sup>
+
+#### [#2362](https://github.com/core-ds/core-components/pull/2362)
+
+##### Select
+
+- Исправлен цвет `ellipsis` текста
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-vars@11.3.0
+- @alfalab/core-components-select@19.2.8
+- @alfalab/core-components-custom-picker-button@4.1.20
+- @alfalab/core-components-input-autocomplete@14.0.26
+- @alfalab/core-components-international-phone-input@4.0.26
+- @alfalab/core-components-intl-phone-input@11.0.26
+- @alfalab/core-components-picker-button@13.1.4
+- @alfalab/core-components-select-with-tags@10.1.21
+- @alfalab/core-components-table@4.0.27
+- @alfalab/core-components-tabs@10.1.1
+
+## 50.30.0
+
+### Minor Changes
+
+<sup><time>11.09.2026</time></sup>
+
+#### [#2352](https://github.com/core-ds/core-components/pull/2352)
+
+##### Tabs
+
+- Добавлены `scrollControlsContainerClassName` и `scrollControlsButtonClassName` для стилизации контейнера и кнопок прокрутки табов.
+
+### Patch Changes
+
+<sup><time>11.09.2026</time></sup>
+
+#### [#2356](https://github.com/core-ds/core-components/pull/2356)
+
+##### Select
+
+- Исправлена высота `OptionsList` при изменении размера содержимого
+
+<sup><time>11.09.2026</time></sup>
+
+#### [#2353](https://github.com/core-ds/core-components/pull/2353)
+
+##### Pagination
+
+- Состояние `disabled` для выбранной страницы заменено на проверку в обработчике onClick.
+
+<sup><time>11.09.2026</time></sup>
+
+#### [#2337](https://github.com/core-ds/core-components/pull/2337)
+
+##### CodeInput
+
+- Исправлен скачок вьюпорта при повторном фокусе на ячейке ввода
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-select@19.2.7
+- @alfalab/core-components-pagination@4.0.10
+- @alfalab/core-components-tabs@10.1.0
+- @alfalab/core-components-code-input@5.1.3
+- @alfalab/core-components-custom-picker-button@4.1.19
+- @alfalab/core-components-input-autocomplete@14.0.25
+- @alfalab/core-components-international-phone-input@4.0.25
+- @alfalab/core-components-intl-phone-input@11.0.25
+- @alfalab/core-components-picker-button@13.1.3
+- @alfalab/core-components-select-with-tags@10.1.20
+- @alfalab/core-components-table@4.0.26
+- @alfalab/core-components-confirmation@15.2.3
+
+## 50.29.2
+
+### Patch Changes
+
+<sup><time>08.09.2026</time></sup>
+
+#### [#2344](https://github.com/core-ds/core-components/pull/2344)
+
+##### CodeInput
+
+- Исправлено аварийное закрытие вкладки браузера при размонтировании компонента во время ожидания SMS-кода (воспроизводилось в Яндекс Браузере)
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-code-input@5.1.2
+- @alfalab/core-components-confirmation@15.2.2
+
+## 50.29.1
+
+### Patch Changes
+
+<sup><time>04.09.2026</time></sup>
+
+#### [#2331](https://github.com/core-ds/core-components/pull/2331)
+
+##### UniversalModal
+
+- Механизм ограничения ширины и высоты переведён с инлайн-вычисления по вьюпорту на статически сгенерированные CSS-классы
+- Оптимизирован расчёт высоты скроллбара
+
+<sup><time>04.09.2026</time></sup>
+
+#### [#2342](https://github.com/core-ds/core-components/pull/2342)
+
+##### FileUploadItem
+
+- Исправлено отображение размера пустого файла
+
+<sup><time>04.09.2026</time></sup>
+
+#### [#1964](https://github.com/core-ds/core-components/pull/1964)
+
+##### Skeleton
+
+- Скелетон текста рендерится на SSR по fallback-параметрам, без ожидания layout-effect.
+
+<sup><time>04.09.2026</time></sup>
+
+#### [#2330](https://github.com/core-ds/core-components/pull/2330)
+
+##### PopupSheet
+
+- Добавлен safe-area для `PopupSheet`. Контент и кнопки не перекрываются системной областью свайпа.
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-universal-modal@3.2.5
+- @alfalab/core-components-file-upload-item@8.2.1
+- @alfalab/core-components-skeleton@7.0.5
+- @alfalab/core-components-popup-sheet@3.0.16
+- @alfalab/core-components-calendar-with-skeleton@7.0.17
+- @alfalab/core-components-segmented-control@3.1.6
+- @alfalab/core-components-select@19.2.6
+- @alfalab/core-components-switch@6.2.1
+- @alfalab/core-components-tabs@10.0.26
+- @alfalab/core-components-typography@6.0.11
+- @alfalab/core-components-custom-picker-button@4.1.18
+- @alfalab/core-components-input-autocomplete@14.0.24
+- @alfalab/core-components-international-phone-input@4.0.24
+- @alfalab/core-components-intl-phone-input@11.0.24
+- @alfalab/core-components-picker-button@13.1.2
+- @alfalab/core-components-select-with-tags@10.1.19
+- @alfalab/core-components-table@4.0.25
+- @alfalab/core-components-accordion@3.0.11
+- @alfalab/core-components-calendar@9.1.13
+- @alfalab/core-components-chart@5.0.11
+- @alfalab/core-components-circular-progress-bar@5.0.11
+- @alfalab/core-components-comment@4.0.11
+- @alfalab/core-components-confirmation@15.2.1
+- @alfalab/core-components-gallery@7.4.1
+- @alfalab/core-components-list@5.0.12
+- @alfalab/core-components-list-header@5.0.11
+- @alfalab/core-components-markdown@3.0.16
+- @alfalab/core-components-navigation-bar@3.0.13
+- @alfalab/core-components-navigation-bar-private@2.0.14
+- @alfalab/core-components-product-cover@3.2.6
+- @alfalab/core-components-pure-cell@6.0.14
+- @alfalab/core-components-stepped-progress-bar@4.0.11
+- @alfalab/core-components-tab-bar@4.0.12
+- @alfalab/core-components-calendar-input@12.0.19
+- @alfalab/core-components-calendar-range@9.1.5
+- @alfalab/core-components-date-range-input@5.0.19
+- @alfalab/core-components-date-time-input@6.0.19
+- @alfalab/core-components-universal-date-input@4.0.19
+- @alfalab/core-components-bottom-sheet@8.1.13
+- @alfalab/core-components-modal@11.0.16
+- @alfalab/core-components-side-panel@7.1.1
+- @alfalab/core-components-tooltip@9.0.19
+
+## 50.29.0
+
+### Minor Changes
+
+<sup><time>31.08.2026</time></sup>
+
+#### [#2323](https://github.com/core-ds/core-components/pull/2323)
+
+##### Gallery
+
+- Добавлена возможность передать дополнительную кнопку в шапку галереи
+
+### Patch Changes
+
+<sup><time>31.08.2026</time></sup>
+
+#### [#2338](https://github.com/core-ds/core-components/pull/2338)
+
+##### Carousel
+
+- Исправлена анимация удаления элемента карусели
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-gallery@7.4.0
+- @alfalab/core-components-carousel@1.1.4
+
+## 50.28.0
+
+### Minor Changes
+
+<sup><time>28.08.2026</time></sup>
+
+#### [#2307](https://github.com/core-ds/core-components/pull/2307)
+
+##### Checkbox
+
+- Добавлен проп `compact` для компактного текста подписи (`paragraph_primary_small`, 14/20)
+
+<sup><time>28.08.2026</time></sup>
+
+#### [#2325](https://github.com/core-ds/core-components/pull/2325)
+
+##### Tag
+
+- Для `size={48}` исправлен `min-width`: 64px → 72px
+- В `IndicatorTag` добавлен размер 56 (геометрия 56×56)
+
+<sup><time>28.08.2026</time></sup>
+
+#### [#2307](https://github.com/core-ds/core-components/pull/2307)
+
+##### Switch
+
+- Добавлен проп `size` (`20 | 24`, по умолчанию `24`):
+    - `20` — компактный размер (32×20)
+- Добавлен проп `compact` для компактного текста подписи (`paragraph_primary_small`, 14/20)
+
+<sup><time>28.08.2026</time></sup>
+
+#### [#2307](https://github.com/core-ds/core-components/pull/2307)
+
+##### Radio
+
+- Добавлен проп `controlPosition` (`start` | `end`) — положение радиокнопки относительно контента
+- Добавлен проп `compact` для компактного текста подписи (`paragraph_primary_small`, 14/20)
+
+### Patch Changes
+
+<sup><time>28.08.2026</time></sup>
+
+#### [#2329](https://github.com/core-ds/core-components/pull/2329)
+
+##### PickerButton, Select
+
+- Исправлен перенос текста опции
+
+<sup><time>28.08.2026</time></sup>
+
+#### [#2295](https://github.com/core-ds/core-components/pull/2295)
+
+##### SegmentedControl
+
+- Исправлено отображение выбранного сегмента после выхода из состояния скелетона
+
+<sup><time>28.08.2026</time></sup>
+
+#### [#2336](https://github.com/core-ds/core-components/pull/2336)
+
+##### Select
+
+- Исправлена высота `OptionsList` при изменении размера содержимого
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-checkbox@6.3.0
+- @alfalab/core-components-tag@10.3.0
+- @alfalab/core-components-picker-button@13.1.1
+- @alfalab/core-components-select@19.2.5
+- @alfalab/core-components-switch@6.2.0
+- @alfalab/core-components-segmented-control@3.1.5
+- @alfalab/core-components-radio@6.1.0
+- @alfalab/core-components-pagination@4.0.9
+- @alfalab/core-components-select-with-tags@10.1.18
+- @alfalab/core-components-tabs@10.0.25
+- @alfalab/core-components-custom-picker-button@4.1.17
+- @alfalab/core-components-input-autocomplete@14.0.23
+- @alfalab/core-components-international-phone-input@4.0.23
+- @alfalab/core-components-intl-phone-input@11.0.23
+- @alfalab/core-components-table@4.0.24
+
+## 50.27.0
+
+### Minor Changes
+
+<sup><time>21.08.2026</time></sup>
+
+#### [#2319](https://github.com/core-ds/core-components/pull/2319)
+
+##### SidePanel
+
+- Добавлен проброс `ref` на корневой элемент `SidePanel.Header`
+
+<sup><time>21.08.2026</time></sup>
+
+#### [#1762](https://github.com/core-ds/core-components/pull/1762)
+
+##### Gallery
+
+- Добавлена поддержка скачивания видео для мобильных браузеров.
+- Расширены возможности управления видео в галерее. Заменен цвет для плейсхолдеров и заглушек, что улучшает видимость на темном фоне галереи.
+- Исправлены отступы у навигации.
+- При свайпе до закрытия, галерея следует за свайпом
+
+<sup><time>21.08.2026</time></sup>
+
+#### [#2318](https://github.com/core-ds/core-components/pull/2318)
+
+##### PickerButton
+
+- Изменено положение `dots` иконок (отображаются в `compact` режиме)
+
+### Patch Changes
+
+<sup><time>21.08.2026</time></sup>
+
+#### [#2322](https://github.com/core-ds/core-components/pull/2322)
+
+##### List
+
+- Исправлен `dispayName` компонента `Item`
+
+<sup><time>21.08.2026</time></sup>
+
+#### [#2322](https://github.com/core-ds/core-components/pull/2322)
+
+##### SystemMessage
+
+- Внутренние изменения не влияющие на работу компонента
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-side-panel@7.1.0
+- @alfalab/core-components-list@5.0.11
+- @alfalab/core-components-gallery@7.3.0
+- @alfalab/core-components-picker-button@13.1.0
+- @alfalab/core-components-system-message@4.0.8
+- @alfalab/core-components-markdown@3.0.15
+- @alfalab/core-components-custom-picker-button@4.1.16
+- @alfalab/core-components-tabs@10.0.24
+
+## 50.26.1
+
+### Patch Changes
+
+<sup><time>16.08.2026</time></sup>
+
+#### [#2320](https://github.com/core-ds/core-components/pull/2320)
+
+##### IntlPhoneInput, MaskedInput, WithSuffix, Calendar, Textarea, Popover, Tooltip
+
+- Исправление работы `ref`, которое могло вызывать ошибку `Maximum update depth exceeded`
+
+<sup><time>16.08.2026</time></sup>
+
+#### [#2314](https://github.com/core-ds/core-components/pull/2314)
+
+##### Select
+
+- При клике 'Выбрать все' выбираются все значения кроме `disabled`
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-intl-phone-input@11.0.22
+- @alfalab/core-components-masked-input@8.0.14
+- @alfalab/core-components-with-suffix@6.0.14
+- @alfalab/core-components-calendar@9.1.12
+- @alfalab/core-components-textarea@10.1.2
+- @alfalab/core-components-popover@8.1.2
+- @alfalab/core-components-tooltip@9.0.18
+- @alfalab/core-components-select@19.2.4
+- @alfalab/core-components-bank-card@7.0.15
+- @alfalab/core-components-phone-input@9.0.15
+- @alfalab/core-components-amount-input@9.3.3
+- @alfalab/core-components-calendar-input@12.0.18
+- @alfalab/core-components-calendar-range@9.1.4
+- @alfalab/core-components-calendar-with-skeleton@7.0.16
+- @alfalab/core-components-date-range-input@5.0.18
+- @alfalab/core-components-date-time-input@6.0.18
+- @alfalab/core-components-universal-date-input@4.0.18
+- @alfalab/core-components-input-autocomplete@14.0.22
+- @alfalab/core-components-picker-button@13.0.22
+- @alfalab/core-components-select-with-tags@10.1.17
+- @alfalab/core-components-toast@8.0.13
+- @alfalab/core-components-gallery@7.2.3
+- @alfalab/core-components-custom-picker-button@4.1.15
+- @alfalab/core-components-international-phone-input@4.0.22
+- @alfalab/core-components-table@4.0.23
+- @alfalab/core-components-tabs@10.0.23
+
+## 50.26.0
+
+### Minor Changes
+
+<sup><time>07.08.2026</time></sup>
+
+#### [#2302](https://github.com/core-ds/core-components/pull/2302)
+
+##### FileUploadItem
+
+- Добавлен проп `subtitleColor` (Typography Color) для цвета подзаголовка
+
+<sup><time>07.08.2026</time></sup>
+
+#### [#2271](https://github.com/core-ds/core-components/pull/2271)
+
+##### Confirmation
+
+- Добавлены CSS-переменные в `vars.css` для настройки отступов и размеров на всех экранах компонента для desktop и mobile версий (`INITIAL`, `HINT`, `TEMP_BLOCK`, `TEMP_BLOCK_OVER`, `FATAL_ERROR`)
+
+<sup><time>07.08.2026</time></sup>
+
+#### [#2203](https://github.com/core-ds/core-components/pull/2203)
+
+##### Input
+
+- Работа пропа `clear` разделена на 2 механики:
+    - `false` или `never` — не отображается
+    - `true` или `always` — отображается всегда
+    - `auto` — отображается только при взаимодействии c input (hover, focus)
+- Исправлен размер контейнера иконки статусов (success, error)
+
+- Булевы значения будут удалены в core-components@51
+
+### Patch Changes
+
+<sup><time>07.08.2026</time></sup>
+
+#### [#2303](https://github.com/core-ds/core-components/pull/2303)
+
+##### SegmentedControl
+
+- Исправлена начальная анимация индикатора при монтировании: индикатор больше не «доезжает» от первого сегмента, если по умолчанию выбран другой элемент
+
+<sup><time>07.08.2026</time></sup>
+
+#### [#2312](https://github.com/core-ds/core-components/pull/2312)
+
+##### Select
+
+- Исправлен перенос текста опции
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-segmented-control@3.1.4
+- @alfalab/core-components-file-upload-item@8.2.0
+- @alfalab/core-components-confirmation@15.2.0
+- @alfalab/core-components-input@17.2.0
+- @alfalab/core-components-select@19.2.3
+- @alfalab/core-components-amount-input@9.3.2
+- @alfalab/core-components-date-input@6.0.13
+- @alfalab/core-components-date-range-input@5.0.17
+- @alfalab/core-components-date-time-input@6.0.17
+- @alfalab/core-components-input-autocomplete@14.0.21
+- @alfalab/core-components-international-phone-input@4.0.21
+- @alfalab/core-components-masked-input@8.0.13
+- @alfalab/core-components-number-input@4.0.13
+- @alfalab/core-components-password-input@7.0.13
+- @alfalab/core-components-select-with-tags@10.1.16
+- @alfalab/core-components-slider-input@11.1.8
+- @alfalab/core-components-textarea@10.1.1
+- @alfalab/core-components-time-input@4.0.13
+- @alfalab/core-components-universal-date-input@4.0.17
+- @alfalab/core-components-with-suffix@6.0.13
+- @alfalab/core-components-custom-picker-button@4.1.14
+- @alfalab/core-components-intl-phone-input@11.0.21
+- @alfalab/core-components-picker-button@13.0.21
+- @alfalab/core-components-table@4.0.22
+- @alfalab/core-components-calendar-input@12.0.17
+- @alfalab/core-components-calendar-range@9.1.3
+- @alfalab/core-components-bank-card@7.0.14
+- @alfalab/core-components-phone-input@9.0.14
+- @alfalab/core-components-tabs@10.0.22
+
+## 50.25.2
+
+### Patch Changes
+
+<sup><time>06.08.2026</time></sup>
+
+#### [#2308](https://github.com/core-ds/core-components/pull/2308)
+
+##### UniversalModal
+
+- Исправлена несогласованность блокировки скролла при одновременном использовании разных модальных сущностей (например `UniversalModal` и `Modal`)
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-universal-modal@3.2.4
+
+## 50.25.1
+
+### Patch Changes
+
+<sup><time>04.08.2026</time></sup>
+
+#### [#2301](https://github.com/core-ds/core-components/pull/2301)
+
+##### UniversalModal
+
+- Механизм `height="hugContent"` + `margin.top`/`margin.bottom` переведён с CSS custom properties на статически сгенерированные классы
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-universal-modal@3.2.3
+
+## 50.25.0
+
+### Minor Changes
+
+<sup><time>31.07.2026</time></sup>
+
+#### [#2290](https://github.com/core-ds/core-components/pull/2290)
+
+##### Textarea
+
+- Добавлена иконка замка для readOnly/disabled состояний
+
+### Patch Changes
+
+<sup><time>31.07.2026</time></sup>
+
+#### [#2293](https://github.com/core-ds/core-components/pull/2293)
+
+##### PickerButton
+
+- Исправлен перенос текста опции
+
+<sup><time>31.07.2026</time></sup>
+
+#### [#2296](https://github.com/core-ds/core-components/pull/2296)
+
+##### Vars
+
+- Исправлено определение переменных `border-radius` и `gaps`
+
+<sup><time>31.07.2026</time></sup>
+
+#### [#2292](https://github.com/core-ds/core-components/pull/2292)
+
+##### UniversalModal
+
+- Исправлена регрессия в `UniversalModal` (desktop): для `height="hugContent"` без переданного пропа `margin` не применялось ограничение `max-height`, из-за чего модалка растягивалась по высоте контента и не появлялся внутренний скролл вместо ограничения по высоте вьюпорта
+
+<sup><time>31.07.2026</time></sup>
+
+#### [#2300](https://github.com/core-ds/core-components/pull/2300)
+
+##### Shared
+
+- `getColorVar` помечен как `deprecated`. Используйте `getColorVar` из `ds-helpers`
+
+<sup><time>31.07.2026</time></sup>
+
+#### [#2291](https://github.com/core-ds/core-components/pull/2291)
+
+##### Checkbox
+
+- Исправлен отступ между текстом и чекбоксом при `position="after"`
+
+<sup><time>31.07.2026</time></sup>
+
+#### [#2287](https://github.com/core-ds/core-components/pull/2287)
+
+##### Calendar
+
+- Исправлено выделение диапазона в режиме `range` при наведении и выборе недоступных дат: disabled-дни больше не подсвечиваются hover-эффектом и не включаются в предпросмотр периода
+
+<sup><time>31.07.2026</time></sup>
+
+#### [#2286](https://github.com/core-ds/core-components/pull/2286)
+
+##### Themes
+
+- Исправлен фон шкалы слайдера: в состоянии "ошибка" красная нижняя граница заменена на валидное значение токена.
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-picker-button@13.0.20
+- @alfalab/core-components-textarea@10.1.0
+- @alfalab/core-components-vars@11.2.1
+- @alfalab/core-components-universal-modal@3.2.2
+- @alfalab/core-components-shared@2.2.3
+- @alfalab/core-components-checkbox@6.2.4
+- @alfalab/core-components-calendar@9.1.11
+- @alfalab/core-components-themes@15.2.1
+- @alfalab/core-components-custom-picker-button@4.1.13
+- @alfalab/core-components-tabs@10.0.21
+- @alfalab/core-components-accordion@3.0.10
+- @alfalab/core-components-action-button@3.0.7
+- @alfalab/core-components-amount-input@9.3.1
+- @alfalab/core-components-base-modal@7.1.8
+- @alfalab/core-components-bottom-sheet@8.1.12
+- @alfalab/core-components-button@13.2.2
+- @alfalab/core-components-calendar-range@9.1.2
+- @alfalab/core-components-carousel@1.1.3
+- @alfalab/core-components-cdn-icon@7.1.7
+- @alfalab/core-components-checkbox-group@6.0.8
+- @alfalab/core-components-circular-progress-bar@5.0.10
+- @alfalab/core-components-file-upload-item@8.1.2
+- @alfalab/core-components-file-upload-item-v1@3.0.10
+- @alfalab/core-components-form-control@14.0.9
+- @alfalab/core-components-input@17.1.10
+- @alfalab/core-components-input-autocomplete@14.0.20
+- @alfalab/core-components-international-phone-input@4.0.20
+- @alfalab/core-components-modal@11.0.15
+- @alfalab/core-components-mq@6.0.7
+- @alfalab/core-components-navigation-bar@3.0.12
+- @alfalab/core-components-navigation-bar-private@2.0.13
+- @alfalab/core-components-notification@9.0.11
+- @alfalab/core-components-number-input@4.0.12
+- @alfalab/core-components-page-indicator@3.0.7
+- @alfalab/core-components-pass-code@4.0.11
+- @alfalab/core-components-pass-code-v1@3.0.10
+- @alfalab/core-components-pattern-lock@4.0.10
+- @alfalab/core-components-pattern-lock-v1@3.0.10
+- @alfalab/core-components-plate@9.0.10
+- @alfalab/core-components-popover@8.1.1
+- @alfalab/core-components-popup-sheet@3.0.15
+- @alfalab/core-components-portal@5.0.4
+- @alfalab/core-components-product-cover@3.2.5
+- @alfalab/core-components-pure-cell@6.0.13
+- @alfalab/core-components-radio@6.0.7
+- @alfalab/core-components-radio-group@6.0.8
+- @alfalab/core-components-scrollbar@5.0.6
+- @alfalab/core-components-select@19.2.2
+- @alfalab/core-components-side-panel@7.0.15
+- @alfalab/core-components-sortable-list@3.0.8
+- @alfalab/core-components-spinner@6.0.7
+- @alfalab/core-components-steps@3.0.9
+- @alfalab/core-components-switch@6.1.5
+- @alfalab/core-components-system-message@4.0.7
+- @alfalab/core-components-tab-bar@4.0.11
+- @alfalab/core-components-tag@10.2.1
+- @alfalab/core-components-toast@8.0.12
+- @alfalab/core-components-toast-plate@9.1.6
+- @alfalab/core-components-tooltip@9.0.17
+- @alfalab/core-components-typography@6.0.10
+- @alfalab/core-components-universal-date-input@4.0.16
+- @alfalab/core-components-calendar-input@12.0.16
+- @alfalab/core-components-calendar-with-skeleton@7.0.15
+- @alfalab/core-components-date-range-input@5.0.16
+- @alfalab/core-components-date-time-input@6.0.16
+- @alfalab/core-components-drawer@7.0.10
+- @alfalab/core-components-gallery@7.2.2
+- @alfalab/core-components-select-with-tags@10.1.15
+- @alfalab/core-components-attach@8.0.10
+- @alfalab/core-components-confirmation@15.1.1
+- @alfalab/core-components-confirmation-v1@3.0.10
+- @alfalab/core-components-custom-button@5.0.10
+- @alfalab/core-components-icon-button@8.0.10
+- @alfalab/core-components-table@4.0.21
+- @alfalab/core-components-date-input@6.0.12
+- @alfalab/core-components-masked-input@8.0.12
+- @alfalab/core-components-password-input@7.0.12
+- @alfalab/core-components-slider-input@11.1.7
+- @alfalab/core-components-time-input@4.0.12
+- @alfalab/core-components-with-suffix@6.0.12
+- @alfalab/core-components-intl-phone-input@11.0.20
+- @alfalab/core-components-code-input@5.1.1
+- @alfalab/core-components-filter-tag@7.1.1
+- @alfalab/core-components-markdown@3.0.14
+- @alfalab/core-components-notification-manager@7.0.11
+- @alfalab/core-components-alert@6.0.10
+- @alfalab/core-components-pagination@4.0.8
+- @alfalab/core-components-chart@5.0.10
+- @alfalab/core-components-comment@4.0.10
+- @alfalab/core-components-list@5.0.10
+- @alfalab/core-components-list-header@5.0.10
+- @alfalab/core-components-stepped-progress-bar@4.0.10
+- @alfalab/core-components-bank-card@7.0.13
+- @alfalab/core-components-phone-input@9.0.13
+
+## 50.24.0
+
+### Minor Changes
+
+<sup><time>27.07.2026</time></sup>
+
+#### [#2285](https://github.com/core-ds/core-components/pull/2285)
+
+##### Vars
+
+- Обновлены ui-primitives
+
+### Patch Changes
+
+<sup><time>27.07.2026</time></sup>
+
+#### [#2283](https://github.com/core-ds/core-components/pull/2283)
+
+##### UniversalModal
+
+- Открыта типизация пропа `disableAutoFocus` для desktop/mobile компонента
+
+<sup><time>27.07.2026</time></sup>
+
+#### [#2254](https://github.com/core-ds/core-components/pull/2254)
+
+##### CdnIcon, CardImage, ProductCover
+
+- Небольшие изменения не влияющие на работу компонента
+
+<sup><time>27.07.2026</time></sup>
+
+#### [#2254](https://github.com/core-ds/core-components/pull/2254)
+
+##### BankCard
+
+- Логотип по умолчанию добавлен как inline код вместо зависимости
+
+<sup><time>27.07.2026</time></sup>
+
+#### [#2281](https://github.com/core-ds/core-components/pull/2281)
+
+##### UniversalModal
+
+- Добавлена поддержка пропа `onMount` для desktop/mobile компонентов.
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-universal-modal@3.2.1
+- @alfalab/core-components-cdn-icon@7.1.6
+- @alfalab/core-components-card-image@5.0.3
+- @alfalab/core-components-product-cover@3.2.4
+- @alfalab/core-components-vars@11.2.0
+- @alfalab/core-components-bank-card@7.0.12
+
+## 50.23.0
+
+### Minor Changes
+
+<sup><time>17.07.2026</time></sup>
+
+#### [#2276](https://github.com/core-ds/core-components/pull/2276)
+
+##### AmountInput
+
+- Добавлен проп `zeroValue` `(false /* @default */ | true)` для обновленной логики работы с нулем `0`:
+    - при фокусе нуль заменяется пустым значением
+    - при потере фокуса пустое значение заменяется нулем
+- Внутренние улучшения работы компонента
+
+<sup><time>17.07.2026</time></sup>
+
+#### [#2272](https://github.com/core-ds/core-components/pull/2272)
+
+##### Status
+
+- Добавлена возможность прокидывать правый аддон через проп `rightAddons`
+
+### Patch Changes
+
+<sup><time>17.07.2026</time></sup>
+
+#### [#2277](https://github.com/core-ds/core-components/pull/2277)
+
+##### Select
+
+- Повышена специфичность CSS-правила для фона выпадающего списка Select
+
+<sup><time>17.07.2026</time></sup>
+
+#### [#2274](https://github.com/core-ds/core-components/pull/2274)
+
+##### Vars
+
+- Файл `mixins.css` теперь содержит только `postcss-mixin` правила
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-select@19.2.1
+- @alfalab/core-components-amount-input@9.3.0
+- @alfalab/core-components-vars@11.1.1
+- @alfalab/core-components-status@5.1.0
+- @alfalab/core-components-custom-picker-button@4.1.12
+- @alfalab/core-components-input-autocomplete@14.0.19
+- @alfalab/core-components-international-phone-input@4.0.19
+- @alfalab/core-components-intl-phone-input@11.0.19
+- @alfalab/core-components-picker-button@13.0.19
+- @alfalab/core-components-select-with-tags@10.1.14
+- @alfalab/core-components-table@4.0.20
+- @alfalab/core-components-tabs@10.0.20
+
+## 50.22.0
+
+### Minor Changes
+
+<sup><time>08.07.2026</time></sup>
+
+#### [#2256](https://github.com/core-ds/core-components/pull/2256)
+
+##### Tag
+
+- Добавлены props `showClear` и `onClear` для сброса выбранного состояния
+- Изменены отступы в компоненте
+- Добавлен вариант `view='muted'`
+- В `IndicatorTag` добавлен размер 48, prop `view` (`filled` | `muted`) и обновлены стили SVG-формы
+
+<sup><time>08.07.2026</time></sup>
+
+#### [#2256](https://github.com/core-ds/core-components/pull/2256)
+
+##### FilterTag
+
+- Добавлен prop `showArrow` для управления отображением шеврона в выбранном состоянии
+- Изменены отступы в компоненте
+- Шеврон отображается в невыбранном состоянии; крестик и шеврон можно показывать независимо друг от друга
+- Добавлен вариант `view='muted'`
+
+### Patch Changes
+
+<sup><time>08.07.2026</time></sup>
+
+#### [#2268](https://github.com/core-ds/core-components/pull/2268)
+
+##### Gallery
+
+- Исправлено отображение стрелок навигации и контейнера одиночного изображения
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-gallery@7.2.1
+- @alfalab/core-components-tag@10.2.0
+- @alfalab/core-components-filter-tag@7.1.0
+- @alfalab/core-components-pagination@4.0.7
+- @alfalab/core-components-select-with-tags@10.1.13
+- @alfalab/core-components-tabs@10.0.19
+- @alfalab/core-components-table@4.0.19
+
+## 50.21.0
+
+### Minor Changes
+
+<sup><time>03.07.2026</time></sup>
+
+#### [#1900](https://github.com/core-ds/core-components/pull/1900)
+
+##### CodeInput, Confirmation
+
+- Добавлен проп `strictFocus` для включения последовательного ввода:
+    - при клике на ячейку правее первой пустой — фокус остается на первой
+    - фокус разрешается только на уже заполненные ячейки и первую пустую ячейку
+
+- Добавлено поведение автоматического фокуса на первый инпут при клике на любое пустое поле
+
+- Улучшена доступность компонента, добавлены `aria-label`.
+
+##### Confirmation
+
+- Добавлена поддержка пропа `strictFocus` для использования в `CodeInput`
+
+<sup><time>03.07.2026</time></sup>
+
+#### [#2265](https://github.com/core-ds/core-components/pull/2265)
+
+##### UniversalModal
+
+- Открыта типизация пропа `disableRestoreFocus` для desktop компонента
+
+### Patch Changes
+
+<sup><time>03.07.2026</time></sup>
+
+#### [#2267](https://github.com/core-ds/core-components/pull/2267)
+
+##### PhoneInput
+
+- Исправлена опечатка в displayName параметре компонента
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-phone-input@9.0.12
+- @alfalab/core-components-code-input@5.1.0
+- @alfalab/core-components-confirmation@15.1.0
+- @alfalab/core-components-universal-modal@3.2.0
+
+## 50.20.0
+
+### Minor Changes
+
+<sup><time>01.07.2026</time></sup>
+
+#### [#2259](https://github.com/core-ds/core-components/pull/2259)
+
+##### Gallery
+
+- Исправлены паддинги у swiper
+- Переработано отображение в full screen режиме
+
+<sup><time>01.07.2026</time></sup>
+
+#### [#2257](https://github.com/core-ds/core-components/pull/2257)
+
+##### Themes
+
+- Добавлена темизация компонента `Select` в теме `corp`
+
+<sup><time>01.07.2026</time></sup>
+
+#### [#2257](https://github.com/core-ds/core-components/pull/2257)
+
+##### Select
+
+- Добавлена возможность использования нового внешнего вида компонента `OptionsList`
+- Внутренние исправления и улучшения
+
+<sup><time>01.07.2026</time></sup>
+
+#### [#2257](https://github.com/core-ds/core-components/pull/2257)
+
+##### Popover
+
+- Добавлен проп `widthProp` `('width' /* @default */ | 'minWidth')`, указывающий какое свойство задействуется при использовании размера родительского элемента `useAnchorWidth={true}`
+
+### Patch Changes
+
+<sup><time>01.07.2026</time></sup>
+
+#### [#2257](https://github.com/core-ds/core-components/pull/2257)
+
+##### Shared
+
+- Исправлена работа `useRefAsState` при ssr
+
+<sup><time>01.07.2026</time></sup>
+
+#### [#2232](https://github.com/core-ds/core-components/pull/2232)
+
+##### Select
+
+- Исправлена поддержка `size={40}` в `Select`
+- Проп `optionsSize` помечен как deprecated: размер пунктов списка определяется контентом
+
+<sup><time>01.07.2026</time></sup>
+
+#### [#2257](https://github.com/core-ds/core-components/pull/2257)
+
+##### BottomSheet
+
+- Исправлена работа горизонтального скролла контента
+
+<sup><time>01.07.2026</time></sup>
+
+#### [#2257](https://github.com/core-ds/core-components/pull/2257)
+
+##### Scrollbar
+
+- Css переменные вынесены в отдельный файл `vars.css`
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.2.2
+- @alfalab/core-components-gallery@7.2.0
+- @alfalab/core-components-select@19.2.0
+- @alfalab/core-components-themes@15.2.0
+- @alfalab/core-components-bottom-sheet@8.1.11
+- @alfalab/core-components-scrollbar@5.0.5
+- @alfalab/core-components-popover@8.1.0
+- @alfalab/core-components-accordion@3.0.9
+- @alfalab/core-components-action-button@3.0.6
+- @alfalab/core-components-amount-input@9.2.8
+- @alfalab/core-components-base-modal@7.1.7
+- @alfalab/core-components-button@13.2.1
+- @alfalab/core-components-calendar@9.1.10
+- @alfalab/core-components-calendar-range@9.1.1
+- @alfalab/core-components-carousel@1.1.2
+- @alfalab/core-components-cdn-icon@7.1.5
+- @alfalab/core-components-checkbox@6.2.3
+- @alfalab/core-components-checkbox-group@6.0.7
+- @alfalab/core-components-circular-progress-bar@5.0.9
+- @alfalab/core-components-file-upload-item@8.1.1
+- @alfalab/core-components-file-upload-item-v1@3.0.9
+- @alfalab/core-components-form-control@14.0.8
+- @alfalab/core-components-input@17.1.9
+- @alfalab/core-components-input-autocomplete@14.0.18
+- @alfalab/core-components-international-phone-input@4.0.18
+- @alfalab/core-components-modal@11.0.14
+- @alfalab/core-components-mq@6.0.6
+- @alfalab/core-components-navigation-bar@3.0.11
+- @alfalab/core-components-navigation-bar-private@2.0.12
+- @alfalab/core-components-notification@9.0.10
+- @alfalab/core-components-number-input@4.0.11
+- @alfalab/core-components-page-indicator@3.0.6
+- @alfalab/core-components-pass-code@4.0.10
+- @alfalab/core-components-pass-code-v1@3.0.9
+- @alfalab/core-components-pattern-lock@4.0.9
+- @alfalab/core-components-pattern-lock-v1@3.0.9
+- @alfalab/core-components-plate@9.0.9
+- @alfalab/core-components-popup-sheet@3.0.14
+- @alfalab/core-components-portal@5.0.3
+- @alfalab/core-components-product-cover@3.2.3
+- @alfalab/core-components-pure-cell@6.0.12
+- @alfalab/core-components-radio@6.0.6
+- @alfalab/core-components-radio-group@6.0.7
+- @alfalab/core-components-side-panel@7.0.14
+- @alfalab/core-components-sortable-list@3.0.7
+- @alfalab/core-components-spinner@6.0.6
+- @alfalab/core-components-steps@3.0.8
+- @alfalab/core-components-switch@6.1.4
+- @alfalab/core-components-system-message@4.0.6
+- @alfalab/core-components-tab-bar@4.0.10
+- @alfalab/core-components-tabs@10.0.18
+- @alfalab/core-components-textarea@10.0.8
+- @alfalab/core-components-toast@8.0.11
+- @alfalab/core-components-toast-plate@9.1.5
+- @alfalab/core-components-tooltip@9.0.16
+- @alfalab/core-components-typography@6.0.9
+- @alfalab/core-components-universal-date-input@4.0.15
+- @alfalab/core-components-universal-modal@3.1.8
+- @alfalab/core-components-custom-picker-button@4.1.11
+- @alfalab/core-components-intl-phone-input@11.0.18
+- @alfalab/core-components-picker-button@13.0.18
+- @alfalab/core-components-select-with-tags@10.1.12
+- @alfalab/core-components-table@4.0.18
+- @alfalab/core-components-calendar-input@12.0.15
+- @alfalab/core-components-date-range-input@5.0.15
+- @alfalab/core-components-date-time-input@6.0.15
+- @alfalab/core-components-drawer@7.0.9
+- @alfalab/core-components-attach@8.0.9
+- @alfalab/core-components-calendar-with-skeleton@7.0.14
+- @alfalab/core-components-confirmation@15.0.11
+- @alfalab/core-components-confirmation-v1@3.0.9
+- @alfalab/core-components-custom-button@5.0.9
+- @alfalab/core-components-icon-button@8.0.9
+- @alfalab/core-components-date-input@6.0.11
+- @alfalab/core-components-masked-input@8.0.11
+- @alfalab/core-components-password-input@7.0.11
+- @alfalab/core-components-slider-input@11.1.6
+- @alfalab/core-components-time-input@4.0.11
+- @alfalab/core-components-with-suffix@6.0.11
+- @alfalab/core-components-code-input@5.0.6
+- @alfalab/core-components-filter-tag@7.0.7
+- @alfalab/core-components-markdown@3.0.13
+- @alfalab/core-components-tag@10.1.1
+- @alfalab/core-components-notification-manager@7.0.10
+- @alfalab/core-components-alert@6.0.9
+- @alfalab/core-components-chart@5.0.9
+- @alfalab/core-components-comment@4.0.9
+- @alfalab/core-components-list@5.0.9
+- @alfalab/core-components-list-header@5.0.9
+- @alfalab/core-components-stepped-progress-bar@4.0.9
+- @alfalab/core-components-bank-card@7.0.11
+- @alfalab/core-components-phone-input@9.0.11
+- @alfalab/core-components-pagination@4.0.6
+
+## 50.19.0
+
+### Minor Changes
+
+<sup><time>23.06.2026</time></sup>
+
+#### [#1702](https://github.com/core-ds/core-components/pull/1702)
+
+##### CalendarRange
+
+- Добавлено переключение фокуса при обмене датами между инпутами
+- Добавлен обмен датами между инпутами при изменении правого инпута
+- Отключена автокоррекция даты
+- Исправлен баг с мигающими датами
+- Исправлен баг с датой в демо
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-calendar-range@9.1.0
+
+## 50.18.0
+
+### Minor Changes
+
+<sup><time>11.06.2026</time></sup>
+
+#### [#2248](https://github.com/core-ds/core-components/pull/2248)
+
+##### Button
+
+- Добавлены пропсы дополнительных классов для `label` и `hint`
+
+<sup><time>11.06.2026</time></sup>
+
+#### [#2220](https://github.com/core-ds/core-components/pull/2220)
+
+##### FileUploadItem
+
+- Добавлен тип иконки "архив". Будет отображаться при загрузке расширения `zip`, `rar`, `7z`. Если пользуетесь менее популярными форматами, сообщите в команду поддержки для добавления.
+- Добавлен проп `reupload`. Позволяет отображать кнопку повторной загрузки.
+- Внесены исправления в работу внутреннего контекста.
+- Мелкие внутренние улучшения и оптимизации компонента (невидимые изменения, повышают стабильность и производительность).
+
+### Patch Changes
+
+<sup><time>11.06.2026</time></sup>
+
+#### [#2253](https://github.com/core-ds/core-components/pull/2253)
+
+##### Typography
+
+- У пропа `font` удалена пометка `deprecated`
+
+<sup><time>11.06.2026</time></sup>
+
+#### [#2255](https://github.com/core-ds/core-components/pull/2255)
+
+##### Markdown
+
+- Исправлена специфичность селекторов
+
+<sup><time>11.06.2026</time></sup>
+
+#### [#2251](https://github.com/core-ds/core-components/pull/2251)
+
+##### Tooltip
+
+- Исправлен контраст кнопки в мобильной версии Tooltip при `colors="inverted"`: проп `colors` теперь передаётся в `BottomSheet` и `ButtonMobile`
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-typography@6.0.8
+- @alfalab/core-components-button@13.2.0
+- @alfalab/core-components-markdown@3.0.12
+- @alfalab/core-components-tooltip@9.0.15
+- @alfalab/core-components-file-upload-item@8.1.0
+- @alfalab/core-components-accordion@3.0.8
+- @alfalab/core-components-calendar@9.1.9
+- @alfalab/core-components-chart@5.0.8
+- @alfalab/core-components-circular-progress-bar@5.0.8
+- @alfalab/core-components-comment@4.0.8
+- @alfalab/core-components-confirmation@15.0.10
+- @alfalab/core-components-gallery@7.1.10
+- @alfalab/core-components-list@5.0.8
+- @alfalab/core-components-list-header@5.0.8
+- @alfalab/core-components-navigation-bar@3.0.10
+- @alfalab/core-components-navigation-bar-private@2.0.11
+- @alfalab/core-components-product-cover@3.2.2
+- @alfalab/core-components-pure-cell@6.0.11
+- @alfalab/core-components-stepped-progress-bar@4.0.8
+- @alfalab/core-components-tab-bar@4.0.9
+- @alfalab/core-components-attach@8.0.8
+- @alfalab/core-components-calendar-with-skeleton@7.0.13
+- @alfalab/core-components-confirmation-v1@3.0.8
+- @alfalab/core-components-custom-button@5.0.8
+- @alfalab/core-components-icon-button@8.0.8
+- @alfalab/core-components-input@17.1.8
+- @alfalab/core-components-pass-code@4.0.9
+- @alfalab/core-components-pass-code-v1@3.0.8
+- @alfalab/core-components-pattern-lock@4.0.8
+- @alfalab/core-components-pattern-lock-v1@3.0.8
+- @alfalab/core-components-picker-button@13.0.17
+- @alfalab/core-components-plate@9.0.8
+- @alfalab/core-components-select@19.1.10
+- @alfalab/core-components-table@4.0.17
+- @alfalab/core-components-calendar-input@12.0.14
+- @alfalab/core-components-calendar-range@9.0.14
+- @alfalab/core-components-date-range-input@5.0.14
+- @alfalab/core-components-date-time-input@6.0.14
+- @alfalab/core-components-universal-date-input@4.0.14
+- @alfalab/core-components-bottom-sheet@8.1.10
+- @alfalab/core-components-modal@11.0.13
+- @alfalab/core-components-popup-sheet@3.0.13
+- @alfalab/core-components-side-panel@7.0.13
+- @alfalab/core-components-universal-modal@3.1.7
+- @alfalab/core-components-custom-picker-button@4.1.10
+- @alfalab/core-components-file-upload-item-v1@3.0.8
+- @alfalab/core-components-number-input@4.0.10
+- @alfalab/core-components-password-input@7.0.10
+- @alfalab/core-components-tabs@10.0.17
+- @alfalab/core-components-toast-plate@9.1.4
+- @alfalab/core-components-amount-input@9.2.7
+- @alfalab/core-components-date-input@6.0.10
+- @alfalab/core-components-input-autocomplete@14.0.17
+- @alfalab/core-components-international-phone-input@4.0.17
+- @alfalab/core-components-masked-input@8.0.10
+- @alfalab/core-components-select-with-tags@10.1.11
+- @alfalab/core-components-slider-input@11.1.5
+- @alfalab/core-components-time-input@4.0.10
+- @alfalab/core-components-with-suffix@6.0.10
+- @alfalab/core-components-alert@6.0.8
+- @alfalab/core-components-intl-phone-input@11.0.17
+- @alfalab/core-components-notification@9.0.9
+- @alfalab/core-components-toast@8.0.10
+- @alfalab/core-components-bank-card@7.0.10
+- @alfalab/core-components-phone-input@9.0.10
+- @alfalab/core-components-notification-manager@7.0.9
+
+## 50.17.0
+
+### Minor Changes
+
+<sup><time>05.06.2026</time></sup>
+
+#### [#2122](https://github.com/core-ds/core-components/pull/2122)
+
+##### Tag
+
+- Добавлен компонент `IndicatorTag` для тега с числовым индикатором
+
+### Patch Changes
+
+<sup><time>05.06.2026</time></sup>
+
+#### [#2245](https://github.com/core-ds/core-components/pull/2245)
+
+##### Markdown
+
+- Откат изменений, связанных со схлопыванием margin #2118. Работа отступов будет пересмотрена в будущих релизах.
+
+<sup><time>05.06.2026</time></sup>
+
+#### [#2234](https://github.com/core-ds/core-components/pull/2234)
+
+##### AmountInput
+
+- Возвращена возможность добавить обработчик `onKeyDown`
+
+<sup><time>05.06.2026</time></sup>
+
+#### [#2246](https://github.com/core-ds/core-components/pull/2246)
+
+##### Gallery
+
+Исправлены веса селектров после обновление `swiper`
+
+<sup><time>05.06.2026</time></sup>
+
+#### [#2243](https://github.com/core-ds/core-components/pull/2243)
+
+##### CircularProgressBar
+
+- Добавлен размер 16
+
+<sup><time>05.06.2026</time></sup>
+
+#### [#2242](https://github.com/core-ds/core-components/pull/2242)
+
+##### InternationalPhoneInput, NavigationBarPrivate, InputAutocomplete, KeyboardFocusable, SegmentedControl, DateRangeInput, FileUploadItem, IntlPhoneInput, SelectWithTags, ConfirmationV1, DateTimeInput, CalendarRange, ActionButton, ProductCover, AmountInput, Confirmation, RadioGroup, FilterTag, IconView, PureCell, Calendar, Carousel, Checkbox, Skeleton, Textarea, Gallery, Popover, Spinner, Button, Portal, Select, Shared, Switch, Input, Plate, Radio, Steps, Toast, Link, Tabs, Tag, Mq
+
+- Апдейт версий пакета @alfalab/hooks
+
+<sup><time>05.06.2026</time></sup>
+
+#### [#2249](https://github.com/core-ds/core-components/pull/2249)
+
+##### Portal
+
+- Возвращена проверка доступности dom узла
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-markdown@3.0.11
+- @alfalab/core-components-amount-input@9.2.6
+- @alfalab/core-components-gallery@7.1.9
+- @alfalab/core-components-tag@10.1.0
+- @alfalab/core-components-circular-progress-bar@5.0.7
+- @alfalab/core-components-international-phone-input@4.0.16
+- @alfalab/core-components-navigation-bar-private@2.0.10
+- @alfalab/core-components-input-autocomplete@14.0.16
+- @alfalab/core-components-keyboard-focusable@6.0.2
+- @alfalab/core-components-segmented-control@3.1.3
+- @alfalab/core-components-date-range-input@5.0.13
+- @alfalab/core-components-file-upload-item@8.0.10
+- @alfalab/core-components-intl-phone-input@11.0.16
+- @alfalab/core-components-select-with-tags@10.1.10
+- @alfalab/core-components-confirmation-v1@3.0.7
+- @alfalab/core-components-date-time-input@6.0.13
+- @alfalab/core-components-calendar-range@9.0.13
+- @alfalab/core-components-action-button@3.0.5
+- @alfalab/core-components-product-cover@3.2.1
+- @alfalab/core-components-confirmation@15.0.9
+- @alfalab/core-components-radio-group@6.0.6
+- @alfalab/core-components-filter-tag@7.0.6
+- @alfalab/core-components-icon-view@5.0.4
+- @alfalab/core-components-pure-cell@6.0.10
+- @alfalab/core-components-calendar@9.1.8
+- @alfalab/core-components-carousel@1.1.1
+- @alfalab/core-components-checkbox@6.2.2
+- @alfalab/core-components-skeleton@7.0.4
+- @alfalab/core-components-textarea@10.0.7
+- @alfalab/core-components-popover@8.0.5
+- @alfalab/core-components-spinner@6.0.5
+- @alfalab/core-components-button@13.1.4
+- @alfalab/core-components-portal@5.0.2
+- @alfalab/core-components-select@19.1.9
+- @alfalab/core-components-shared@2.2.1
+- @alfalab/core-components-switch@6.1.3
+- @alfalab/core-components-input@17.1.7
+- @alfalab/core-components-plate@9.0.7
+- @alfalab/core-components-radio@6.0.5
+- @alfalab/core-components-steps@3.0.7
+- @alfalab/core-components-toast@8.0.9
+- @alfalab/core-components-link@7.0.3
+- @alfalab/core-components-tabs@10.0.16
+- @alfalab/core-components-mq@6.0.5
+- @alfalab/core-components-pagination@4.0.5
+- @alfalab/core-components-bottom-sheet@8.1.9
+- @alfalab/core-components-modal@11.0.12
+- @alfalab/core-components-popup-sheet@3.0.12
+- @alfalab/core-components-side-panel@7.0.12
+- @alfalab/core-components-universal-modal@3.1.6
+- @alfalab/core-components-attach@8.0.7
+- @alfalab/core-components-calendar-input@12.0.13
+- @alfalab/core-components-calendar-with-skeleton@7.0.12
+- @alfalab/core-components-universal-date-input@4.0.13
+- @alfalab/core-components-typography@6.0.7
+- @alfalab/core-components-picker-button@13.0.16
+- @alfalab/core-components-tooltip@9.0.14
+- @alfalab/core-components-file-upload-item-v1@3.0.7
+- @alfalab/core-components-custom-button@5.0.7
+- @alfalab/core-components-drawer@7.0.8
+- @alfalab/core-components-icon-button@8.0.7
+- @alfalab/core-components-navigation-bar@3.0.9
+- @alfalab/core-components-pass-code@4.0.8
+- @alfalab/core-components-pass-code-v1@3.0.7
+- @alfalab/core-components-pattern-lock@4.0.7
+- @alfalab/core-components-pattern-lock-v1@3.0.7
+- @alfalab/core-components-table@4.0.16
+- @alfalab/core-components-base-modal@7.1.6
+- @alfalab/core-components-notification@9.0.8
+- @alfalab/core-components-notification-manager@7.0.8
+- @alfalab/core-components-sortable-list@3.0.6
+- @alfalab/core-components-with-suffix@6.0.9
+- @alfalab/core-components-custom-picker-button@4.1.9
+- @alfalab/core-components-accordion@3.0.7
+- @alfalab/core-components-cdn-icon@7.1.4
+- @alfalab/core-components-checkbox-group@6.0.6
+- @alfalab/core-components-form-control@14.0.7
+- @alfalab/core-components-number-input@4.0.9
+- @alfalab/core-components-page-indicator@3.0.5
+- @alfalab/core-components-scrollbar@5.0.4
+- @alfalab/core-components-system-message@4.0.5
+- @alfalab/core-components-tab-bar@4.0.8
+- @alfalab/core-components-toast-plate@9.1.3
+- @alfalab/core-components-date-input@6.0.9
+- @alfalab/core-components-masked-input@8.0.9
+- @alfalab/core-components-password-input@7.0.9
+- @alfalab/core-components-slider-input@11.1.4
+- @alfalab/core-components-time-input@4.0.9
+- @alfalab/core-components-alert@6.0.7
+- @alfalab/core-components-collapse@6.0.3
+- @alfalab/core-components-code-input@5.0.5
+- @alfalab/core-components-chart@5.0.7
+- @alfalab/core-components-comment@4.0.7
+- @alfalab/core-components-list@5.0.7
+- @alfalab/core-components-list-header@5.0.7
+- @alfalab/core-components-stepped-progress-bar@4.0.7
+- @alfalab/core-components-bank-card@7.0.9
+- @alfalab/core-components-phone-input@9.0.9
+
+## 50.16.0
+
+### Minor Changes
+
+<sup><time>01.06.2026</time></sup>
+
+#### [#2224](https://github.com/core-ds/core-components/pull/2224)
+
+##### ProductCover
+
+Добавлены состояния для `hover` и `active`:
+
+- `darkening`
+- `lightening`
+- `static-darkening`
+- `static-lightening`
+- `false` (по умолчанию)
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-product-cover@3.2.0
+
+## 50.15.0
+
+### Minor Changes
+
+<sup><time>29.05.2026</time></sup>
+
+#### [#2164](https://github.com/core-ds/core-components/pull/2164)
+
+##### Vars
+
+- Добавлен CSS-миксин `visually-hidden` для скрытия текста визуально с сохранением доступности для screen reader.
+
+<sup><time>29.05.2026</time></sup>
+
+#### [#2229](https://github.com/core-ds/core-components/pull/2229)
+
+##### Carousel
+
+- Добавлена поддержка короткого свайпа - проп `shortSwipe`
+- Добавлены пропсы для более тонкой обработки жестов, для случаев использования `Carousel` внутри компонентов с поддержкой свайпов, например `BottomSheet`:
+    - `touchMoveStopPropagation` для остановки всплытия событий при свайпе
+    - `captureEvent` для захвата события при свайпе
+
+### Patch Changes
+
+<sup><time>29.05.2026</time></sup>
+
+#### [#2229](https://github.com/core-ds/core-components/pull/2229)
+
+##### Carousel
+
+- Исключены непредвиденные скроллы при свайпе `Carousel` внутри скроллящихся контейнеров
+- Уточнена типизация
+
+<sup><time>29.05.2026</time></sup>
+
+#### [#2164](https://github.com/core-ds/core-components/pull/2164)
+
+##### PassCode
+
+- Добавлена озвучка прогресса ввода для screen reader после локального ввода и удаления символов через keypad
+
+<sup><time>29.05.2026</time></sup>
+
+#### [#2231](https://github.com/core-ds/core-components/pull/2231)
+
+##### Select
+
+- Исправлено отображение `content`/`children` в `BaseOption` при передаче кастомного `Checkmark`
+
+<sup><time>29.05.2026</time></sup>
+
+#### [#2226](https://github.com/core-ds/core-components/pull/2226)
+
+##### BottomSheet
+
+- Исправлены пути импорта css переменных
+
+<sup><time>29.05.2026</time></sup>
+
+#### [#2229](https://github.com/core-ds/core-components/pull/2229)
+
+##### Scrollbar
+
+- Работа с зависимостями
+
+<sup><time>29.05.2026</time></sup>
+
+#### [#2226](https://github.com/core-ds/core-components/pull/2226)
+
+##### Typography
+
+- Для `alfasans` версии пакета оставлен только один вариант шрифта, проп `font` игнорируется
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-vars@11.1.0
+- @alfalab/core-components-carousel@1.1.0
+- @alfalab/core-components-pass-code@4.0.7
+- @alfalab/core-components-select@19.1.8
+- @alfalab/core-components-bottom-sheet@8.1.8
+- @alfalab/core-components-scrollbar@5.0.3
+- @alfalab/core-components-typography@6.0.6
+- @alfalab/core-components-custom-picker-button@4.1.8
+- @alfalab/core-components-input-autocomplete@14.0.15
+- @alfalab/core-components-international-phone-input@4.0.15
+- @alfalab/core-components-intl-phone-input@11.0.15
+- @alfalab/core-components-picker-button@13.0.15
+- @alfalab/core-components-select-with-tags@10.1.9
+- @alfalab/core-components-table@4.0.15
+- @alfalab/core-components-tooltip@9.0.13
+- @alfalab/core-components-universal-modal@3.1.5
+- @alfalab/core-components-accordion@3.0.6
+- @alfalab/core-components-calendar@9.1.7
+- @alfalab/core-components-chart@5.0.6
+- @alfalab/core-components-circular-progress-bar@5.0.6
+- @alfalab/core-components-comment@4.0.6
+- @alfalab/core-components-confirmation@15.0.8
+- @alfalab/core-components-file-upload-item@8.0.9
+- @alfalab/core-components-gallery@7.1.8
+- @alfalab/core-components-list@5.0.6
+- @alfalab/core-components-list-header@5.0.6
+- @alfalab/core-components-markdown@3.0.10
+- @alfalab/core-components-navigation-bar@3.0.8
+- @alfalab/core-components-navigation-bar-private@2.0.9
+- @alfalab/core-components-product-cover@3.1.8
+- @alfalab/core-components-pure-cell@6.0.9
+- @alfalab/core-components-stepped-progress-bar@4.0.6
+- @alfalab/core-components-tab-bar@4.0.7
+- @alfalab/core-components-tabs@10.0.15
+- @alfalab/core-components-calendar-input@12.0.12
+- @alfalab/core-components-calendar-range@9.0.12
+- @alfalab/core-components-calendar-with-skeleton@7.0.11
+- @alfalab/core-components-date-range-input@5.0.12
+- @alfalab/core-components-date-time-input@6.0.12
+- @alfalab/core-components-universal-date-input@4.0.12
+- @alfalab/core-components-modal@11.0.11
+- @alfalab/core-components-popup-sheet@3.0.11
+- @alfalab/core-components-side-panel@7.0.11
+
+## 50.14.0
+
+### Minor Changes
+
+<sup><time>25.05.2026</time></sup>
+
+#### [#2173](https://github.com/core-ds/core-components/pull/2173)
+
+##### Shared
+
+- Добавлены `utility` компоненты:
+    - `NoopComponent`
+    - `PassThroughComponent`
+- Добавлен хук `useForceUpdate`
+- Добавлен хук `useRefAsState`
+
+<sup><time>25.05.2026</time></sup>
+
+#### [#2173](https://github.com/core-ds/core-components/pull/2173)
+
+##### Carousel
+
+- Добавлен новый компонент `Carousel`
+
+### Patch Changes
+
+<sup><time>25.05.2026</time></sup>
+
+#### [#2173](https://github.com/core-ds/core-components/pull/2173)
+
+##### PageIndicator
+
+- Упрощение верстки компнента
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-shared@2.2.0
+- @alfalab/core-components-page-indicator@3.0.4
+- @alfalab/core-components-carousel@1.0.0
+- @alfalab/core-components-accordion@3.0.5
+- @alfalab/core-components-action-button@3.0.4
+- @alfalab/core-components-amount-input@9.2.5
+- @alfalab/core-components-base-modal@7.1.5
+- @alfalab/core-components-bottom-sheet@8.1.7
+- @alfalab/core-components-button@13.1.3
+- @alfalab/core-components-calendar@9.1.6
+- @alfalab/core-components-calendar-range@9.0.11
+- @alfalab/core-components-cdn-icon@7.1.3
+- @alfalab/core-components-checkbox@6.2.1
+- @alfalab/core-components-checkbox-group@6.0.5
+- @alfalab/core-components-circular-progress-bar@5.0.5
+- @alfalab/core-components-file-upload-item@8.0.8
+- @alfalab/core-components-file-upload-item-v1@3.0.6
+- @alfalab/core-components-form-control@14.0.6
+- @alfalab/core-components-input@17.1.6
+- @alfalab/core-components-input-autocomplete@14.0.14
+- @alfalab/core-components-international-phone-input@4.0.14
+- @alfalab/core-components-modal@11.0.10
+- @alfalab/core-components-mq@6.0.4
+- @alfalab/core-components-navigation-bar@3.0.7
+- @alfalab/core-components-navigation-bar-private@2.0.8
+- @alfalab/core-components-notification@9.0.7
+- @alfalab/core-components-number-input@4.0.8
+- @alfalab/core-components-pass-code@4.0.6
+- @alfalab/core-components-pass-code-v1@3.0.6
+- @alfalab/core-components-pattern-lock@4.0.6
+- @alfalab/core-components-pattern-lock-v1@3.0.6
+- @alfalab/core-components-plate@9.0.6
+- @alfalab/core-components-popover@8.0.4
+- @alfalab/core-components-popup-sheet@3.0.10
+- @alfalab/core-components-product-cover@3.1.7
+- @alfalab/core-components-pure-cell@6.0.8
+- @alfalab/core-components-radio@6.0.4
+- @alfalab/core-components-radio-group@6.0.5
+- @alfalab/core-components-select@19.1.7
+- @alfalab/core-components-side-panel@7.0.10
+- @alfalab/core-components-sortable-list@3.0.5
+- @alfalab/core-components-spinner@6.0.4
+- @alfalab/core-components-steps@3.0.6
+- @alfalab/core-components-switch@6.1.2
+- @alfalab/core-components-system-message@4.0.4
+- @alfalab/core-components-tab-bar@4.0.6
+- @alfalab/core-components-tabs@10.0.14
+- @alfalab/core-components-textarea@10.0.6
+- @alfalab/core-components-toast@8.0.8
+- @alfalab/core-components-toast-plate@9.1.2
+- @alfalab/core-components-tooltip@9.0.12
+- @alfalab/core-components-typography@6.0.5
+- @alfalab/core-components-universal-date-input@4.0.11
+- @alfalab/core-components-universal-modal@3.1.4
+- @alfalab/core-components-drawer@7.0.7
+- @alfalab/core-components-gallery@7.1.7
+- @alfalab/core-components-select-with-tags@10.1.8
+- @alfalab/core-components-attach@8.0.6
+- @alfalab/core-components-calendar-with-skeleton@7.0.10
+- @alfalab/core-components-confirmation@15.0.7
+- @alfalab/core-components-confirmation-v1@3.0.6
+- @alfalab/core-components-custom-button@5.0.6
+- @alfalab/core-components-icon-button@8.0.6
+- @alfalab/core-components-picker-button@13.0.14
+- @alfalab/core-components-table@4.0.14
+- @alfalab/core-components-calendar-input@12.0.11
+- @alfalab/core-components-date-range-input@5.0.11
+- @alfalab/core-components-date-time-input@6.0.11
+- @alfalab/core-components-date-input@6.0.8
+- @alfalab/core-components-masked-input@8.0.8
+- @alfalab/core-components-password-input@7.0.8
+- @alfalab/core-components-slider-input@11.1.3
+- @alfalab/core-components-time-input@4.0.8
+- @alfalab/core-components-with-suffix@6.0.8
+- @alfalab/core-components-intl-phone-input@11.0.14
+- @alfalab/core-components-code-input@5.0.4
+- @alfalab/core-components-custom-picker-button@4.1.7
+- @alfalab/core-components-filter-tag@7.0.5
+- @alfalab/core-components-markdown@3.0.9
+- @alfalab/core-components-tag@10.0.4
+- @alfalab/core-components-notification-manager@7.0.7
+- @alfalab/core-components-alert@6.0.6
+- @alfalab/core-components-chart@5.0.5
+- @alfalab/core-components-comment@4.0.5
+- @alfalab/core-components-list@5.0.5
+- @alfalab/core-components-list-header@5.0.5
+- @alfalab/core-components-stepped-progress-bar@4.0.5
+- @alfalab/core-components-bank-card@7.0.8
+- @alfalab/core-components-phone-input@9.0.8
+- @alfalab/core-components-pagination@4.0.4
+
+## 50.13.0
+
+### Minor Changes
+
+<sup><time>22.05.2026</time></sup>
+
+#### [#2219](https://github.com/core-ds/core-components/pull/2219)
+
+##### Themes
+
+- Добавлены дополнительные токены темы
+
+### Patch Changes
+
+<sup><time>22.05.2026</time></sup>
+
+#### [#2221](https://github.com/core-ds/core-components/pull/2221)
+
+##### Select
+
+- После очистки значения кнопкой `clear` нажатие `Enter` больше не восстанавливает ранее удаленную опцию.
+
+<sup><time>22.05.2026</time></sup>
+
+#### [#2218](https://github.com/core-ds/core-components/pull/2218)
+
+##### Button
+
+- Исправлена высота текста `hint`
+
+<sup><time>22.05.2026</time></sup>
+
+#### [#2219](https://github.com/core-ds/core-components/pull/2219)
+
+##### Slider ,SliderInput
+
+- Исправлен регресс выравниваний крайних подписей (`min`/`max`) под слайдером.
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-select@19.1.6
+- @alfalab/core-components-themes@15.1.0
+- @alfalab/core-components-button@13.1.2
+- @alfalab/core-components-slider@6.1.1
+- @alfalab/core-components-slider-input@11.1.2
+- @alfalab/core-components-custom-picker-button@4.1.6
+- @alfalab/core-components-input-autocomplete@14.0.13
+- @alfalab/core-components-international-phone-input@4.0.13
+- @alfalab/core-components-intl-phone-input@11.0.13
+- @alfalab/core-components-picker-button@13.0.13
+- @alfalab/core-components-select-with-tags@10.1.7
+- @alfalab/core-components-table@4.0.13
+- @alfalab/core-components-attach@8.0.5
+- @alfalab/core-components-calendar@9.1.5
+- @alfalab/core-components-calendar-with-skeleton@7.0.9
+- @alfalab/core-components-confirmation@15.0.6
+- @alfalab/core-components-confirmation-v1@3.0.5
+- @alfalab/core-components-custom-button@5.0.5
+- @alfalab/core-components-gallery@7.1.6
+- @alfalab/core-components-icon-button@8.0.5
+- @alfalab/core-components-input@17.1.5
+- @alfalab/core-components-navigation-bar@3.0.6
+- @alfalab/core-components-navigation-bar-private@2.0.7
+- @alfalab/core-components-pass-code@4.0.5
+- @alfalab/core-components-pass-code-v1@3.0.5
+- @alfalab/core-components-pattern-lock@4.0.5
+- @alfalab/core-components-pattern-lock-v1@3.0.5
+- @alfalab/core-components-plate@9.0.5
+- @alfalab/core-components-product-cover@3.1.6
+- @alfalab/core-components-pure-cell@6.0.7
+- @alfalab/core-components-tooltip@9.0.11
+- @alfalab/core-components-tabs@10.0.13
+- @alfalab/core-components-calendar-input@12.0.10
+- @alfalab/core-components-calendar-range@9.0.10
+- @alfalab/core-components-date-range-input@5.0.10
+- @alfalab/core-components-date-time-input@6.0.10
+- @alfalab/core-components-universal-date-input@4.0.10
+- @alfalab/core-components-file-upload-item@8.0.7
+- @alfalab/core-components-file-upload-item-v1@3.0.5
+- @alfalab/core-components-number-input@4.0.7
+- @alfalab/core-components-password-input@7.0.7
+- @alfalab/core-components-toast-plate@9.1.1
+- @alfalab/core-components-amount-input@9.2.4
+- @alfalab/core-components-date-input@6.0.7
+- @alfalab/core-components-masked-input@8.0.7
+- @alfalab/core-components-time-input@4.0.7
+- @alfalab/core-components-with-suffix@6.0.7
+- @alfalab/core-components-bottom-sheet@8.1.6
+- @alfalab/core-components-modal@11.0.9
+- @alfalab/core-components-popup-sheet@3.0.9
+- @alfalab/core-components-side-panel@7.0.9
+- @alfalab/core-components-universal-modal@3.1.3
+- @alfalab/core-components-alert@6.0.5
+- @alfalab/core-components-notification@9.0.6
+- @alfalab/core-components-toast@8.0.7
+- @alfalab/core-components-bank-card@7.0.7
+- @alfalab/core-components-phone-input@9.0.7
+- @alfalab/core-components-notification-manager@7.0.6
+
+## 50.12.3
+
+### Patch Changes
+
+<sup><time>13.05.2026</time></sup>
+
+#### [#2211](https://github.com/core-ds/core-components/pull/2211)
+
+##### Toast
+
+- Исправлено позиционирование компонента
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-toast@8.0.6
+
+## 50.12.2
+
+### Patch Changes
+
+<sup><time>08.05.2026</time></sup>
+
+#### [#2177](https://github.com/core-ds/core-components/pull/2177)
+
+##### Modal
+
+- Изменение внутренних отступов для `mobile` версии компонента
+
+<sup><time>08.05.2026</time></sup>
+
+#### [#2177](https://github.com/core-ds/core-components/pull/2177)
+
+##### UniversalModal
+
+- Изменение внутренних отступов для `mobile` версии компонента
+
+<sup><time>08.05.2026</time></sup>
+
+#### [#2207](https://github.com/core-ds/core-components/pull/2207)
+
+##### SortableList
+
+- Исправлено вертикальное выравнивание drag иконки
+
+<sup><time>08.05.2026</time></sup>
+
+#### [#2177](https://github.com/core-ds/core-components/pull/2177)
+
+##### Themes
+
+- Удалена темизаця `click` для компонента `SidePanel`
+
+<sup><time>08.05.2026</time></sup>
+
+#### [#2177](https://github.com/core-ds/core-components/pull/2177)
+
+##### Select
+
+- Изменён боковой отступ в option list mobile
+
+<sup><time>08.05.2026</time></sup>
+
+#### [#2177](https://github.com/core-ds/core-components/pull/2177)
+
+##### UniversalModal
+
+- Изменение внутренних отступов для `mobile` версии компонента
+- Удалена темизация `click`
+
+<sup><time>08.05.2026</time></sup>
+
+#### [#2205](https://github.com/core-ds/core-components/pull/2205)
+
+##### UniversalModal
+
+- Расчёт `max-height` для режима `hugContent` перенесён из inline-стилей в CSS
+- Исправлено определение нижнего и верхнего отступов для подкомпонента `Content`. Предыдущая реализация приводила к визуальным артефактам при открытии в режиме `hugContent`
+- Удалён проп `size` из `ContentDesktopProps`, который не использовался в коде
+
+<sup><time>08.05.2026</time></sup>
+
+#### [#2177](https://github.com/core-ds/core-components/pull/2177)
+
+##### BottomSheet
+
+- Изменение внутренних отступов компонента
+- Исправлен нижний отступ контентой части, когда он складывался с оступом футера
+
+<sup><time>08.05.2026</time></sup>
+
+#### [#2186](https://github.com/core-ds/core-components/pull/2186)
+
+##### RadioGroup
+
+- Удалены боковые отступы в мобильном компоненте для `label`, `hint`
+
+<sup><time>08.05.2026</time></sup>
+
+#### [#2186](https://github.com/core-ds/core-components/pull/2186)
+
+##### CheckboxGroup
+
+- Удалены боковые отступы в мобильном компоненте для `label`, `hint`
+
+<sup><time>08.05.2026</time></sup>
+
+#### [#2186](https://github.com/core-ds/core-components/pull/2186)
+
+##### FormControl
+
+- Удалены боковые отступы в мобильном компоненте для `outer label`, `hint`, `error`
+
+<sup><time>08.05.2026</time></sup>
+
+#### [#2190](https://github.com/core-ds/core-components/pull/2190)
+
+##### Calendar
+
+- Исправлен `border-radius` кнопок выбора месяца и года
+
+<sup><time>08.05.2026</time></sup>
+
+#### [#2200](https://github.com/core-ds/core-components/pull/2200)
+
+##### UniversalModal ,BaseModal
+
+- Исправлена обработка явного `scrollLock={false}` в `BaseModal`: legacy-блокировка скролла применяется только когда `scrollLock` не передан.
+- В `UniversalModal` блокировка скролла теперь управляется через `scrollLock={overlay}` вместо deprecated `disableBlockingScroll`.
+
+<sup><time>08.05.2026</time></sup>
+
+#### [#2186](https://github.com/core-ds/core-components/pull/2186)
+
+##### Themes
+
+- Из темизации `FormControl` для `click` и `site` удалена переменная `--form-control-mobile-sub-paddings`, которая переопределяла отступы для `outer label`, `hint`, `error`. Переопределяемое значение теперь совпадает с текущим значением компонента
+
+- Из темизации `CheckboxGroup` для `click` и `site` удалена переменная `--checkbox-group-mobile-sub-padding-left`, которая переопределяла боковой отступ для `label` и `hint`. Переопределяемое значение теперь совпадает с текущим значением компонента
+
+- Из темизации `RadioGroup` для `click` и `site` удалена переменная `--radio-group-mobile-sub-padding-left`, которая переопределяла боковой отступ для `label` и `hint`. Переопределяемое значение теперь совпадает с текущим значением компонента
+
+<sup><time>08.05.2026</time></sup>
+
+#### [#2190](https://github.com/core-ds/core-components/pull/2190)
+
+##### Themes
+
+- Удалена темизация `corp` для календаря в связи с отсутствием различий
+
+<sup><time>08.05.2026</time></sup>
+
+#### [#2202](https://github.com/core-ds/core-components/pull/2202)
+
+##### IconView
+
+- Исправлено обрезание SVG-форм в Safari при масштабировании страницы.
+
+<sup><time>08.05.2026</time></sup>
+
+#### [#2208](https://github.com/core-ds/core-components/pull/2208)
+
+##### PureCell
+
+- Добавлен проп `className` для футера в `PureCell`
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-modal@11.0.8
+- @alfalab/core-components-universal-modal@3.1.2
+- @alfalab/core-components-sortable-list@3.0.4
+- @alfalab/core-components-themes@15.0.4
+- @alfalab/core-components-select@19.1.5
+- @alfalab/core-components-bottom-sheet@8.1.5
+- @alfalab/core-components-radio-group@6.0.4
+- @alfalab/core-components-checkbox-group@6.0.4
+- @alfalab/core-components-form-control@14.0.5
+- @alfalab/core-components-calendar@9.1.4
+- @alfalab/core-components-base-modal@7.1.4
+- @alfalab/core-components-icon-view@5.0.3
+- @alfalab/core-components-pure-cell@6.0.6
+- @alfalab/core-components-custom-picker-button@4.1.5
+- @alfalab/core-components-input-autocomplete@14.0.12
+- @alfalab/core-components-international-phone-input@4.0.12
+- @alfalab/core-components-intl-phone-input@11.0.12
+- @alfalab/core-components-picker-button@13.0.12
+- @alfalab/core-components-select-with-tags@10.1.6
+- @alfalab/core-components-table@4.0.12
+- @alfalab/core-components-tooltip@9.0.10
+- @alfalab/core-components-input@17.1.4
+- @alfalab/core-components-textarea@10.0.5
+- @alfalab/core-components-calendar-input@12.0.9
+- @alfalab/core-components-calendar-range@9.0.9
+- @alfalab/core-components-calendar-with-skeleton@7.0.8
+- @alfalab/core-components-date-range-input@5.0.9
+- @alfalab/core-components-date-time-input@6.0.9
+- @alfalab/core-components-universal-date-input@4.0.9
+- @alfalab/core-components-drawer@7.0.6
+- @alfalab/core-components-gallery@7.1.5
+- @alfalab/core-components-popup-sheet@3.0.8
+- @alfalab/core-components-side-panel@7.0.8
+- @alfalab/core-components-file-upload-item@8.0.6
+- @alfalab/core-components-tabs@10.0.12
+- @alfalab/core-components-amount-input@9.2.3
+- @alfalab/core-components-date-input@6.0.6
+- @alfalab/core-components-masked-input@8.0.6
+- @alfalab/core-components-number-input@4.0.6
+- @alfalab/core-components-password-input@7.0.6
+- @alfalab/core-components-slider-input@11.1.1
+- @alfalab/core-components-time-input@4.0.6
+- @alfalab/core-components-with-suffix@6.0.6
+- @alfalab/core-components-bank-card@7.0.6
+- @alfalab/core-components-phone-input@9.0.6
+
+## 50.12.1
+
+### Patch Changes
+
+<sup><time>30.04.2026</time></sup>
+
+#### [#2195](https://github.com/core-ds/core-components/pull/2195)
+
+##### UniversalModal
+
+- Открыта типизация пропа `container` для desktop/mobile компонента. Данный проп позволяет менять рендер контейнер компонента.
+- Открыта типизация пропа `backdropProps` для mobile компонента. Данный проп позволяет задавать анимацию для backdrop слоя компонента.
+
+<sup><time>30.04.2026</time></sup>
+
+#### [#2192](https://github.com/core-ds/core-components/pull/2192)
+
+##### AmountInput
+
+- Для `view="withZeroMinorPart"` исправлено форматирование пустого значения
+
+<sup><time>30.04.2026</time></sup>
+
+#### [#2181](https://github.com/core-ds/core-components/pull/2181)
+
+##### SelectWithTags
+
+- Исправлено отображение поиска в мобильной версии при `showSearch={true}` без явной передачи пропа `Search`
+
+<sup><time>30.04.2026</time></sup>
+
+#### [#2196](https://github.com/core-ds/core-components/pull/2196)
+
+##### AmountInput
+
+- Улучшена работа анимации при отклонении ввода
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-universal-modal@3.1.1
+- @alfalab/core-components-amount-input@9.2.2
+- @alfalab/core-components-select-with-tags@10.1.5
+
+## 50.12.0
+
+### Minor Changes
+
+<sup><time>24.04.2026</time></sup>
+
+#### [#1770](https://github.com/core-ds/core-components/pull/1770)
+
+##### Slider
+
+- В `Slider` добавлены пропсы `dots`, `dotsSlider`, `customDots`, `showPipsDots` и `pipsLabel` для раздельного управления точками (`dots`) и подписями (`pips`).
+- В режиме `dotsSlider='custom'` `showPipsDots` управляет отображением точек для `pips`-значений, а `pipsLabel` управляет только подписями (`all`, `pipsOnly`, `customPipsOnly`, `none`).
+
+<sup><time>24.04.2026</time></sup>
+
+#### [#1770](https://github.com/core-ds/core-components/pull/1770)
+
+##### SliderInput
+
+- `SliderInput` теперь поддерживает отображение точек, кастомные точки и раздельное управление точками и подписями pips через API вложенного `Slider`.
+
+### Patch Changes
+
+<sup><time>24.04.2026</time></sup>
+
+#### [#2184](https://github.com/core-ds/core-components/pull/2184)
+
+##### AmountInput
+
+- Для `view="withZeroMinorPart"` исправлено форматирование пустого значения при `blur`
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-slider@6.1.0
+- @alfalab/core-components-slider-input@11.1.0
+- @alfalab/core-components-amount-input@9.2.1
+
+## 50.11.0
+
+### Minor Changes
+
+<sup><time>15.04.2026</time></sup>
+
+#### [#2159](https://github.com/core-ds/core-components/pull/2159)
+
+##### UniversalModal
+
+- Добавлена механика доступа к странице при открытом модальном окне и скрытом оверлее (страницу можно скроллить и взаимодействовать с элементами)
+- При скрытом оверлее по прежнему можно управлять блокировкой фокуса на компоненте или делать его доступным для всего контента (`disableFocusLock`)
+- Скролл при скрытом оверлее всегда в разблокированном состоянии. Если ваш кейс требует блокировку скролла при скрытом оверлее - сообщите команде поддержки
+- Пропсы для backdrop не будут работать при скрытом оверлее, так как для этого кейса backdrop не рендерится на странице
+- Улучшена логика скролла внутри компонента, когда событе скролла происходит по оверлею
+
+### Patch Changes
+
+<sup><time>15.04.2026</time></sup>
+
+#### [#2176](https://github.com/core-ds/core-components/pull/2176)
+
+##### Markdown
+
+- Исправлен вид ссылок. Теперь они синего цвета, без подчёркивания
+
+<sup><time>15.04.2026</time></sup>
+
+#### [#2172](https://github.com/core-ds/core-components/pull/2172)
+
+##### Steps
+
+- Исправлено свойство `fullWidth`, которое было сломано в версии `48.19.0`
+
+<sup><time>15.04.2026</time></sup>
+
+#### [#2159](https://github.com/core-ds/core-components/pull/2159)
+
+##### BaseModal
+
+- Исправлен проброс пропсов для backdrop
+
+<sup><time>15.04.2026</time></sup>
+
+#### [#2089](https://github.com/core-ds/core-components/pull/2089)
+
+##### Themes
+
+- Темизация click удалена из navigation-bar и теперь соответствует default
+
+- Обновлены зависимости
+    - @alfalab/core-components-markdown@3.0.8
+    - @alfalab/core-components-steps@3.0.5
+    - @alfalab/core-components-universal-modal@3.1.0
+    - @alfalab/core-components-base-modal@7.1.3
+    - @alfalab/core-components-themes@15.0.3
+    - @alfalab/core-components-bottom-sheet@8.1.4
+    - @alfalab/core-components-drawer@7.0.5
+    - @alfalab/core-components-gallery@7.1.4
+    - @alfalab/core-components-modal@11.0.7
+    - @alfalab/core-components-popup-sheet@3.0.7
+    - @alfalab/core-components-select@19.1.4
+    - @alfalab/core-components-side-panel@7.0.7
+    - @alfalab/core-components-select-with-tags@10.1.4
+    - @alfalab/core-components-tooltip@9.0.9
+    - @alfalab/core-components-calendar@9.1.3
+    - @alfalab/core-components-custom-picker-button@4.1.4
+    - @alfalab/core-components-input-autocomplete@14.0.11
+    - @alfalab/core-components-international-phone-input@4.0.11
+    - @alfalab/core-components-intl-phone-input@11.0.11
+    - @alfalab/core-components-picker-button@13.0.11
+    - @alfalab/core-components-table@4.0.11
+    - @alfalab/core-components-calendar-input@12.0.8
+    - @alfalab/core-components-calendar-range@9.0.8
+    - @alfalab/core-components-calendar-with-skeleton@7.0.7
+    - @alfalab/core-components-date-range-input@5.0.8
+    - @alfalab/core-components-date-time-input@6.0.8
+    - @alfalab/core-components-universal-date-input@4.0.8
+    - @alfalab/core-components-tabs@10.0.11
+
+## 50.10.0
+
+### Minor Changes
+
+<sup><time>10.04.2026</time></sup>
+
+#### [#2156](https://github.com/core-ds/core-components/pull/2156)
+
+##### ToastPlate
+
+- Добавлен пропс `closerProps`, с помощью которого можно управлять параметрами кнопки "закрыть" (как новыми так и старыми)
+
+Значения по умолчанию
+
+```
+closerProps = {
+    hasCloser: false,
+    closerWrapperClassName: undefined,
+    closerClassName: undefined,
+    divider: true,
+    view: 'primary'
+}
+```
+
+Пропсы `hasCloser`, `closerWrapperClassName`, `closerClassName` - отмечены как `deprecated` и будут удалены в будущих версиях. Используйте их в составе `closerProps`
+
+### Patch Changes
+
+<sup><time>10.04.2026</time></sup>
+
+#### [#2156](https://github.com/core-ds/core-components/pull/2156)
+
+##### Notification
+
+- Исправлены внутренние отступы между элементами компонента
+- Убран разделить для кнопки "закрыть"
+
+<sup><time>10.04.2026</time></sup>
+
+#### [#2121](https://github.com/core-ds/core-components/pull/2121)
+
+##### Skeleton
+
+- Изменена анимация с `background` на `opacity`, теперь производительность анимации выше
+
+<sup><time>10.04.2026</time></sup>
+
+#### [#2152](https://github.com/core-ds/core-components/pull/2152)
+
+##### NotificationManager
+
+- Исправили некорректное отображение нескольких Notification внутри NotificationManager: уведомления больше не застревают за пределами экрана и корректно отображаются при одновременном показе.
+
+- Обновлены зависимости
+    - @alfalab/core-components-notification@9.0.5
+    - @alfalab/core-components-skeleton@7.0.3
+    - @alfalab/core-components-toast-plate@9.1.0
+    - @alfalab/core-components-notification-manager@7.0.5
+    - @alfalab/core-components-calendar-with-skeleton@7.0.6
+    - @alfalab/core-components-segmented-control@3.1.2
+    - @alfalab/core-components-select@19.1.3
+    - @alfalab/core-components-switch@6.1.1
+    - @alfalab/core-components-tabs@10.0.10
+    - @alfalab/core-components-typography@6.0.4
+    - @alfalab/core-components-toast@8.0.5
+    - @alfalab/core-components-custom-picker-button@4.1.3
+    - @alfalab/core-components-input-autocomplete@14.0.10
+    - @alfalab/core-components-international-phone-input@4.0.10
+    - @alfalab/core-components-intl-phone-input@11.0.10
+    - @alfalab/core-components-picker-button@13.0.10
+    - @alfalab/core-components-select-with-tags@10.1.3
+    - @alfalab/core-components-table@4.0.10
+    - @alfalab/core-components-accordion@3.0.4
+    - @alfalab/core-components-calendar@9.1.2
+    - @alfalab/core-components-chart@5.0.4
+    - @alfalab/core-components-circular-progress-bar@5.0.4
+    - @alfalab/core-components-comment@4.0.4
+    - @alfalab/core-components-confirmation@15.0.5
+    - @alfalab/core-components-file-upload-item@8.0.5
+    - @alfalab/core-components-gallery@7.1.3
+    - @alfalab/core-components-list@5.0.4
+    - @alfalab/core-components-list-header@5.0.4
+    - @alfalab/core-components-markdown@3.0.7
+    - @alfalab/core-components-navigation-bar@3.0.5
+    - @alfalab/core-components-navigation-bar-private@2.0.6
+    - @alfalab/core-components-product-cover@3.1.5
+    - @alfalab/core-components-pure-cell@6.0.5
+    - @alfalab/core-components-stepped-progress-bar@4.0.4
+    - @alfalab/core-components-tab-bar@4.0.5
+    - @alfalab/core-components-calendar-input@12.0.7
+    - @alfalab/core-components-calendar-range@9.0.7
+    - @alfalab/core-components-date-range-input@5.0.7
+    - @alfalab/core-components-date-time-input@6.0.7
+    - @alfalab/core-components-universal-date-input@4.0.7
+    - @alfalab/core-components-bottom-sheet@8.1.3
+    - @alfalab/core-components-modal@11.0.6
+    - @alfalab/core-components-popup-sheet@3.0.6
+    - @alfalab/core-components-side-panel@7.0.6
+    - @alfalab/core-components-universal-modal@3.0.7
+    - @alfalab/core-components-tooltip@9.0.8
+
+## 50.9.0
+
+### Minor Changes
+
+<sup><time>03.04.2026</time></sup>
+
+#### [#2154](https://github.com/core-ds/core-components/pull/2154)
+
+##### Switch
+
+- Добавлен пропс `showSkeleton` с помощью которого можно отобразить скелетон компонента
+
+### Patch Changes
+
+<sup><time>03.04.2026</time></sup>
+
+#### [#2151](https://github.com/core-ds/core-components/pull/2151)
+
+##### TabBar
+
+- Изменена высота компонента
+- Верхний и нижний отступы изменены в соответствии с дизайном
+
+<sup><time>03.04.2026</time></sup>
+
+#### [#2158](https://github.com/core-ds/core-components/pull/2158)
+
+##### Steps
+
+- Исправлена визуализация статусных индикаторов шага: для состояний `critical error`, `error`, `warning`, `waiting` и `positive` теперь используется `StatusBadge`.
+- Сохранена обратная совместимость для `checkIsStepCustom`: кастомный индикатор по-прежнему принимает старые пропсы `Badge`.
+
+- Обновлены зависимости
+    - @alfalab/core-components-tab-bar@4.0.4
+    - @alfalab/core-components-steps@3.0.4
+    - @alfalab/core-components-switch@6.1.0
+
+## 50.8.0
+
+### Minor Changes
+
+<sup><time>27.03.2026</time></sup>
+
+#### [#2140](https://github.com/core-ds/core-components/pull/2140)
+
+##### AmountInput
+
+- Уточнен цвет фона при отклоненни ввода
+- Добавленны `css` переменные для настройки цвета фона при отклоненни ввода:
+    - `--amount-input-input-reject-background-color`
+    - `--amount-input-inverted-input-reject-background-color`
+
+### Patch Changes
+
+<sup><time>27.03.2026</time></sup>
+
+#### [#2145](https://github.com/core-ds/core-components/pull/2145)
+
+##### Gallery
+
+- Обновлен `swiper@^12.1.3`
+
+<sup><time>27.03.2026</time></sup>
+
+#### [#2149](https://github.com/core-ds/core-components/pull/2149)
+
+##### ProductCover
+
+- Удалён хардкод текст в `alt` для изображения
+
+<sup><time>27.03.2026</time></sup>
+
+#### [#2137](https://github.com/core-ds/core-components/pull/2137)
+
+##### FilterTag
+
+- Для шеврона: размеры 32 и 40 — `ChevronDownSIcon`, 48 — `ChevronDownMIcon` (вместо `ChevronDownCompactSIcon`).
+
+- Обновлены зависимости
+    - @alfalab/core-components-amount-input@9.2.0
+    - @alfalab/core-components-gallery@7.1.2
+    - @alfalab/core-components-product-cover@3.1.4
+    - @alfalab/core-components-filter-tag@7.0.4
+
+## 50.7.0
+
+### Minor Changes
+
+<sup><time>20.03.2026</time></sup>
+
+#### [#2119](https://github.com/core-ds/core-components/pull/2119)
+
+##### Checkbox
+
+- Добавлены пропсы `labelClassName`, `hintClassName`, `errorClassName`, `addonsClassName` для передачи дополнительных классов соответствующим элементам компонента
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-checkbox@6.2.0
+    - @alfalab/core-components-select@19.1.2
+    - @alfalab/core-components-custom-picker-button@4.1.2
+    - @alfalab/core-components-input-autocomplete@14.0.9
+    - @alfalab/core-components-international-phone-input@4.0.9
+    - @alfalab/core-components-intl-phone-input@11.0.9
+    - @alfalab/core-components-picker-button@13.0.9
+    - @alfalab/core-components-select-with-tags@10.1.2
+    - @alfalab/core-components-table@4.0.9
+    - @alfalab/core-components-tabs@10.0.9
+
+## 50.6.2
+
+### Patch Changes
+
+<sup><time>13.03.2026</time></sup>
+
+#### [#2118](https://github.com/core-ds/core-components/pull/2118)
+
+##### Markdown
+
+- Исправлено схлопывание margin для заголовков
+
+- Обновлены зависимости
+    - @alfalab/core-components-markdown@3.0.6
+
+## 50.6.1
+
+### Patch Changes
+
+<sup><time>06.03.2026</time></sup>
+
+#### [#2101](https://github.com/core-ds/core-components/pull/2101)
+
+##### Select
+
+- Исправлена расчитываемая высота `OptionsList`
+
+<sup><time>06.03.2026</time></sup>
+
+#### [#2104](https://github.com/core-ds/core-components/pull/2104)
+
+##### AmountInput
+
+- Исправлена некорректная анимация отмены ввода
+
+- Обновлены зависимости
+    - @alfalab/core-components-select@19.1.1
+    - @alfalab/core-components-amount-input@9.1.3
+    - @alfalab/core-components-international-phone-input@4.0.8
+    - @alfalab/core-components-calendar-with-skeleton@7.0.5
+    - @alfalab/core-components-navigation-bar-private@2.0.5
+    - @alfalab/core-components-circular-progress-bar@5.0.3
+    - @alfalab/core-components-custom-picker-button@4.1.1
+    - @alfalab/core-components-notification-manager@7.0.4
+    - @alfalab/core-components-stepped-progress-bar@4.0.3
+    - @alfalab/core-components-universal-date-input@4.0.6
+    - @alfalab/core-components-file-upload-item-v1@3.0.4
+    - @alfalab/core-components-input-autocomplete@14.0.8
+    - @alfalab/core-components-segmented-control@3.1.1
+    - @alfalab/core-components-date-range-input@5.0.6
+    - @alfalab/core-components-file-upload-item@8.0.4
+    - @alfalab/core-components-intl-phone-input@11.0.8
+    - @alfalab/core-components-select-with-tags@10.1.1
+    - @alfalab/core-components-confirmation-v1@3.0.4
+    - @alfalab/core-components-date-time-input@6.0.6
+    - @alfalab/core-components-generic-wrapper@3.0.2
+    - @alfalab/core-components-pattern-lock-v1@3.0.4
+    - @alfalab/core-components-universal-modal@3.0.6
+    - @alfalab/core-components-calendar-input@12.0.6
+    - @alfalab/core-components-calendar-range@9.0.6
+    - @alfalab/core-components-checkbox-group@6.0.3
+    - @alfalab/core-components-navigation-bar@3.0.4
+    - @alfalab/core-components-page-indicator@3.0.3
+    - @alfalab/core-components-password-input@7.0.5
+    - @alfalab/core-components-system-message@4.0.3
+    - @alfalab/core-components-action-button@3.0.3
+    - @alfalab/core-components-custom-button@5.0.4
+    - @alfalab/core-components-picker-button@13.0.8
+    - @alfalab/core-components-product-cover@3.1.3
+    - @alfalab/core-components-sortable-list@3.0.3
+    - @alfalab/core-components-bottom-sheet@8.1.2
+    - @alfalab/core-components-confirmation@15.0.4
+    - @alfalab/core-components-form-control@14.0.4
+    - @alfalab/core-components-notification@9.0.4
+    - @alfalab/core-components-number-input@4.0.5
+    - @alfalab/core-components-pass-code-v1@3.0.4
+    - @alfalab/core-components-pattern-lock@4.0.4
+    - @alfalab/core-components-progress-bar@5.0.2
+    - @alfalab/core-components-slider-input@11.0.5
+    - @alfalab/core-components-status-badge@3.0.2
+    - @alfalab/core-components-icon-button@8.0.4
+    - @alfalab/core-components-list-header@5.0.3
+    - @alfalab/core-components-popup-sheet@3.0.5
+    - @alfalab/core-components-radio-group@6.0.3
+    - @alfalab/core-components-toast-plate@9.0.4
+    - @alfalab/core-components-with-suffix@6.0.5
+    - @alfalab/core-components-base-modal@7.1.2
+    - @alfalab/core-components-card-image@5.0.2
+    - @alfalab/core-components-code-input@5.0.3
+    - @alfalab/core-components-date-input@6.0.5
+    - @alfalab/core-components-filter-tag@7.0.3
+    - @alfalab/core-components-pagination@4.0.3
+    - @alfalab/core-components-side-panel@7.0.5
+    - @alfalab/core-components-typography@6.0.3
+    - @alfalab/core-components-accordion@3.0.3
+    - @alfalab/core-components-bank-card@7.0.5
+    - @alfalab/core-components-icon-view@5.0.2
+    - @alfalab/core-components-indicator@4.0.2
+    - @alfalab/core-components-pass-code@4.0.4
+    - @alfalab/core-components-pure-cell@6.0.4
+    - @alfalab/core-components-scrollbar@5.0.2
+    - @alfalab/core-components-backdrop@5.0.2
+    - @alfalab/core-components-calendar@9.1.1
+    - @alfalab/core-components-cdn-icon@7.1.2
+    - @alfalab/core-components-checkbox@6.1.1
+    - @alfalab/core-components-collapse@6.0.2
+    - @alfalab/core-components-dropzone@6.0.2
+    - @alfalab/core-components-markdown@3.0.5
+    - @alfalab/core-components-skeleton@7.0.2
+    - @alfalab/core-components-textarea@10.0.4
+    - @alfalab/core-components-underlay@3.0.2
+    - @alfalab/core-components-comment@4.0.3
+    - @alfalab/core-components-divider@5.0.2
+    - @alfalab/core-components-gallery@7.1.1
+    - @alfalab/core-components-popover@8.0.3
+    - @alfalab/core-components-spinner@6.0.3
+    - @alfalab/core-components-tab-bar@4.0.3
+    - @alfalab/core-components-tooltip@9.0.7
+    - @alfalab/core-components-amount@5.1.1
+    - @alfalab/core-components-attach@8.0.4
+    - @alfalab/core-components-button@13.1.1
+    - @alfalab/core-components-drawer@7.0.4
+    - @alfalab/core-components-loader@5.0.2
+    - @alfalab/core-components-shared@2.1.1
+    - @alfalab/core-components-slider@6.0.2
+    - @alfalab/core-components-status@5.0.2
+    - @alfalab/core-components-switch@6.0.3
+    - @alfalab/core-components-alert@6.0.4
+    - @alfalab/core-components-badge@7.0.2
+    - @alfalab/core-components-chart@5.0.3
+    - @alfalab/core-components-input@17.1.3
+    - @alfalab/core-components-modal@11.0.5
+    - @alfalab/core-components-plate@9.0.4
+    - @alfalab/core-components-radio@6.0.3
+    - @alfalab/core-components-space@5.0.2
+    - @alfalab/core-components-steps@3.0.3
+    - @alfalab/core-components-table@4.0.8
+    - @alfalab/core-components-toast@8.0.4
+    - @alfalab/core-components-grid@5.0.2
+    - @alfalab/core-components-link@7.0.2
+    - @alfalab/core-components-list@5.0.3
+    - @alfalab/core-components-tabs@10.0.8
+    - @alfalab/core-components-text@3.0.2
+    - @alfalab/core-components-vars@11.0.2
+    - @alfalab/core-components-gap@3.0.2
+    - @alfalab/core-components-tag@10.0.3
+    - @alfalab/core-components-mq@6.0.3
+    - @alfalab/core-components-masked-input@8.0.5
+    - @alfalab/core-components-time-input@4.0.5
+    - @alfalab/core-components-phone-input@9.0.5
+
+## 50.6.0
+
+### Minor Changes
+
+<sup><time>04.03.2026</time></sup>
+
+#### [#1956](https://github.com/core-ds/core-components/pull/1956)
+
+- GalleryImage получило новое поле canShare чтобы можно было прятать кнопку "поделиться".
+
+### Patch Changes
+
+<sup><time>04.03.2026</time></sup>
+
+#### [#2005](https://github.com/core-ds/core-components/pull/2005)
+
+##### Gallery
+
+- Заменен статический импорт hls.js на динамический.
+- Добавлена retry логика для надежной загрузки.
+
+<sup><time>04.03.2026</time></sup>
+
+#### [#2100](https://github.com/core-ds/core-components/pull/2100)
+
+##### Markdown
+
+- Исправлены отступы списков
+
+- Обновлены зависимости
+    - @alfalab/core-components-gallery@7.1.0
+    - @alfalab/core-components-markdown@3.0.4
+
+## 50.5.0
+
+### Minor Changes
+
+<sup><time>27.02.2026</time></sup>
+
+#### [#2071](https://github.com/core-ds/core-components/pull/2071)
+
+##### Checkbox
+
+- Добавлен prop `position` для управления положением чекбокса относительно контента ('before' | 'after'), теперь компонент сам контролирует порядок DOM-узлов (label/checkbox).
+
+<sup><time>27.02.2026</time></sup>
+
+#### [#2086](https://github.com/core-ds/core-components/pull/2086)
+
+##### Button
+
+- Добавлены `css` переменные для темизации подписи под лейблом (хинта):
+    - `--button-accent-hint-color`
+    - `--button-inverted-accent-hint-color`
+    - `--button-mobile-primary-hint-color`
+    - `--button-mobile-inverted-primary-hint-color`
+    - `--button-mobile-accent-hint-color`
+    - `--button-mobile-inverted-accent-hint-color`
+
+<sup><time>27.02.2026</time></sup>
+
+#### [#2071](https://github.com/core-ds/core-components/pull/2071)
+
+##### Select
+
+- Добавлен проп `checkmarkPosition` для управления позицией чекмарка относительно контента ('before' | 'after')
+- Компонент `BaseCheckmark` теперь поддерживает проп `content` для передачи контента опции
+- Оптимизирована логика рендеринга чекбоксов и иконок в компонентах `OptionBase` и `BaseOption`
+
+##### SelectWithTags
+
+- Добавлена поддержка динамического позиционирования чекмарков в зависимости от `view` (desktop/mobile)
+- Для desktop по умолчанию используется `checkmarkPosition='before'`, для mobile - `checkmarkPosition='after'`
+- Возможность переопределить позицию через проп `optionProps.checkmarkPosition`
+
+<sup><time>27.02.2026</time></sup>
+
+#### [#2041](https://github.com/core-ds/core-components/pull/2041)
+
+##### Calendar
+
+- В пикере месяцев (selectorView="full") месяцы автоматически дизейблятся, если все дни месяца в offDays.
+
+### Patch Changes
+
+<sup><time>27.02.2026</time></sup>
+
+#### [#2086](https://github.com/core-ds/core-components/pull/2086)
+
+##### Themes
+
+- Исправлена кастомизация подписи под лейблом (хинта) `Button` в темах `corp` и `site`
+
+<sup><time>27.02.2026</time></sup>
+
+#### [#2086](https://github.com/core-ds/core-components/pull/2086)
+
+##### Button
+
+- Исправлено отображение подписи под лейблом (хинта) в заблокированном состоянии
+
+<sup><time>27.02.2026</time></sup>
+
+#### [#2084](https://github.com/core-ds/core-components/pull/2084)
+
+##### Input
+
+- Исправлен цвет `placeholder` в `readOnly` состоянии
+
+<sup><time>27.02.2026</time></sup>
+
+#### [#2084](https://github.com/core-ds/core-components/pull/2084)
+
+##### AmountInput
+
+- Исправлена специфичность стилей
+
+<sup><time>27.02.2026</time></sup>
+
+#### [#2053](https://github.com/core-ds/core-components/pull/2053)
+
+##### Input, AmountInput, InputAutocomplete, NumberInput, Select, FormControl, SelectWithTags
+
+- Небольшие улучшения кодовой базы компонентов
+
+- Обновлены зависимости
+    - @alfalab/core-components-themes@15.0.2
+    - @alfalab/core-components-button@13.1.0
+    - @alfalab/core-components-checkbox@6.1.0
+    - @alfalab/core-components-input@17.1.2
+    - @alfalab/core-components-select-with-tags@10.1.0
+    - @alfalab/core-components-select@19.1.0
+    - @alfalab/core-components-custom-picker-button@4.1.0
+    - @alfalab/core-components-amount-input@9.1.2
+    - @alfalab/core-components-input-autocomplete@14.0.7
+    - @alfalab/core-components-number-input@4.0.4
+    - @alfalab/core-components-form-control@14.0.3
+    - @alfalab/core-components-calendar@9.1.0
+    - @alfalab/core-components-attach@8.0.3
+    - @alfalab/core-components-calendar-with-skeleton@7.0.4
+    - @alfalab/core-components-confirmation@15.0.3
+    - @alfalab/core-components-confirmation-v1@3.0.3
+    - @alfalab/core-components-custom-button@5.0.3
+    - @alfalab/core-components-gallery@7.0.6
+    - @alfalab/core-components-icon-button@8.0.3
+    - @alfalab/core-components-navigation-bar@3.0.3
+    - @alfalab/core-components-navigation-bar-private@2.0.4
+    - @alfalab/core-components-pass-code@4.0.3
+    - @alfalab/core-components-pass-code-v1@3.0.3
+    - @alfalab/core-components-pattern-lock@4.0.3
+    - @alfalab/core-components-pattern-lock-v1@3.0.3
+    - @alfalab/core-components-picker-button@13.0.7
+    - @alfalab/core-components-plate@9.0.3
+    - @alfalab/core-components-product-cover@3.1.2
+    - @alfalab/core-components-pure-cell@6.0.3
+    - @alfalab/core-components-table@4.0.7
+    - @alfalab/core-components-tooltip@9.0.6
+    - @alfalab/core-components-date-input@6.0.4
+    - @alfalab/core-components-date-range-input@5.0.5
+    - @alfalab/core-components-date-time-input@6.0.5
+    - @alfalab/core-components-international-phone-input@4.0.7
+    - @alfalab/core-components-masked-input@8.0.4
+    - @alfalab/core-components-password-input@7.0.4
+    - @alfalab/core-components-slider-input@11.0.4
+    - @alfalab/core-components-time-input@4.0.4
+    - @alfalab/core-components-universal-date-input@4.0.5
+    - @alfalab/core-components-with-suffix@6.0.4
+    - @alfalab/core-components-intl-phone-input@11.0.7
+    - @alfalab/core-components-textarea@10.0.3
+    - @alfalab/core-components-calendar-input@12.0.5
+    - @alfalab/core-components-calendar-range@9.0.5
+    - @alfalab/core-components-file-upload-item@8.0.3
+    - @alfalab/core-components-file-upload-item-v1@3.0.3
+    - @alfalab/core-components-tabs@10.0.7
+    - @alfalab/core-components-toast-plate@9.0.3
+    - @alfalab/core-components-bottom-sheet@8.1.1
+    - @alfalab/core-components-modal@11.0.4
+    - @alfalab/core-components-popup-sheet@3.0.4
+    - @alfalab/core-components-side-panel@7.0.4
+    - @alfalab/core-components-universal-modal@3.0.5
+    - @alfalab/core-components-alert@6.0.3
+    - @alfalab/core-components-bank-card@7.0.4
+    - @alfalab/core-components-phone-input@9.0.4
+    - @alfalab/core-components-notification@9.0.3
+    - @alfalab/core-components-toast@8.0.3
+    - @alfalab/core-components-notification-manager@7.0.3
+
+## 50.4.1
+
+### Patch Changes
+
+<sup><time>24.02.2026</time></sup>
+
+#### [#2075](https://github.com/core-ds/core-components/pull/2075)
+
+##### Input
+
+- Повышена специфичность класса `.focusVisible`, проставляемого при фокусе через клавиатуру
+
+- Обновлены зависимости
+    - @alfalab/core-components-input@17.1.1
+    - @alfalab/core-components-amount-input@9.1.1
+    - @alfalab/core-components-date-input@6.0.3
+    - @alfalab/core-components-date-range-input@5.0.4
+    - @alfalab/core-components-date-time-input@6.0.4
+    - @alfalab/core-components-input-autocomplete@14.0.6
+    - @alfalab/core-components-international-phone-input@4.0.6
+    - @alfalab/core-components-masked-input@8.0.3
+    - @alfalab/core-components-number-input@4.0.3
+    - @alfalab/core-components-password-input@7.0.3
+    - @alfalab/core-components-select@19.0.6
+    - @alfalab/core-components-select-with-tags@10.0.6
+    - @alfalab/core-components-slider-input@11.0.3
+    - @alfalab/core-components-time-input@4.0.3
+    - @alfalab/core-components-universal-date-input@4.0.4
+    - @alfalab/core-components-with-suffix@6.0.3
+    - @alfalab/core-components-calendar-input@12.0.4
+    - @alfalab/core-components-calendar-range@9.0.4
+    - @alfalab/core-components-intl-phone-input@11.0.6
+    - @alfalab/core-components-bank-card@7.0.3
+    - @alfalab/core-components-phone-input@9.0.3
+    - @alfalab/core-components-custom-picker-button@4.0.6
+    - @alfalab/core-components-picker-button@13.0.6
+    - @alfalab/core-components-table@4.0.6
+    - @alfalab/core-components-tabs@10.0.6
+
+## 50.4.0
+
+### Minor Changes
+
+<sup><time>20.02.2026</time></sup>
+
+#### [#2073](https://github.com/core-ds/core-components/pull/2073)
+
+##### BottomSheet
+
+- Добавлен нижний отступ в `16px`, когда не задан футер (проп `actionButton` не указан или задан как `actionButton={undefined}`)
+- Чтобы убрать появившийся отступ необходимо задать `actionButton={null}`
+
+<sup><time>20.02.2026</time></sup>
+
+#### [#2076](https://github.com/core-ds/core-components/pull/2076)
+
+##### Input
+
+- Добавлен проп `fontWeight` для управления жирностью шрифта
+- Проп `bold` помечен как `deprecated`. Используйте проп `fontWeight`
+
+<sup><time>20.02.2026</time></sup>
+
+#### [#2076](https://github.com/core-ds/core-components/pull/2076)
+
+##### Amount
+
+- Добавлен проп `fontWeight` для управления жирностью шрифта
+- Проп `bold` помечен как `deprecated`. Используйте проп `fontWeight`
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-bottom-sheet@8.1.0
+    - @alfalab/core-components-input@17.1.0
+    - @alfalab/core-components-amount-input@9.1.0
+    - @alfalab/core-components-shared@2.1.0
+    - @alfalab/core-components-amount@5.1.0
+    - @alfalab/core-components-select@19.0.5
+    - @alfalab/core-components-select-with-tags@10.0.5
+    - @alfalab/core-components-tooltip@9.0.5
+    - @alfalab/core-components-date-input@6.0.2
+    - @alfalab/core-components-date-range-input@5.0.3
+    - @alfalab/core-components-date-time-input@6.0.3
+    - @alfalab/core-components-input-autocomplete@14.0.5
+    - @alfalab/core-components-international-phone-input@4.0.5
+    - @alfalab/core-components-masked-input@8.0.2
+    - @alfalab/core-components-number-input@4.0.2
+    - @alfalab/core-components-password-input@7.0.2
+    - @alfalab/core-components-slider-input@11.0.2
+    - @alfalab/core-components-time-input@4.0.2
+    - @alfalab/core-components-universal-date-input@4.0.3
+    - @alfalab/core-components-with-suffix@6.0.2
+    - @alfalab/core-components-accordion@3.0.2
+    - @alfalab/core-components-action-button@3.0.2
+    - @alfalab/core-components-base-modal@7.1.1
+    - @alfalab/core-components-button@13.0.2
+    - @alfalab/core-components-calendar@9.0.3
+    - @alfalab/core-components-calendar-range@9.0.3
+    - @alfalab/core-components-cdn-icon@7.1.1
+    - @alfalab/core-components-checkbox@6.0.2
+    - @alfalab/core-components-checkbox-group@6.0.2
+    - @alfalab/core-components-circular-progress-bar@5.0.2
+    - @alfalab/core-components-file-upload-item@8.0.2
+    - @alfalab/core-components-file-upload-item-v1@3.0.2
+    - @alfalab/core-components-form-control@14.0.2
+    - @alfalab/core-components-modal@11.0.3
+    - @alfalab/core-components-mq@6.0.2
+    - @alfalab/core-components-navigation-bar@3.0.2
+    - @alfalab/core-components-navigation-bar-private@2.0.3
+    - @alfalab/core-components-notification@9.0.2
+    - @alfalab/core-components-page-indicator@3.0.2
+    - @alfalab/core-components-pass-code@4.0.2
+    - @alfalab/core-components-pass-code-v1@3.0.2
+    - @alfalab/core-components-pattern-lock@4.0.2
+    - @alfalab/core-components-pattern-lock-v1@3.0.2
+    - @alfalab/core-components-plate@9.0.2
+    - @alfalab/core-components-popover@8.0.2
+    - @alfalab/core-components-popup-sheet@3.0.3
+    - @alfalab/core-components-product-cover@3.1.1
+    - @alfalab/core-components-pure-cell@6.0.2
+    - @alfalab/core-components-radio@6.0.2
+    - @alfalab/core-components-radio-group@6.0.2
+    - @alfalab/core-components-side-panel@7.0.3
+    - @alfalab/core-components-sortable-list@3.0.2
+    - @alfalab/core-components-spinner@6.0.2
+    - @alfalab/core-components-steps@3.0.2
+    - @alfalab/core-components-switch@6.0.2
+    - @alfalab/core-components-system-message@4.0.2
+    - @alfalab/core-components-tab-bar@4.0.2
+    - @alfalab/core-components-tabs@10.0.5
+    - @alfalab/core-components-textarea@10.0.2
+    - @alfalab/core-components-toast@8.0.2
+    - @alfalab/core-components-toast-plate@9.0.2
+    - @alfalab/core-components-typography@6.0.2
+    - @alfalab/core-components-universal-modal@3.0.4
+    - @alfalab/core-components-custom-picker-button@4.0.5
+    - @alfalab/core-components-intl-phone-input@11.0.5
+    - @alfalab/core-components-picker-button@13.0.5
+    - @alfalab/core-components-table@4.0.5
+    - @alfalab/core-components-gallery@7.0.5
+    - @alfalab/core-components-calendar-input@12.0.3
+    - @alfalab/core-components-bank-card@7.0.2
+    - @alfalab/core-components-phone-input@9.0.2
+    - @alfalab/core-components-drawer@7.0.3
+    - @alfalab/core-components-attach@8.0.2
+    - @alfalab/core-components-calendar-with-skeleton@7.0.3
+    - @alfalab/core-components-confirmation@15.0.2
+    - @alfalab/core-components-confirmation-v1@3.0.2
+    - @alfalab/core-components-custom-button@5.0.2
+    - @alfalab/core-components-icon-button@8.0.2
+    - @alfalab/core-components-code-input@5.0.2
+    - @alfalab/core-components-filter-tag@7.0.2
+    - @alfalab/core-components-markdown@3.0.3
+    - @alfalab/core-components-tag@10.0.2
+    - @alfalab/core-components-notification-manager@7.0.2
+    - @alfalab/core-components-alert@6.0.2
+    - @alfalab/core-components-chart@5.0.2
+    - @alfalab/core-components-comment@4.0.2
+    - @alfalab/core-components-list@5.0.2
+    - @alfalab/core-components-list-header@5.0.2
+    - @alfalab/core-components-stepped-progress-bar@4.0.2
+    - @alfalab/core-components-pagination@4.0.2
+
+## 50.3.0
+
+### Minor Changes
+
+<sup><time>13.02.2026</time></sup>
+
+#### [#2067](https://github.com/core-ds/core-components/pull/2067)
+
+##### BaseModal
+
+- Расширено публичное api для методов `setHeaderHighlighted` и `setFooterHighlighted`
+
+### Patch Changes
+
+<sup><time>13.02.2026</time></sup>
+
+#### [#2067](https://github.com/core-ds/core-components/pull/2067)
+
+##### UniversalModal
+
+- Исправлена работа с контекстом
+
+<sup><time>13.02.2026</time></sup>
+
+#### [#2065](https://github.com/core-ds/core-components/pull/2065)
+
+##### Closer
+
+- Исправлена специфичность компонента
+
+- Обновлены зависимости
+    - @alfalab/core-components-universal-modal@3.0.3
+    - @alfalab/core-components-base-modal@7.1.0
+    - @alfalab/core-components-navigation-bar-private@2.0.2
+    - @alfalab/core-components-bottom-sheet@8.0.4
+    - @alfalab/core-components-drawer@7.0.2
+    - @alfalab/core-components-gallery@7.0.4
+    - @alfalab/core-components-modal@11.0.2
+    - @alfalab/core-components-popup-sheet@3.0.2
+    - @alfalab/core-components-select@19.0.4
+    - @alfalab/core-components-side-panel@7.0.2
+    - @alfalab/core-components-select-with-tags@10.0.4
+    - @alfalab/core-components-tooltip@9.0.4
+    - @alfalab/core-components-calendar@9.0.2
+    - @alfalab/core-components-custom-picker-button@4.0.4
+    - @alfalab/core-components-input-autocomplete@14.0.4
+    - @alfalab/core-components-international-phone-input@4.0.4
+    - @alfalab/core-components-intl-phone-input@11.0.4
+    - @alfalab/core-components-picker-button@13.0.4
+    - @alfalab/core-components-table@4.0.4
+    - @alfalab/core-components-calendar-input@12.0.2
+    - @alfalab/core-components-calendar-range@9.0.2
+    - @alfalab/core-components-calendar-with-skeleton@7.0.2
+    - @alfalab/core-components-date-range-input@5.0.2
+    - @alfalab/core-components-date-time-input@6.0.2
+    - @alfalab/core-components-universal-date-input@4.0.2
+    - @alfalab/core-components-tabs@10.0.4
+
+## 50.2.0
+
+### Minor Changes
+
+<sup><time>13.02.2026</time></sup>
+
+#### [#2022](https://github.com/core-ds/core-components/pull/2022)
+
+##### CDNIcon
+
+- Добавлена валидация имени иконки для предотвращения загрузки невалидных значений
+
+<sup><time>13.02.2026</time></sup>
+
+#### [#2032](https://github.com/core-ds/core-components/pull/2032)
+
+##### ProductCover
+
+- Добавлен пропс `textColor`, с помощью которого можно задать цвет для текстового контента номера и держателя карты (компонент `Single`)
+- Также с помощью `textColor` можно переопределить цвет текстового контента количества карт (компонент `Stack`)
+
+### Patch Changes
+
+<sup><time>13.02.2026</time></sup>
+
+#### [#2043](https://github.com/core-ds/core-components/pull/2043)
+
+##### UniversalModal
+
+- Небольшие исправления в механизме установки высоты компонента
+
+<sup><time>13.02.2026</time></sup>
+
+#### [#2068](https://github.com/core-ds/core-components/pull/2068)
+
+##### Markdown
+
+- Исправлена трансформация относительных ссылок
+
+<sup><time>13.02.2026</time></sup>
+
+#### [#2058](https://github.com/core-ds/core-components/pull/2058)
+
+##### BottomSheet
+
+- Исправлен визуальный скачок шторки при динамической смене `magneticAreasProp` (например, skeleton → content).
+- При изменении пропа временно отключается CSS transition для мгновенного перехода на новую позицию.
+
+- Обновлены зависимости
+    - @alfalab/core-components-cdn-icon@7.1.0
+    - @alfalab/core-components-universal-modal@3.0.2
+    - @alfalab/core-components-product-cover@3.1.0
+    - @alfalab/core-components-markdown@3.0.2
+    - @alfalab/core-components-bottom-sheet@8.0.3
+    - @alfalab/core-components-select@19.0.3
+    - @alfalab/core-components-select-with-tags@10.0.3
+    - @alfalab/core-components-tooltip@9.0.3
+    - @alfalab/core-components-custom-picker-button@4.0.3
+    - @alfalab/core-components-input-autocomplete@14.0.3
+    - @alfalab/core-components-international-phone-input@4.0.3
+    - @alfalab/core-components-intl-phone-input@11.0.3
+    - @alfalab/core-components-picker-button@13.0.3
+    - @alfalab/core-components-table@4.0.3
+    - @alfalab/core-components-gallery@7.0.3
+    - @alfalab/core-components-tabs@10.0.3
+
+## 50.1.0
+
+### Minor Changes
+
+<sup><time>09.02.2026</time></sup>
+
+#### [#2028](https://github.com/core-ds/core-components/pull/2028)
+
+##### SegmentedControl
+
+- Добавлен view `skeleton` для компонента `SegmentedControl`.
+
+### Patch Changes
+
+<sup><time>09.02.2026</time></sup>
+
+#### [#2055](https://github.com/core-ds/core-components/pull/2055)
+
+##### Select
+
+- Фикс мерцания высоты меню опций при открытии select
+
+<sup><time>09.02.2026</time></sup>
+
+#### [#2050](https://github.com/core-ds/core-components/pull/2050)
+
+##### BottomSheet
+
+- Учитываем `bottomAddons` как контент хедера и прокидываем в `NavigationBarPrivate`.
+
+- Обновлены зависимости
+    - @alfalab/core-components-segmented-control@3.1.0
+    - @alfalab/core-components-select@19.0.2
+    - @alfalab/core-components-bottom-sheet@8.0.2
+    - @alfalab/core-components-custom-picker-button@4.0.2
+    - @alfalab/core-components-input-autocomplete@14.0.2
+    - @alfalab/core-components-international-phone-input@4.0.2
+    - @alfalab/core-components-intl-phone-input@11.0.2
+    - @alfalab/core-components-picker-button@13.0.2
+    - @alfalab/core-components-select-with-tags@10.0.2
+    - @alfalab/core-components-table@4.0.2
+    - @alfalab/core-components-tooltip@9.0.2
+    - @alfalab/core-components-tabs@10.0.2
+    - @alfalab/core-components-gallery@7.0.2
+
+## 50.0.1
+
+### Patch Changes
+
+<sup><time>05.02.2026</time></sup>
+
+#### [#2047](https://github.com/core-ds/core-components/pull/2047)
+
+- Корректная версия `alfasans`-пакетов в `package.json`
+
+- Обновлены зависимости
+    - @alfalab/core-components-accordion@3.0.1
+    - @alfalab/core-components-action-button@3.0.1
+    - @alfalab/core-components-alert@6.0.1
+    - @alfalab/core-components-amount@5.0.1
+    - @alfalab/core-components-amount-input@9.0.1
+    - @alfalab/core-components-attach@8.0.1
+    - @alfalab/core-components-backdrop@5.0.1
+    - @alfalab/core-components-badge@7.0.1
+    - @alfalab/core-components-bank-card@7.0.1
+    - @alfalab/core-components-base-modal@7.0.1
+    - @alfalab/core-components-bottom-sheet@8.0.1
+    - @alfalab/core-components-button@13.0.1
+    - @alfalab/core-components-calendar@9.0.1
+    - @alfalab/core-components-calendar-input@12.0.1
+    - @alfalab/core-components-calendar-range@9.0.1
+    - @alfalab/core-components-calendar-with-skeleton@7.0.1
+    - @alfalab/core-components-card-image@5.0.1
+    - @alfalab/core-components-cdn-icon@7.0.1
+    - @alfalab/core-components-chart@5.0.1
+    - @alfalab/core-components-checkbox@6.0.1
+    - @alfalab/core-components-checkbox-group@6.0.1
+    - @alfalab/core-components-circular-progress-bar@5.0.1
+    - @alfalab/core-components-code-input@5.0.1
+    - @alfalab/core-components-collapse@6.0.1
+    - @alfalab/core-components-comment@4.0.1
+    - @alfalab/core-components-confirmation@15.0.1
+    - @alfalab/core-components-confirmation-v1@3.0.1
+    - @alfalab/core-components-custom-button@5.0.1
+    - @alfalab/core-components-custom-picker-button@4.0.1
+    - @alfalab/core-components-date-input@6.0.1
+    - @alfalab/core-components-date-range-input@5.0.1
+    - @alfalab/core-components-date-time-input@6.0.1
+    - @alfalab/core-components-divider@5.0.1
+    - @alfalab/core-components-drawer@7.0.1
+    - @alfalab/core-components-dropzone@6.0.1
+    - @alfalab/core-components-file-upload-item@8.0.1
+    - @alfalab/core-components-file-upload-item-v1@3.0.1
+    - @alfalab/core-components-filter-tag@7.0.1
+    - @alfalab/core-components-form-control@14.0.1
+    - @alfalab/core-components-gallery@7.0.1
+    - @alfalab/core-components-gap@3.0.1
+    - @alfalab/core-components-generic-wrapper@3.0.1
+    - @alfalab/core-components-global-store@4.0.1
+    - @alfalab/core-components-grid@5.0.1
+    - @alfalab/core-components-hatching-progress-bar@4.0.1
+    - @alfalab/core-components-icon-button@8.0.1
+    - @alfalab/core-components-icon-view@5.0.1
+    - @alfalab/core-components-indicator@4.0.1
+    - @alfalab/core-components-input@17.0.1
+    - @alfalab/core-components-input-autocomplete@14.0.1
+    - @alfalab/core-components-international-phone-input@4.0.1
+    - @alfalab/core-components-intl-phone-input@11.0.1
+    - @alfalab/core-components-keyboard-focusable@6.0.1
+    - @alfalab/core-components-link@7.0.1
+    - @alfalab/core-components-list@5.0.1
+    - @alfalab/core-components-list-header@5.0.1
+    - @alfalab/core-components-loader@5.0.1
+    - @alfalab/core-components-markdown@3.0.1
+    - @alfalab/core-components-masked-input@8.0.1
+    - @alfalab/core-components-modal@11.0.1
+    - @alfalab/core-components-mq@6.0.1
+    - @alfalab/core-components-navigation-bar@3.0.1
+    - @alfalab/core-components-navigation-bar-private@2.0.1
+    - @alfalab/core-components-notification@9.0.1
+    - @alfalab/core-components-notification-manager@7.0.1
+    - @alfalab/core-components-number-input@4.0.1
+    - @alfalab/core-components-page-indicator@3.0.1
+    - @alfalab/core-components-pagination@4.0.1
+    - @alfalab/core-components-pass-code@4.0.1
+    - @alfalab/core-components-pass-code-v1@3.0.1
+    - @alfalab/core-components-password-input@7.0.1
+    - @alfalab/core-components-pattern-lock@4.0.1
+    - @alfalab/core-components-pattern-lock-v1@3.0.1
+    - @alfalab/core-components-phone-input@9.0.1
+    - @alfalab/core-components-picker-button@13.0.1
+    - @alfalab/core-components-plate@9.0.1
+    - @alfalab/core-components-popover@8.0.1
+    - @alfalab/core-components-popup-sheet@3.0.1
+    - @alfalab/core-components-portal@5.0.1
+    - @alfalab/core-components-product-cover@3.0.1
+    - @alfalab/core-components-progress-bar@5.0.1
+    - @alfalab/core-components-pure-cell@6.0.1
+    - @alfalab/core-components-radio@6.0.1
+    - @alfalab/core-components-radio-group@6.0.1
+    - @alfalab/core-components-scrollbar@5.0.1
+    - @alfalab/core-components-segmented-control@3.0.1
+    - @alfalab/core-components-select@19.0.1
+    - @alfalab/core-components-select-with-tags@10.0.1
+    - @alfalab/core-components-shared@2.0.1
+    - @alfalab/core-components-side-panel@7.0.1
+    - @alfalab/core-components-skeleton@7.0.1
+    - @alfalab/core-components-slider@6.0.1
+    - @alfalab/core-components-slider-input@11.0.1
+    - @alfalab/core-components-sortable-list@3.0.1
+    - @alfalab/core-components-space@5.0.1
+    - @alfalab/core-components-spinner@6.0.1
+    - @alfalab/core-components-stack@7.0.1
+    - @alfalab/core-components-status@5.0.1
+    - @alfalab/core-components-status-badge@3.0.1
+    - @alfalab/core-components-stepped-progress-bar@4.0.1
+    - @alfalab/core-components-steps@3.0.1
+    - @alfalab/core-components-switch@6.0.1
+    - @alfalab/core-components-system-message@4.0.1
+    - @alfalab/core-components-tab-bar@4.0.1
+    - @alfalab/core-components-table@4.0.1
+    - @alfalab/core-components-tabs@10.0.1
+    - @alfalab/core-components-tag@10.0.1
+    - @alfalab/core-components-text@3.0.1
+    - @alfalab/core-components-textarea@10.0.1
+    - @alfalab/core-components-themes@15.0.1
+    - @alfalab/core-components-time-input@4.0.1
+    - @alfalab/core-components-toast@8.0.1
+    - @alfalab/core-components-toast-plate@9.0.1
+    - @alfalab/core-components-tooltip@9.0.1
+    - @alfalab/core-components-types@2.0.1
+    - @alfalab/core-components-typography@6.0.1
+    - @alfalab/core-components-underlay@3.0.1
+    - @alfalab/core-components-universal-date-input@4.0.1
+    - @alfalab/core-components-universal-modal@3.0.1
+    - @alfalab/core-components-vars@11.0.1
+    - @alfalab/core-components-with-suffix@6.0.1
+
+## 50.0.0
+
+### Major Changes
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1690](https://github.com/core-ds/core-components/pull/1690)
+
+##### ProgressBar
+
+- Удалены буквенные размеры компонента, которые были отмечены как `deprecated` в `core-components@44.x.x` (замените `s, m` на `4, 8` соответственно)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#2009](https://github.com/core-ds/core-components/pull/2009)
+
+##### Select, Select{Desktop,Mobile}, Option, Optgroup, OptionsList
+
+- Удалены `deprecated` значения пропа `size`. Для перехода используйте следующие соответствия:
+    - `'s'` -> `48`
+    - `'m'` -> `56`
+    - `'l'` -> `64`
+    - `'xl'` -> `72`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1638](https://github.com/core-ds/core-components/pull/1638)
+
+##### Button
+
+- Удален `view=link` и `view=ghost`, которые были помечены как `deprecated` в `core-components@45.x.x`
+- Удален `view=filled`, который был помечен как `deprecated` в `core-components@21.x.x`
+- Удалены буквенные размеры компонента, которые были отмечены как `deprecated` в `core-components@44.x.x` (замените `xxs, xs, s, m, l, xl` на `32, 40, 48, 56, 64, 72` соответственно)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1689](https://github.com/core-ds/core-components/pull/1689)
+
+##### Modal
+
+- Удалены буквенные размеры компонента, которые были отмечены как `deprecated` в `core-components@44.x.x` (замените `s, m, l, xl` на `500, 600, 800, 1140` соответственно)
+- Удален пропс `fullscreen`, который был отмечен как `deprecated` в `core-components@25.x.x`. Вместо него передавайте `fullscreen` в пропс `size`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1693](https://github.com/core-ds/core-components/pull/1693)
+
+##### SegmentedControl
+
+- Удалены буквенные размеры компонента, которые были отмечены как `deprecated` в `core-components@44.x.x` (замените `xs, xxs` на `40, 32` соответственно)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1645](https://github.com/core-ds/core-components/pull/1645)
+
+##### Radio
+
+- Удален пропс `inactive`, который был помечен как `deprecated` в `core-components@43.x.x`
+- Удалены буквенные размеры компонента, которые были отмечены как `deprecated` в `core-components@44.x.x` (замените `s, m` на `20, 24` соответственно)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1975](https://github.com/core-ds/core-components/pull/1975)
+
+##### DateRangeInput
+
+- Для `disabled` и `readOnly` состояний добавлено отображение иконки замка
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1975](https://github.com/core-ds/core-components/pull/1975)
+
+##### SelectWithTags
+
+- Для `disabled` и `readOnly` состояний добавлено отображение иконки замка
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1685](https://github.com/core-ds/core-components/pull/1685)
+
+##### FromControl
+
+Удалены буквенные размеры компонента, которые были отмечены как `deprecated` в `core-components@44.x.x` (замените `s, m, l, xl` на `48, 56, 64, 72` соответственно)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1855](https://github.com/core-ds/core-components/pull/1855)
+
+##### SliderInput
+
+- Удален пропс `lockLimit`, который был добавлен в `core-components@48.0`<br/>
+  Данный пропс использовался для установки значений в пределах указанных min/max границ при `blur` событии.
+  Было обнаружено, что значения в компоненте могут вести себя непредсказуемо если одновременно использовать onBlur, lockLimit, а также при мутации передаваемого value.<br/>
+  Чтобы реализовать установку значения по границам - используйте обработчик `onBlur`.
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1635](https://github.com/core-ds/core-components/pull/1635)
+
+##### BaseModal
+
+- Удалён matches полифил для поддержки работы focusLock в ie 11
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1737](https://github.com/core-ds/core-components/pull/1737)
+
+##### Themes
+
+- Удалены неиспользуемые значения тем для BottomSheet
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1989](https://github.com/core-ds/core-components/pull/1989)
+
+###### Alfa Interface Sans
+
+Добавлен вариант `@alfalab/core-components` со шрифтом `Alfa Interface Sans`
+
+Для перехода на него необходимо установить:
+
+```sh
+yarn add @alfalab/core-components@alfasans
+```
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1975](https://github.com/core-ds/core-components/pull/1975)
+
+##### Input
+
+- Для `disabled` и `readOnly` состояний добавлено отображение иконки замка
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1645](https://github.com/core-ds/core-components/pull/1645)
+
+##### Checkbox
+
+- Удален пропс `inactive`, который был помечен как `deprecated` в `core-components@43.x.x`
+- Удалены буквенные размеры компонента, которые были отмечены как `deprecated` в `core-components@44.x.x` (замените `s, m` на `20 и 24` соответственно)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1989](https://github.com/core-ds/core-components/pull/1989)
+
+##### Typography.{Text,Title,TitleMobile}
+
+- Проп `font` помечен как `deprecated`
+- Проп `font`, значения которого включает в себя `"alfasans"`, не имеет эффекта для шрифта `Alfa Interface Sans`, но для него сохраняется обратная совместимость по следующему принципу:
+    - для компонента `Text`:
+        1. для значения `font="alfasans"` соотвествует системный шрифт
+    - для компонентов `Title` и `TitleMobile`:
+        1. для значения `font="alfasans"` соотвествует шрифт `Styrene`
+        2. для значения `font={ font: 'alfasans', systemCompat: boolean }` в зависимости от значения параметра `systemCompat`: `true` - системный шрифт, `false` - шрифт `Styrene`
+- Для использования компонентов `Typography.{Text,Title,TitleMobile}` со шрифтом `Alfa Interface Sans` необходимо установить соответствующий пакет (пакеты)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1961](https://github.com/core-ds/core-components/pull/1961)
+
+##### AmountInput
+
+- Осуществлен переход на [maskito](https://github.com/taiga-family/maskito)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1646](https://github.com/core-ds/core-components/pull/1646)
+
+##### DropZone
+
+Удален пропс `overlayVisible`, который был помечен как `deprecated` в `core-components@15.x.x`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1975](https://github.com/core-ds/core-components/pull/1975)
+
+##### Select
+
+- Для `disabled` и `readOnly` состояний добавлено отображение иконки замка
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1975](https://github.com/core-ds/core-components/pull/1975)
+
+##### UniversalDateInput
+
+- Для `disabled` и `readOnly` состояний добавлено отображение иконки замка
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1853](https://github.com/core-ds/core-components/pull/1853)
+
+##### Typography
+
+- Исправление атомарного экспорта Text => TypographyText
+- Исправление атомарного экспорта Title => TypographyTitle
+- Исправление атомарного экспорта TitleResponsive => TypographyTitleResponsive
+- Исправление атомарного экспорта TitleMobile => TypographyTitleMobile
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1975](https://github.com/core-ds/core-components/pull/1975)
+
+##### PasswordInput
+
+- Для `disabled` и `readOnly` состояний добавлено отображение иконки замка
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1851](https://github.com/core-ds/core-components/pull/1851)
+
+##### PortalContext
+
+- Удалён глобальный провайдер `PortalContext`, используйте вместо него актуальный пакет `@alfalab/core-components-config` ([инструкция](?path=/docs/portal--docs))
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#2009](https://github.com/core-ds/core-components/pull/2009)
+
+##### InternationalPhoneInput, InternationalPhoneInput{Desktop,Mobile}
+
+- Удалены `deprecated` значения пропа `size`. Для перехода используйте следующие соответствия:
+    - `'s'` -> `48`
+    - `'m'` -> `56`
+    - `'l'` -> `64`
+    - `'xl'` -> `72`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#2009](https://github.com/core-ds/core-components/pull/2009)
+
+##### CSS переменные
+
+- Удалены следующие css переменные, отвечающие за настройку шрифта:
+    - `--bottom-sheet-subtitle-font-family`
+    - `--bottom-sheet-subtitle-font-size`
+    - `--bottom-sheet-subtitle-font-weight`
+    - `--bottom-sheet-title-font-family`
+    - `--bottom-sheet-title-font-size`
+    - `--bottom-sheet-title-font-weight`
+    - `--button-font-family`
+    - `--button-font-weight`
+    - `--calendar-month-only-header-font-family`
+    - `--calendar-month-only-header-font-size`
+    - `--calendar-month-only-header-font-weight`
+    - `--circular-progress-bar-font-family`
+    - `--circular-progress-bar-font-weight`
+    - `--code-input-font-family`
+    - `--code-input-font-size`
+    - `--code-input-font-weight`
+    - `--confirmation-header-desktop-font-family`
+    - `--confirmation-header-desktop-font-size`
+    - `--confirmation-header-desktop-font-weight`
+    - `--confirmation-header-font-feature-settings`
+    - `--confirmation-header-mobile-font-family`
+    - `--confirmation-header-mobile-font-size`
+    - `--confirmation-header-mobile-font-weight`
+    - `--confirmation-input-font-family`
+    - `--confirmation-input-font-size`
+    - `--confirmation-input-font-weight`
+    - `--confirmation-text-font-family`
+    - `--confirmation-text-font-size`
+    - `--confirmation-text-font-weight`
+    - `--confirmation-title-font-family`
+    - `--confirmation-title-font-feature-settings`
+    - `--confirmation-title-font-size`
+    - `--confirmation-title-font-weight`
+    - `--form-control-font-family`
+    - `--modal-header-desktop-font-family`
+    - `--modal-header-desktop-font-weight`
+    - `--modal-header-mobile-font-family`
+    - `--modal-header-mobile-font-size`
+    - `--modal-header-mobile-font-weight`
+    - `--modal-l-header-desktop-font-size`
+    - `--modal-s-header-desktop-font-size`
+    - `--primary-tablist-font-feature-settings`
+    - `--primary-tablist-l-font-family`
+    - `--primary-tablist-l-font-size`
+    - `--primary-tablist-l-font-weight`
+    - `--primary-tablist-m-font-family`
+    - `--primary-tablist-m-font-size`
+    - `--primary-tablist-m-font-weight`
+    - `--primary-tablist-mobile-font-family`
+    - `--primary-tablist-mobile-font-size`
+    - `--primary-tablist-mobile-font-weight`
+    - `--primary-tablist-s-font-family`
+    - `--primary-tablist-s-font-size`
+    - `--primary-tablist-s-font-weight`
+    - `--primary-tablist-xl-font-family`
+    - `--primary-tablist-xl-font-size`
+    - `--primary-tablist-xl-font-weight`
+    - `--side-panel-header-desktop-font-family`
+    - `--side-panel-header-desktop-font-weight`
+    - `--side-panel-header-mobile-font-family`
+    - `--side-panel-header-mobile-font-size`
+    - `--side-panel-header-mobile-font-weight`
+    - `--side-panel-s-header-desktop-font-size`
+    - `--slider-input-font-weight`
+    - `--sys-message-desktop-title-font-size`
+    - `--sys-message-desktop-title-font-weight`
+    - `--sys-message-mobile-title-font-size`
+    - `--sys-message-mobile-title-font-weight`
+    - `--sys-message-title-font-family`
+    - `--toast-plate-title-font-weight`
+    - `--universal-modal-header-desktop-font-family`
+    - `--universal-modal-header-desktop-font-weight`
+    - `--universal-modal-header-mobile-font-family`
+    - `--universal-modal-header-mobile-font-size`
+    - `--universal-modal-header-mobile-font-weight`
+
+- Темизации, использовавшие указанные переменные, приведены к дизайну по-умолчанию
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1975](https://github.com/core-ds/core-components/pull/1975)
+
+##### InternationalPhoneInput
+
+- Для `disabled` и `readOnly` состояний добавлено отображение иконки замка
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1636](https://github.com/core-ds/core-components/pull/1636)
+
+##### BottomSheet
+
+- Удален пропс `ignoreScreenChange`, который был объявлен как `deprecated` в `core-components@29.x.x`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1620](https://github.com/core-ds/core-components/pull/1620)
+
+##### Shared
+
+- Импорты browser и os утилит заменены с компаунд на атомарные
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1643](https://github.com/core-ds/core-components/pull/1643)
+
+##### ToastPlate
+
+- Удалены параметры `negative | positive | attention` для пропса badge, которые были помечены как `deprecated` в `core-components@45.x.x`
+- Исправление экспорта модификатора dataTestId
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1975](https://github.com/core-ds/core-components/pull/1975)
+
+##### DateTimeInput
+
+- Для `disabled` и `readOnly` состояний добавлено отображение иконки замка
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1623](https://github.com/core-ds/core-components/pull/1623)
+
+##### SidePanel
+
+- Удалены десктоп, мобайл импорты из корневого пути импорта. Они доступы по стандартным /desktop и /mobile путям импорта
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1899](https://github.com/core-ds/core-components/pull/1899)
+
+##### TabBar
+
+- Исправление типизации компонента
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1688](https://github.com/core-ds/core-components/pull/1688)
+
+##### Indicator
+
+- Удалены буквенные размеры компонента, которые были отмечены как `deprecated` в` core-components@44.x.x` (замените `xs, s, m, l` на `8, 16, 20, 24, 32, 40` соответственно)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1529](https://github.com/core-ds/core-components/pull/1529)
+
+##### Vars
+
+- Удалён `deprecated` набор цветов `colors-transparent.css`
+- Если в вашем проекте используется данная палитра, воспользуйтесь кодмодом `50-replace-transparent-color-vars`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1694](https://github.com/core-ds/core-components/pull/1694)
+
+##### Slider
+
+- Удалены буквенные размеры компонента, которые были отмечены как `deprecated` в `core-components@44.x.x` (замените `s, m` на `2, 4` соответственно)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1639](https://github.com/core-ds/core-components/pull/1639)
+
+##### Vars
+
+- Удалён `deprecated` набор цветов `colors.css`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1575](https://github.com/core-ds/core-components/pull/1575)
+
+##### Typography
+
+- Удален тип пропса `view` - `component`. Используйте `component-primary`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#2009](https://github.com/core-ds/core-components/pull/2009)
+
+###### Tag, Tag{Desktop,Mobile}
+
+- Удалены `deprecated` значения пропа `size`. Для перехода используйте следующие соответствия:
+    - `'xxs'` -> `32`
+    - `'xs'` -> `40`
+    - `'s'` -> `48`
+    - `'m'` -> `56`
+    - `'l'` -> `64`
+    - `'xl'` -> `72`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1638](https://github.com/core-ds/core-components/pull/1638)
+
+##### ActionButton
+
+- Удалены буквенные размеры компонента, которые были отмечены как `deprecated` в `core-components@44.x.x` (замените `s` на `48` соответственно)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#2030](https://github.com/core-ds/core-components/pull/2030)
+
+##### Button
+
+- Удален `view='tertiary'` у компонента `Button`, используйте `view='outlined'`.
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#2009](https://github.com/core-ds/core-components/pull/2009)
+
+##### Types
+
+- Тип `GapType` переведен на числовые значения:
+    - `'3xs'` -> `2`
+    - `'2xs'` -> `4`
+    - `'xs'` -> `8`
+    - `'s'` -> `12`
+    - `'m'` -> `16`
+    - `'l'` -> `20`
+    - `'xl'` -> `24`
+    - `'2xl'` -> `32`
+    - `'3xl'` -> `40`
+    - `'4xl'` -> `48`
+    - `'5xl'` -> `64`
+    - `'6xl'` -> `72`
+    - `'7xl'` -> `96`
+    - `'8xl'` -> `128`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1672](https://github.com/core-ds/core-components/pull/1672)
+
+##### UniversalModal
+
+- Удалены компоненты для внешнего использования `Arrow` и `Cross`. Данные компоненты остались от промежуточной реализации `UniversalModal`
+- Изменена высота по умолчанию для центральной модалки на `hugContent`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1624](https://github.com/core-ds/core-components/pull/1624)
+
+##### Tooltip
+
+- Добавлены `data-test-id` для составляющих компонента `Tooltip`. Для контента тултипа теперь используется модификатор `${dataTestId}-content`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1691](https://github.com/core-ds/core-components/pull/1691)
+
+##### PureCell
+
+- Удален пропс `color` для `amount-title` который был отмечен как `deprecated` в `core-components@42.x.x`. Вместо него используйте `titleProps.color`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1975](https://github.com/core-ds/core-components/pull/1975)
+
+##### NumberInput
+
+- Для `disabled` и `readOnly` состояний добавлено отображение иконки замка
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#2009](https://github.com/core-ds/core-components/pull/2009)
+
+###### Underlay
+
+- Проп `padding` переведен на числовой тип. Для перехода используйте следующие соответствия:
+    - `'3xs'` -> `2`
+    - `'2xs'` -> `4`
+    - `'xs'` -> `8`
+    - `'s'` -> `12`
+    - `'m'` -> `16`
+    - `'l'` -> `20`
+    - `'xl'` -> `24`
+    - `'2xl'` -> `32`
+    - `'3xl'` -> `40`
+    - `'4xl'` -> `48`
+    - `'5xl'` -> `64`
+    - `'6xl'` -> `72`
+
+- Проп `borderSize` на числовой тип. Для перехода используйте следующие соответствия:
+    - `'xs'` -> `2`
+    - `'s'` -> `4`
+    - `'m'` -> `8`
+    - `'l'` -> `12`
+    - `'xl'` -> `16`
+    - `'xxl'` -> `20`
+    - `'3xl'` -> `24`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1899](https://github.com/core-ds/core-components/pull/1899)
+
+##### Markdown
+
+- Обновлена библиотека `react-markdown@9.1.0`
+- Исправлена ошибка связанная с неправильной структурой `DOM` элементов
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1841](https://github.com/core-ds/core-components/pull/1841)
+
+- Обновлен `date-fns` до `4` версии
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1975](https://github.com/core-ds/core-components/pull/1975)
+
+##### AmountInput
+
+- Для `disabled` и `readOnly` состояний добавлено отображение иконки замка
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1854](https://github.com/core-ds/core-components/pull/1854)
+
+##### FilterTag
+
+- Удален пропс `variant`, который был объявлен как `deprecated` в `core-components@38.x.x`
+- Удалены буквенные варианты пропса `size`, которые были объявлены как `deprecated` в `core-components@44.x.x` (замените `xxs, xs, s` на `32, 40, 48` соответственно)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1989](https://github.com/core-ds/core-components/pull/1989)
+
+##### CSS переменные:
+
+- Удалены следующие файлы стилей:
+    - `alfasans-index.css`
+    - `alfasans-typography.css`
+    - `bundle/alfasans-click.css`
+    - `bundle/alfasans-corp.css`
+    - `bundle/alfasans-intranet.css`
+    - `no-typography.css`
+- Для использования стилей со шрифтом `Alfa Interface Sans` необходимо установить соответствующий пакет (пакеты)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1687](https://github.com/core-ds/core-components/pull/1687)
+
+##### Gap
+
+- Удалены буквенные размеры компонента, которые были отмечены как `deprecated` в `core-components@44.x.x` (замените `3xs, 2xs, xs, s, m, l, xl, 2xl, 3xl, 4xl, 5xl, 6xl, 7xl, 8xl` на `2, 4, 8, 12, 16, 20, 24, 26, 28, 32, 40, 48, 64, 72, 96, 128, 256` соответственно)
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1686](https://github.com/core-ds/core-components/pull/1686)
+
+##### Tooltip
+
+- Удалён пропс `hasCloser`, который был отмечен как `deprecated` в `core-components@27.x.x`. Используйте вместо него `bottomSheetProps.hasCloser`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1648](https://github.com/core-ds/core-components/pull/1648)
+
+##### CircularProgressBar
+
+- Удалены буквенные размеры компонента, которые были отмечены как `deprecated` в `core-components@44.x.x`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#2009](https://github.com/core-ds/core-components/pull/2009)
+
+###### SortableList
+
+- Проп `padding` переведен на числовые значения
+    - `'3xs'` -> `2`
+    - `'2xs'` -> `4`
+    - `'xs'` -> `8`
+    - `'s'` -> `12`
+    - `'m'` -> `16`
+    - `'l'` -> `20`
+- Проп `borderRadius` переведен на числовые значения
+    - `'m'` -> `8`
+    - `'l'` -> `12`
+    - `'xl'` -> `16`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1975](https://github.com/core-ds/core-components/pull/1975)
+
+##### InputAutocomplete
+
+- Для `disabled` и `readOnly` состояний добавлено отображение иконки замка
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1314](https://github.com/core-ds/core-components/pull/1314)
+
+##### Plate
+
+- Добавлено новое свойство `buttonsContainerClassName`, отвечающее за дополнительный класс для контейнера кнопок. Ранее класс контейнера кнопок и самим кнопкам передавался через свойство `buttonsClassName`. Теперь `buttonsClassName` отвечает только за дополнительный класс кнопок
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1695](https://github.com/core-ds/core-components/pull/1695)
+
+##### Switch
+
+- Удалён пропс `inactive`, который был отмечен как `deprecated` в `core-components@43.x.x`. Вместо него используйте пропс `disabled`
+
+### Minor Changes
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#2009](https://github.com/core-ds/core-components/pull/2009)
+
+##### Text
+
+- Добавлены недостающие текстовые стили `'accent-tagline'`, `'action-tagline'` и `'paragraph-tagline'`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#2009](https://github.com/core-ds/core-components/pull/2009)
+
+##### ToastPlate, ToastPlate{Desktop,Mobile}
+
+- Добавлен проп `boldTitle` для управления жирностью заголовка
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1899](https://github.com/core-ds/core-components/pull/1899)
+
+##### Notification
+
+- Добавлен пропс `containerRef`, для получения ссылки на контейнер компонента
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#2009](https://github.com/core-ds/core-components/pull/2009)
+
+##### Types
+
+- В тип `TypographyType` добавлены недостающие текстовые стили `'accent-tagline'`, `'action-tagline'` и `'paragraph-tagline'`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#2009](https://github.com/core-ds/core-components/pull/2009)
+
+###### Input, Input{Desktop,Mobile}
+
+- Добавлен проп `bold` для управления жирностью текста и плейсхолдера
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#2009](https://github.com/core-ds/core-components/pull/2009)
+
+##### Vars
+
+- Добавлены палитры `colors-go.css` и `colors-go-dark.css`
+- Обновление `ui-primitives@35.3.0`
+
+### Patch Changes
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1898](https://github.com/core-ds/core-components/pull/1898)
+
+- Обновление `@alfalab/icons-*` библиотек
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1899](https://github.com/core-ds/core-components/pull/1899)
+
+##### NumberInput
+
+- Исправление типизации пропса `Input`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1899](https://github.com/core-ds/core-components/pull/1899)
+
+##### PassCode
+
+- Исправлена ошибка `findDOMNode`
+- Исправлена ошибка `React key`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1899](https://github.com/core-ds/core-components/pull/1899)
+
+##### CustomPickerButton
+
+- Исправление типизации внутреннего компонента `Field`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1899](https://github.com/core-ds/core-components/pull/1899)
+
+##### InternationalPhoneInput
+
+- Исправлена `autoComplete` ошибка
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1898](https://github.com/core-ds/core-components/pull/1898)
+
+- Добавлена поддержка `React@19.0.0`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1899](https://github.com/core-ds/core-components/pull/1899)
+
+##### Drawer
+
+- Исправлена ошибка `findDOMNode`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1899](https://github.com/core-ds/core-components/pull/1899)
+
+##### PassCodeV1
+
+- Исправлена ошибка `findDOMNode`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1899](https://github.com/core-ds/core-components/pull/1899)
+
+##### CalendarWithSkeleton
+
+- Исправлена ошибка `findDOMNode`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1899](https://github.com/core-ds/core-components/pull/1899)
+
+##### NotificationManager
+
+- Исправлена ошибка `findDOMNode`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1899](https://github.com/core-ds/core-components/pull/1899)
+
+##### Calendar
+
+- Исправлена ошибка `findDOMNode`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1899](https://github.com/core-ds/core-components/pull/1899)
+
+- Обновление типов `types/react-transition-group`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#2009](https://github.com/core-ds/core-components/pull/2009)
+
+##### Tabs
+
+- Уточнена типизация пропа `textStyle`
+
+<sup><time>04.02.2026</time></sup>
+
+#### [#1899](https://github.com/core-ds/core-components/pull/1899)
+
+##### Chart
+
+- Обновлена библиотека `recharts@2.15.4`
+- Исправлены ошибки связанные с передачей `key`
+
+- Обновлены зависимости
+    - @alfalab/core-components-attach@8.0.0
+    - @alfalab/core-components-progress-bar@5.0.0
+    - @alfalab/core-components-select@19.0.0
+    - @alfalab/core-components-international-phone-input@4.0.0
+    - @alfalab/core-components-navigation-bar-private@2.0.0
+    - @alfalab/core-components-universal-date-input@4.0.0
+    - @alfalab/core-components-file-upload-item-v1@3.0.0
+    - @alfalab/core-components-date-range-input@5.0.0
+    - @alfalab/core-components-file-upload-item@8.0.0
+    - @alfalab/core-components-intl-phone-input@11.0.0
+    - @alfalab/core-components-select-with-tags@10.0.0
+    - @alfalab/core-components-confirmation-v1@3.0.0
+    - @alfalab/core-components-date-time-input@6.0.0
+    - @alfalab/core-components-universal-modal@3.0.0
+    - @alfalab/core-components-calendar-input@12.0.0
+    - @alfalab/core-components-navigation-bar@3.0.0
+    - @alfalab/core-components-password-input@7.0.0
+    - @alfalab/core-components-picker-button@13.0.0
+    - @alfalab/core-components-product-cover@3.0.0
+    - @alfalab/core-components-sortable-list@3.0.0
+    - @alfalab/core-components-number-input@4.0.0
+    - @alfalab/core-components-pass-code-v1@3.0.0
+    - @alfalab/core-components-status-badge@3.0.0
+    - @alfalab/core-components-toast-plate@9.0.0
+    - @alfalab/core-components-filter-tag@7.0.0
+    - @alfalab/core-components-pagination@4.0.0
+    - @alfalab/core-components-accordion@3.0.0
+    - @alfalab/core-components-bank-card@7.0.0
+    - @alfalab/core-components-pass-code@4.0.0
+    - @alfalab/core-components-calendar@9.0.0
+    - @alfalab/core-components-collapse@6.0.0
+    - @alfalab/core-components-dropzone@6.0.0
+    - @alfalab/core-components-gallery@7.0.0
+    - @alfalab/core-components-input@17.0.0
+    - @alfalab/core-components-plate@9.0.0
+    - @alfalab/core-components-steps@3.0.0
+    - @alfalab/core-components-tabs@10.0.0
+    - @alfalab/core-components-alert@6.0.0
+    - @alfalab/core-components-amount-input@9.0.0
+    - @alfalab/core-components-base-modal@7.0.0
+    - @alfalab/core-components-bottom-sheet@8.0.0
+    - @alfalab/core-components-button@13.0.0
+    - @alfalab/core-components-calendar-range@9.0.0
+    - @alfalab/core-components-calendar-with-skeleton@7.0.0
+    - @alfalab/core-components-confirmation@15.0.0
+    - @alfalab/core-components-custom-button@5.0.0
+    - @alfalab/core-components-custom-picker-button@4.0.0
+    - @alfalab/core-components-date-input@6.0.0
+    - @alfalab/core-components-drawer@7.0.0
+    - @alfalab/core-components-icon-button@8.0.0
+    - @alfalab/core-components-input-autocomplete@14.0.0
+    - @alfalab/core-components-masked-input@8.0.0
+    - @alfalab/core-components-modal@11.0.0
+    - @alfalab/core-components-notification@9.0.0
+    - @alfalab/core-components-notification-manager@7.0.0
+    - @alfalab/core-components-pattern-lock@4.0.0
+    - @alfalab/core-components-pattern-lock-v1@3.0.0
+    - @alfalab/core-components-phone-input@9.0.0
+    - @alfalab/core-components-popover@8.0.0
+    - @alfalab/core-components-popup-sheet@3.0.0
+    - @alfalab/core-components-portal@5.0.0
+    - @alfalab/core-components-pure-cell@6.0.0
+    - @alfalab/core-components-side-panel@7.0.0
+    - @alfalab/core-components-slider-input@11.0.0
+    - @alfalab/core-components-table@4.0.0
+    - @alfalab/core-components-time-input@4.0.0
+    - @alfalab/core-components-toast@8.0.0
+    - @alfalab/core-components-tooltip@9.0.0
+    - @alfalab/core-components-with-suffix@6.0.0
+    - @alfalab/core-components-text@3.0.0
+    - @alfalab/core-components-segmented-control@3.0.0
+    - @alfalab/core-components-radio@6.0.0
+    - @alfalab/core-components-form-control@14.0.0
+    - @alfalab/core-components-textarea@10.0.0
+    - @alfalab/core-components-themes@15.0.0
+    - @alfalab/core-components-config@1.1.0
+    - @alfalab/core-components-checkbox@6.0.0
+    - @alfalab/core-components-circular-progress-bar@5.0.0
+    - @alfalab/core-components-hatching-progress-bar@4.0.0
+    - @alfalab/core-components-stepped-progress-bar@4.0.0
+    - @alfalab/core-components-keyboard-focusable@6.0.0
+    - @alfalab/core-components-generic-wrapper@3.0.0
+    - @alfalab/core-components-checkbox-group@6.0.0
+    - @alfalab/core-components-page-indicator@3.0.0
+    - @alfalab/core-components-system-message@4.0.0
+    - @alfalab/core-components-action-button@3.0.0
+    - @alfalab/core-components-stack-context@1.0.1
+    - @alfalab/core-components-list-header@5.0.0
+    - @alfalab/core-components-radio-group@6.0.0
+    - @alfalab/core-components-card-image@5.0.0
+    - @alfalab/core-components-code-input@5.0.0
+    - @alfalab/core-components-typography@6.0.0
+    - @alfalab/core-components-icon-view@5.0.0
+    - @alfalab/core-components-indicator@4.0.0
+    - @alfalab/core-components-scrollbar@5.0.0
+    - @alfalab/core-components-backdrop@5.0.0
+    - @alfalab/core-components-cdn-icon@7.0.0
+    - @alfalab/core-components-markdown@3.0.0
+    - @alfalab/core-components-skeleton@7.0.0
+    - @alfalab/core-components-underlay@3.0.0
+    - @alfalab/core-components-comment@4.0.0
+    - @alfalab/core-components-divider@5.0.0
+    - @alfalab/core-components-spinner@6.0.0
+    - @alfalab/core-components-tab-bar@4.0.0
+    - @alfalab/core-components-amount@5.0.0
+    - @alfalab/core-components-loader@5.0.0
+    - @alfalab/core-components-shared@2.0.0
+    - @alfalab/core-components-slider@6.0.0
+    - @alfalab/core-components-status@5.0.0
+    - @alfalab/core-components-switch@6.0.0
+    - @alfalab/core-components-badge@7.0.0
+    - @alfalab/core-components-chart@5.0.0
+    - @alfalab/core-components-space@5.0.0
+    - @alfalab/core-components-stack@7.0.0
+    - @alfalab/core-components-grid@5.0.0
+    - @alfalab/core-components-link@7.0.0
+    - @alfalab/core-components-list@5.0.0
+    - @alfalab/core-components-gap@3.0.0
+    - @alfalab/core-components-tag@10.0.0
+    - @alfalab/core-components-mq@6.0.0
+    - @alfalab/core-components-types@2.0.0
+    - @alfalab/core-components-vars@11.0.0
+    - @alfalab/core-components-global-store@4.0.0
+
+## 49.15.0
+
+### Minor Changes
+
+<sup><time>30.01.2026</time></sup>
+
+#### [#2033](https://github.com/core-ds/core-components/pull/2033)
+
+##### PureCell.Text
+
+- Добавлен view 'component-secondary'.
+
+### Patch Changes
+
+<sup><time>30.01.2026</time></sup>
+
+#### [#2027](https://github.com/core-ds/core-components/pull/2027)
+
+##### NavigationBarPrivate
+
+- Исправлен trim заголовка для размера compact
+
+<sup><time>30.01.2026</time></sup>
+
+#### [#2029](https://github.com/core-ds/core-components/pull/2029)
+
+##### Button
+
+- Помечен как deprecated `view='tertiary'`, использовать `view='outlined'`.
+
+- Обновлены зависимости
+    - @alfalab/core-components-navigation-bar-private@1.1.6
+    - @alfalab/core-components-button@12.1.1
+    - @alfalab/core-components-pure-cell@5.1.0
+    - @alfalab/core-components-bottom-sheet@7.4.3
+    - @alfalab/core-components-modal@10.0.10
+    - @alfalab/core-components-popup-sheet@2.0.12
+    - @alfalab/core-components-side-panel@6.1.1
+    - @alfalab/core-components-universal-modal@2.0.12
+    - @alfalab/core-components-attach@7.1.1
+    - @alfalab/core-components-calendar@8.0.10
+    - @alfalab/core-components-confirmation@14.3.2
+    - @alfalab/core-components-confirmation-v1@2.0.5
+    - @alfalab/core-components-custom-button@4.1.1
+    - @alfalab/core-components-gallery@6.0.13
+    - @alfalab/core-components-icon-button@7.0.5
+    - @alfalab/core-components-input@16.0.5
+    - @alfalab/core-components-navigation-bar@2.0.5
+    - @alfalab/core-components-pass-code@3.0.4
+    - @alfalab/core-components-pass-code-v1@2.0.4
+    - @alfalab/core-components-pattern-lock@3.0.4
+    - @alfalab/core-components-pattern-lock-v1@2.0.4
+    - @alfalab/core-components-picker-button@12.1.1
+    - @alfalab/core-components-plate@8.2.1
+    - @alfalab/core-components-product-cover@2.0.5
+    - @alfalab/core-components-select@18.2.9
+    - @alfalab/core-components-table@3.0.12
+    - @alfalab/core-components-tooltip@8.0.12
+    - @alfalab/core-components-select-with-tags@9.0.12
+    - @alfalab/core-components-calendar-input@11.0.11
+    - @alfalab/core-components-calendar-range@8.0.11
+    - @alfalab/core-components-calendar-with-skeleton@6.0.10
+    - @alfalab/core-components-date-range-input@4.0.11
+    - @alfalab/core-components-date-time-input@5.0.11
+    - @alfalab/core-components-universal-date-input@3.1.1
+    - @alfalab/core-components-custom-picker-button@3.1.1
+    - @alfalab/core-components-file-upload-item@7.3.1
+    - @alfalab/core-components-file-upload-item-v1@2.0.6
+    - @alfalab/core-components-number-input@3.0.6
+    - @alfalab/core-components-password-input@6.0.6
+    - @alfalab/core-components-tabs@9.2.9
+    - @alfalab/core-components-toast-plate@8.0.5
+    - @alfalab/core-components-amount-input@8.1.6
+    - @alfalab/core-components-date-input@5.0.5
+    - @alfalab/core-components-input-autocomplete@13.1.1
+    - @alfalab/core-components-international-phone-input@3.2.9
+    - @alfalab/core-components-masked-input@7.0.5
+    - @alfalab/core-components-slider-input@10.1.3
+    - @alfalab/core-components-time-input@3.0.5
+    - @alfalab/core-components-with-suffix@5.0.5
+    - @alfalab/core-components-alert@5.0.6
+    - @alfalab/core-components-intl-phone-input@10.0.12
+    - @alfalab/core-components-notification@8.0.5
+    - @alfalab/core-components-toast@7.0.5
+    - @alfalab/core-components-bank-card@6.0.5
+    - @alfalab/core-components-phone-input@8.0.5
+    - @alfalab/core-components-notification-manager@6.0.5
+
+## 49.14.0
+
+### Minor Changes
+
+<sup><time>23.01.2026</time></sup>
+
+#### [#1947](https://github.com/core-ds/core-components/pull/1947)
+
+##### UniversalDateInput
+
+- Изменены значения border-radius во всех темах на 16px кроме site.
+
+<sup><time>23.01.2026</time></sup>
+
+#### [#2021](https://github.com/core-ds/core-components/pull/2021)
+
+##### FileUploadItem
+
+- Показываем иконку загрузки, когда есть пропс `onDownload`
+
+<sup><time>23.01.2026</time></sup>
+
+#### [#2017](https://github.com/core-ds/core-components/pull/2017)
+
+### InputAutocomplete
+
+- Разрешили передавать кастомный `Field` в `InputAutocomplete` для desktop и mobile.
+- Добавили проброс `Search` и `searchProps` для мобильной версии.
+
+<sup><time>23.01.2026</time></sup>
+
+#### [#1946](https://github.com/core-ds/core-components/pull/1946)
+
+##### Attach, Button, CustomButton, PickerButton, CustomPickerButton, SidePanel
+
+- Изменены border-radius во всех темах в desktop версии
+
+<sup><time>23.01.2026</time></sup>
+
+#### [#1946](https://github.com/core-ds/core-components/pull/1946)
+
+##### Plate
+
+- Обновлены скругления для Plate компонента и добавлен prop `borderRadius` для задания произвольного радиуса (desktop/mobile)
+
+### Patch Changes
+
+<sup><time>23.01.2026</time></sup>
+
+#### [#1935](https://github.com/core-ds/core-components/pull/1935)
+
+##### CodeInput
+
+- Изменено скругление компонента
+
+<sup><time>23.01.2026</time></sup>
+
+#### [#1937](https://github.com/core-ds/core-components/pull/1937)
+
+##### Select
+
+- Изменено скругление OptionsList для desktop (не затрагивает тему site)
+
+<sup><time>23.01.2026</time></sup>
+
+#### [#2014](https://github.com/core-ds/core-components/pull/2014)
+
+##### Themes
+
+- Исправлены `inverted` цвета для темы `site` компонента `switch`
+- Исправлены `inverted` цвета для темы `site` компонента `radio`
+- Исправлены `inverted` цвета для темы `site` компонента `checkbox`
+
+<sup><time>23.01.2026</time></sup>
+
+#### [#1935](https://github.com/core-ds/core-components/pull/1935)
+
+##### Input
+
+- Изменено скругление для desktop (не затрагивает тему site)
+
+<sup><time>23.01.2026</time></sup>
+
+#### [#2016](https://github.com/core-ds/core-components/pull/2016)
+
+##### Themes
+
+- Исправлены скругления и отступ списка опций для темы `site`
+
+<sup><time>23.01.2026</time></sup>
+
+#### [#1946](https://github.com/core-ds/core-components/pull/1946)
+
+##### Tag, FilterTag
+
+- Обновлены скругления для Tag и FilterTag компонентов в десктопной версии
+
+<sup><time>23.01.2026</time></sup>
+
+#### [#1935](https://github.com/core-ds/core-components/pull/1935)
+
+##### NumberInput
+
+- Изменено скругление степпера
+
+- Обновлены зависимости
+    - @alfalab/core-components-code-input@4.1.1
+    - @alfalab/core-components-select@18.2.8
+    - @alfalab/core-components-themes@14.2.0
+    - @alfalab/core-components-universal-date-input@3.1.0
+    - @alfalab/core-components-file-upload-item@7.3.0
+    - @alfalab/core-components-input@16.0.4
+    - @alfalab/core-components-input-autocomplete@13.1.0
+    - @alfalab/core-components-select-with-tags@9.0.11
+    - @alfalab/core-components-filter-tag@6.0.3
+    - @alfalab/core-components-tag@9.0.4
+    - @alfalab/core-components-attach@7.1.0
+    - @alfalab/core-components-button@12.1.0
+    - @alfalab/core-components-custom-button@4.1.0
+    - @alfalab/core-components-custom-picker-button@3.1.0
+    - @alfalab/core-components-picker-button@12.1.0
+    - @alfalab/core-components-side-panel@6.1.0
+    - @alfalab/core-components-plate@8.2.0
+    - @alfalab/core-components-number-input@3.0.5
+    - @alfalab/core-components-confirmation@14.3.1
+    - @alfalab/core-components-international-phone-input@3.2.8
+    - @alfalab/core-components-intl-phone-input@10.0.11
+    - @alfalab/core-components-table@3.0.11
+    - @alfalab/core-components-amount-input@8.1.5
+    - @alfalab/core-components-date-input@5.0.4
+    - @alfalab/core-components-date-range-input@4.0.10
+    - @alfalab/core-components-date-time-input@5.0.10
+    - @alfalab/core-components-masked-input@7.0.4
+    - @alfalab/core-components-password-input@6.0.5
+    - @alfalab/core-components-slider-input@10.1.2
+    - @alfalab/core-components-time-input@3.0.4
+    - @alfalab/core-components-with-suffix@5.0.4
+    - @alfalab/core-components-pagination@3.0.4
+    - @alfalab/core-components-tabs@9.2.8
+    - @alfalab/core-components-calendar@8.0.9
+    - @alfalab/core-components-confirmation-v1@2.0.4
+    - @alfalab/core-components-gallery@6.0.12
+    - @alfalab/core-components-icon-button@7.0.4
+    - @alfalab/core-components-navigation-bar@2.0.4
+    - @alfalab/core-components-navigation-bar-private@1.1.5
+    - @alfalab/core-components-pass-code@3.0.3
+    - @alfalab/core-components-pass-code-v1@2.0.3
+    - @alfalab/core-components-pattern-lock@3.0.3
+    - @alfalab/core-components-pattern-lock-v1@2.0.3
+    - @alfalab/core-components-product-cover@2.0.4
+    - @alfalab/core-components-pure-cell@5.0.4
+    - @alfalab/core-components-tooltip@8.0.11
+    - @alfalab/core-components-universal-modal@2.0.11
+    - @alfalab/core-components-alert@5.0.5
+    - @alfalab/core-components-calendar-input@11.0.10
+    - @alfalab/core-components-calendar-range@8.0.10
+    - @alfalab/core-components-bank-card@6.0.4
+    - @alfalab/core-components-phone-input@8.0.4
+    - @alfalab/core-components-calendar-with-skeleton@6.0.9
+    - @alfalab/core-components-file-upload-item-v1@2.0.5
+    - @alfalab/core-components-toast-plate@8.0.4
+    - @alfalab/core-components-bottom-sheet@7.4.2
+    - @alfalab/core-components-modal@10.0.9
+    - @alfalab/core-components-popup-sheet@2.0.11
+    - @alfalab/core-components-notification@8.0.4
+    - @alfalab/core-components-toast@7.0.4
+    - @alfalab/core-components-notification-manager@6.0.4
+
+## 49.13.0
+
+### Minor Changes
+
+<sup><time>19.01.2026</time></sup>
+
+#### [#1940](https://github.com/core-ds/core-components/pull/1940)
+
+##### Charts
+
+- Добавлена возможность вывода кастомного контента во всплывающей подсказке
+- Исправлено позиционирование стрелки у всплывающей подсказки
+
+### Patch Changes
+
+<sup><time>19.01.2026</time></sup>
+
+#### [#2008](https://github.com/core-ds/core-components/pull/2008)
+
+##### NavigationBarPrivate
+
+- Для компонента `Closer` поднята специфичность кнопки
+
+<sup><time>19.01.2026</time></sup>
+
+#### [#2011](https://github.com/core-ds/core-components/pull/2011)
+
+##### BottomSheet
+
+- Исправлена специфичность подзаголовка. Теперь он принимает корректный цвет из default/inverted мода
+
+- Обновлены зависимости
+    - @alfalab/core-components-navigation-bar-private@1.1.4
+    - @alfalab/core-components-bottom-sheet@7.4.1
+    - @alfalab/core-components-chart@4.1.0
+    - @alfalab/core-components-modal@10.0.8
+    - @alfalab/core-components-popup-sheet@2.0.10
+    - @alfalab/core-components-side-panel@6.0.8
+    - @alfalab/core-components-universal-modal@2.0.10
+    - @alfalab/core-components-select@18.2.7
+    - @alfalab/core-components-select-with-tags@9.0.10
+    - @alfalab/core-components-tooltip@8.0.10
+    - @alfalab/core-components-calendar@8.0.8
+    - @alfalab/core-components-custom-picker-button@3.0.10
+    - @alfalab/core-components-input-autocomplete@13.0.10
+    - @alfalab/core-components-international-phone-input@3.2.7
+    - @alfalab/core-components-intl-phone-input@10.0.10
+    - @alfalab/core-components-picker-button@12.0.10
+    - @alfalab/core-components-table@3.0.10
+    - @alfalab/core-components-gallery@6.0.11
+    - @alfalab/core-components-calendar-input@11.0.9
+    - @alfalab/core-components-calendar-range@8.0.9
+    - @alfalab/core-components-calendar-with-skeleton@6.0.8
+    - @alfalab/core-components-date-range-input@4.0.9
+    - @alfalab/core-components-date-time-input@5.0.9
+    - @alfalab/core-components-universal-date-input@3.0.9
+    - @alfalab/core-components-tabs@9.2.7
+
+## 49.12.0
+
+### Minor Changes
+
+<sup><time>30.12.2025</time></sup>
+
+#### [#2002](https://github.com/core-ds/core-components/pull/2002)
+
+##### BottomSheet
+
+- Добавлен слот `outerAddons` (контент над шторкой), пропы `bottomSheetWrapperClassName` и `outerClassName` для стилизации.
+
+<sup><time>30.12.2025</time></sup>
+
+#### [#1983](https://github.com/core-ds/core-components/pull/1983)
+
+##### BaseModal
+
+- Добавили блокировку фонового скролла через `react-remove-scroll` для `BaseModal` (и компонентов на его базе).
+- Добавили проп `scrollLock?: boolean` для управления блокировкой скролла (по умолчанию выключен).
+- Пропсы `disableBlockingScroll` и `iOSLock` помечены как deprecated (оставлены для обратной совместимости).
+
+##### BottomSheet
+
+- Подключили блокировку фонового скролла (через `BaseModal` / `react-remove-scroll`).
+- Добавили проп `scrollLock?: boolean` (по умолчанию включён), `disableBlockingScroll` и `iOSLock` помечены как deprecated.
+
+<sup><time>30.12.2025</time></sup>
+
+#### [#1995](https://github.com/core-ds/core-components/pull/1995)
+
+##### BaseConfirmation
+
+- Добавлен проп `maxWidth` для управления максимальной шириной контейнера.
+- В `ConfirmationMobile` дефолтный `maxWidth` — `288px` (если проп не передан); для desktop дефолтного значения нет.
+
+### Patch Changes
+
+<sup><time>30.12.2025</time></sup>
+
+#### [#1998](https://github.com/core-ds/core-components/pull/1998)
+
+##### UniversalModal
+
+- Увеличена специфичность CSS селектора для `scrollableNode`
+
+<sup><time>30.12.2025</time></sup>
+
+#### [#1997](https://github.com/core-ds/core-components/pull/1997)
+
+##### Select
+
+- Исправлено responsive поведение списка опций при использовании desktop/mobile компонента
+
+- Обновлены зависимости
+    - @alfalab/core-components-bottom-sheet@7.4.0
+    - @alfalab/core-components-base-modal@6.1.0
+    - @alfalab/core-components-confirmation@14.3.0
+    - @alfalab/core-components-universal-modal@2.0.9
+    - @alfalab/core-components-select@18.2.6
+    - @alfalab/core-components-select-with-tags@9.0.9
+    - @alfalab/core-components-tooltip@8.0.9
+    - @alfalab/core-components-drawer@6.0.3
+    - @alfalab/core-components-gallery@6.0.10
+    - @alfalab/core-components-modal@10.0.7
+    - @alfalab/core-components-popup-sheet@2.0.9
+    - @alfalab/core-components-side-panel@6.0.7
+    - @alfalab/core-components-custom-picker-button@3.0.9
+    - @alfalab/core-components-input-autocomplete@13.0.9
+    - @alfalab/core-components-international-phone-input@3.2.6
+    - @alfalab/core-components-intl-phone-input@10.0.9
+    - @alfalab/core-components-picker-button@12.0.9
+    - @alfalab/core-components-table@3.0.9
+    - @alfalab/core-components-calendar@8.0.7
+    - @alfalab/core-components-tabs@9.2.6
+    - @alfalab/core-components-calendar-input@11.0.8
+    - @alfalab/core-components-calendar-range@8.0.8
+    - @alfalab/core-components-calendar-with-skeleton@6.0.7
+    - @alfalab/core-components-date-range-input@4.0.8
+    - @alfalab/core-components-date-time-input@5.0.8
+    - @alfalab/core-components-universal-date-input@3.0.8
+
+## 49.11.1
+
+### Patch Changes
+
+<sup><time>22.12.2025</time></sup>
+
+#### [#1980](https://github.com/core-ds/core-components/pull/1980)
+
+##### Textarea
+
+- Исправлено позиционирование контейнера для элементов передаваемых в `rightAddons`
+
+<sup><time>22.12.2025</time></sup>
+
+#### [#1987](https://github.com/core-ds/core-components/pull/1987)
+
+##### UniversalModal
+
+- Удален неиспользуемый код стилей хэдера
+- Небольшие исправления и улучшения кодовой базы хэдера
+
+<sup><time>22.12.2025</time></sup>
+
+#### [#1967](https://github.com/core-ds/core-components/pull/1967)
+
+##### Tooltip
+
+- Исправлена специфичность Tooltip
+
+<sup><time>22.12.2025</time></sup>
+
+#### [#1987](https://github.com/core-ds/core-components/pull/1987)
+
+##### NavigationBarPrivate
+
+- Исправлен trim хэдера, когда часть текста продолжала отображаться под обрезаемой строкой
+
+<sup><time>22.12.2025</time></sup>
+
+#### [#1970](https://github.com/core-ds/core-components/pull/1970)
+
+##### SteppedProgressBar
+
+- Вернули публичный экспорт `SteppedProgressBarView`, чтобы не приходилось вычислять типы через массивы.
+- Исправили тип `view`: теперь он поддерживает одиночное значение и массив цветов без `Array<Array<...>>`.
+
+- Обновлены зависимости
+    - @alfalab/core-components-textarea@9.0.3
+    - @alfalab/core-components-universal-modal@2.0.8
+    - @alfalab/core-components-tooltip@8.0.8
+    - @alfalab/core-components-navigation-bar-private@1.1.3
+    - @alfalab/core-components-bottom-sheet@7.3.1
+    - @alfalab/core-components-side-panel@6.0.6
+    - @alfalab/core-components-modal@10.0.6
+    - @alfalab/core-components-stepped-progress-bar@3.1.1
+    - @alfalab/core-components-gallery@6.0.9
+    - @alfalab/core-components-popup-sheet@2.0.8
+    - @alfalab/core-components-select@18.2.5
+    - @alfalab/core-components-select-with-tags@9.0.8
+    - @alfalab/core-components-calendar@8.0.6
+    - @alfalab/core-components-custom-picker-button@3.0.8
+    - @alfalab/core-components-input-autocomplete@13.0.8
+    - @alfalab/core-components-international-phone-input@3.2.5
+    - @alfalab/core-components-intl-phone-input@10.0.8
+    - @alfalab/core-components-picker-button@12.0.8
+    - @alfalab/core-components-table@3.0.8
+    - @alfalab/core-components-calendar-input@11.0.7
+    - @alfalab/core-components-calendar-range@8.0.7
+    - @alfalab/core-components-calendar-with-skeleton@6.0.6
+    - @alfalab/core-components-date-range-input@4.0.7
+    - @alfalab/core-components-date-time-input@5.0.7
+    - @alfalab/core-components-universal-date-input@3.0.7
+    - @alfalab/core-components-tabs@9.2.5
+
+## 49.11.0
+
+### Minor Changes
+
+<sup><time>08.12.2025</time></sup>
+
+#### [#1968](https://github.com/core-ds/core-components/pull/1968)
+
+##### BottomSheet
+
+- Добавлен пропс `preventScrollOnSwipe`, который передается в библиотеку `react-swipeable`. Позволяет предотвращать прокрутку во время свайпа.
+
+### Patch Changes
+
+<sup><time>08.12.2025</time></sup>
+
+#### [#1963](https://github.com/core-ds/core-components/pull/1963)
+
+##### UniversalModal
+
+Удалены ограничения минимальных размеров
+
+<sup><time>08.12.2025</time></sup>
+
+#### [#1959](https://github.com/core-ds/core-components/pull/1959)
+
+##### DateInput
+
+- Исправлено сохранение `lastValidDate` при неполном времени для `view="date-time"`,
+  теперь автокоррекция возвращает именно последнюю валидную дату/время вместо `minDate`;
+
+<sup><time>08.12.2025</time></sup>
+
+#### [#1965](https://github.com/core-ds/core-components/pull/1965)
+
+##### IconButton
+
+- Компонент разделен на desktop/mobile/responsive
+- Изменён border-radius для всех тем
+- Удалён border-radius из темы corp
+
+- Обновлены зависимости
+    - @alfalab/core-components-universal-modal@2.0.7
+    - @alfalab/core-components-universal-date-input@3.0.6
+    - @alfalab/core-components-bottom-sheet@7.3.0
+    - @alfalab/core-components-icon-button@7.0.3
+    - @alfalab/core-components-select@18.2.4
+    - @alfalab/core-components-select-with-tags@9.0.7
+    - @alfalab/core-components-tooltip@8.0.7
+    - @alfalab/core-components-calendar@8.0.5
+    - @alfalab/core-components-date-range-input@4.0.6
+    - @alfalab/core-components-date-time-input@5.0.6
+    - @alfalab/core-components-file-upload-item@7.2.1
+    - @alfalab/core-components-file-upload-item-v1@2.0.4
+    - @alfalab/core-components-gallery@6.0.8
+    - @alfalab/core-components-navigation-bar-private@1.1.2
+    - @alfalab/core-components-number-input@3.0.4
+    - @alfalab/core-components-password-input@6.0.4
+    - @alfalab/core-components-plate@8.1.2
+    - @alfalab/core-components-tabs@9.2.4
+    - @alfalab/core-components-toast-plate@8.0.3
+    - @alfalab/core-components-custom-picker-button@3.0.7
+    - @alfalab/core-components-input-autocomplete@13.0.7
+    - @alfalab/core-components-international-phone-input@3.2.4
+    - @alfalab/core-components-intl-phone-input@10.0.7
+    - @alfalab/core-components-picker-button@12.0.7
+    - @alfalab/core-components-table@3.0.7
+    - @alfalab/core-components-calendar-input@11.0.6
+    - @alfalab/core-components-calendar-range@8.0.6
+    - @alfalab/core-components-calendar-with-skeleton@6.0.5
+    - @alfalab/core-components-modal@10.0.5
+    - @alfalab/core-components-popup-sheet@2.0.7
+    - @alfalab/core-components-side-panel@6.0.5
+    - @alfalab/core-components-amount-input@8.1.4
+    - @alfalab/core-components-alert@5.0.4
+    - @alfalab/core-components-notification@8.0.3
+    - @alfalab/core-components-toast@7.0.3
+    - @alfalab/core-components-notification-manager@6.0.3
+
+## 49.10.0
+
+### Minor Changes
+
+<sup><time>13.11.2025</time></sup>
+
+#### [#1926](https://github.com/core-ds/core-components/pull/1926)
+
+##### SteppedProgressBar
+
+- Расширена поддержка кастомных цветов в пропсе `view`: теперь можно прокидывать любые CSS-строки (hex, rgba, токены `var(...)`)
+- Пресетные цвета (`positive`, `negative`, `attention` и т.д.) используют CSS классы как раньше
+- Кастомные цвета автоматически применяются через `style={{ background }}`
+
+<sup><time>13.11.2025</time></sup>
+
+#### [#1921](https://github.com/core-ds/core-components/pull/1921)
+
+##### FileUploadItem
+
+- В компонент `FileUploadItem` добавлено свойство `backgroundColor`, позволяющее задать цвет фона для `StatusControl`
+
+<sup><time>13.11.2025</time></sup>
+
+#### [#1939](https://github.com/core-ds/core-components/pull/1939)
+
+##### Vars
+
+- Добавлены новые значения gaps: `--gap-6` и `--gap-10`
+
+<sup><time>13.11.2025</time></sup>
+
+#### [#1939](https://github.com/core-ds/core-components/pull/1939)
+
+##### Confirmation, CodeInput, Status
+
+- Исправлены расхождения в межбуквенном расстоянии и отступами вокруг текста
+
+### Patch Changes
+
+<sup><time>13.11.2025</time></sup>
+
+#### [#1943](https://github.com/core-ds/core-components/pull/1943)
+
+##### InternationalPhoneInput:
+
+- Исправлена передача проп `autocomplete` на корректный `autoComplete`
+- Проп `autoFill` помечен как `deprecated` и будет удален в следующей мажорной версии
+
+<sup><time>13.11.2025</time></sup>
+
+#### [#1930](https://github.com/core-ds/core-components/pull/1930)
+
+##### Tabs
+
+- Исправлен проброс параметров в DOM для компонента Tab
+
+<sup><time>13.11.2025</time></sup>
+
+#### [#1950](https://github.com/core-ds/core-components/pull/1950)
+
+##### AmountInput
+
+- Откат измнений #1907, #1896 и #1889
+
+<sup><time>13.11.2025</time></sup>
+
+#### [#1943](https://github.com/core-ds/core-components/pull/1943)
+
+##### InternationalPhoneInput:
+
+- Исправлено автозаполнение номера для Safari 26 в режиме `clearableCountryCode='preserve'`
+
+<sup><time>13.11.2025</time></sup>
+
+#### [#1943](https://github.com/core-ds/core-components/pull/1943)
+
+##### Shared:
+
+- `maskUtils` помечен как `deprecated` и будет удален в следующей мажорной версии
+
+<sup><time>13.11.2025</time></sup>
+
+#### [#1922](https://github.com/core-ds/core-components/pull/1922)
+
+##### Tabs
+
+- В компоненте `Tabs` изменено отображение индикатора выбранного таба
+
+<sup><time>13.11.2025</time></sup>
+
+#### [#1927](https://github.com/core-ds/core-components/pull/1927)
+
+##### Toast
+
+- Разделены mouse/touch события по desktop/mobile платформам соответственно
+
+- Обновлены зависимости
+    - @alfalab/core-components-international-phone-input@3.2.3
+    - @alfalab/core-components-stepped-progress-bar@3.1.0
+    - @alfalab/core-components-tabs@9.2.3
+    - @alfalab/core-components-amount-input@8.1.3
+    - @alfalab/core-components-file-upload-item@7.2.0
+    - @alfalab/core-components-shared@1.1.1
+    - @alfalab/core-components-vars@10.2.0
+    - @alfalab/core-components-confirmation@14.2.0
+    - @alfalab/core-components-code-input@4.1.0
+    - @alfalab/core-components-status@4.1.0
+    - @alfalab/core-components-toast@7.0.2
+    - @alfalab/core-components-accordion@2.0.3
+    - @alfalab/core-components-action-button@2.0.2
+    - @alfalab/core-components-base-modal@6.0.2
+    - @alfalab/core-components-bottom-sheet@7.2.1
+    - @alfalab/core-components-button@12.0.2
+    - @alfalab/core-components-calendar@8.0.4
+    - @alfalab/core-components-calendar-range@8.0.5
+    - @alfalab/core-components-cdn-icon@6.0.2
+    - @alfalab/core-components-checkbox@5.0.2
+    - @alfalab/core-components-checkbox-group@5.1.1
+    - @alfalab/core-components-circular-progress-bar@4.0.3
+    - @alfalab/core-components-file-upload-item-v1@2.0.3
+    - @alfalab/core-components-form-control@13.0.2
+    - @alfalab/core-components-input@16.0.3
+    - @alfalab/core-components-input-autocomplete@13.0.6
+    - @alfalab/core-components-modal@10.0.4
+    - @alfalab/core-components-mq@5.0.2
+    - @alfalab/core-components-navigation-bar@2.0.3
+    - @alfalab/core-components-navigation-bar-private@1.1.1
+    - @alfalab/core-components-notification@8.0.2
+    - @alfalab/core-components-number-input@3.0.3
+    - @alfalab/core-components-page-indicator@2.0.2
+    - @alfalab/core-components-pass-code@3.0.2
+    - @alfalab/core-components-pass-code-v1@2.0.2
+    - @alfalab/core-components-pattern-lock@3.0.2
+    - @alfalab/core-components-pattern-lock-v1@2.0.2
+    - @alfalab/core-components-plate@8.1.1
+    - @alfalab/core-components-popover@7.1.1
+    - @alfalab/core-components-popup-sheet@2.0.6
+    - @alfalab/core-components-portal@4.0.2
+    - @alfalab/core-components-product-cover@2.0.3
+    - @alfalab/core-components-pure-cell@5.0.3
+    - @alfalab/core-components-radio@5.0.2
+    - @alfalab/core-components-radio-group@5.2.1
+    - @alfalab/core-components-select@18.2.3
+    - @alfalab/core-components-side-panel@6.0.4
+    - @alfalab/core-components-sortable-list@2.0.2
+    - @alfalab/core-components-spinner@5.0.2
+    - @alfalab/core-components-steps@2.0.2
+    - @alfalab/core-components-switch@5.0.2
+    - @alfalab/core-components-system-message@3.0.3
+    - @alfalab/core-components-tab-bar@3.0.3
+    - @alfalab/core-components-textarea@9.0.2
+    - @alfalab/core-components-toast-plate@8.0.2
+    - @alfalab/core-components-typography@5.0.3
+    - @alfalab/core-components-universal-date-input@3.0.5
+    - @alfalab/core-components-universal-modal@2.0.6
+    - @alfalab/core-components-drawer@6.0.2
+    - @alfalab/core-components-gallery@6.0.7
+    - @alfalab/core-components-select-with-tags@9.0.6
+    - @alfalab/core-components-tooltip@8.0.6
+    - @alfalab/core-components-attach@7.0.2
+    - @alfalab/core-components-confirmation-v1@2.0.3
+    - @alfalab/core-components-custom-button@4.0.2
+    - @alfalab/core-components-icon-button@7.0.2
+    - @alfalab/core-components-picker-button@12.0.6
+    - @alfalab/core-components-table@3.0.6
+    - @alfalab/core-components-calendar-input@11.0.5
+    - @alfalab/core-components-calendar-with-skeleton@6.0.4
+    - @alfalab/core-components-date-range-input@4.0.5
+    - @alfalab/core-components-date-time-input@5.0.5
+    - @alfalab/core-components-date-input@5.0.3
+    - @alfalab/core-components-masked-input@7.0.3
+    - @alfalab/core-components-password-input@6.0.3
+    - @alfalab/core-components-slider-input@10.1.1
+    - @alfalab/core-components-time-input@3.0.3
+    - @alfalab/core-components-with-suffix@5.0.3
+    - @alfalab/core-components-intl-phone-input@10.0.6
+    - @alfalab/core-components-custom-picker-button@3.0.6
+    - @alfalab/core-components-filter-tag@6.0.2
+    - @alfalab/core-components-markdown@2.1.3
+    - @alfalab/core-components-tag@9.0.3
+    - @alfalab/core-components-notification-manager@6.0.2
+    - @alfalab/core-components-alert@5.0.3
+    - @alfalab/core-components-chart@4.0.3
+    - @alfalab/core-components-comment@3.0.3
+    - @alfalab/core-components-list@4.0.3
+    - @alfalab/core-components-list-header@4.0.3
+    - @alfalab/core-components-bank-card@6.0.3
+    - @alfalab/core-components-phone-input@8.0.3
+    - @alfalab/core-components-pagination@3.0.3
+
+## 49.9.0
+
+### Minor Changes
+
+<sup><time>07.11.2025</time></sup>
+
+#### [#1915](https://github.com/core-ds/core-components/pull/1915)
+
+##### BottomSheet
+
+- Добавлен опциональный проп headerContentClassName в BottomSheet для кастомизации хэдера
+
+### Patch Changes
+
+- Обновлены зависимости
+    - @alfalab/core-components-bottom-sheet@7.2.0
+    - @alfalab/core-components-select@18.2.2
+    - @alfalab/core-components-select-with-tags@9.0.5
+    - @alfalab/core-components-tooltip@8.0.5
+    - @alfalab/core-components-custom-picker-button@3.0.5
+    - @alfalab/core-components-input-autocomplete@13.0.5
+    - @alfalab/core-components-international-phone-input@3.2.2
+    - @alfalab/core-components-intl-phone-input@10.0.5
+    - @alfalab/core-components-picker-button@12.0.5
+    - @alfalab/core-components-table@3.0.5
+    - @alfalab/core-components-gallery@6.0.6
+    - @alfalab/core-components-tabs@9.2.2
+
+## 49.8.0
+
+### Minor Changes
+
+<sup><time>05.11.2025</time></sup>
+
+#### [#1923](https://github.com/core-ds/core-components/pull/1923)
+
+##### NavigationBarPrivate
+
+- Добавлена возможность пробрасывать colors в `NavigationBar` для того, чтобы динамически изменять инверсию элементов `hasCloser` и `hasBacker`
+
+<sup><time>05.11.2025</time></sup>
+
+#### [#1929](https://github.com/core-ds/core-components/pull/1929)
+
+##### SliderInput
+
+- Добавлен проп `bold` для управления жирностью текста
+
+<sup><time>05.11.2025</time></sup>
+
+#### [#1923](https://github.com/core-ds/core-components/pull/1923)
+
+##### Collapse, Link
+
+- Добавлен проброс prop `colors` через компонент `Collapse` в `Link`
+
+### Patch Changes
+
+<sup><time>05.11.2025</time></sup>
+
+#### [#1933](https://github.com/core-ds/core-components/pull/1933)
+
+##### SliderInput
+
+- Исправлено переопределние пропсов Input с помощью customInputProps
+
+<sup><time>05.11.2025</time></sup>
+
+#### [#1917](https://github.com/core-ds/core-components/pull/1917)
+
+##### IconView
+
+- Обновлены SVG paths SuperEllipse для всех вариантов (none, top, bottom, topBottom, indicator, indicatorBottom на размере 40
+
+<sup><time>05.11.2025</time></sup>
+
+#### [#1918](https://github.com/core-ds/core-components/pull/1918)
+
+##### SystemMessage
+
+- Исправлена специфичность компонента, путем оптимизации вложенности элементов
+
+<sup><time>05.11.2025</time></sup>
+
+#### [#1916](https://github.com/core-ds/core-components/pull/1916)
+
+##### Tag
+
+- Отключено системное выделение при тапе на мобильных устройствах
+
+<sup><time>05.11.2025</time></sup>
+
+#### [#1923](https://github.com/core-ds/core-components/pull/1923)
+
+##### BottomSheet
+
+- Добавлена инверсия BottomSheet через props `colors`
+
+- Обновлены зависимости
+    - @alfalab/core-components-slider-input@10.1.0
+    - @alfalab/core-components-icon-view@4.0.1
+    - @alfalab/core-components-system-message@3.0.2
+    - @alfalab/core-components-navigation-bar-private@1.1.0
+    - @alfalab/core-components-tag@9.0.2
+    - @alfalab/core-components-collapse@5.1.0
+    - @alfalab/core-components-link@6.1.0
+    - @alfalab/core-components-bottom-sheet@7.1.0
+    - @alfalab/core-components-input-autocomplete@13.0.4
+    - @alfalab/core-components-modal@10.0.3
+    - @alfalab/core-components-picker-button@12.0.4
+    - @alfalab/core-components-side-panel@6.0.3
+    - @alfalab/core-components-themes@14.1.3
+    - @alfalab/core-components-vars@10.1.1
+    - @alfalab/core-components-file-upload-item@7.1.1
+    - @alfalab/core-components-gallery@6.0.5
+    - @alfalab/core-components-popup-sheet@2.0.5
+    - @alfalab/core-components-universal-modal@2.0.5
+    - @alfalab/core-components-pagination@3.0.2
+    - @alfalab/core-components-select-with-tags@9.0.4
+    - @alfalab/core-components-tabs@9.2.1
+    - @alfalab/core-components-confirmation@14.1.1
+    - @alfalab/core-components-confirmation-v1@2.0.2
+    - @alfalab/core-components-file-upload-item-v1@2.0.2
+    - @alfalab/core-components-markdown@2.1.2
+    - @alfalab/core-components-select@18.2.1
+    - @alfalab/core-components-tooltip@8.0.4
+    - @alfalab/core-components-international-phone-input@3.2.1
+    - @alfalab/core-components-intl-phone-input@10.0.4
+    - @alfalab/core-components-calendar@8.0.3
+    - @alfalab/core-components-custom-picker-button@3.0.4
+    - @alfalab/core-components-table@3.0.4
+    - @alfalab/core-components-calendar-input@11.0.4
+    - @alfalab/core-components-calendar-range@8.0.4
+    - @alfalab/core-components-calendar-with-skeleton@6.0.3
+    - @alfalab/core-components-date-range-input@4.0.4
+    - @alfalab/core-components-date-time-input@5.0.4
+    - @alfalab/core-components-universal-date-input@3.0.4
+
+## 49.7.0
+
+### Minor Changes
+
+<sup><time>03.10.2025</time></sup>
+
+#### [#1893](https://github.com/core-ds/core-components/pull/1893)
+
+##### Plate
+
+- Добавлена поддержка aria-label для улучшения доступности в компоненте Plate
+
+### Patch Changes
+
+<sup><time>03.10.2025</time></sup>
+
+#### [#1811](https://github.com/core-ds/core-components/pull/1811)
+
+##### AmountInput
+
+- Добавлена span обертка над значениями `amount-input`
+- Исправлен баг с некорректным отображением при выделении текста на os Windows
+
+<sup><time>03.10.2025</time></sup>
+
+#### [#1907](https://github.com/core-ds/core-components/pull/1907)
+
+##### SliderInput
+
+- Исправлена типизация компонента `Input` для `SliderInput`
+
+<sup><time>03.10.2025</time></sup>
+
+#### [#1905](https://github.com/core-ds/core-components/pull/1905)
+
+##### AmountInput
+
+- Корректный `inputMode` для `AmountInput`
+
+- Обновлены зависимости
+    - @alfalab/core-components-amount-input@8.1.2
+    - @alfalab/core-components-slider-input@10.0.4
+    - @alfalab/core-components-plate@8.1.0
+    - @alfalab/core-components-alert@5.0.2
+
 ## 49.6.0
 
 ### Minor Changes
@@ -7,6 +6545,8 @@
 <sup><time>29.09.2025</time></sup>
 
 #### [#1861](https://github.com/core-ds/core-components/pull/1861)
+
+##### FileUploadItem
 
 - Реализована анимация прогресса загрузки для режима с неизвестным прогрессом
 - Добавлен новый props `progressBarAvailable` для возможности включения/отключения ProgressBar
@@ -17,11 +6557,15 @@
 
 #### [#1896](https://github.com/core-ds/core-components/pull/1896)
 
+##### AmountInput
+
 - Исправлен ввод цифр в начало инпута при уже введенном значении. Например, '2 000' -> '12 000'
 
 <sup><time>29.09.2025</time></sup>
 
 #### [#1894](https://github.com/core-ds/core-components/pull/1894)
+
+##### UniversalModal
 
 - Исправлена типизация для `disableFocusLock` пропса
 
@@ -38,11 +6582,15 @@
 
 #### [#1889](https://github.com/core-ds/core-components/pull/1889)
 
+##### AmountInput
+
 - Добавлен проп `defaultValue` для задания значения по-умолчанию
 
 <sup><time>19.09.2025</time></sup>
 
 #### [#1879](https://github.com/core-ds/core-components/pull/1879)
+
+##### Confirmation
 
 - Добавлен опциональный props `titleTag` для возможности управлять уровнем заголовка
 
@@ -50,11 +6598,15 @@
 
 #### [#1884](https://github.com/core-ds/core-components/pull/1884)
 
+##### Tabs
+
 - Добавлена возможность прокидывать aria- и data- атрибуты в titles компонента Tabs
 
 <sup><time>19.09.2025</time></sup>
 
 #### [#1885](https://github.com/core-ds/core-components/pull/1885)
+
+##### InternationalPhoneInput, Select
 
 - Добавлена поддержка aria-label для улучшения доступности в компонентах InternationalPhoneInput и Select
 
@@ -64,11 +6616,15 @@
 
 #### [#1888](https://github.com/core-ds/core-components/pull/1888)
 
+##### SidePanel
+
 - Исправлен баг, при котором hasFooter не сбрасывался в false при размонтировании компонента
 
 <sup><time>19.09.2025</time></sup>
 
 #### [#1887](https://github.com/core-ds/core-components/pull/1887)
+
+##### Skeleton
 
 - Исправлен расчет высоты элементов текстового скелетона. Теперь размер совпадает не с fontSize, а с размером начертания глифов от базовой линии.
 
@@ -123,6 +6679,8 @@
 
 #### [#1865](https://github.com/core-ds/core-components/pull/1865)
 
+##### Select
+
 - Добавлена поддержка `environment` для корректной работы Select внутри ShadowRoot
 
 ### Patch Changes
@@ -131,11 +6689,15 @@
 
 #### [#1857](https://github.com/core-ds/core-components/pull/1857)
 
+##### InputAutocomplete, Input, Select
+
 - Исправлен порядок отображение аддонов (Clear, Error, Success, Arrow, Custom)
 
 <sup><time>13.09.2025</time></sup>
 
 #### [#1875](https://github.com/core-ds/core-components/pull/1875)
+
+##### Select
 
 - При нажатии на `Backspace` в режиме мультивыбора при фокусе в поле поиска выбранные элементы не удаляются
 
@@ -174,12 +6736,16 @@
 
 #### [#1863](https://github.com/core-ds/core-components/pull/1863)
 
+##### CardImage
+
 - Добавлен обработчик ошибки загрузки изображения "onError"
 - Исправлено описание свойства "alt"
 
 <sup><time>05.09.2025</time></sup>
 
 #### [#1813](https://github.com/core-ds/core-components/pull/1813)
+
+##### RadioGroup, Space, Tabs
 
 - Добавлена возможность прокидывать restProps на root для компонентов RadioGroup, Space, Tab и Tabs
 
@@ -189,17 +6755,23 @@
 
 #### [#1831](https://github.com/core-ds/core-components/pull/1831)
 
+##### PopupSheet
+
 - Исправлена проблема со специфичностью в компоненте `PopupSheet`. Увеличена специфичность селектора `.component` для корректного применения стилей позиционирования.
 
 <sup><time>05.09.2025</time></sup>
 
 #### [#1805](https://github.com/core-ds/core-components/pull/1805)
 
+##### Themes
+
 - Переменные типографики вынесены в отдельный файл `typography-vars.css`
 
 <sup><time>05.09.2025</time></sup>
 
 #### [#1831](https://github.com/core-ds/core-components/pull/1831)
+
+##### Tooltip
 
 - Исправлена проблема со специфичностью в компоненте `Tooltip`
 
@@ -221,6 +6793,8 @@
 
 #### [#1833](https://github.com/core-ds/core-components/pull/1833)
 
+##### Markdown
+
 - Добавлен пропс `transformLinkUri` позволяющий отключить трансформацию для ссылок с неизвестными форматами
 
 ### Patch Changes
@@ -229,17 +6803,23 @@
 
 #### [#1838](https://github.com/core-ds/core-components/pull/1838)
 
+##### UniversalModal
+
 - Исправлена типизация. Типы переведены на интерфейсы.
 
 <sup><time>29.08.2025</time></sup>
 
 #### [#1842](https://github.com/core-ds/core-components/pull/1842)
 
+##### Themes
+
 - Исправлена темизация `site` для `FormControl` и `SliderInput`
 
 <sup><time>29.08.2025</time></sup>
 
 #### [#1842](https://github.com/core-ds/core-components/pull/1842)
+
+##### SliderInput
 
 - Исправлена специфичность слайдера
 
@@ -258,11 +6838,15 @@
 
 #### [#1829](https://github.com/core-ds/core-components/pull/1829)
 
+##### InternationalPhoneInput
+
 - Добавлен проп `autoFill` для включения/выключения автозаполнения номера
 
 <sup><time>26.08.2025</time></sup>
 
 #### [#1830](https://github.com/core-ds/core-components/pull/1830)
+
+##### Popover
 
 - Добавлен проп `arrowToEdgeMinDistance` для задания минимального расстояние стрелки до края поповера
 
@@ -270,11 +6854,15 @@
 
 #### [#1823](https://github.com/core-ds/core-components/pull/1823)
 
+##### Shared
+
 - Добавлена функция `humanFileSize`, с помощью которой можно переводить байты в человеко-читаемый вид
 
 <sup><time>26.08.2025</time></sup>
 
 #### [#1731](https://github.com/core-ds/core-components/pull/1731)
+
+##### CheckboxGroup, RadioGroup, Themes
 
 - Убрана красная линия и отступ слева в состоянии ошибки:
     - Для мобильных компонентов во всех темах
@@ -296,11 +6884,15 @@
 
 #### [#1818](https://github.com/core-ds/core-components/pull/1818)
 
+##### Tooltip
+
 - Исправлено всплытие событие клика в мобильной версии Tooltip. Теперь события корректно останавливаются, а обработчик onTargetClick вызывается в мобильной версии так же, как и в десктопной.
 
 <sup><time>26.08.2025</time></sup>
 
 #### [#1801](https://github.com/core-ds/core-components/pull/1801)
+
+##### ActionButton, CustomButton, IconButton
 
 - Исправлены `hover` стили на мобильных устройствах. Добавлен медиа-запрос `@media (hover: hover)` для ограничения hover эффектов только устройствами с поддержкой hover.
 
@@ -308,11 +6900,15 @@
 
 #### [#1821](https://github.com/core-ds/core-components/pull/1821)
 
+##### Popover
+
 - При использовании пропса `availableHeight` максимальная высота задается на корректный контейнер
 
 <sup><time>26.08.2025</time></sup>
 
 #### [#1823](https://github.com/core-ds/core-components/pull/1823)
+
+##### FileUploadItem
 
 - Рефакторинг шкалы прогресса, изменена работа с mask-image на обычное заполнение svg path
 - Функция `humanFileSize` вынесена в модуль `shared`
@@ -321,11 +6917,15 @@
 
 #### [#1816](https://github.com/core-ds/core-components/pull/1816)
 
+##### UniversalModal
+
 - Исправлено наследование пропса `onClose`. Теперь из аргументов callback функции можно получить event и reason без ts ошибки.
 
 <sup><time>26.08.2025</time></sup>
 
 #### [#1803](https://github.com/core-ds/core-components/pull/1803)
+
+##### SelectWithTags
 
 - Исправлено прокидывание fieldProps в SelectWithTags, ранее при передаче не прокидывались
 
@@ -333,11 +6933,15 @@
 
 #### [#1823](https://github.com/core-ds/core-components/pull/1823)
 
+##### Shared
+
 - Функция `humanFileSize` вынесена в модуль `shared`
 
 <sup><time>26.08.2025</time></sup>
 
 #### [#1750](https://github.com/core-ds/core-components/pull/1750)
+
+##### NavigationBarPrivate
 
 - Исправлено позиционирование анимированного заголовка в compact состоянии
 
@@ -446,6 +7050,8 @@
 
 #### [#1794](https://github.com/core-ds/core-components/pull/1794)
 
+##### Gallery
+
 - Добавлен fallback шаринга по ссылке для изображений из других источников
 
 - Обновлены зависимости
@@ -458,6 +7064,8 @@
 <sup><time>13.08.2025</time></sup>
 
 #### [#1809](https://github.com/core-ds/core-components/pull/1809)
+
+##### Themes
 
 - Исправлена сборка `css` файлов темизации
 

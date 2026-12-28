@@ -1,0 +1,8 @@
+@import '@alfalab/core-components-vars/src/index.css';
+
+.component {
+    position: relative;
+
+    /* limits HapticFallback z-index */
+    transform: translateZ(0);
+}

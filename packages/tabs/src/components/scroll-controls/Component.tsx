@@ -14,6 +14,7 @@ import styles from './index.module.css';
 
 type ScrollControlsProps = {
     className?: string;
+    buttonClassName?: string;
     view: Exclude<TabsProps['view'], undefined>;
     size: TabsProps['size'];
     containerRef: RefObject<HTMLDivElement>;
@@ -21,7 +22,7 @@ type ScrollControlsProps = {
 };
 
 export const ScrollControls = forwardRef<HTMLDivElement, ScrollControlsProps>(
-    ({ containerRef, view, size: sizeProp, className, showSkeleton }, ref) => {
+    ({ containerRef, view, size: sizeProp, className, buttonClassName, showSkeleton }, ref) => {
         const container = containerRef.current;
         const [disabledState, updateDisabledState] = useState(() => getDisabledState(container));
 
@@ -39,10 +40,10 @@ export const ScrollControls = forwardRef<HTMLDivElement, ScrollControlsProps>(
 
         const getSize = () => {
             if (view === 'primary') {
-                return sizeProp === 'xl' ? 'xs' : 'xxs';
+                return sizeProp === 'xl' ? 32 : 24;
             }
 
-            return sizeProp && ['s', 'm', 'l', 'xl'].includes(sizeProp) ? 's' : 'xs';
+            return sizeProp && ['s', 'm', 'l', 'xl'].includes(sizeProp) ? 48 : 32;
         };
 
         const handleScrollLeft = () => scrollIntoFirstTab(container);
@@ -50,7 +51,7 @@ export const ScrollControls = forwardRef<HTMLDivElement, ScrollControlsProps>(
         const handleScrollRight = () => scrollIntoLastTab(container);
 
         const commonButtonProps = {
-            className: styles.button,
+            className: cn(styles.button, buttonClassName),
             size: getSize(),
             view: 'secondary',
         } as const;

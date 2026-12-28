@@ -12,6 +12,7 @@ import '@alfalab/core-components-vars/src/index.css';
 
 import alfaTheme from './theme';
 import scope from './scope';
+import { TravelBannerExample } from '../packages/haptic/src/docs/travel-banner-example';
 
 setThemeStylesInIframeHtmlPage();
 setModeVarsInIframeHtmlPage();
@@ -55,6 +56,7 @@ addons.setConfig({
         noMobileText: 'Не предназначен для использования на мобильных устройствах',
         scope: {
             ...scope,
+            TravelBannerExample,
         },
     },
 });
@@ -115,7 +117,18 @@ export const parameters = {
                 'Accessibility',
                 ['Для чего'],
                 'For users',
-                ['Подключение', 'Темизация', 'Поддерживаемые браузеры'],
+                [
+                    'Подключение',
+                    'Темизация',
+                    'Поддерживаемые браузеры',
+                    'Вопросы и ответы',
+                    'Использование с другими библиотеками',
+                    'Миграция со старых компонентов',
+                    'Обновление Confirmation',
+                    'CoreConfig',
+                    'Responsive lock',
+                    'Адаптер для иконок Glyph-26',
+                ],
                 'For contributors',
                 ['Создание компонентов'],
             ],

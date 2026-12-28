@@ -3,7 +3,7 @@ import cn from 'classnames';
 
 import { Button } from '@alfalab/core-components-button';
 import { Link } from '@alfalab/core-components-link';
-import { Text } from '@alfalab/core-components-typography';
+import { TypographyText } from '@alfalab/core-components-typography';
 
 import { ConfirmationContext } from '../../../context';
 import { getPhoneHref } from '../../../utils';
@@ -35,82 +35,104 @@ export const Hint: FC<HintProps> = ({ mobile }) => {
                 {texts.hintTitle}
             </Header>
 
-            <Text
+            <TypographyText
                 view='primary-medium'
                 color='primary'
                 className={cn(styles.text, {
                     [styles.typographyTheme]: !mobile,
                     [styles.typographyThemeMobile]: mobile,
+                    [styles.textMobile]: mobile,
                 })}
             >
                 {texts.hintDescription}
-            </Text>
+            </TypographyText>
 
             <div
                 className={cn(styles.phonesWrap, {
                     [styles.phonesWrapMobile]: mobile,
                 })}
             >
-                <div className={cn(styles.phoneWrap, { [styles.phoneContentMobile]: mobile })}>
+                <div
+                    className={cn(styles.phoneWrap, {
+                        [styles.phoneContentMobile]: mobile,
+                        [styles.phoneWrapMobile]: mobile,
+                    })}
+                >
                     <Link
                         href={getPhoneHref(internationalPhone)}
                         underline={false}
-                        className={cn(styles.phoneLink, { [styles.typographyThemeMobile]: mobile })}
+                        className={cn(styles.phoneLink, {
+                            [styles.phoneLinkMobile]: mobile,
+                            [styles.typographyThemeMobile]: mobile,
+                        })}
                     >
                         {internationalPhone}
                     </Link>
-                    <Text
+                    <TypographyText
                         view='primary-medium'
                         color='primary'
-                        className={cn(styles.text, {
+                        className={cn(styles.text, styles.phoneDescription, {
                             [styles.typographyTheme]: !mobile,
                             [styles.typographyThemeMobile]: mobile,
+                            [styles.phoneDescriptionMobile]: mobile,
+                            [styles.textMobile]: mobile,
                         })}
                     >
                         {mobile
                             ? 'В\u00A0Москве и\u00A0за\u00A0границей'
                             : ' \u2014\u00A0в\u00A0Москве и\u00A0за\u00A0границей'}
-                    </Text>
+                    </TypographyText>
                 </div>
 
-                <div className={cn(styles.phoneWrap, { [styles.phoneContentMobile]: mobile })}>
+                <div
+                    className={cn(styles.phoneWrap, {
+                        [styles.phoneContentMobile]: mobile,
+                        [styles.phoneWrapMobile]: mobile,
+                    })}
+                >
                     <Link
                         href={getPhoneHref(domesticPhone)}
                         underline={false}
-                        className={cn(styles.phoneLink, { [styles.typographyThemeMobile]: mobile })}
+                        className={cn(styles.phoneLink, {
+                            [styles.phoneLinkMobile]: mobile,
+                            [styles.typographyThemeMobile]: mobile,
+                        })}
                     >
                         {domesticPhone}
                     </Link>
-                    <Text
+                    <TypographyText
                         view='primary-medium'
                         color='primary'
-                        className={cn(styles.text, {
+                        className={cn(styles.text, styles.phoneDescription, {
                             [styles.typographyTheme]: !mobile,
                             [styles.typographyThemeMobile]: mobile,
+                            [styles.phoneDescriptionMobile]: mobile,
+                            [styles.textMobile]: mobile,
                         })}
                     >
                         {mobile
                             ? 'Для\u00A0звонков по\u00A0России'
                             : ' \u2014\u00A0для звонков по\u00A0России'}
-                    </Text>
+                    </TypographyText>
                 </div>
             </div>
 
-            <Text
+            <TypographyText
                 view='primary-medium'
                 color='primary'
                 className={cn(styles.text, {
                     [styles.typographyTheme]: !mobile,
                     [styles.typographyThemeMobile]: mobile,
+                    [styles.textMobile]: mobile,
                 })}
             >
                 {texts.hintNotification}
-            </Text>
+            </TypographyText>
             <Button
-                size={mobile ? 'xs' : 's'}
+                size={mobile ? 40 : 48}
                 view='secondary'
                 onClick={handleReturnButtonClick}
-                className={styles.hintButton}
+                className={cn(styles.hintButton, { [styles.hintButtonMobile]: mobile })}
                 breakpoint={breakpoint}
                 client={client}
             >

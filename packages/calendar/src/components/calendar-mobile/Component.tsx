@@ -1,11 +1,11 @@
-import React, { forwardRef, useState } from 'react';
+import React, { forwardRef } from 'react';
 import mergeRefs from 'react-merge-refs';
 import { ResizeObserver as ResizeObserverPolyfill } from '@juggle/resize-observer';
 import cn from 'classnames';
 
 import { ButtonMobile } from '@alfalab/core-components-button/mobile';
 import { ModalMobile } from '@alfalab/core-components-modal/mobile';
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, useRefAsState } from '@alfalab/core-components-shared';
 
 import { CalendarDesktop } from '../../desktop';
 import { isRangeValue, WEEKDAYS } from '../../utils';
@@ -16,6 +16,8 @@ import { type CalendarMobileProps } from './typings';
 import backdropTransitionStyles from './backdrop-transitions.module.css';
 import styles from './index.module.css';
 import transitionStyles from './transitions.module.css';
+
+const transitionTimeout = { enter: 282, exit: 150 };
 
 // ResizeObserverPolyfill необходим для корректной работы react-virtuoso.
 if (typeof window !== 'undefined' && !window.ResizeObserver) {
@@ -40,6 +42,7 @@ export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>(
     (
         {
             hasHeader = true,
+            hasCloser = true,
             allowSelectionFromEmptyRange = false,
             className,
             defaultView = 'days',
@@ -65,7 +68,7 @@ export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>(
         },
         ref,
     ) => {
-        const [modalRef, setModalRef] = useState<HTMLElement>();
+        const [modalRef, modalNode] = useRefAsState<HTMLElement>(null);
         const monthOnlyView = selectorView === 'month-only';
 
         const handleClose = () => {
@@ -83,6 +86,8 @@ export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>(
 
         const renderDayNames = () => (monthOnlyView ? <CalendarMonthOnlyViewHeader /> : null);
 
+        const headerTitle = title || undefined;
+
         const renderContent = () => {
             const commonProps = {
                 value,
@@ -97,7 +102,7 @@ export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>(
                 return (
                     <CalendarMonthOnlyView
                         yearsAmount={yearsAmount}
-                        scrollableContainer={modalRef}
+                        scrollableContainer={modalNode ?? undefined}
                         onMonthTitleClick={onMonthTitleClick}
                         clickableMonth={clickableMonth}
                         {...commonProps}
@@ -134,7 +139,7 @@ export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>(
                     <React.Fragment>
                         <ButtonMobile
                             view='secondary'
-                            size='m'
+                            size={56}
                             block={true}
                             onClick={handleClear}
                             dataTestId={getDataTestId(dataTestId, 'btn-reset')}
@@ -143,7 +148,7 @@ export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>(
                         </ButtonMobile>
                         <ButtonMobile
                             view='primary'
-                            size='m'
+                            size={56}
                             block={true}
                             onClick={handleApply}
                             disabled={selectButtonDisabled}
@@ -163,7 +168,7 @@ export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>(
                 return (
                     <ButtonMobile
                         view='primary'
-                        size='m'
+                        size={56}
                         block={true}
                         onClick={handleApply}
                         dataTestId={getDataTestId(dataTestId, 'btn-apply')}
@@ -176,7 +181,7 @@ export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>(
             return (
                 <ButtonMobile
                     view='secondary'
-                    size='m'
+                    size={56}
                     block={true}
                     onClick={handleClose}
                     dataTestId={getDataTestId(dataTestId, 'btn-reset')}
@@ -190,24 +195,24 @@ export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>(
             <ModalMobile
                 open={open}
                 onClose={handleClose}
-                ref={mergeRefs([(node: HTMLDivElement) => setModalRef(node), ref])}
+                ref={mergeRefs([ref, modalRef])}
                 className={className}
                 wrapperClassName={styles.wrapper}
                 transitionProps={{
-                    timeout: 360,
+                    timeout: transitionTimeout,
                     classNames: transitionStyles,
                 }}
                 backdropProps={{
                     transitionClassNames: backdropTransitionStyles,
-                    timeout: 360,
+                    timeout: transitionTimeout,
                 }}
                 dataTestId={dataTestId}
             >
                 {hasHeader && (
                     <ModalMobile.Header
-                        hasCloser={true}
+                        hasCloser={hasCloser}
                         hasBackButton={hasBackButton}
-                        title={title}
+                        title={headerTitle}
                         sticky={true}
                         bottomAddons={renderDayNames()}
                         className={cn({ [styles.withZIndex]: selectorView === 'full' })}

@@ -1,41 +1,49 @@
 // @ts-check
 
 /* eslint-disable import/no-extraneous-dependencies */
+import { toPlatformPath } from '@actions/core';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import slash from 'slash';
 import { convertPathToPattern } from 'tinyglobby';
 
 import { ESLINT_IGNORED_PACKAGES } from './tools/eslint.cjs';
 import { getPackages } from './tools/monorepo.cjs';
+import { NON_EXISTENT_CSS_VARS_IGNORED_PACKAGES } from './tools/non-existent-css-vars.mjs';
 
 const { packages } = getPackages();
 
-const dirname = path.dirname(fileURLToPath(import.meta.url));
+const nonExistentVarsBin = path.resolve(
+    import.meta.dirname,
+    toPlatformPath('bin/non-existent-css-vars.mjs'),
+);
 
 /**
  * @type {import('lint-staged').Configuration}
  */
 const config = {
     '{package,tsconfig*}.json': () => 'yarn tsconfig check',
-    '*.{ts,tsx,js,jsx,mjs,mts,cjs,cts,css,json,md,yaml,yml}': 'prettier --write --list-different',
+    '*.{ts,tsx,js,jsx,mjs,mts,cjs,cts,css,json,yaml,yml,md}': 'prettier --write --list-different',
     './*.{js,jsx,ts,tsx,mjs,mts,cjs,cts}': 'eslint --fix --max-warnings 0',
     './{bin,tools}/**/*.{js,jsx,ts,tsx,mjs,mts,cjs,cts}': 'eslint --fix --max-warnings 0',
     '*.css': 'stylelint --fix',
     '**/package.json': 'sort-package-json',
     ...packages
-        .filter(({ packageJson: { name } }) => !ESLINT_IGNORED_PACKAGES.includes(name))
+        .filter(({ packageJson }) => !ESLINT_IGNORED_PACKAGES.includes(packageJson.name))
         .reduce(
-            (packagesConfig, { dir, relativeDir, packageJson: { name } }) => ({
+            (packagesConfig, { relativeDir, packageJson }) => ({
                 ...packagesConfig,
-                [`./${convertPathToPattern(relativeDir)}/src/**/*.{js,jsx,ts,tsx,mjs,mts,cjs,cts}`]:
-                    () => {
-                        const eslintConfig = path.relative(
-                            dir,
-                            path.join(dirname, '.eslintrc.cjs'),
-                        );
-
-                        return `lerna exec --scope ${name} -- "eslint src --max-warnings 0 --config '${eslintConfig}'"`;
-                    },
+                [`./${convertPathToPattern(relativeDir)}/**/!(*.test|*.spec|*.stories).{js,jsx,ts,tsx,mjs,mts,cjs,cts}`]: `yarn workspace ${packageJson.name} exec eslint --fix --max-warnings 0`,
+            }),
+            {},
+        ),
+    ...packages
+        .filter(
+            ({ packageJson }) => !NON_EXISTENT_CSS_VARS_IGNORED_PACKAGES.includes(packageJson.name),
+        )
+        .reduce(
+            (packagesConfig, { dir, relativeDir, packageJson }) => ({
+                ...packagesConfig,
+                [`./${convertPathToPattern(relativeDir)}/**/*.css`]: `yarn workspace ${packageJson.name} exec node ${slash(path.relative(dir, nonExistentVarsBin))}`,
             }),
             {},
         ),

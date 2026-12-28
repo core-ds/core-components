@@ -42,6 +42,36 @@ describe('Checkbox', () => {
             expect(container.querySelector('.box')).toHaveClass(className);
         });
 
+        it('should set labelClassName', () => {
+            const className = 'custom-label-class';
+            const { container } = render(<Checkbox label='label' labelClassName={className} />);
+
+            expect(container.querySelector('.label')).toHaveClass(className);
+        });
+
+        it('should set hintClassName', () => {
+            const className = 'custom-hint-class';
+            const { container } = render(<Checkbox hint='hint' hintClassName={className} />);
+
+            expect(container.querySelector('.hint')).toHaveClass(className);
+        });
+
+        it('should set errorClassName', () => {
+            const className = 'custom-error-class';
+            const { container } = render(<Checkbox error='error' errorClassName={className} />);
+
+            expect(container.querySelector('.errorMessage')).toHaveClass(className);
+        });
+
+        it('should set addonsClassName', () => {
+            const className = 'custom-addons-class';
+            const { container } = render(
+                <Checkbox addons={<span>addon</span>} addonsClassName={className} />,
+            );
+
+            expect(container.querySelector('.addons')).toHaveClass(className);
+        });
+
         it('should set `checked` class', () => {
             const { container } = render(<Checkbox checked={true} />);
 
@@ -76,6 +106,18 @@ describe('Checkbox', () => {
             const { container } = render(<Checkbox size={24} />);
 
             expect(container.firstElementChild).toHaveClass('size-24');
+        });
+
+        it('should set `compact` class for size 20', () => {
+            const { container } = render(<Checkbox size={20} compact={true} />);
+
+            expect(container.firstElementChild).toHaveClass('compact');
+        });
+
+        it('should not set `compact` class for size 24', () => {
+            const { container } = render(<Checkbox size={24} compact={true} />);
+
+            expect(container.firstElementChild).not.toHaveClass('compact');
         });
     });
 
@@ -156,10 +198,10 @@ describe('Checkbox', () => {
             expect(cb).not.toHaveBeenCalled();
         });
 
-        test('should not call `onChange` prop if inactive', () => {
+        test('should not call `onChange` prop if disabled', () => {
             const cb = jest.fn();
 
-            const { container } = render(<Checkbox onChange={cb} inactive={true} />);
+            const { container } = render(<Checkbox onChange={cb} disabled={true} />);
 
             if (container.firstElementChild) {
                 fireEvent.click(container.firstElementChild);
@@ -168,10 +210,10 @@ describe('Checkbox', () => {
             expect(cb).not.toHaveBeenCalled();
         });
 
-        test('should not call `onChange` prop if inactive and checked', () => {
+        test('should not call `onChange` prop if disabled and checked', () => {
             const cb = jest.fn();
 
-            const { container } = render(<Checkbox onChange={cb} checked={true} inactive={true} />);
+            const { container } = render(<Checkbox onChange={cb} checked={true} disabled={true} />);
 
             if (container.firstElementChild) {
                 fireEvent.click(container.firstElementChild);

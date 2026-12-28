@@ -1,14 +1,10 @@
 import React, {
     type AnimationEvent,
-    type ChangeEvent,
-    type ElementType,
+    forwardRef,
     Fragment,
-    type HTMLAttributes,
-    type InputHTMLAttributes,
     type KeyboardEvent,
     type MouseEvent,
-    type ReactNode,
-    type RefAttributes,
+    type MouseEventHandler,
     useCallback,
     useRef,
     useState,
@@ -16,13 +12,17 @@ import React, {
 import mergeRefs from 'react-merge-refs';
 import cn from 'classnames';
 
-import { type FormControlProps } from '@alfalab/core-components-form-control';
+import { PolymorphicInput } from '@alfalab/core-components-polymorphic';
 import { getDataTestId } from '@alfalab/core-components-shared';
 import { StatusBadge } from '@alfalab/core-components-status-badge';
 import { useFocus, useLayoutEffect_SAFE_FOR_SSR } from '@alfalab/hooks';
 
+import * as defaultProps from '../../default-props';
 import { hasStepperInRightAddon } from '../../helpers/has-stepper-in-right-addon';
 import { ClearButton } from '../clear-button';
+import { LockIcon } from '../lock-icon';
+
+import { type BaseInputProps } from './types/base-input-props';
 
 import defaultColors from './default.module.css';
 import styles from './index.module.css';
@@ -33,206 +33,21 @@ const colorCommonStyles = {
     inverted: invertedColors,
 };
 
-export type BaseInputProps = Omit<
-    InputHTMLAttributes<HTMLInputElement>,
-    | 'size'
-    | 'type'
-    | 'value'
-    | 'defaultValue'
-    | 'onChange'
-    | 'onClick'
-    | 'onMouseDown'
-    | 'enterKeyHint'
-> & {
-    /**
-     * Значение поля ввода
-     */
-    value?: string;
-
-    /**
-     * Начальное значение поля
-     */
-    defaultValue?: string;
-
-    /**
-     * Растягивает компонент на ширину контейнера
-     */
-    block?: boolean;
-
-    /**
-     * Крестик для очистки поля
-     */
-    clear?: boolean;
-
-    /**
-     * Размер компонента
-     * @description s, m, l, xl deprecated, используйте вместо них 48, 56, 64, 72 соответственно
-     */
-    size?: 's' | 'm' | 'l' | 'xl' | 40 | 48 | 56 | 64 | 72;
-
-    /**
-     * Набор цветов для компонента
-     */
-    colors?: 'default' | 'inverted';
-
-    /**
-     * Отображение ошибки
-     */
-    error?: ReactNode | boolean;
-
-    /**
-     * Отображение иконки успеха
-     */
-    success?: boolean;
-
-    /**
-     * Текст подсказки
-     */
-    hint?: ReactNode;
-
-    /**
-     * Лейбл компонента
-     */
-    label?: React.ReactNode;
-
-    /**
-     * Вид лейбла внутри / снаружи
-     */
-    labelView?: 'inner' | 'outer';
-
-    /**
-     * Атрибут type
-     */
-    type?: 'number' | 'email' | 'money' | 'password' | 'tel' | 'text';
-
-    /**
-     * Ref для обертки input
-     */
-    wrapperRef?: React.Ref<HTMLDivElement> | null;
-
-    /**
-     * Слот слева
-     */
-    leftAddons?: React.ReactNode;
-
-    /**
-     * Слот справа
-     */
-    rightAddons?: React.ReactNode;
-
-    /**
-     * Свойства для обертки левых аддонов
-     */
-    leftAddonsProps?: HTMLAttributes<HTMLDivElement>;
-
-    /**
-     * Свойства для обертки правых аддонов
-     */
-    rightAddonsProps?: HTMLAttributes<HTMLDivElement>;
-
-    /**
-     * Слот под инпутом
-     */
-    bottomAddons?: React.ReactNode;
-
-    /**
-     * Дополнительный класс
-     */
-    className?: string;
-
-    /**
-     * Дополнительный класс для поля
-     */
-    fieldClassName?: string;
-
-    /**
-     * Дополнительный класс инпута
-     */
-    inputClassName?: string;
-
-    /**
-     * Дополнительный класс для лейбла
-     */
-    labelClassName?: string;
-
-    /**
-     * Дополнительный класс для аддонов
-     */
-    addonsClassName?: string;
-
-    /**
-     * Класс, который будет установлен при фокусе
-     */
-    focusedClassName?: string;
-
-    /**
-     * Класс, который будет установлен, если в поле есть значение
-     */
-    filledClassName?: string;
-
-    /**
-     * Обработчик поля ввода
-     */
-    onChange?: (event: ChangeEvent<HTMLInputElement>, payload: { value: string }) => void;
-
-    /**
-     * Обработчик нажатия на кнопку очистки
-     */
-    onClear?: (event: MouseEvent<HTMLButtonElement>) => void;
-
-    /**
-     * Обработчик клика по полю
-     */
-    onClick?: (event: MouseEvent<HTMLDivElement>) => void;
-
-    /**
-     * Обработчик MouseDown по полю
-     */
-    onMouseDown?: (event: MouseEvent<HTMLDivElement>) => void;
-
-    /**
-     * Обработчик MouseUp по полю
-     */
-    onMouseUp?: (event: MouseEvent<HTMLDivElement>) => void;
-
-    /**
-     * Компонент FormControl
-     */
-    FormControlComponent?: ElementType<FormControlProps & RefAttributes<HTMLDivElement>>;
-
-    /**
-     * Идентификатор для систем автоматизированного тестирования.
-     * Для FormControl используется модификатор -form-control
-     */
-    dataTestId?: string;
-
-    /**
-     * Запрещает ввод с клавиатуры
-     */
-    disableUserInput?: boolean;
-};
-
-const SIZE_TO_CLASSNAME_MAP = {
-    s: 'size-48',
-    m: 'size-56',
-    l: 'size-64',
-    xl: 'size-72',
-    40: 'size-40',
-    48: 'size-48',
-    56: 'size-56',
-    64: 'size-64',
-    72: 'size-72',
-};
-
 const inputTypesForSelectionRange = ['password', 'search', 'tel', 'text', 'url'];
 
-export const BaseInput = React.forwardRef<HTMLInputElement, BaseInputProps>(
+export const BaseInput = forwardRef<
+    HTMLInputElement,
+    BaseInputProps & {
+        platformStyles?: Record<string, string>;
+    }
+>(
+    // eslint-disable-next-line complexity
     (
         {
-            size = 48,
+            size = defaultProps.size,
             type = 'text',
             block = false,
-            colors = 'default',
+            colors = defaultProps.colors,
             bottomAddons,
             dataTestId,
             clear = false,
@@ -267,11 +82,15 @@ export const BaseInput = React.forwardRef<HTMLInputElement, BaseInputProps>(
             readOnly: readOnlyProp,
             FormControlComponent,
             disableUserInput,
+            platformStyles = {},
+            bold,
+            fontWeight = defaultProps.fontWeight(bold),
+            as: Component = PolymorphicInput,
             ...restProps
         },
         ref,
     ) => {
-        const { onKeyDown } = restProps;
+        const { onKeyDown, onMouseEnter, onMouseLeave } = restProps;
         const uncontrolled = value === undefined;
         const readOnly = readOnlyProp || disableUserInput;
 
@@ -280,13 +99,55 @@ export const BaseInput = React.forwardRef<HTMLInputElement, BaseInputProps>(
         const [focusVisible] = useFocus(inputRef, 'keyboard');
 
         const [focused, setFocused] = useState(restProps.autoFocus);
+        const [hovered, setHovered] = useState<boolean>(false);
         const [stateValue, setStateValue] = useState(defaultValue || '');
 
         const filled = Boolean(uncontrolled ? stateValue : value);
         const [autofilled, setAutofilled] = useState(false);
 
-        // отображаем крестик только для заполненного и активного инпута
-        const clearButtonVisible = clear && filled && !disabled && !readOnlyProp;
+        const resolveClearVisible = () => {
+            if (Boolean(clear) && filled && !disabled && !readOnlyProp) {
+                if ([true, 'always'].includes(clear)) {
+                    return true;
+                }
+
+                if (clear === 'auto' && (focused || hovered)) {
+                    return true;
+                }
+
+                return false;
+            }
+
+            return false;
+        };
+
+        const clearButtonVisible = resolveClearVisible();
+
+        const handleMouseEnter: MouseEventHandler<HTMLInputElement> = useCallback(
+            (e) => {
+                setHovered(true);
+
+                if (onMouseEnter) {
+                    onMouseEnter(e);
+                }
+            },
+            [onMouseEnter],
+        );
+
+        const handleMouseLeave: MouseEventHandler<HTMLInputElement> = useCallback(
+            (e) => {
+                setHovered(false);
+
+                if (onMouseLeave) {
+                    onMouseLeave(e);
+                }
+            },
+            [onMouseLeave],
+        );
+
+        const shouldRenderErrorIcon = error && !clearButtonVisible;
+        const shouldRenderSuccessIcon = success && !error && !clearButtonVisible;
+
         const hasInnerLabel = label && labelView === 'inner';
 
         useLayoutEffect_SAFE_FOR_SSR(() => {
@@ -303,6 +164,7 @@ export const BaseInput = React.forwardRef<HTMLInputElement, BaseInputProps>(
 
             // https://github.com/facebook/react/issues/14125
             input.setSelectionRange(input.value.length, input.value.length);
+            // eslint-disable-next-line react-hooks/exhaustive-deps
         }, []);
 
         const handleInputFocus = useCallback(
@@ -412,59 +274,72 @@ export const BaseInput = React.forwardRef<HTMLInputElement, BaseInputProps>(
             [onAnimationStart],
         );
 
+        /**
+         * Right addons priority [4] or [3] <= [2] <= [1] or [0]
+         * [4] - Status (error, success)
+         * [3] - Clear
+         * [2] - Common (info, e.g.)
+         * [1] - Indicators (eye, calendar, chevron, stepper e.g.)
+         * [0] - Lock
+         */
         const renderRightAddons = () => {
-            const addonsVisible = clearButtonVisible || rightAddons || error || success;
-            const shouldShowSuccessIcon = success && !error;
             const statusBadgeSize = size === 40 ? 16 : 20;
 
             return (
-                /**
-                 * Right addon priority [4] <= [3] <= [2] <= [1]
-                 * [4] - Clear
-                 * [3] - Status (error, success)
-                 * [2] - Common (info, e.g.)
-                 * [1] - Indicators (eye, calendar, chevron, stepper e.g.)
-                 */
-                addonsVisible && (
-                    <Fragment>
-                        {clearButtonVisible && (
-                            <ClearButton
-                                onClick={handleClear}
-                                disabled={disabled}
-                                colors={colors}
-                                dataTestId={getDataTestId(dataTestId, 'clear-icon')}
-                                size={size}
+                <Fragment>
+                    {clearButtonVisible && (
+                        <ClearButton
+                            onClick={handleClear}
+                            disabled={disabled}
+                            colors={colors}
+                            dataTestId={getDataTestId(dataTestId, 'clear-icon')}
+                            size={size}
+                        />
+                    )}
+                    {shouldRenderErrorIcon && (
+                        <div
+                            className={cn(styles.errorIcon, {
+                                [styles.size_40]: size === 40,
+                            })}
+                            data-addon='error-icon'
+                        >
+                            <StatusBadge
+                                view='negative-alert'
+                                size={statusBadgeSize}
+                                dataTestId={getDataTestId(dataTestId, 'error-icon')}
                             />
-                        )}
-                        {error && (
-                            <div className={cn(styles.errorIcon)} data-addon='error-icon'>
-                                <StatusBadge
-                                    view='negative-alert'
-                                    size={statusBadgeSize}
-                                    dataTestId={getDataTestId(dataTestId, 'error-icon')}
-                                />
-                            </div>
-                        )}
-                        {shouldShowSuccessIcon && (
-                            <div className={cn(styles.successIcon)}>
-                                <StatusBadge
-                                    view='positive-checkmark'
-                                    size={statusBadgeSize}
-                                    dataTestId={getDataTestId(dataTestId, 'success-icon')}
-                                />
-                            </div>
-                        )}
-                        {rightAddons}
-                    </Fragment>
-                )
+                        </div>
+                    )}
+                    {shouldRenderSuccessIcon && (
+                        <div
+                            className={cn(styles.successIcon, {
+                                [styles.size_40]: size === 40,
+                            })}
+                        >
+                            <StatusBadge
+                                view='positive-checkmark'
+                                size={statusBadgeSize}
+                                dataTestId={getDataTestId(dataTestId, 'success-icon')}
+                            />
+                        </div>
+                    )}
+                    {rightAddons}
+                    {(disabled || readOnlyProp) && <LockIcon colors={colors} size={size} />}
+                </Fragment>
             );
         };
 
         return FormControlComponent ? (
             <FormControlComponent
                 ref={wrapperRef}
-                className={cn(className, focused && focusedClassName, filled && filledClassName)}
-                fieldClassName={cn(fieldClassName, {
+                className={cn(
+                    className,
+                    focused && focusedClassName,
+                    filled && filledClassName,
+                    [platformStyles.formControlDesktop],
+                    [platformStyles[`size-${size}`]],
+                )}
+                fieldClassName={cn(fieldClassName, [platformStyles.field], {
                     [styles.focusVisible]: focusVisible,
                 })}
                 labelClassName={labelClassName}
@@ -486,11 +361,13 @@ export const BaseInput = React.forwardRef<HTMLInputElement, BaseInputProps>(
                 onClick={onClick}
                 onMouseDown={onMouseDown}
                 onMouseUp={onMouseUp}
+                onMouseEnter={handleMouseEnter}
+                onMouseLeave={handleMouseLeave}
                 dataTestId={getDataTestId(dataTestId, 'form-control')}
                 rightAddonsProps={rightAddonsProps}
                 leftAddonsProps={leftAddonsProps}
             >
-                <input
+                <Component
                     {...restProps}
                     className={cn(
                         styles.input,
@@ -500,9 +377,11 @@ export const BaseInput = React.forwardRef<HTMLInputElement, BaseInputProps>(
                             [styles.disableUserInput]: disableUserInput,
                             [colorCommonStyles[colors].disableUserInput]: disableUserInput,
                             [colorCommonStyles[colors].error]: error,
-                            [styles[SIZE_TO_CLASSNAME_MAP[size]]]: hasInnerLabel,
+                            [styles[`size-${size}`]]: hasInnerLabel,
                             [styles.hasInnerLabel]: hasInnerLabel,
                             [colorCommonStyles[colors].hasInnerLabel]: hasInnerLabel,
+                            [styles.bold]: fontWeight === 'bold',
+                            [styles.medium]: fontWeight === 'medium',
                         },
                         inputClassName,
                     )}

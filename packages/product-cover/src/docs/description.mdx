@@ -20,14 +20,14 @@ render(() => {
                         size={size}
                         cardholderName='Cardholder Name'
                         cardNumber={1234000000001234}
-                        baseUrl='https://online.alfabank.ru/cards-images/cards/'
+                        baseUrl={process.env.CORE_COMPONENTS_CARD_IMAGE_BASE_URL}
                         layers='BACKGROUND,LOGO,PAYMENT_SYSTEM'
                         cardId='RM'
                         eyeButton={true}
                     />
                 ))}
             </Space>
-            <Gap size='l' />
+            <Gap size={20} />
             <Space direction='horizontal' align='center' size={[20]}>
                 {SMALL_SIZES.map((size) => (
                     <ProductCover.Single
@@ -35,7 +35,7 @@ render(() => {
                         size={size}
                         cardholderName='Cardholder Name'
                         cardNumber={1234000000001234}
-                        baseUrl='https://online.alfabank.ru/cards-images/cards/'
+                        baseUrl={process.env.CORE_COMPONENTS_CARD_IMAGE_BASE_URL}
                         layers='BACKGROUND,LOGO,PAYMENT_SYSTEM'
                         cardId='RM'
                     />
@@ -67,7 +67,7 @@ render(() => {
 
     const baseCard = {
         cardNumber: 1234000000001234,
-        baseUrl: 'https://online.alfabank.ru/cards-images/cards/',
+        baseUrl: process.env.CORE_COMPONENTS_CARD_IMAGE_BASE_URL,
         layers: 'BACKGROUND,LOGO,PAYMENT_SYSTEM',
         cardId: 'RM',
     };
@@ -178,7 +178,7 @@ render(() => {
     const firstCard = {
         cardNumber: 1234000000001234,
         shadow: '2px 2px 2px 0px rgba(0, 0, 0, 0.20)',
-        baseUrl: 'https://online.alfabank.ru/cards-images/cards/',
+        baseUrl: process.env.CORE_COMPONENTS_CARD_IMAGE_BASE_URL,
         layers: 'BACKGROUND,LOGO,PAYMENT_SYSTEM',
         cardId: 'RM',
         shadow,
@@ -186,7 +186,7 @@ render(() => {
 
     const secondCard = {
         ...(numberOfCards === '2' && {
-            baseUrl: 'https://online.alfabank.ru/cards-images/cards/',
+            baseUrl: process.env.CORE_COMPONENTS_CARD_IMAGE_BASE_URL,
             layers: 'BACKGROUND,LOGO,PAYMENT_SYSTEM',
             cardId: 'RM',
         }),
@@ -216,22 +216,22 @@ render(() => {
                     onChange={onChangeSizeCard}
                     value={sizeAndAlignCard}
                 >
-                    <Radio label='128х205' value='128-default' size='m' />
+                    <Radio label='128х205' value='128-default' size={24} />
                     <Radio
                         label='40х65 со смещением в правый нижний угол'
                         value='40-default'
-                        size='m'
+                        size={24}
                     />
-                    <Radio label='40х65 со смещением вниз' value='40-bottom' size='m' />
+                    <Radio label='40х65 со смещением вниз' value='40-bottom' size={24} />
                     <Radio
                         label='32х51 со смещением в правый нижний угол'
                         value='32-default'
-                        size='m'
+                        size={24}
                     />
                     <Radio
                         label='16х24 со смещением в правый нижний угол'
                         value='16-default'
-                        size='m'
+                        size={24}
                     />
                 </RadioGroup>
             </Row>
@@ -243,8 +243,8 @@ render(() => {
                     onChange={onChangeNumberOfCards}
                     value={numberOfCards}
                 >
-                    <Radio label='Две' value='2' size='m' />
-                    <Radio label='Больше двух' value='3' size='m' />
+                    <Radio label='Две' value='2' size={24} />
+                    <Radio label='Больше двух' value='3' size={24} />
                 </RadioGroup>
             </Row>
         </Container>

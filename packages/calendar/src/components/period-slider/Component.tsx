@@ -1,7 +1,7 @@
 import React, { type FC, type MouseEvent, useMemo } from 'react';
+import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import cn from 'classnames';
-import endOfWeek from 'date-fns/endOfWeek';
-import startOfWeek from 'date-fns/startOfWeek';
+import { endOfWeek, startOfWeek } from 'date-fns';
 
 import { ButtonDesktop as Button } from '@alfalab/core-components-button/desktop';
 import { IconButton } from '@alfalab/core-components-icon-button';
@@ -9,9 +9,12 @@ import { getDataTestId } from '@alfalab/core-components-shared';
 import { ChevronBackMIcon } from '@alfalab/icons-glyph/ChevronBackMIcon';
 
 import { monthName } from '../../utils';
+import { usePrevious } from '../../utils/use-previous';
+import { useNodeRef } from '../days-table/useNodeRef';
 
-import { formatPeriod, getYearSelectorValue, shiftValues } from './utils';
+import { formatPeriod, getPeriodDirection, getYearSelectorValue, shiftValues } from './utils';
 
+import transitionStyles from '../transition/index.module.css';
 import styles from './index.module.css';
 
 export type PeriodType = 'range' | 'day' | 'week' | 'month' | 'quarter' | 'year';
@@ -133,6 +136,8 @@ export const PeriodSlider: FC<PeriodSliderProps> = ({
     dataTestId = 'period-slider',
     emptyValueText = 'Укажите период',
 }) => {
+    const { getNodeRef } = useNodeRef<HTMLSpanElement>();
+
     const [valueFrom, valueTo] = useMemo(() => {
         let from: Date;
         let to: Date;
@@ -157,6 +162,13 @@ export const PeriodSlider: FC<PeriodSliderProps> = ({
         () => getYearSelectorValue(valueFrom, showCurrentYearSelector),
         [showCurrentYearSelector, valueFrom],
     );
+
+    const transitionKey = `${periodType}:${valueFrom?.getTime()}:${valueTo?.getTime()}`;
+
+    const previousFrom = usePrevious(valueFrom);
+    const previousTo = usePrevious(valueTo);
+
+    const periodDirection = getPeriodDirection(previousFrom, previousTo, valueFrom, valueTo);
 
     const showArrow = (direction: 'prev' | 'next') => {
         if (hideDisabledArrows) {
@@ -202,14 +214,14 @@ export const PeriodSlider: FC<PeriodSliderProps> = ({
         if (periodType === 'month' && isMonthAndYearSelectable) {
             return (
                 <div>
-                    <Button className={styles.period} view='text' size='l' onClick={onMonthClick}>
+                    <Button className={styles.period} view='text' size={64} onClick={onMonthClick}>
                         {monthName(valueFrom)}
                     </Button>
                     {yearSelectorValue && (
                         <Button
                             className={cn(styles.yearSelectorButton, styles.period)}
                             view='text'
-                            size='l'
+                            size={64}
                             onClick={onYearClick}
                         >
                             {yearSelectorValue}
@@ -220,35 +232,81 @@ export const PeriodSlider: FC<PeriodSliderProps> = ({
         }
 
         if (onPeriodClick) {
+            const periodLabel = periodFormatter(
+                valueFrom,
+                valueTo,
+                periodType,
+                showCurrentYearSelector,
+            );
+
             return (
                 // eslint-disable-next-line jsx-a11y/click-events-have-key-events
                 <a
                     role='button'
                     tabIndex={0}
                     onClick={onPeriodClick}
+                    aria-label={periodLabel}
                     className={cn(styles.period, styles.clicablePeriod)}
                 >
-                    {periodFormatter(valueFrom, valueTo, periodType, showCurrentYearSelector)}
+                    <TransitionGroup component={null}>
+                        <CSSTransition
+                            key={transitionKey}
+                            timeout={300}
+                            classNames={{
+                                enter: transitionStyles.enter,
+                                enterActive: transitionStyles.enterActive,
+                                exit: transitionStyles.exit,
+                                exitActive: transitionStyles.exitActive,
+                            }}
+                            nodeRef={getNodeRef(transitionKey)}
+                        >
+                            <span
+                                ref={getNodeRef(transitionKey)}
+                                aria-hidden={true}
+                                className={styles.periodLabel}
+                            >
+                                {periodLabel}
+                            </span>
+                        </CSSTransition>
+                    </TransitionGroup>
                 </a>
             );
         }
 
         return (
-            <span className={styles.period}>
-                {periodFormatter(valueFrom, valueTo, periodType, showCurrentYearSelector)}
-            </span>
+            <TransitionGroup component={null}>
+                <CSSTransition
+                    key={transitionKey}
+                    timeout={300}
+                    classNames={{
+                        enter: transitionStyles.enter,
+                        enterActive: transitionStyles.enterActive,
+                        exit: transitionStyles.exit,
+                        exitActive: transitionStyles.exitActive,
+                    }}
+                    nodeRef={getNodeRef(transitionKey)}
+                >
+                    <span ref={getNodeRef(transitionKey)} className={styles.period}>
+                        {periodFormatter(valueFrom, valueTo, periodType, showCurrentYearSelector)}
+                    </span>
+                </CSSTransition>
+            </TransitionGroup>
         );
     };
 
     return (
         <div
-            className={cn(styles.component, className)}
+            className={cn(
+                styles.component,
+                periodDirection && transitionStyles[periodDirection],
+                className,
+            )}
             aria-live='polite'
             data-test-id={dataTestId}
         >
             {showArrow('prev') && (
                 <IconButton
-                    size='xs'
+                    size={32}
                     className={styles.arrow}
                     icon={ChevronBackMIcon}
                     onClick={handlePrevArrowClick}
@@ -262,7 +320,7 @@ export const PeriodSlider: FC<PeriodSliderProps> = ({
 
             {showArrow('next') && (
                 <IconButton
-                    size='xs'
+                    size={32}
                     className={styles.arrow}
                     icon={ChevronBackMIcon}
                     onClick={handleNextArrowClick}

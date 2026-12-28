@@ -19,7 +19,7 @@ import { type HandledEvents } from 'react-swipeable/es/types';
 import cn from 'classnames';
 
 import { BaseModal, unlockScroll } from '@alfalab/core-components-base-modal';
-import { fnUtils, getDataTestId, isClient, os } from '@alfalab/core-components-shared';
+import { fnUtils, getDataTestId, isClient, isIOS } from '@alfalab/core-components-shared';
 
 import { Footer } from './components/footer/Component';
 import { Header, type HeaderProps } from './components/header/Component';
@@ -31,17 +31,25 @@ import { type BottomSheetProps } from './types';
 import {
     CLOSE_OFFSET,
     convertPercentToNumber,
+    magneticAreasShallowEqual,
     MARKER_HEIGHT,
     SCROLL_OFFSET,
     SWIPE_VELOCITY,
     TIMEOUT,
 } from './utils';
 
+import defaultColors from './default.module.css';
 import styles from './index.module.css';
+import invertedColors from './inverted.module.css';
 
 const { isNil } = fnUtils;
 
 const adjustContainerHeightDefault = (value: number) => value;
+
+const colorStyles = {
+    default: defaultColors,
+    inverted: invertedColors,
+} as const;
 
 export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
     // eslint-disable-next-line complexity
@@ -55,17 +63,21 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
             titleSize = 'default',
             subtitle,
             actionButton,
+            bottomSheetWrapperClassName,
             contentClassName,
             containerClassName,
             containerProps,
             headerClassName,
+            headerContentClassName,
             footerClassName,
             addonClassName,
+            outerClassName,
             closerClassName,
             backerClassName,
             modalClassName,
             modalWrapperClassName,
             className,
+            outerAddons,
             leftAddons,
             rightAddons,
             bottomAddons,
@@ -81,6 +93,7 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
             hideHeader,
             disableOverlayClick,
             disableBlockingScroll,
+            scrollLock = true,
             disableFocusLock,
             children,
             zIndex,
@@ -115,6 +128,8 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
             backButtonProps,
             iOSLock = false,
             virtualKeyboard = false,
+            colors = 'default',
+            preventScrollOnSwipe,
         },
         ref,
     ) => {
@@ -129,22 +144,19 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
         const initialIndexRef = useRef<number | undefined>(initialActiveAreaIndex);
 
         const magneticAreas = useMemo(() => {
+            let viewHeight = fullHeight;
+
+            if (isIOS() && !virtualKeyboard && isClient()) {
+                viewHeight = document?.documentElement?.clientHeight
+                    ? adjustContainerHeight(document.documentElement.clientHeight)
+                    : window?.innerHeight;
+            }
+
             if (magneticAreasProp) {
                 return magneticAreasProp.map((area) =>
-                    convertPercentToNumber(area, fullHeight, headerOffset),
+                    convertPercentToNumber(area, viewHeight, headerOffset),
                 );
             }
-            let iOSViewHeight = 0;
-
-            if (isClient()) {
-                if (document?.documentElement?.clientHeight) {
-                    iOSViewHeight = adjustContainerHeight(document.documentElement.clientHeight);
-                } else {
-                    iOSViewHeight = window?.innerHeight;
-                }
-            }
-
-            const viewHeight = os.isIOS() && !virtualKeyboard ? iOSViewHeight : fullHeight;
 
             return [0, viewHeight - headerOffset];
         }, [fullHeight, headerOffset, magneticAreasProp, virtualKeyboard, adjustContainerHeight]);
@@ -154,6 +166,31 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
         const [sheetOffset, setSheetOffset] = useState(0);
         const [backdropOpacity, setBackdropOpacity] = useState(1);
         const [activeAreaIdx, setActiveAreaIdx] = useState(-1);
+
+        const [prevMagneticAreasProp, setPrevMagneticAreasProp] = useState(magneticAreasProp);
+        const [skipTransition, setSkipTransition] = useState(false);
+
+        // getDerivedStateFromProps
+        if (
+            prevMagneticAreasProp !== magneticAreasProp &&
+            !magneticAreasShallowEqual(prevMagneticAreasProp, magneticAreasProp)
+        ) {
+            setPrevMagneticAreasProp(magneticAreasProp);
+
+            const idx =
+                prevMagneticAreasProp && magneticAreasProp && activeAreaIdx >= 0
+                    ? Math.min(activeAreaIdx, magneticAreas.length - 1)
+                    : initialIndexRef.current;
+
+            if (magneticAreasProp && !isNil(idx) && Number.isFinite(magneticAreas[idx])) {
+                setActiveAreaIdx(idx);
+
+                if (!isFirstRender) {
+                    setSheetOffset(lastMagneticArea - magneticAreas[idx]);
+                    setSkipTransition(true);
+                }
+            }
+        }
 
         const [swipingInProgress, setSwipingInProgress] = useState<boolean | null>(null);
         const scrollOccurred = useRef<boolean>(false);
@@ -167,6 +204,8 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
         const emptyHeader = !hasCloser && !leftAddons && !title && !hasBacker && !rightAddons;
         const titleIsReactElement = React.isValidElement(title);
 
+        const colorStyle = colorStyles[colors];
+
         const headerProps: HeaderProps = {
             ...(titleIsReactElement
                 ? { children: title }
@@ -174,7 +213,9 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
             scrollableParentRef: scrollableContainer,
             headerRef,
             headerOffset,
-            className: headerClassName,
+            colors,
+            className: cn(headerClassName, colorStyle.hasContent),
+            contentClassName: headerContentClassName,
             addonClassName,
             closerClassName,
             backButtonClassName: backerClassName,
@@ -483,10 +524,20 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
             trackMouse: swipeable,
             trackTouch: swipeable,
             delta: swipeThreshold,
+            preventScrollOnSwipe,
         });
 
+        const getInitialIndex = () => {
+            const idx = initialIndexRef.current;
+
+            // Выбираем последнюю область, если запрошенный индекс не даёт высоту для расчёта смещения.
+            return !isNil(idx) && !Number.isFinite(magneticAreas[idx])
+                ? magneticAreas.length - 1
+                : idx;
+        };
+
         const handleExited = (node: HTMLElement) => {
-            const idx = initialIndexRef.current as number;
+            const idx = getInitialIndex();
 
             setBackdropOpacity(1);
             setSheetOffset(isNil(idx) ? magneticAreas[0] : lastMagneticArea - magneticAreas[idx]);
@@ -498,7 +549,7 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
         };
 
         const handleEnter = (node: HTMLElement, isAppearing: boolean) => {
-            onMagnetize?.(initialIndexRef.current ?? magneticAreas.length - 1);
+            onMagnetize?.(getInitialIndex() ?? magneticAreas.length - 1);
 
             if (transitionProps.onEnter) {
                 transitionProps.onEnter(node, isAppearing);
@@ -527,18 +578,23 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 
         useEffect(() => {
             if (!isFirstRender) {
+                if (skipTransition) {
+                    setSheetHeight();
+                    setSkipTransition(false);
+                }
+
                 // Инициализируем стейт только после того, как была рассчитана высота вьюпорта
                 if (activeAreaIdx === -1) {
-                    const idx = initialIndexRef.current as number;
+                    const idx = getInitialIndex();
 
                     setSheetOffset(isNil(idx) ? 0 : lastMagneticArea - magneticAreas[idx]);
                     setActiveAreaIdx(isNil(idx) ? magneticAreas.length - 1 : idx);
                 } else {
-                    setSheetOffset(activeArea ? lastMagneticArea - activeArea : 0);
+                    setSheetOffset(Number.isFinite(activeArea) ? lastMagneticArea - activeArea : 0);
                 }
             }
             // eslint-disable-next-line react-hooks/exhaustive-deps
-        }, [isFirstRender, magneticAreas, lastMagneticArea]);
+        }, [isFirstRender, magneticAreas, lastMagneticArea, skipTransition]);
 
         useEffect(() => {
             if (!sheetRef.current) return;
@@ -586,6 +642,7 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
                         className={cn(
                             styles.marker,
                             styles.defaultMarker,
+                            colorStyle.defaultMarker,
                             swipeableMarkerClassName,
                         )}
                     />
@@ -595,7 +652,9 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
             return null;
         };
 
-        const bgClassName = backgroundColor && styles[`background-${backgroundColor}`];
+        const bgClassName =
+            backgroundColor &&
+            styles[`background-${backgroundColor}${colors === 'inverted' ? '-inverted' : ''}`];
 
         return (
             <BaseModal
@@ -637,18 +696,33 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
                 disableRestoreFocus={disableRestoreFocus}
                 keepMounted={keepMounted}
                 iOSLock={iOSLock}
+                scrollLock={scrollLock}
             >
                 <div
-                    className={cn(styles.wrapper, {
+                    className={cn(styles.wrapper, bottomSheetWrapperClassName, {
                         [styles.fullscreen]: headerOffset === 0 && sheetOffset === 0,
                     })}
                     onTransitionEnd={setSheetHeight}
                 >
+                    {outerAddons && (
+                        <div
+                            className={cn(styles.outerClassName, outerClassName)}
+                            style={getSwipeStyles()}
+                        >
+                            {outerAddons}
+                        </div>
+                    )}
                     <div
-                        className={cn(styles.component, bgClassName, className, {
-                            [styles.withTransition]: swipingInProgress === false,
-                            [styles.safeAreaBottom]: os.isIOS(),
-                        })}
+                        className={cn(
+                            styles.component,
+                            bgClassName || colorStyle.component,
+                            className,
+                            {
+                                [styles.withTransition]:
+                                    swipingInProgress === false && !skipTransition,
+                                [styles.safeAreaBottom]: isIOS(),
+                            },
+                        )}
                         style={{
                             ...getSwipeStyles(),
                             ...getHeightStyles(),
@@ -677,19 +751,24 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 
                             <div
                                 ref={contentRef}
-                                className={cn(styles.content, contentClassName, {
-                                    [styles.noHeader]: hideHeader || emptyHeader,
-                                    [styles.noFooter]: !actionButton,
-                                })}
+                                className={cn(
+                                    styles.content,
+                                    colorStyle.content,
+                                    contentClassName,
+                                    {
+                                        [styles.noHeader]: hideHeader || emptyHeader,
+                                        [styles.noFooter]: actionButton === null,
+                                    },
+                                )}
                                 data-test-id={getDataTestId(dataTestId, 'content')}
                             >
                                 {children}
                             </div>
-
-                            {actionButton && (
+                            {actionButton === null ? null : (
                                 <Footer
                                     sticky={stickyFooter}
-                                    className={cn(bgClassName, footerClassName)}
+                                    className={footerClassName}
+                                    colors={colors}
                                     dataTestId={getDataTestId(dataTestId, 'footer')}
                                 >
                                     {actionButton}

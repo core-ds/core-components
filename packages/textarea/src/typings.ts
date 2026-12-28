@@ -1,4 +1,12 @@
-import { type ChangeEvent, type ReactNode, type TextareaHTMLAttributes } from 'react';
+import {
+    type ChangeEvent,
+    type MouseEvent,
+    type ReactNode,
+    type TextareaHTMLAttributes,
+} from 'react';
+
+import { type FormControlProps } from '@alfalab/core-components-form-control';
+import { type InputProps } from '@alfalab/core-components-input';
 
 type NativeProps = TextareaHTMLAttributes<HTMLTextAreaElement>;
 
@@ -20,15 +28,28 @@ export type TextareaIncomeProps = {
     defaultValue?: string;
 
     /**
+     * Крестик для очистки поля: never — скрыт,
+     * auto — при наведении или фокусе, always — всегда.
+     * Отображается только в непустом доступном для редактирования поле.
+     * @default never
+     */
+    clear?: Exclude<InputProps['clear'], boolean>;
+
+    /**
+     * Обработчик нажатия на кнопку очистки
+     */
+    onClear?: (event: MouseEvent<HTMLButtonElement>) => void;
+
+    /**
      * Растягивает компонент на ширину контейнера
      */
     block?: boolean;
 
     /**
      * Размер компонента
-     * @description s, m, l, xl deprecated, используйте вместо них 48, 56, 64, 72 соответственно
+     * @default 48
      */
-    size?: 's' | 'm' | 'l' | 'xl' | 40 | 48 | 56 | 64 | 72;
+    size?: FormControlProps['size'];
 
     /**
      * Набор цветов для компонента

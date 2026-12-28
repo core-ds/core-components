@@ -1,9 +1,16 @@
 import {
     type AnchorHTMLAttributes,
     type ButtonHTMLAttributes,
+    type ComponentProps as ReactComponentProps,
     type ElementType,
-    type ReactNode,
 } from 'react';
+
+import { type BaseButtonCustomProps } from '@alfalab/core-components-button/shared';
+import { type InternalButtonProps } from '@alfalab/core-components-button/shared/base-button/types';
+import {
+    type ComposedPolymorphicProps,
+    type PolymorphicComponentProps,
+} from '@alfalab/core-components-polymorphic';
 
 export type StyleColors = {
     default: {
@@ -14,100 +21,18 @@ export type StyleColors = {
     };
 };
 
-export type ComponentProps = {
+export interface ComponentProps
+    extends Omit<BaseButtonCustomProps, 'layout' | 'loadingClassName' | 'styles'> {
     /**
      * Тип кнопки
      * @default secondary
      */
-    view?:
-        | 'accent'
-        | 'primary'
-        | 'secondary'
-        | 'outlined'
-        | 'transparent'
-        | 'text'
-        | 'tertiary'
-        | 'filled' // deprecated
-        | 'link' // deprecated
-        | 'ghost'; // deprecated;
-
-    /**
-     * Форма кнопки
-     * @default rectangular
-     */
-    shape?: 'rounded' | 'rectangular';
-
-    /**
-     * Ширина текстового контента
-     * @default hug
-     */
-    textResizing?: 'fill' | 'hug';
-
-    /**
-     *  Подпись под лейблом (видна только в размерах >= m)
-     */
-    hint?: ReactNode;
-
-    /**
-     * Слот слева
-     */
-    leftAddons?: ReactNode;
-
-    /**
-     * Слот справа
-     */
-    rightAddons?: ReactNode;
-
-    /**
-     * Размер компонента
-     * @default 56
-     * @description xxs, xs, s, m, l, xl deprecated, используйте вместо них 32, 40, 48, 56, 64, 72 соответственно
-     */
-    size?: 'xxs' | 'xs' | 's' | 'm' | 'l' | 'xl' | 32 | 40 | 48 | 56 | 64 | 72;
-
-    /**
-     * Растягивает компонент на ширину контейнера
-     * @default false
-     */
-    block?: boolean;
-
-    /**
-     * Дополнительный класс
-     */
-    className?: string;
-
-    /**
-     * Дополнительный класс для спиннера
-     */
-    spinnerClassName?: string;
+    view?: 'accent' | 'primary' | 'secondary' | 'outlined' | 'transparent' | 'text';
 
     /**
      * Выводит ссылку в виде кнопки
      */
     href?: string;
-
-    /**
-     * Позволяет использовать кастомный компонент для кнопки (например Link из роутера)
-     */
-    Component?: ElementType;
-
-    /**
-     * Идентификатор для систем автоматизированного тестирования.
-     * Для спиннера используется модификатор -loader
-     */
-    dataTestId?: string;
-
-    /**
-     * Показать лоадер
-     * @default false
-     */
-    loading?: boolean;
-
-    /**
-     * Не переносить текст кнопки на новую строку
-     * @default false
-     */
-    nowrap?: boolean;
 
     /**
      * Набор цветов для компонента
@@ -121,10 +46,10 @@ export type ComponentProps = {
     allowBackdropBlur?: boolean;
 
     /**
-     * Дочерние элементы.
+     * Заблокировать кнопку
      */
-    children?: ReactNode;
-};
+    disabled?: boolean;
+}
 
 export type PrivateButtonProps = {
     /**
@@ -139,6 +64,11 @@ export type PrivateButtonProps = {
 };
 
 export type CommonButtonProps = ComponentProps &
+    PolymorphicComponentProps<
+        | ElementType<ComposedPolymorphicProps<ReactComponentProps<'a'>>, 'a'>
+        | ElementType<ComposedPolymorphicProps<ReactComponentProps<'button'>>, 'button'>
+    > &
+    InternalButtonProps &
     Partial<AnchorHTMLAttributes<HTMLAnchorElement> | ButtonHTMLAttributes<HTMLButtonElement>>;
 
 export type ButtonProps = CommonButtonProps & {

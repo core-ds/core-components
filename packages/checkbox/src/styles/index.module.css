@@ -1,10 +1,12 @@
-@import '@alfalab/core-components-vars/src/no-typography-index.css';
+@import '@alfalab/core-components-vars/src/index.css';
 
 :root {
     --checkbox-error-color: var(--color-light-text-negative);
 }
 
 .component {
+    @mixin reset-tap-highlight-color;
+
     display: inline-flex;
     align-items: flex-start;
     cursor: pointer;
@@ -38,11 +40,22 @@
     height: 20px;
     margin: var(--gap-2);
     border-radius: var(--border-radius-4);
-    transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease;
+    transition-property: background-color, border-color;
+    transition-duration: 140ms;
+    transition-timing-function: cubic-bezier(0.32, 0, 0.2, 1);
     box-sizing: border-box;
     overflow: hidden;
+}
+
+.checked .box,
+.indeterminate .box {
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.checked > .box > .indeterminateLine,
+.indeterminate:not(.checked) > .box > .checkedIcon {
+    display: none;
 }
 
 .checkedIcon {
@@ -67,17 +80,43 @@
     margin-left: var(--gap-12);
 }
 
+.position-after .content {
+    margin-left: 0;
+    margin-right: var(--gap-12);
+}
+
 .size-20 .content {
     margin-left: var(--gap-8);
+}
 
-    & .label {
-        @mixin paragraph_component;
-    }
+.size-20.position-after .content {
+    margin-right: var(--gap-8);
+    margin-left: 0;
 }
 
 .label {
-    @mixin paragraph_primary_medium;
     display: block;
+}
+
+.size-24 .label {
+    @mixin paragraph_primary_medium;
+}
+
+.size-20:not(.compact) .label {
+    @mixin paragraph_component_primary;
+}
+
+.size-20.compact .content .label {
+    @mixin paragraph_primary_small;
+}
+
+.size-20.compact .content .hint,
+.size-20.compact .content .errorMessage {
+    @mixin paragraph_secondary_medium;
+}
+
+.size-20.compact .label:not(:only-child) {
+    margin-bottom: var(--gap-2);
 }
 
 .label:not(:only-child) {
@@ -85,24 +124,64 @@
 }
 
 .errorMessage {
-    @mixin paragraph_component_secondary;
     display: block;
     color: var(--checkbox-error-color);
 }
 
 .hint {
-    @mixin paragraph_component_secondary;
     display: block;
+}
+
+.size-24 .hint,
+.size-24 .errorMessage,
+.size-20:not(.compact) .hint,
+.size-20:not(.compact) .errorMessage {
+    @mixin paragraph_component_secondary;
 }
 
 .indeterminateLine {
     position: absolute;
     width: 10px;
     height: 2px;
+    border-radius: 1px;
 }
 
 .component input {
     position: absolute;
     z-index: -1;
     opacity: 0;
+}
+
+.maskEntering {
+    stroke-dasharray: 1;
+    animation: draw-checkmark 220ms cubic-bezier(0.2, 0, 0, 1) 40ms both;
+}
+
+.indicatorExiting {
+    opacity: 0;
+    transition: opacity 140ms cubic-bezier(0.32, 0, 0.2, 1);
+}
+
+.indeterminateLineEntering {
+    animation: draw-indeterminate-line 220ms cubic-bezier(0.2, 0, 0, 1) 40ms both;
+}
+
+@keyframes draw-checkmark {
+    from {
+        stroke-dashoffset: 1;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes draw-indeterminate-line {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
 }

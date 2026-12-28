@@ -1,4 +1,12 @@
-import React, { type FC, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, {
+    type FC,
+    Fragment,
+    useCallback,
+    useContext,
+    useEffect,
+    useRef,
+    useState,
+} from 'react';
 import cn from 'classnames';
 
 import { ButtonMobile } from '@alfalab/core-components-button/mobile';
@@ -9,7 +17,7 @@ import {
     type CustomInputRef,
 } from '@alfalab/core-components-code-input/shared';
 import { Link } from '@alfalab/core-components-link';
-import { Text } from '@alfalab/core-components-typography';
+import { TypographyText } from '@alfalab/core-components-typography';
 import { useLayoutEffect_SAFE_FOR_SSR, usePrevious } from '@alfalab/hooks';
 
 import { ConfirmationContext } from '../../../context';
@@ -41,6 +49,7 @@ export const Initial: FC<InitialProps> = ({ mobile }) => {
         hideCountdownSection,
         initialScreenHintSlot,
         errorVisibleDuration,
+        strictFocus,
         onChangeState,
         onInputFinished,
         onChangeScreen,
@@ -146,7 +155,7 @@ export const Initial: FC<InitialProps> = ({ mobile }) => {
                     onClick={handleSmsHintLinkClick}
                     className={styles.smsBtn}
                     view='text'
-                    size='xs'
+                    size={40}
                 >
                     {texts.linkToHint}
                 </ButtonMobile>
@@ -165,6 +174,29 @@ export const Initial: FC<InitialProps> = ({ mobile }) => {
         );
     };
 
+    const renderSubtitle = () =>
+        texts.subtitle ||
+        (phone && (
+            <Fragment>
+                <span
+                    className={cn(styles.phoneLabel, {
+                        [styles.phoneLabelMobile]: mobile,
+                    })}
+                >
+                    Отправили на{'\u00A0'}
+                </span>
+                <span
+                    className={cn(styles.phoneNumber, {
+                        [styles.phoneNumberMobile]: mobile,
+                    })}
+                >
+                    {phone}
+                </span>
+            </Fragment>
+        ));
+
+    const subtitle = renderSubtitle();
+
     const processing = ['CODE_CHECKING', 'CODE_SENDING'].includes(state);
 
     const timePassed = timeLeft === 0;
@@ -177,24 +209,28 @@ export const Initial: FC<InitialProps> = ({ mobile }) => {
                 {texts.title}
             </Header>
 
-            {phone ? (
-                <Text
+            {subtitle && (
+                <TypographyText
                     view='primary-medium'
                     color='primary'
                     className={cn(styles.phone, {
                         [styles.typographyTheme]: !mobile,
                         [styles.typographyThemeMobile]: mobile,
+                        [styles.phoneMobile]: mobile,
                     })}
                 >
-                    Отправили на {phone}
-                </Text>
-            ) : null}
+                    {subtitle}
+                </TypographyText>
+            )}
             <ComponentCodeInput
                 disabled={processing}
                 error={getCodeInputError()}
                 ref={inputRef}
                 fields={requiredCharAmount}
-                className={cn(styles.containerInput, styles.codeInput)}
+                strictFocus={strictFocus}
+                className={cn(styles.containerInput, styles.codeInput, {
+                    [styles.codeInputMobile]: mobile,
+                })}
                 onComplete={handleInputComplete}
                 onChange={handleInputChange}
                 clearCodeOnError={clearCodeOnError}

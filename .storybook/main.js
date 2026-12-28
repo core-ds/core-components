@@ -2,7 +2,7 @@ const path = require('node:path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const { patchWebpackConfig } = require('storybook-addon-live-examples/dist/cjs/utils');
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
-const { DefinePlugin, NormalModuleReplacementPlugin } = require('webpack');
+const { NormalModuleReplacementPlugin } = require('webpack');
 const postcssConfig = require('../postcss.config');
 const postcssImport = require('postcss-import');
 const loadCss = require('postcss-import/lib/load-content');
@@ -10,7 +10,8 @@ const { getPackages } = require('../tools/monorepo.cjs');
 const { isSamePath } = require('../tools/path.cjs');
 const { resolveInternal } = require('../tools/resolve-internal.cjs');
 const { readPackagesFileSync } = require('../tools/read-packages-file.cjs');
-const { globSync } = require('tinyglobby');
+const { existsSync } = require('node:fs');
+const { createWebpackPlugin, createManagerEnv } = require('../tools/env-manager.mjs');
 
 const INTERNAL_PACKAGES = readPackagesFileSync(
     path.resolve(__dirname, '../tools/.internal-packages'),
@@ -18,12 +19,11 @@ const INTERNAL_PACKAGES = readPackagesFileSync(
 const CSS_MODULE_REGEXP = /\.module\.css$/;
 const CSS_REGEXP = /\.css$/;
 
-const distDir = path.resolve(__dirname, '../dist');
 const { packages } = getPackages();
-const varsEntryPoints = globSync('src/*index.css', {
-    cwd: resolveInternal('@alfalab/core-components-vars'),
-    absolute: true,
-});
+
+const indexCss = resolveInternal('@alfalab/core-components-vars/src/index.css', false);
+
+const storybookAddonLiveExamples = resolveInternal('storybook-addon-live-examples');
 
 const addDirsForTranspile = (config) => {
     config.module.rules.forEach((rule) => {
@@ -94,13 +94,8 @@ function modifyCssRules(config) {
                             plugin.postcssPlugin === 'postcss-import'
                                 ? postcssImport({
                                       warnOnEmpty: false,
-                                      load: (filename) => {
-                                          const isEntryPoint = varsEntryPoints.some((entryPoint) =>
-                                              isSamePath(entryPoint, filename),
-                                          );
-
-                                          return isEntryPoint ? '' : loadCss(filename);
-                                      },
+                                      load: (filename) =>
+                                          isSamePath(indexCss, filename) ? '' : loadCss(filename),
                                   })
                                 : plugin,
                         ),
@@ -125,6 +120,10 @@ function disableReactRefreshOverlay(config) {
  * @type {import('@storybook/react-webpack5').StorybookConfig}
  */
 module.exports = {
+    // env прокидывает переменные в оба бандла Storybook: preview (iframe) и manager.
+    // DefinePlugin из createWebpackPlugin работает только в preview-бандле (через webpackFinal),
+    // поэтому переменные, нужные в manager.js, выносятся сюда отдельно.
+    env: createManagerEnv,
     stories: [
         '../packages/**/*.docs.@(ts|md)x',
         '../packages/**/*.stories.@(ts|md)x',
@@ -223,9 +222,27 @@ module.exports = {
             new NormalModuleReplacementPlugin(/^@alfalab\/core-components[-\/]/, function (
                 resource,
             ) {
+                // monkey patching `storybook-addon-live-examples`
+                if (resource.contextInfo.issuer.startsWith(storybookAddonLiveExamples)) {
+                    const entryPoint = resource.request.replace(
+                        /^@alfalab\/core-components[-/]/,
+                        '',
+                    );
+                    const adapterPath = path.resolve(__dirname, 'components/adapters', entryPoint);
+
+                    if (existsSync(adapterPath)) {
+                        resource.request = adapterPath;
+
+                        if (resource.createData) {
+                            resource.createData.request = resource.request;
+                        }
+
+                        return;
+                    }
+                }
+
                 if (
                     resource.request === '@alfalab/core-components/package.json' ||
-                    resource.request === '@alfalab/core-components-vars/src/alfasans-index.css' ||
                     resource.request === '@alfalab/core-components-vars/src/index.css'
                 ) {
                     return;
@@ -235,19 +252,19 @@ module.exports = {
                     /^@alfalab\/core-components[-/]([^/]+)\/?(.*)/,
                     (_, componentName, entrypoint) => {
                         const pkgName = `@alfalab/core-components-${componentName}`;
+                        const pkg = packages.find(({ packageJson: { name } }) => name === pkgName);
 
                         if (
                             process.env.BUILD_STORYBOOK_FROM_DIST === 'true' &&
                             !INTERNAL_PACKAGES.includes(pkgName)
                         ) {
                             return path.join(
-                                distDir,
-                                componentName,
+                                pkg.dir,
+                                'dist',
                                 entrypoint.startsWith('modern') ? '' : 'modern',
                                 entrypoint,
                             );
                         }
-                        const pkg = packages.find(({ packageJson: { name } }) => name === pkgName);
 
                         return path.join(pkg.dir, 'src', entrypoint);
                     },
@@ -276,15 +293,7 @@ module.exports = {
                     }),
                 },
             }),
-            new DefinePlugin({
-                'process.env.BUILD_STORYBOOK_FROM_DIST': JSON.stringify(
-                    process.env.BUILD_STORYBOOK_FROM_DIST,
-                ),
-                'process.env.CORE_COMPONENTS_ENV': JSON.stringify(
-                    mode /* 'DEVELOPMENT' | 'PRODUCTION' */
-                        .toLowerCase(),
-                ),
-            }),
+            createWebpackPlugin(mode),
         );
         return config;
     },
