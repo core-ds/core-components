@@ -28,7 +28,7 @@ import { getScrollbarSize, isIOS } from '@alfalab/core-components-shared';
 import { Stack } from '@alfalab/core-components-stack';
 import { stackingOrder } from '@alfalab/core-components-stack-context';
 
-import { lockScroll, syncHeight, unlockScroll } from './helpers/lockScroll';
+import { lockScroll, unlockScroll } from './helpers/lockScroll';
 import {
     handleContainer,
     hasScrollbar,
@@ -530,7 +530,6 @@ export const BaseModal = forwardRef<HTMLDivElement, BaseModalProps>(
 
                     handleContainer(el, shouldIOSLock);
                     if (shouldIOSLock) {
-                        syncHeight();
                         lockScroll();
                     }
 

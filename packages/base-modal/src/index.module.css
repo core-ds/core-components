@@ -1,11 +1,6 @@
 @import '@alfalab/core-components-vars/src/index.css';
 
-:root {
-    --window-inner-scrollY: 10px; /* fallback value to prevent ci error */
-}
-
 body:global(.is-locked) {
-    margin-top: calc(var(--window-inner-scrollY) * -1);
     position: fixed;
     overflow: hidden;
 }
