@@ -19,7 +19,7 @@ export const Header: FC = () => {
         onClose,
         mutedVideo,
         setMutedVideo,
-        customButton,
+        customButtons,
     } = useContext(GalleryContext);
 
     const currentImage = getCurrentImage();
@@ -97,11 +97,13 @@ export const Header: FC = () => {
                         dataTestId={TestIds.DOWNLOAD_BUTTON}
                     />
                 )}
-
-                {customButton && (
-                    <Buttons.CustomButton {...customButton} dataTestId={TestIds.CUSTOM_BUTTON} />
-                )}
-
+                {customButtons?.map((customButton) => (
+                    <Buttons.CustomButton
+                        key={customButton.text}
+                        {...customButton}
+                        dataTestId={TestIds.CUSTOM_BUTTON}
+                    />
+                ))}
                 <Buttons.Exit onClick={onClose} dataTestId={TestIds.CLOSE_BUTTON} />
             </div>
         </div>

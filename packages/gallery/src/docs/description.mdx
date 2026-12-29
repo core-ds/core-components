@@ -63,11 +63,13 @@ render(() => {
                     setOpen(false);
                 }}
                 images={imagesQuantityMapper[imagesQuantity]}
-                customButton={{
-                    text: 'Custom action',
-                    icon: DiamondsMIcon,
-                    onClick: () => setToastOpen(true),
-                }}
+                customButtons={[
+                    {
+                        text: 'Custom action 1',
+                        icon: DiamondsLine20Icon,
+                        onClick: () => setToastOpen(true),
+                    },
+                ]}
             />
             <Toast
                 open={toastOpen}
