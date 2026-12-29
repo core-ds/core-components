@@ -8,18 +8,11 @@ import { readPackagesFile } from '../../tools/read-packages-file.cjs';
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 async function main() {
-    const BUILD_MODERN_ONLY = process.env.BUILD_MODERN_ONLY ?? 'true';
     const BUILD_STORYBOOK_FROM_DIST = process.env.BUILD_STORYBOOK_FROM_DIST ?? 'true';
 
     const COPY_PREVIEW_IGNORED_PACKAGES = await readPackagesFile(
         path.resolve(dirname, '.copy-preview-ignored-packages'),
     );
-
-    await $('yarn', ['build'], {
-        env: { ...process.env, BUILD_MODERN_ONLY },
-        preferLocal: true,
-        stdio: 'inherit',
-    });
 
     await $('yarn', [
         'workspaces',
