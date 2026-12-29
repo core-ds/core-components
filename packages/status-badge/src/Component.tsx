@@ -1,6 +1,8 @@
 import React from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import { useStatusBadgeIcon } from './hooks/useStatusBadgeIcon';
 import {
     type StatusBadgeCustomIcon,
@@ -50,14 +52,15 @@ export type StatusBadgeProps = {
     customIcons?: StatusBadgeCustomIcon;
 };
 
-export const StatusBadge = ({
-    className,
-    dataTestId,
-    size = 24,
-    view,
-    colors = 'default',
-    customIcons,
-}: StatusBadgeProps) => {
+export const StatusBadge = (props: StatusBadgeProps) => {
+    const {
+        className,
+        dataTestId,
+        size = 24,
+        view,
+        colors = 'default',
+        customIcons,
+    } = normalizeTestId(props);
     const { Icon } = useStatusBadgeIcon(view, size, customIcons);
 
     return (

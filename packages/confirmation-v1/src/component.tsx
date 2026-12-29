@@ -3,6 +3,7 @@ import cn from 'classnames';
 
 import { ButtonDesktop as Button } from '@alfalab/core-components-button/desktop';
 import { Link } from '@alfalab/core-components-link';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 
 import { Overlimit, SignConfirmation } from './components';
 
@@ -205,223 +206,218 @@ export type ConfirmationV1Props = {
  * @deprecated
  * use Confirmation instead
  */
-export const ConfirmationV1 = forwardRef<HTMLDivElement, ConfirmationV1Props>(
-    (
-        {
-            additionalContent,
-            className,
-            countdownDuration = 60000,
-            dataTestId,
-            errorIsFatal,
-            errorTitle = 'Превышено количество попыток ввода кода',
-            error = false,
-            errorOverlimit = false,
-            errorOverlimitIsFatal = false,
-            errorText,
-            hasPhoneMask = true,
-            hasSmsCountdown = true,
-            phone,
-            requiredCharAmount = 5,
-            signTitle = 'Введите код из\xa0уведомления',
-            overlimitTitle = 'Превышено количество\n попыток ввода кода',
-            overlimitText = 'Повторное подтверждение кодом из SMS\n будет возможно через',
-            overlimitCountdownDuration,
-            code,
-            codeSending = false,
-            codeChecking = false,
-            codeCheckingText = 'Проверка кода',
-            codeSendingText = 'Отправляем код',
-            buttonErrorText = 'Понятно',
-            buttonReturnText = 'Вернуться назад',
-            buttonRetryText = 'Запросить новый код',
-            alignContent = 'left',
-            noAttemptsLeftMessage,
-            countdownContent,
-            onInputFinished,
-            onSmsRetryClick,
-            onOverlimitSmsRetryClick,
-            onActionWithFatalError,
-            onCountdownFinished,
-            onOverlimitCountdownFinished,
-            onInputChange,
-            onSmsHintLinkClick,
-        },
-        ref,
-    ) => {
-        const [showHint, setShowHint] = useState(false);
+export const ConfirmationV1 = forwardRef<HTMLDivElement, ConfirmationV1Props>((props, ref) => {
+    const {
+        additionalContent,
+        className,
+        countdownDuration = 60000,
+        dataTestId,
+        errorIsFatal,
+        errorTitle = 'Превышено количество попыток ввода кода',
+        error = false,
+        errorOverlimit = false,
+        errorOverlimitIsFatal = false,
+        errorText,
+        hasPhoneMask = true,
+        hasSmsCountdown = true,
+        phone,
+        requiredCharAmount = 5,
+        signTitle = 'Введите код из\xa0уведомления',
+        overlimitTitle = 'Превышено количество\n попыток ввода кода',
+        overlimitText = 'Повторное подтверждение кодом из SMS\n будет возможно через',
+        overlimitCountdownDuration,
+        code,
+        codeSending = false,
+        codeChecking = false,
+        codeCheckingText = 'Проверка кода',
+        codeSendingText = 'Отправляем код',
+        buttonErrorText = 'Понятно',
+        buttonReturnText = 'Вернуться назад',
+        buttonRetryText = 'Запросить новый код',
+        alignContent = 'left',
+        noAttemptsLeftMessage,
+        countdownContent,
+        onInputFinished,
+        onSmsRetryClick,
+        onOverlimitSmsRetryClick,
+        onActionWithFatalError,
+        onCountdownFinished,
+        onOverlimitCountdownFinished,
+        onInputChange,
+        onSmsHintLinkClick,
+    } = normalizeTestId(props);
+    const [showHint, setShowHint] = useState(false);
 
-        const shouldShowFatalError = errorIsFatal && Boolean(errorText);
+    const shouldShowFatalError = errorIsFatal && Boolean(errorText);
 
-        const shouldShowOverlimitError = !errorIsFatal && !showHint && errorOverlimit;
+    const shouldShowOverlimitError = !errorIsFatal && !showHint && errorOverlimit;
 
-        const shouldShowSignComponent =
-            !showHint && !shouldShowFatalError && !shouldShowOverlimitError;
+    const shouldShowSignComponent = !showHint && !shouldShowFatalError && !shouldShowOverlimitError;
 
-        const shouldShowHint = showHint && !shouldShowFatalError && !shouldShowOverlimitError;
+    const shouldShowHint = showHint && !shouldShowFatalError && !shouldShowOverlimitError;
 
-        const nonFatalError = errorIsFatal ? '' : errorText;
+    const nonFatalError = errorIsFatal ? '' : errorText;
 
-        const inputRef = useRef<HTMLInputElement>(null);
+    const inputRef = useRef<HTMLInputElement>(null);
 
-        const handleSmsRetryClick = useCallback(() => {
+    const handleSmsRetryClick = useCallback(() => {
+        onSmsRetryClick();
+    }, [onSmsRetryClick]);
+
+    const handleOverlimitSmsRetryClick = useCallback(() => {
+        if (onOverlimitSmsRetryClick) {
+            onOverlimitSmsRetryClick();
+        }
+    }, [onOverlimitSmsRetryClick]);
+
+    const handleSmsRetryFromHintClick = useCallback(() => {
+        setShowHint(false);
+
+        if (!noAttemptsLeftMessage) {
             onSmsRetryClick();
-        }, [onSmsRetryClick]);
+        }
+    }, [onSmsRetryClick, noAttemptsLeftMessage]);
 
-        const handleOverlimitSmsRetryClick = useCallback(() => {
-            if (onOverlimitSmsRetryClick) {
-                onOverlimitSmsRetryClick();
-            }
-        }, [onOverlimitSmsRetryClick]);
+    const handleCountdownFinished = useCallback(() => {
+        if (onCountdownFinished) {
+            onCountdownFinished();
+        }
+    }, [onCountdownFinished]);
 
-        const handleSmsRetryFromHintClick = useCallback(() => {
-            setShowHint(false);
+    const handleOverlimitCountdownFinished = useCallback(() => {
+        if (onOverlimitCountdownFinished) {
+            onOverlimitCountdownFinished();
+        }
+    }, [onOverlimitCountdownFinished]);
 
-            if (!noAttemptsLeftMessage) {
-                onSmsRetryClick();
-            }
-        }, [onSmsRetryClick, noAttemptsLeftMessage]);
+    const handleSmsHintLinkClick = useCallback(() => {
+        setShowHint(true);
 
-        const handleCountdownFinished = useCallback(() => {
-            if (onCountdownFinished) {
-                onCountdownFinished();
-            }
-        }, [onCountdownFinished]);
+        if (onSmsHintLinkClick) {
+            onSmsHintLinkClick();
+        }
+    }, [onSmsHintLinkClick]);
 
-        const handleOverlimitCountdownFinished = useCallback(() => {
-            if (onOverlimitCountdownFinished) {
-                onOverlimitCountdownFinished();
-            }
-        }, [onOverlimitCountdownFinished]);
+    const handleErrorSmsRetryClick = useCallback(() => {
+        if (onActionWithFatalError) {
+            onActionWithFatalError();
+        } else {
+            onSmsRetryClick();
+        }
+    }, [onActionWithFatalError, onSmsRetryClick]);
 
-        const handleSmsHintLinkClick = useCallback(() => {
-            setShowHint(true);
+    useEffect(() => {
+        if (inputRef.current) {
+            inputRef.current.focus();
+        }
+    }, []);
 
-            if (onSmsHintLinkClick) {
-                onSmsHintLinkClick();
-            }
-        }, [onSmsHintLinkClick]);
+    return (
+        <div
+            className={cn(styles.component, styles[alignContent], className)}
+            ref={ref}
+            data-test-id={dataTestId}
+        >
+            {shouldShowSignComponent && (
+                <SignConfirmation
+                    codeChecking={codeChecking}
+                    codeSending={codeSending}
+                    smsHintVisible={!codeChecking}
+                    additionalContent={additionalContent}
+                    requiredCharAmount={requiredCharAmount}
+                    hasSmsCountdown={hasSmsCountdown}
+                    countdownDuration={countdownDuration}
+                    phone={phone}
+                    code={code}
+                    hasPhoneMask={hasPhoneMask}
+                    errorText={nonFatalError || ''}
+                    error={error}
+                    title={signTitle}
+                    buttonRetryText={buttonRetryText}
+                    inputRef={inputRef}
+                    codeCheckingText={codeCheckingText}
+                    codeSendingText={codeSendingText}
+                    alignContent={alignContent}
+                    noAttemptsLeftMessage={noAttemptsLeftMessage}
+                    countdownContent={countdownContent}
+                    onInputFinished={onInputFinished}
+                    onInputChange={onInputChange}
+                    onSmsRetryClick={handleSmsRetryClick}
+                    onCountdownFinished={handleCountdownFinished}
+                    onSmsHintLinkClick={handleSmsHintLinkClick}
+                />
+            )}
 
-        const handleErrorSmsRetryClick = useCallback(() => {
-            if (onActionWithFatalError) {
-                onActionWithFatalError();
-            } else {
-                onSmsRetryClick();
-            }
-        }, [onActionWithFatalError, onSmsRetryClick]);
+            {shouldShowOverlimitError && (
+                <Overlimit
+                    duration={overlimitCountdownDuration}
+                    title={overlimitTitle}
+                    text={overlimitText}
+                    hasFatalError={errorOverlimitIsFatal}
+                    buttonRetryText={buttonRetryText}
+                    onOverlimitRepeatSms={handleOverlimitSmsRetryClick}
+                    onOverlimitCountdownFinished={handleOverlimitCountdownFinished}
+                />
+            )}
 
-        useEffect(() => {
-            if (inputRef.current) {
-                inputRef.current.focus();
-            }
-        }, []);
+            {shouldShowFatalError && (
+                <div className={styles.error} role='alert'>
+                    <span className={styles.errorHeader}>{errorTitle}</span>
 
-        return (
-            <div
-                className={cn(styles.component, styles[alignContent], className)}
-                ref={ref}
-                data-test-id={dataTestId}
-            >
-                {shouldShowSignComponent && (
-                    <SignConfirmation
-                        codeChecking={codeChecking}
-                        codeSending={codeSending}
-                        smsHintVisible={!codeChecking}
-                        additionalContent={additionalContent}
-                        requiredCharAmount={requiredCharAmount}
-                        hasSmsCountdown={hasSmsCountdown}
-                        countdownDuration={countdownDuration}
-                        phone={phone}
-                        code={code}
-                        hasPhoneMask={hasPhoneMask}
-                        errorText={nonFatalError || ''}
-                        error={error}
-                        title={signTitle}
-                        buttonRetryText={buttonRetryText}
-                        inputRef={inputRef}
-                        codeCheckingText={codeCheckingText}
-                        codeSendingText={codeSendingText}
-                        alignContent={alignContent}
-                        noAttemptsLeftMessage={noAttemptsLeftMessage}
-                        countdownContent={countdownContent}
-                        onInputFinished={onInputFinished}
-                        onInputChange={onInputChange}
-                        onSmsRetryClick={handleSmsRetryClick}
-                        onCountdownFinished={handleCountdownFinished}
-                        onSmsHintLinkClick={handleSmsHintLinkClick}
-                    />
-                )}
+                    <span className={styles.errorText}>{errorText}</span>
 
-                {shouldShowOverlimitError && (
-                    <Overlimit
-                        duration={overlimitCountdownDuration}
-                        title={overlimitTitle}
-                        text={overlimitText}
-                        hasFatalError={errorOverlimitIsFatal}
-                        buttonRetryText={buttonRetryText}
-                        onOverlimitRepeatSms={handleOverlimitSmsRetryClick}
-                        onOverlimitCountdownFinished={handleOverlimitCountdownFinished}
-                    />
-                )}
+                    <Button size={40} view='secondary' onClick={handleErrorSmsRetryClick}>
+                        {buttonErrorText}
+                    </Button>
+                </div>
+            )}
 
-                {shouldShowFatalError && (
-                    <div className={styles.error} role='alert'>
-                        <span className={styles.errorHeader}>{errorTitle}</span>
+            {shouldShowHint && (
+                <div className={styles.phoneHintWrap}>
+                    <span className={styles.errorHeader}>Не&nbsp;приходит сообщение?</span>
 
-                        <span className={styles.errorText}>{errorText}</span>
+                    <span className={styles.phoneHintText}>
+                        Если у&nbsp;вас сменился номер телефона, пожалуйста, обратитесь в&nbsp;любое
+                        отделение банка.
+                    </span>
 
-                        <Button size={40} view='secondary' onClick={handleErrorSmsRetryClick}>
-                            {buttonErrorText}
-                        </Button>
-                    </div>
-                )}
+                    <div className={styles.phonesWrap}>
+                        <div className={styles.phoneWrap}>
+                            <Link className={styles.phoneLink} href='tel:+78002000000'>
+                                8 800 200-00-00
+                            </Link>
 
-                {shouldShowHint && (
-                    <div className={styles.phoneHintWrap}>
-                        <span className={styles.errorHeader}>Не&nbsp;приходит сообщение?</span>
-
-                        <span className={styles.phoneHintText}>
-                            Если у&nbsp;вас сменился номер телефона, пожалуйста, обратитесь
-                            в&nbsp;любое отделение банка.
-                        </span>
-
-                        <div className={styles.phonesWrap}>
-                            <div className={styles.phoneWrap}>
-                                <Link className={styles.phoneLink} href='tel:+78002000000'>
-                                    8 800 200-00-00
-                                </Link>
-
-                                <span className={styles.phoneDescription}>
-                                    {' '}
-                                    &mdash;&nbsp;для звонков по&nbsp;России
-                                </span>
-                            </div>
-
-                            <div className={styles.phoneWrap}>
-                                <Link className={styles.phoneLink} href='tel:+74957888878'>
-                                    +7 495 788-88-78
-                                </Link>
-
-                                <span className={styles.phoneDescription}>
-                                    {' '}
-                                    &mdash;&nbsp;в&nbsp;Москве и&nbsp;за&nbsp;границей
-                                </span>
-                            </div>
+                            <span className={styles.phoneDescription}>
+                                {' '}
+                                &mdash;&nbsp;для звонков по&nbsp;России
+                            </span>
                         </div>
 
-                        <Button
-                            className={styles.repeatButton}
-                            size={40}
-                            view='secondary'
-                            onClick={handleSmsRetryFromHintClick}
-                        >
-                            {buttonReturnText}
-                        </Button>
+                        <div className={styles.phoneWrap}>
+                            <Link className={styles.phoneLink} href='tel:+74957888878'>
+                                +7 495 788-88-78
+                            </Link>
+
+                            <span className={styles.phoneDescription}>
+                                {' '}
+                                &mdash;&nbsp;в&nbsp;Москве и&nbsp;за&nbsp;границей
+                            </span>
+                        </div>
                     </div>
-                )}
-            </div>
-        );
-    },
-);
+
+                    <Button
+                        className={styles.repeatButton}
+                        size={40}
+                        view='secondary'
+                        onClick={handleSmsRetryFromHintClick}
+                    >
+                        {buttonReturnText}
+                    </Button>
+                </div>
+            )}
+        </div>
+    );
+});
 
 /**
  * Для отображения в сторибуке

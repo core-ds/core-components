@@ -1,6 +1,7 @@
 import React, { type FC } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { TypographyText } from '@alfalab/core-components-typography';
 
 import { StepBar } from './components/step-bar';
@@ -64,15 +65,16 @@ export interface SteppedProgressBarProps {
     className?: string;
 }
 
-export const SteppedProgressBar: FC<SteppedProgressBarProps> = ({
-    maxStep,
-    description,
-    step = 0,
-    view,
-    dataTestId,
-    colors = 'default',
-    className,
-}) => {
+export const SteppedProgressBar: FC<SteppedProgressBarProps> = (props) => {
+    const {
+        maxStep,
+        description,
+        step = 0,
+        view,
+        dataTestId,
+        colors = 'default',
+        className,
+    } = normalizeTestId(props);
     const validMaxSteps = Math.max(1, maxStep);
     const isViewArray = Array.isArray(view);
     const currentColors = colorStyles[colors];

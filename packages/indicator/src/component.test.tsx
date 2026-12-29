@@ -3,6 +3,12 @@ import { render } from '@testing-library/react';
 
 import { Indicator } from './index';
 
+it('keeps the direct ID on the DIV element', () => {
+    const { getByTestId } = render(<Indicator data-test-id='Row-A' />);
+
+    expect(getByTestId('Row-A').tagName).toBe('DIV');
+});
+
 describe('Indicator', () => {
     describe('Snapshots tests', () => {
         it('should match snapshot', () => {

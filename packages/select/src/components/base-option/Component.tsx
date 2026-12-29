@@ -1,28 +1,31 @@
 import React, { type FC, isValidElement } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import { type OptionProps } from '../../typings';
 import { BaseCheckmark } from '../base-checkmark';
 
 import styles from './index.module.css';
 
-export const BaseOption: FC<OptionProps> = ({
-    className,
-    option,
-    children,
-    selected,
-    highlighted,
-    disabled,
-    multiple,
-    Checkmark = BaseCheckmark,
-    checkmarkPosition = multiple ? 'before' : 'after',
-    align = 'center',
-    innerProps,
-    dataTestId,
-    mobile = false,
-    size,
-    optionsListWidth = 'content',
-}) => {
+export const BaseOption: FC<OptionProps> = (props) => {
+    const {
+        className,
+        option,
+        children,
+        selected,
+        highlighted,
+        disabled,
+        multiple,
+        Checkmark = BaseCheckmark,
+        checkmarkPosition = multiple ? 'before' : 'after',
+        align = 'center',
+        innerProps,
+        dataTestId,
+        mobile = false,
+        size,
+        optionsListWidth = 'content',
+    } = normalizeTestId(props);
     const content = children || option.content || option.key;
     const { showCheckMark = true } = option;
     const isTextContent = !isValidElement(content);

@@ -5,7 +5,7 @@ import cn from 'classnames';
 
 import { ButtonMobile } from '@alfalab/core-components-button/mobile';
 import { ModalMobile } from '@alfalab/core-components-modal/mobile';
-import { getDataTestId, useRefAsState } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId, useRefAsState } from '@alfalab/core-components-shared';
 
 import { CalendarDesktop } from '../../desktop';
 import { isRangeValue, WEEKDAYS } from '../../utils';
@@ -38,197 +38,193 @@ export const CalendarMonthOnlyViewHeader = () => (
     </table>
 );
 
-export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>(
-    (
-        {
-            hasHeader = true,
-            hasCloser = true,
-            allowSelectionFromEmptyRange = false,
-            className,
-            defaultView = 'days',
-            selectorView = 'full',
+export const CalendarMobile = forwardRef<HTMLDivElement, CalendarMobileProps>((props, ref) => {
+    const {
+        hasHeader = true,
+        hasCloser = true,
+        allowSelectionFromEmptyRange = false,
+        className,
+        defaultView = 'days',
+        selectorView = 'full',
+        value,
+        selectedFrom,
+        selectedTo,
+        onChange,
+        onMonthTitleClick,
+        dataTestId,
+        open,
+        onClose,
+        title = 'Календарь',
+        yearsAmount = 3,
+        onApply,
+        clickableMonth,
+        cancelButtonContent = 'Отмена',
+        selectButtonContent = 'Выбрать',
+        resetButtonContent = 'Сбросить',
+        hasBackButton = false,
+        onBack,
+        ...restProps
+    } = normalizeTestId(props);
+    const [modalRef, modalNode] = useRefAsState<HTMLElement>(null);
+    const monthOnlyView = selectorView === 'month-only';
+
+    const handleClose = () => {
+        if (onClose) onClose();
+    };
+
+    const handleApply = () => {
+        onApply?.();
+        handleClose?.();
+    };
+
+    const handleClear = () => {
+        if (onChange) onChange();
+    };
+
+    const renderDayNames = () => (monthOnlyView ? <CalendarMonthOnlyViewHeader /> : null);
+
+    const headerTitle = title || undefined;
+
+    const renderContent = () => {
+        const commonProps = {
             value,
+            onChange,
+            defaultView,
+            selectorView,
             selectedFrom,
             selectedTo,
-            onChange,
-            onMonthTitleClick,
-            dataTestId,
-            open,
-            onClose,
-            title = 'Календарь',
-            yearsAmount = 3,
-            onApply,
-            clickableMonth,
-            cancelButtonContent = 'Отмена',
-            selectButtonContent = 'Выбрать',
-            resetButtonContent = 'Сбросить',
-            hasBackButton = false,
-            onBack,
-            ...restProps
-        },
-        ref,
-    ) => {
-        const [modalRef, modalNode] = useRefAsState<HTMLElement>(null);
-        const monthOnlyView = selectorView === 'month-only';
-
-        const handleClose = () => {
-            if (onClose) onClose();
         };
 
-        const handleApply = () => {
-            onApply?.();
-            handleClose?.();
-        };
-
-        const handleClear = () => {
-            if (onChange) onChange();
-        };
-
-        const renderDayNames = () => (monthOnlyView ? <CalendarMonthOnlyViewHeader /> : null);
-
-        const headerTitle = title || undefined;
-
-        const renderContent = () => {
-            const commonProps = {
-                value,
-                onChange,
-                defaultView,
-                selectorView,
-                selectedFrom,
-                selectedTo,
-            };
-
-            if (monthOnlyView) {
-                return (
-                    <CalendarMonthOnlyView
-                        yearsAmount={yearsAmount}
-                        scrollableContainer={modalNode ?? undefined}
-                        onMonthTitleClick={onMonthTitleClick}
-                        clickableMonth={clickableMonth}
-                        {...commonProps}
-                        {...restProps}
-                    />
-                );
-            }
-
+        if (monthOnlyView) {
             return (
-                <CalendarDesktop
-                    responsive={true}
-                    className={cn(className, styles.calendar)}
-                    contentClassName={styles.content}
-                    dataTestId={getDataTestId(dataTestId, 'mobile')}
-                    mobile={true}
+                <CalendarMonthOnlyView
+                    yearsAmount={yearsAmount}
+                    scrollableContainer={modalNode ?? undefined}
+                    onMonthTitleClick={onMonthTitleClick}
+                    clickableMonth={clickableMonth}
                     {...commonProps}
                     {...restProps}
                 />
             );
-        };
+        }
 
-        const renderFooter = () => {
-            const valueFrom = isRangeValue(value) ? value.dateFrom : selectedFrom;
-            const valueTo = isRangeValue(value) ? value.dateTo : selectedTo;
+        return (
+            <CalendarDesktop
+                responsive={true}
+                className={cn(className, styles.calendar)}
+                contentClassName={styles.content}
+                dataTestId={getDataTestId(dataTestId, 'mobile')}
+                mobile={true}
+                {...commonProps}
+                {...restProps}
+            />
+        );
+    };
 
-            if (valueFrom || valueTo) {
-                let selectButtonDisabled = !valueFrom || !valueTo;
+    const renderFooter = () => {
+        const valueFrom = isRangeValue(value) ? value.dateFrom : selectedFrom;
+        const valueTo = isRangeValue(value) ? value.dateTo : selectedTo;
 
-                if (allowSelectionFromEmptyRange) {
-                    selectButtonDisabled = !valueFrom;
-                }
+        if (valueFrom || valueTo) {
+            let selectButtonDisabled = !valueFrom || !valueTo;
 
-                return (
-                    <React.Fragment>
-                        <ButtonMobile
-                            view='secondary'
-                            size={56}
-                            block={true}
-                            onClick={handleClear}
-                            dataTestId={getDataTestId(dataTestId, 'btn-reset')}
-                        >
-                            {resetButtonContent}
-                        </ButtonMobile>
-                        <ButtonMobile
-                            view='primary'
-                            size={56}
-                            block={true}
-                            onClick={handleApply}
-                            disabled={selectButtonDisabled}
-                            dataTestId={getDataTestId(dataTestId, 'btn-apply')}
-                        >
-                            {selectButtonContent}
-                        </ButtonMobile>
-                    </React.Fragment>
-                );
+            if (allowSelectionFromEmptyRange) {
+                selectButtonDisabled = !valueFrom;
             }
 
-            /**
-             * value может быть числом и объектом, для текущего кейса проверяем на typeof number
-             * иначе может приводить к багу, когда выводится кнопка "Выбрать" для дефолтного значения календаря
-             */
-            if (value && typeof value === 'number') {
-                return (
+            return (
+                <React.Fragment>
+                    <ButtonMobile
+                        view='secondary'
+                        size={56}
+                        block={true}
+                        onClick={handleClear}
+                        dataTestId={getDataTestId(dataTestId, 'btn-reset')}
+                    >
+                        {resetButtonContent}
+                    </ButtonMobile>
                     <ButtonMobile
                         view='primary'
                         size={56}
                         block={true}
                         onClick={handleApply}
+                        disabled={selectButtonDisabled}
                         dataTestId={getDataTestId(dataTestId, 'btn-apply')}
                     >
                         {selectButtonContent}
                     </ButtonMobile>
-                );
-            }
+                </React.Fragment>
+            );
+        }
 
+        /**
+         * value может быть числом и объектом, для текущего кейса проверяем на typeof number
+         * иначе может приводить к багу, когда выводится кнопка "Выбрать" для дефолтного значения календаря
+         */
+        if (value && typeof value === 'number') {
             return (
                 <ButtonMobile
-                    view='secondary'
+                    view='primary'
                     size={56}
                     block={true}
-                    onClick={handleClose}
-                    dataTestId={getDataTestId(dataTestId, 'btn-reset')}
+                    onClick={handleApply}
+                    dataTestId={getDataTestId(dataTestId, 'btn-apply')}
                 >
-                    {cancelButtonContent}
+                    {selectButtonContent}
                 </ButtonMobile>
             );
-        };
+        }
 
         return (
-            <ModalMobile
-                open={open}
-                onClose={handleClose}
-                ref={mergeRefs([ref, modalRef])}
-                className={className}
-                wrapperClassName={styles.wrapper}
-                transitionProps={{
-                    timeout: transitionTimeout,
-                    classNames: transitionStyles,
-                }}
-                backdropProps={{
-                    transitionClassNames: backdropTransitionStyles,
-                    timeout: transitionTimeout,
-                }}
-                dataTestId={dataTestId}
+            <ButtonMobile
+                view='secondary'
+                size={56}
+                block={true}
+                onClick={handleClose}
+                dataTestId={getDataTestId(dataTestId, 'btn-reset')}
             >
-                {hasHeader && (
-                    <ModalMobile.Header
-                        hasCloser={hasCloser}
-                        hasBackButton={hasBackButton}
-                        title={headerTitle}
-                        sticky={true}
-                        bottomAddons={renderDayNames()}
-                        className={cn({ [styles.withZIndex]: selectorView === 'full' })}
-                        onBack={onBack}
-                    />
-                )}
-                <ModalMobile.Content className={styles.contentModal} flex={true}>
-                    {renderContent()}
-                </ModalMobile.Content>
-                <ModalMobile.Footer
-                    sticky={true}
-                    className={cn({ [styles.withZIndex]: selectorView === 'full' })}
-                >
-                    {renderFooter()}
-                </ModalMobile.Footer>
-            </ModalMobile>
+                {cancelButtonContent}
+            </ButtonMobile>
         );
-    },
-);
+    };
+
+    return (
+        <ModalMobile
+            open={open}
+            onClose={handleClose}
+            ref={mergeRefs([ref, modalRef])}
+            className={className}
+            wrapperClassName={styles.wrapper}
+            transitionProps={{
+                timeout: transitionTimeout,
+                classNames: transitionStyles,
+            }}
+            backdropProps={{
+                transitionClassNames: backdropTransitionStyles,
+                timeout: transitionTimeout,
+            }}
+            dataTestId={dataTestId}
+        >
+            {hasHeader && (
+                <ModalMobile.Header
+                    hasCloser={hasCloser}
+                    hasBackButton={hasBackButton}
+                    title={headerTitle}
+                    sticky={true}
+                    bottomAddons={renderDayNames()}
+                    className={cn({ [styles.withZIndex]: selectorView === 'full' })}
+                    onBack={onBack}
+                />
+            )}
+            <ModalMobile.Content className={styles.contentModal} flex={true}>
+                {renderContent()}
+            </ModalMobile.Content>
+            <ModalMobile.Footer
+                sticky={true}
+                className={cn({ [styles.withZIndex]: selectorView === 'full' })}
+            >
+                {renderFooter()}
+            </ModalMobile.Footer>
+        </ModalMobile>
+    );
+});

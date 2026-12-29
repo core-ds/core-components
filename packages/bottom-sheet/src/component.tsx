@@ -19,7 +19,13 @@ import { type HandledEvents } from 'react-swipeable/es/types';
 import cn from 'classnames';
 
 import { BaseModal, unlockScroll } from '@alfalab/core-components-base-modal';
-import { fnUtils, getDataTestId, isClient, isIOS } from '@alfalab/core-components-shared';
+import {
+    fnUtils,
+    getDataTestId,
+    isClient,
+    isIOS,
+    normalizeTestId,
+} from '@alfalab/core-components-shared';
 
 import { Footer } from './components/footer/Component';
 import { Header, type HeaderProps } from './components/header/Component';
@@ -53,8 +59,8 @@ const colorStyles = {
 
 export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
     // eslint-disable-next-line complexity
-    (
-        {
+    (props, ref) => {
+        const {
             open,
             title,
             container,
@@ -130,9 +136,7 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
             virtualKeyboard = false,
             colors = 'default',
             preventScrollOnSwipe,
-        },
-        ref,
-    ) => {
+        } = normalizeTestId(props);
         const windowHeight = use100vh() ?? 0;
         const visualViewportSize = useVisualViewportSize();
         let fullHeight = virtualKeyboard ? (visualViewportSize?.height ?? 0) : windowHeight;

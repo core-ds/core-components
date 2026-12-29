@@ -11,7 +11,13 @@ import cn from 'classnames';
 import { compute } from 'compute-scroll-into-view';
 
 import { IconButtonDesktop } from '@alfalab/core-components-icon-button/desktop';
-import { isEndScrollPosition, isStartScrollPosition, noop } from '@alfalab/core-components-shared';
+import {
+    getDataTestId,
+    isEndScrollPosition,
+    isStartScrollPosition,
+    noop,
+    normalizeTestId,
+} from '@alfalab/core-components-shared';
 import { ChevronLeftCompactSIcon } from '@alfalab/icons-glyph/ChevronLeftCompactSIcon';
 import { ChevronRightCompactSIcon } from '@alfalab/icons-glyph/ChevronRightCompactSIcon';
 
@@ -22,6 +28,8 @@ import { type CommonProps } from './types/common-props';
 import styles from './index.module.css';
 
 export interface StepsProps extends CommonProps {
+    getStepTestId?: (step: React.ReactNode) => string | undefined;
+
     /**
      * Дополнительный класс
      */
@@ -120,29 +128,31 @@ const scrollPositionReducer: Reducer<{ isStart: boolean; isEnd: boolean } | null
  */
 const ADDITIONAL_SCROLL_LEFT_VALUE = 50;
 
-export const Steps: React.FC<StepsProps> = ({
-    className,
-    children,
-    defaultActiveStep = 1,
-    activeStep: activeStepProp,
-    isMarkCompletedSteps = true,
-    isVerticalAlign = false,
-    ordered = true,
-    interactive = true,
-    fullWidth = false,
-    minSpaceBetweenSteps = 24,
-    checkIsStepDisabled,
-    checkIsStepError,
-    checkIsStepCriticalError,
-    checkIsStepWarning,
-    checkIsStepWaiting,
-    checkIsStepPositive,
-    checkIsStepCustom,
-    onChange,
-    dataTestId,
-    completedDashColor,
-    scrollable = false,
-}) => {
+export const Steps: React.FC<StepsProps> = (props) => {
+    const {
+        className,
+        children,
+        defaultActiveStep = 1,
+        activeStep: activeStepProp,
+        isMarkCompletedSteps = true,
+        isVerticalAlign = false,
+        ordered = true,
+        interactive = true,
+        fullWidth = false,
+        minSpaceBetweenSteps = 24,
+        checkIsStepDisabled,
+        checkIsStepError,
+        checkIsStepCriticalError,
+        checkIsStepWarning,
+        checkIsStepWaiting,
+        checkIsStepPositive,
+        checkIsStepCustom,
+        onChange,
+        dataTestId,
+        getStepTestId,
+        completedDashColor,
+        scrollable = false,
+    } = normalizeTestId(props);
     const stepsRef = useRef<Map<number, ComponentRef<typeof Step>> | null>(null);
     const getStepsRef = () => {
         if (!stepsRef.current) {
@@ -282,7 +292,7 @@ export const Steps: React.FC<StepsProps> = ({
                         fullWidth={fullWidth}
                         minSpaceBetweenSteps={minSpaceBetweenSteps}
                         completedDashColor={completedDashColor}
-                        dataTestId={dataTestId}
+                        dataTestId={getStepTestId?.(step) ?? getDataTestId(dataTestId, 'step')}
                     >
                         {step}
                     </Step>

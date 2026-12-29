@@ -1,4 +1,6 @@
 interface BasePageIndicatorProps {
+    dataTestId?: string;
+
     /**
      * Имя класса
      */

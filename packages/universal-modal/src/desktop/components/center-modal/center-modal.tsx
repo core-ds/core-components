@@ -2,7 +2,7 @@ import React, { forwardRef, type MutableRefObject, useRef } from 'react';
 import cn from 'classnames';
 
 import { BaseModal } from '@alfalab/core-components-base-modal';
-import { isMacOS, isSafari } from '@alfalab/core-components-shared';
+import { isMacOS, isSafari, normalizeTestId } from '@alfalab/core-components-shared';
 
 import { useScrollableContainerRef } from '../../hooks/use-scrollable-container-ref';
 import { type UniversalModalDesktopProps } from '../../types/props';
@@ -38,7 +38,7 @@ export const CenterModal = forwardRef<HTMLDivElement, UniversalModalDesktopProps
         onClose,
         wrapperClassName,
         ...restProps
-    } = props;
+    } = normalizeTestId(props);
 
     const componentRef = useRef<HTMLDivElement>(null);
     const { handleWheel, scrollableContainerRef } = useScrollableContainerRef({

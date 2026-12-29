@@ -15,7 +15,7 @@ import {
     Footer,
     type ModalSelectMobileProps,
 } from '@alfalab/core-components-select/shared';
-import { isMaskitoMask, isNonNullable } from '@alfalab/core-components-shared';
+import { isMaskitoMask, isNonNullable, normalizeTestId } from '@alfalab/core-components-shared';
 
 import { AutocompleteMobileField as DefaultField } from '../autocomplete-mobile-field';
 import { OnInputReason } from '../enums';
@@ -25,8 +25,8 @@ import { searchFilterStub } from '../utils';
 import styles from './mobile.module.css';
 
 export const InputAutocompleteMobile = React.forwardRef(
-    (
-        {
+    (props: InputAutocompleteMobileProps, ref) => {
+        const {
             Input,
             value,
             name,
@@ -51,9 +51,7 @@ export const InputAutocompleteMobile = React.forwardRef(
             searchProps,
             Field = DefaultField,
             ...restProps
-        }: InputAutocompleteMobileProps,
-        ref,
-    ) => {
+        } = normalizeTestId(props);
         const [open, setOpen] = useState(false);
         const frozenValue = useRef<string>('');
         const searchInputRef = useRef<HTMLInputElement>(null);

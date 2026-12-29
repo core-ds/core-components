@@ -3,7 +3,7 @@ import cn from 'classnames';
 
 import { type FormControlProps } from '@alfalab/core-components-form-control';
 import { LockIcon } from '@alfalab/core-components-input/shared';
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, getDirectTestId, normalizeTestId } from '@alfalab/core-components-shared';
 import { useFocus } from '@alfalab/hooks';
 
 import { type FieldProps as BaseFieldProps } from '../../typings';
@@ -20,32 +20,34 @@ type FieldProps = {
 };
 
 // eslint-disable-next-line complexity
-export const Field = ({
-    size = 56,
-    open,
-    multiple,
-    error,
-    hint,
-    disabled,
-    label,
-    labelView = 'inner',
-    placeholder,
-    selectedMultiple = [],
-    selected,
-    rightAddons,
-    valueRenderer = joinOptions,
-    setSelectedItems,
-    toggleMenu,
-    Arrow,
-    innerProps,
-    dataTestId,
-    fieldClassName,
-    FormControlComponent,
-    clear,
-    onClear,
-    valueSeparator,
-    ...restProps
-}: BaseFieldProps & FormControlProps & FieldProps) => {
+export const Field = (props: BaseFieldProps & FormControlProps & FieldProps) => {
+    const directId = getDirectTestId(props);
+    const {
+        size = 56,
+        open,
+        multiple,
+        error,
+        hint,
+        disabled,
+        label,
+        labelView = 'inner',
+        placeholder,
+        selectedMultiple = [],
+        selected,
+        rightAddons,
+        valueRenderer = joinOptions,
+        setSelectedItems,
+        toggleMenu,
+        Arrow,
+        innerProps,
+        dataTestId,
+        fieldClassName,
+        FormControlComponent,
+        clear,
+        onClear,
+        valueSeparator,
+        ...restProps
+    } = normalizeTestId(props);
     const { colors = 'default' } = restProps;
     const [focused, setFocused] = useState(false);
 
@@ -110,7 +112,7 @@ export const Field = ({
                     error={error}
                     hint={hint}
                     rightAddons={renderRightAddons()}
-                    data-test-id={dataTestId}
+                    data-test-id={directId ?? dataTestId}
                     {...restProps}
                     {...innerProps}
                 >

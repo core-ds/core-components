@@ -4,6 +4,12 @@ import { render, screen } from '@testing-library/react';
 import { Status } from './index';
 import { COLORS, SIZES } from './consts';
 
+it('keeps the direct ID on the SPAN element', () => {
+    const { getByTestId } = render(<Status data-test-id='Row-A' />);
+
+    expect(getByTestId('Row-A').tagName).toBe('SPAN');
+});
+
 describe('Status', () => {
     describe('Snapshots tests', () => {
         it.each(['muted', 'contrast', 'muted-alt'] as const)(

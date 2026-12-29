@@ -2,6 +2,7 @@ import React, { forwardRef, useContext, useMemo } from 'react';
 import cn from 'classnames';
 
 import { BaseModal, type BaseModalProps } from '@alfalab/core-components-base-modal';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 
 import { ContentMobile } from '../components/content/Component.mobile';
 import { Controls, type ControlsProps } from '../components/controls';
@@ -36,43 +37,43 @@ const ContentLayout = ({ children }: { children: React.ReactNode }) => {
     );
 };
 
-const SidePanelMobileComponent = forwardRef<HTMLDivElement, SidePanelMobileProps>(
-    ({ children, className, transitionProps, dataTestId, ...restProps }, ref) => {
-        const responsiveContext = useContext(ResponsiveContext);
-        const contextValue = useMemo<TResponsiveModalContext>(
-            () => ({ size: 500, view: 'mobile', dataTestId }),
-            [dataTestId],
-        );
+const SidePanelMobileComponent = forwardRef<HTMLDivElement, SidePanelMobileProps>((props, ref) => {
+    const { children, className, transitionProps, dataTestId, ...restProps } =
+        normalizeTestId(props);
+    const responsiveContext = useContext(ResponsiveContext);
+    const contextValue = useMemo<TResponsiveModalContext>(
+        () => ({ size: 500, view: 'mobile', dataTestId }),
+        [dataTestId],
+    );
 
-        const renderContent = () => (
-            <BaseModal
-                {...restProps}
-                dataTestId={dataTestId}
-                ref={ref}
-                transitionProps={{
-                    classNames: transitions,
-                    ...transitionProps,
-                }}
-                className={cn(className, styles.component)}
-                scrollHandler='content'
-                contentProps={{
-                    ...restProps.contentProps,
-                    className: cn(styles.content, restProps.contentProps?.className),
-                }}
-            >
-                <ContentLayout>{children}</ContentLayout>
-            </BaseModal>
-        );
+    const renderContent = () => (
+        <BaseModal
+            {...restProps}
+            dataTestId={dataTestId}
+            ref={ref}
+            transitionProps={{
+                classNames: transitions,
+                ...transitionProps,
+            }}
+            className={cn(className, styles.component)}
+            scrollHandler='content'
+            contentProps={{
+                ...restProps.contentProps,
+                className: cn(styles.content, restProps.contentProps?.className),
+            }}
+        >
+            <ContentLayout>{children}</ContentLayout>
+        </BaseModal>
+    );
 
-        const renderWithContext = () => (
-            <ResponsiveContext.Provider value={contextValue}>
-                {renderContent()}
-            </ResponsiveContext.Provider>
-        );
+    const renderWithContext = () => (
+        <ResponsiveContext.Provider value={contextValue}>
+            {renderContent()}
+        </ResponsiveContext.Provider>
+    );
 
-        return responsiveContext ? renderContent() : renderWithContext();
-    },
-);
+    return responsiveContext ? renderContent() : renderWithContext();
+});
 
 const ControlsMobile = Controls as React.FC<Omit<ControlsProps, 'mobileLayout'>>;
 

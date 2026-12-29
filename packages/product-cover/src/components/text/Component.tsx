@@ -2,7 +2,7 @@ import React from 'react';
 import cn from 'classnames';
 
 import { ButtonDesktop } from '@alfalab/core-components-button/desktop';
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 import { TypographyText } from '@alfalab/core-components-typography';
 import { EyeMIcon } from '@alfalab/icons-glyph/EyeMIcon';
 import { pluralize } from '@alfalab/utils';
@@ -71,19 +71,20 @@ export interface TextProps extends Pick<SingleCommonProps, 'textColor'> {
     dataTestId?: string;
 }
 
-export const Text: React.FC<TextProps> = ({
-    cardholderNameUppercase,
-    cardholderName,
-    cardNumber,
-    numberOfСards,
-    numberOfCards = numberOfСards,
-    align,
-    eyeButton,
-    dataTestId,
-    size = 164,
-    onEyeIconClick,
-    textColor,
-}) => {
+export const Text: React.FC<TextProps> = (props) => {
+    const {
+        cardholderNameUppercase,
+        cardholderName,
+        cardNumber,
+        numberOfСards,
+        numberOfCards = numberOfСards,
+        align,
+        eyeButton,
+        dataTestId,
+        size = 164,
+        onEyeIconClick,
+        textColor,
+    } = normalizeTestId(props);
     const maxSize = size === 164;
     const visibleNumberOfCards = showNumberOfCards(size, numberOfCards, align);
 

@@ -1,7 +1,12 @@
 import React, { type FC } from 'react';
 import cn from 'classnames';
 
-import { devWarning, hasOwnProperty, isNonNullable } from '@alfalab/core-components-shared';
+import {
+    devWarning,
+    hasOwnProperty,
+    isNonNullable,
+    normalizeTestId,
+} from '@alfalab/core-components-shared';
 import { useId } from '@alfalab/hooks';
 
 import defaultColors from './default.module.css';
@@ -73,7 +78,14 @@ const PRESET_CONFIG = {
 } as const;
 
 export const Spinner: FC<SpinnerProps> = (props) => {
-    const { style, visible, id, className, dataTestId, colors = 'default' } = props;
+    const {
+        style,
+        visible,
+        id,
+        className,
+        dataTestId,
+        colors = 'default',
+    } = normalizeTestId(props);
     let size: number;
     let lineWidth: number;
     let presetClassname: string | undefined;

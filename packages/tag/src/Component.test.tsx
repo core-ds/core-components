@@ -5,6 +5,12 @@ import { IndicatorTag } from './components/indicator-tag';
 import { TagDesktop as Tag } from './desktop';
 import { TagMobile } from './mobile';
 
+it('keeps the direct ID on the BUTTON element', () => {
+    const { getByTestId } = render(<Tag data-test-id='Row-A' />);
+
+    expect(getByTestId('Row-A').tagName).toBe('BUTTON');
+});
+
 describe('Snapshots tests', () => {
     it('should match snapshot', () => {
         expect(render(<Tag>Press me</Tag>)).toMatchSnapshot();

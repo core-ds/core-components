@@ -4,6 +4,16 @@ import { render } from '@testing-library/react';
 import { StarMIcon } from '@alfalab/icons-glyph/StarMIcon';
 import { Link } from './index';
 
+it('keeps the direct ID on the A element', () => {
+    const { getByTestId } = render(
+        <Link href='/home' data-test-id='Row-A'>
+            Home
+        </Link>,
+    );
+
+    expect(getByTestId('Row-A').tagName).toBe('A');
+});
+
 describe('Snapshots tests', () => {
     it('should match snapshot', () => {
         expect(render(<Link href=''>Link</Link>)).toMatchSnapshot();

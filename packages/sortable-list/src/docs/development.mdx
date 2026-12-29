@@ -9,17 +9,28 @@ import { SortableList } from '@alfalab/core-components/sortable-list';
 
 ## Использование dataTestId
 
-В компоненте используются модификаторы для `dataTestId`.  
-Для удобного поиска элементов можно воспользоваться функцией `getSortableListTestIds(dataTestId, index)`.  
+Для совместимости контейнер получает суффикс `-container`, а строка — `-item_` и `item.id` в нижнем регистре.
+В `getSortableListTestIds(dataTestId, id)` передавайте строковый или числовой ID записи, а не её позицию.
 Импорт из `@alfalab/core-components/sortable-list/shared`.
 
 Функция возвращает объект:
 
 ```jsx
 {
-    sortableList: `${dataTestId}-container`, 
-    item: `${dataTestId}-item_${index}`,
+    sortableList: `${dataTestId}-container`,
+    item: `${dataTestId}-item_${String(id).toLowerCase()}`,
 };
+```
+
+Чтобы сохранить регистр или различить записи `Ab` и `AB`, задайте собственный ID строки. Он заменяет
+вычисленное значение и не меняется при сортировке.
+
+```jsx
+<SortableList
+    dataTestId='orders'
+    items={orders.map(({ id }) => ({ id, dataTestId: `order-${id}` }))}
+    renderItem={({ id }) => <span>{id}</span>}
+/>
 ```
 
 ## Свойства

@@ -13,7 +13,7 @@ import cn from 'classnames';
 
 import { type ButtonProps } from '@alfalab/core-components-button';
 import { IconButton } from '@alfalab/core-components-icon-button';
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 import { useFocus } from '@alfalab/hooks';
 import { ChevronDownMIcon } from '@alfalab/icons-glyph/ChevronDownMIcon';
 import { CrossMIcon } from '@alfalab/icons-glyph/CrossMIcon';
@@ -179,260 +179,253 @@ export type BasePlateProps = {
 };
 
 /* eslint-disable complexity */
-export const BasePlate = forwardRef<HTMLDivElement, BasePlateProps>(
-    (
-        {
-            hasCloser,
-            closerAriaLabel = 'закрыть',
-            foldable: foldableProp = false,
-            folded: foldedProp,
-            defaultFolded = true,
-            rounded = true,
-            limitContentWidth = true,
-            leftAddons,
-            subAddons,
-            children,
-            buttons,
-            title,
-            titleView = 'bold',
-            view = 'common',
-            border = view !== 'custom',
-            shadow = view === 'custom',
-            className,
-            buttonsClassName,
-            buttonsContainerClassName,
-            contentClassName,
-            subAddonsClassName,
-            dataTestId,
-            onClick,
-            onClose,
-            onToggle,
-            rowLimit,
-            styles = {},
-            background,
-            borderColor,
-            borderRadius,
+export const BasePlate = forwardRef<HTMLDivElement, BasePlateProps>((props, ref) => {
+    const {
+        hasCloser,
+        closerAriaLabel = 'закрыть',
+        foldable: foldableProp = false,
+        folded: foldedProp,
+        defaultFolded = true,
+        rounded = true,
+        limitContentWidth = true,
+        leftAddons,
+        subAddons,
+        children,
+        buttons,
+        title,
+        titleView = 'bold',
+        view = 'common',
+        border = view !== 'custom',
+        shadow = view === 'custom',
+        className,
+        buttonsClassName,
+        buttonsContainerClassName,
+        contentClassName,
+        subAddonsClassName,
+        dataTestId,
+        onClick,
+        onClose,
+        onToggle,
+        rowLimit,
+        styles = {},
+        background,
+        borderColor,
+        borderRadius,
+    } = normalizeTestId(props);
+    const plateRef = useRef<HTMLDivElement>(null);
+    const contentRef = useRef<HTMLDivElement>(null);
+    const subAddonsRef = useRef<HTMLDivElement>(null);
+
+    const [focused] = useFocus(plateRef, 'keyboard');
+
+    const [isHidden, setIsHidden] = useState(false);
+    const [foldedState, setFoldedState] = useState(defaultFolded);
+
+    const uncontrolled = foldedProp === undefined;
+
+    const foldable = !!title && !!children && foldableProp;
+    const folded = uncontrolled ? foldedState : foldedProp;
+
+    const hasButtons = !!buttons && typeof buttons !== 'boolean';
+    const hasContent = children || hasButtons;
+    const hasSubAddons = !!subAddons && typeof subAddons !== 'boolean';
+    const hasAnyAddons = leftAddons || subAddons || foldable || hasCloser;
+
+    const rowLimitStyles = rowLimit && commonStyles[`rowLimit${rowLimit}`];
+
+    const isCustomView = view === 'custom';
+
+    const handleClick = useCallback(
+        (event: React.MouseEvent<HTMLDivElement> | React.KeyboardEvent<HTMLDivElement>) => {
+            const clickSimilarKeys = ['Enter', ' '].includes(
+                (event as React.KeyboardEvent<HTMLDivElement>).key,
+            );
+
+            if (event.type !== 'click' && !clickSimilarKeys) {
+                return;
+            }
+
+            const target = event.target as HTMLDivElement;
+
+            const eventInsideComponent = plateRef.current?.contains(target);
+
+            const eventInsideContent = contentRef.current?.contains(target);
+
+            const eventInsideSubAddons = subAddonsRef.current?.contains(target);
+
+            const shouldChangeIsFolded =
+                eventInsideComponent && !eventInsideContent && !eventInsideSubAddons;
+
+            if (foldable && shouldChangeIsFolded) {
+                if (uncontrolled) {
+                    setFoldedState(!foldedState);
+                }
+
+                if (onToggle) {
+                    onToggle(event, { folded: !(uncontrolled ? foldedState : foldedProp) });
+                }
+            }
+
+            if (onClick) {
+                onClick(event as React.MouseEvent<HTMLDivElement>);
+            }
         },
-        ref,
-    ) => {
-        const plateRef = useRef<HTMLDivElement>(null);
-        const contentRef = useRef<HTMLDivElement>(null);
-        const subAddonsRef = useRef<HTMLDivElement>(null);
+        [foldable, onClick, uncontrolled, onToggle, foldedState, foldedProp],
+    );
 
-        const [focused] = useFocus(plateRef, 'keyboard');
+    const handleClose = useCallback(
+        (event: React.MouseEvent<HTMLButtonElement>) => {
+            setIsHidden(true);
 
-        const [isHidden, setIsHidden] = useState(false);
-        const [foldedState, setFoldedState] = useState(defaultFolded);
-
-        const uncontrolled = foldedProp === undefined;
-
-        const foldable = !!title && !!children && foldableProp;
-        const folded = uncontrolled ? foldedState : foldedProp;
-
-        const hasButtons = !!buttons && typeof buttons !== 'boolean';
-        const hasContent = children || hasButtons;
-        const hasSubAddons = !!subAddons && typeof subAddons !== 'boolean';
-        const hasAnyAddons = leftAddons || subAddons || foldable || hasCloser;
-
-        const rowLimitStyles = rowLimit && commonStyles[`rowLimit${rowLimit}`];
-
-        const isCustomView = view === 'custom';
-
-        const handleClick = useCallback(
-            (event: React.MouseEvent<HTMLDivElement> | React.KeyboardEvent<HTMLDivElement>) => {
-                const clickSimilarKeys = ['Enter', ' '].includes(
-                    (event as React.KeyboardEvent<HTMLDivElement>).key,
-                );
-
-                if (event.type !== 'click' && !clickSimilarKeys) {
-                    return;
-                }
-
-                const target = event.target as HTMLDivElement;
-
-                const eventInsideComponent = plateRef.current?.contains(target);
-
-                const eventInsideContent = contentRef.current?.contains(target);
-
-                const eventInsideSubAddons = subAddonsRef.current?.contains(target);
-
-                const shouldChangeIsFolded =
-                    eventInsideComponent && !eventInsideContent && !eventInsideSubAddons;
-
-                if (foldable && shouldChangeIsFolded) {
-                    if (uncontrolled) {
-                        setFoldedState(!foldedState);
-                    }
-
-                    if (onToggle) {
-                        onToggle(event, { folded: !(uncontrolled ? foldedState : foldedProp) });
-                    }
-                }
-
-                if (onClick) {
-                    onClick(event as React.MouseEvent<HTMLDivElement>);
-                }
-            },
-            [foldable, onClick, uncontrolled, onToggle, foldedState, foldedProp],
-        );
-
-        const handleClose = useCallback(
-            (event: React.MouseEvent<HTMLButtonElement>) => {
-                setIsHidden(true);
-
-                if (onClose) {
-                    onClose(event);
-                }
-            },
-            [onClose],
-        );
-
-        const setCustomViewColors = (): { background: string; borderColor: string } | object => {
-            if (isCustomView) {
-                return {
-                    background,
-                    borderColor,
-                };
+            if (onClose) {
+                onClose(event);
             }
+        },
+        [onClose],
+    );
 
-            return {};
-        };
+    const setCustomViewColors = (): { background: string; borderColor: string } | object => {
+        if (isCustomView) {
+            return {
+                background,
+                borderColor,
+            };
+        }
 
-        const setCustomViewRectangleBorderColor = (): { boxShadow: string } | object => {
-            if (isCustomView && border && !rounded && borderColor) {
-                return {
-                    boxShadow: `2px 0 0 0 ${borderColor} inset`,
-                };
-            }
+        return {};
+    };
 
-            return {};
-        };
+    const setCustomViewRectangleBorderColor = (): { boxShadow: string } | object => {
+        if (isCustomView && border && !rounded && borderColor) {
+            return {
+                boxShadow: `2px 0 0 0 ${borderColor} inset`,
+            };
+        }
 
-        return (
-            // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
-            <div
-                className={cn(
-                    commonStyles.component,
-                    commonStyles[view],
-                    {
-                        [commonStyles.foldable]: foldable,
-                        [commonStyles.focused]: focused,
-                        [commonStyles.isHidden]: hasCloser && isHidden,
-                        [commonStyles.isFolded]: foldable && folded,
-                        [commonStyles.rounded]: rounded,
-                        [styles.rounded]: rounded,
-                        [commonStyles.rect]: !rounded,
-                        [commonStyles.noBorder]: !border,
-                        [commonStyles.shadow]: shadow,
-                        [styles.shadow]: shadow,
-                        [commonStyles.customBorder]: border && !rounded && isCustomView,
-                    },
-                    className,
-                )}
-                style={{
-                    ...setCustomViewColors(),
-                    ...setCustomViewRectangleBorderColor(),
-                    ...(borderRadius && { borderRadius }),
-                }}
-                onClick={handleClick}
-                onKeyDown={handleClick}
-                role='alert'
-                ref={mergeRefs([plateRef, ref])}
-                /* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */
-                tabIndex={foldable ? 0 : -1}
-                data-test-id={dataTestId}
-            >
-                <div className={commonStyles.inner}>
-                    {leftAddons && <div className={commonStyles.leftAddons}>{leftAddons}</div>}
-                    <div
-                        className={cn(commonStyles.contentContainer, contentClassName, {
-                            [commonStyles.withoutTitle]: !title && hasAnyAddons,
-                            [commonStyles.limitWidth]: limitContentWidth,
-                        })}
-                    >
-                        {title && (
-                            <div
-                                data-test-id={getDataTestId(dataTestId, 'title')}
-                                className={cn(commonStyles[titleView], {
-                                    [styles[titleView]]: Boolean(styles[titleView]),
-                                })}
-                            >
-                                {title}
-                            </div>
-                        )}
-                        {hasContent && (
-                            <div
-                                ref={contentRef}
-                                className={cn(commonStyles.content, {
-                                    [commonStyles.isFolded]: foldable && folded,
-                                })}
-                            >
-                                {children && (
-                                    <div
-                                        className={cn(
-                                            commonStyles.description,
-                                            styles.description,
-                                            rowLimitStyles,
+        return {};
+    };
+
+    return (
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
+        <div
+            className={cn(
+                commonStyles.component,
+                commonStyles[view],
+                {
+                    [commonStyles.foldable]: foldable,
+                    [commonStyles.focused]: focused,
+                    [commonStyles.isHidden]: hasCloser && isHidden,
+                    [commonStyles.isFolded]: foldable && folded,
+                    [commonStyles.rounded]: rounded,
+                    [styles.rounded]: rounded,
+                    [commonStyles.rect]: !rounded,
+                    [commonStyles.noBorder]: !border,
+                    [commonStyles.shadow]: shadow,
+                    [styles.shadow]: shadow,
+                    [commonStyles.customBorder]: border && !rounded && isCustomView,
+                },
+                className,
+            )}
+            style={{
+                ...setCustomViewColors(),
+                ...setCustomViewRectangleBorderColor(),
+                ...(borderRadius && { borderRadius }),
+            }}
+            onClick={handleClick}
+            onKeyDown={handleClick}
+            role='alert'
+            ref={mergeRefs([plateRef, ref])}
+            /* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */
+            tabIndex={foldable ? 0 : -1}
+            data-test-id={dataTestId}
+        >
+            <div className={commonStyles.inner}>
+                {leftAddons && <div className={commonStyles.leftAddons}>{leftAddons}</div>}
+                <div
+                    className={cn(commonStyles.contentContainer, contentClassName, {
+                        [commonStyles.withoutTitle]: !title && hasAnyAddons,
+                        [commonStyles.limitWidth]: limitContentWidth,
+                    })}
+                >
+                    {title && (
+                        <div
+                            data-test-id={getDataTestId(dataTestId, 'title')}
+                            className={cn(commonStyles[titleView], {
+                                [styles[titleView]]: Boolean(styles[titleView]),
+                            })}
+                        >
+                            {title}
+                        </div>
+                    )}
+                    {hasContent && (
+                        <div
+                            ref={contentRef}
+                            className={cn(commonStyles.content, {
+                                [commonStyles.isFolded]: foldable && folded,
+                            })}
+                        >
+                            {children && (
+                                <div
+                                    className={cn(
+                                        commonStyles.description,
+                                        styles.description,
+                                        rowLimitStyles,
+                                    )}
+                                >
+                                    {children}
+                                </div>
+                            )}
+
+                            {hasButtons && (
+                                <div className={styles.footer}>
+                                    <ButtonList
+                                        buttons={buttons}
+                                        containerClassName={cn(
+                                            commonStyles.containerButton,
+                                            buttonsContainerClassName,
                                         )}
-                                    >
-                                        {children}
-                                    </div>
-                                )}
-
-                                {hasButtons && (
-                                    <div className={styles.footer}>
-                                        <ButtonList
-                                            buttons={buttons}
-                                            containerClassName={cn(
-                                                commonStyles.containerButton,
-                                                buttonsContainerClassName,
-                                            )}
-                                            buttonClassName={cn(
-                                                commonStyles.button,
-                                                buttonsClassName,
-                                            )}
-                                        />
-                                    </div>
-                                )}
-                            </div>
-                        )}
-                    </div>
-
-                    {hasSubAddons && (
-                        <div ref={subAddonsRef} className={commonStyles.subAddons}>
-                            <ButtonList
-                                buttons={subAddons}
-                                containerClassName={cn(subAddonsClassName, commonStyles.rowReverse)}
-                                buttonClassName={commonStyles.button}
-                            />
-                        </div>
-                    )}
-
-                    {foldable && (
-                        <div className={commonStyles.rightAddons}>
-                            <div
-                                className={cn(commonStyles.folder, {
-                                    [commonStyles.isFolded]: folded,
-                                })}
-                            >
-                                <ChevronDownMIcon />
-                            </div>
-                        </div>
-                    )}
-
-                    {hasCloser && !foldable && (
-                        <div className={commonStyles.rightAddons}>
-                            <IconButton
-                                className={commonStyles.closer}
-                                aria-label={closerAriaLabel}
-                                icon={CrossMIcon}
-                                size={24}
-                                onClick={handleClose}
-                            />
+                                        buttonClassName={cn(commonStyles.button, buttonsClassName)}
+                                    />
+                                </div>
+                            )}
                         </div>
                     )}
                 </div>
+
+                {hasSubAddons && (
+                    <div ref={subAddonsRef} className={commonStyles.subAddons}>
+                        <ButtonList
+                            buttons={subAddons}
+                            containerClassName={cn(subAddonsClassName, commonStyles.rowReverse)}
+                            buttonClassName={commonStyles.button}
+                        />
+                    </div>
+                )}
+
+                {foldable && (
+                    <div className={commonStyles.rightAddons}>
+                        <div
+                            className={cn(commonStyles.folder, {
+                                [commonStyles.isFolded]: folded,
+                            })}
+                        >
+                            <ChevronDownMIcon />
+                        </div>
+                    </div>
+                )}
+
+                {hasCloser && !foldable && (
+                    <div className={commonStyles.rightAddons}>
+                        <IconButton
+                            className={commonStyles.closer}
+                            aria-label={closerAriaLabel}
+                            icon={CrossMIcon}
+                            size={24}
+                            onClick={handleClose}
+                        />
+                    </div>
+                )}
             </div>
-        );
-    },
-);
+        </div>
+    );
+});

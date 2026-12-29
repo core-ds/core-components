@@ -14,6 +14,7 @@ import cn from 'classnames';
 import elementClosest from 'element-closest';
 
 import { Portal } from '@alfalab/core-components-portal';
+import { getDirectTestId, normalizeTestId } from '@alfalab/core-components-shared';
 import { Stack } from '@alfalab/core-components-stack';
 import { stackingOrder } from '@alfalab/core-components-stack-context';
 import {
@@ -85,181 +86,185 @@ export type NotificationProps = ToastPlateDesktopProps & {
 
 const notificationClassNameSelector = `.${styles.notificationComponent}`;
 
-export const Notification = forwardRef<HTMLDivElement, NotificationProps>(
-    (
-        {
-            className,
-            actionSectionClassName,
-            children,
-            visible,
-            offset = 108,
-            hasCloser: legacyHasCloser,
-            autoCloseDelay = 5000,
-            usePortal = true,
-            zIndex = stackingOrder.TOAST,
-            style,
-            position = 'top',
-            onClose,
-            onCloseTimeout,
-            onMouseEnter,
-            onMouseLeave,
-            onClickOutside,
-            containerRef,
-            closerProps = { hasCloser: true },
-            ...restProps
+export const Notification = forwardRef<HTMLDivElement, NotificationProps>((props, ref) => {
+    const directId = getDirectTestId(props);
+    const {
+        dataTestId,
+        className,
+        actionSectionClassName,
+        children,
+        visible,
+        offset = 108,
+        hasCloser: legacyHasCloser,
+        autoCloseDelay = 5000,
+        usePortal = true,
+        zIndex = stackingOrder.TOAST,
+        style,
+        position = 'top',
+        onClose,
+        onCloseTimeout,
+        onMouseEnter,
+        onMouseLeave,
+        onClickOutside,
+        containerRef,
+        closerProps = { hasCloser: true },
+        ...restProps
+    } = { ...normalizeTestId(props), dataTestId: props.dataTestId };
+    const notificationRef = useRef<HTMLDivElement>(null);
+    const autoCloseTimeoutRef = useRef(0);
+    const closeTimeoutRef = useRef(0);
+
+    const [isClosing, setIsClosing] = useState(false);
+
+    // eslint-disable-next-line @typescript-eslint/naming-convention
+    const { hasCloser: _hasCloser, ...restCloserParams } = closerProps;
+    const hasCloser = legacyHasCloser ?? _hasCloser;
+
+    const startAutoCloseTimer = useCallback(() => {
+        if (autoCloseDelay !== null) {
+            autoCloseTimeoutRef.current = window.setTimeout(() => {
+                if (onCloseTimeout) {
+                    onCloseTimeout();
+                }
+            }, autoCloseDelay);
+        }
+    }, [autoCloseDelay, onCloseTimeout]);
+
+    const stopAutoCloseTimer = useCallback(() => {
+        clearTimeout(autoCloseTimeoutRef.current);
+    }, []);
+
+    useEffect(
+        () => () => {
+            clearTimeout(closeTimeoutRef.current);
         },
-        ref,
-    ) => {
-        const notificationRef = useRef<HTMLDivElement>(null);
-        const autoCloseTimeoutRef = useRef(0);
-        const closeTimeoutRef = useRef(0);
+        [],
+    );
 
-        const [isClosing, setIsClosing] = useState(false);
+    useEffect(() => {
+        elementClosest(window);
+    }, []);
 
-        // eslint-disable-next-line @typescript-eslint/naming-convention
-        const { hasCloser: _hasCloser, ...restCloserParams } = closerProps;
-        const hasCloser = legacyHasCloser ?? _hasCloser;
+    useEffect(() => {
+        if (visible) {
+            startAutoCloseTimer();
+        }
 
-        const startAutoCloseTimer = useCallback(() => {
-            if (autoCloseDelay !== null) {
-                autoCloseTimeoutRef.current = window.setTimeout(() => {
-                    if (onCloseTimeout) {
-                        onCloseTimeout();
-                    }
-                }, autoCloseDelay);
+        return () => {
+            stopAutoCloseTimer();
+        };
+    }, [startAutoCloseTimer, stopAutoCloseTimer, visible]);
+
+    const handleMouseEnter = useCallback(
+        (event: React.MouseEvent<HTMLDivElement>) => {
+            stopAutoCloseTimer();
+
+            if (onMouseEnter) {
+                onMouseEnter(event);
             }
-        }, [autoCloseDelay, onCloseTimeout]);
+        },
+        [onMouseEnter, stopAutoCloseTimer],
+    );
 
-        const stopAutoCloseTimer = useCallback(() => {
-            clearTimeout(autoCloseTimeoutRef.current);
-        }, []);
+    const handleMouseLeave = useCallback(
+        (event: React.MouseEvent<HTMLDivElement>) => {
+            stopAutoCloseTimer();
+            startAutoCloseTimer();
 
-        useEffect(
-            () => () => {
-                clearTimeout(closeTimeoutRef.current);
-            },
-            [],
-        );
-
-        useEffect(() => {
-            elementClosest(window);
-        }, []);
-
-        useEffect(() => {
-            if (visible) {
-                startAutoCloseTimer();
+            if (onMouseLeave) {
+                onMouseLeave(event);
             }
+        },
+        [onMouseLeave, startAutoCloseTimer, stopAutoCloseTimer],
+    );
 
-            return () => {
-                stopAutoCloseTimer();
-            };
-        }, [startAutoCloseTimer, stopAutoCloseTimer, visible]);
+    const handleOutsideClick = useCallback(
+        (event: React.MouseEvent | React.TouchEvent) => {
+            const isTargetNotification = !!(event.target as Element).closest(
+                notificationClassNameSelector,
+            );
 
-        const handleMouseEnter = useCallback(
-            (event: React.MouseEvent<HTMLDivElement>) => {
-                stopAutoCloseTimer();
+            /*
+             * проверка isTargetNotification нужна для предотвращения срабатывания handleOutsideClick
+             * при клике на другие нотификации, если их несколько на странице
+             */
+            if (onClickOutside && visible && !isTargetNotification) {
+                onClickOutside(event as React.MouseEvent);
+            }
+        },
+        [onClickOutside, visible],
+    );
 
-                if (onMouseEnter) {
-                    onMouseEnter(event);
-                }
-            },
-            [onMouseEnter, stopAutoCloseTimer],
-        );
+    useClickOutside(notificationRef, handleOutsideClick);
 
-        const handleMouseLeave = useCallback(
-            (event: React.MouseEvent<HTMLDivElement>) => {
-                stopAutoCloseTimer();
-                startAutoCloseTimer();
+    const swipeableHandlers = useSwipeable({
+        onSwiped: ({ dir }) => {
+            if (onClose && ['Left', 'Right', 'Up'].includes(dir)) {
+                setIsClosing(true);
 
-                if (onMouseLeave) {
-                    onMouseLeave(event);
-                }
-            },
-            [onMouseLeave, startAutoCloseTimer, stopAutoCloseTimer],
-        );
+                closeTimeoutRef.current = window.setTimeout(() => {
+                    setIsClosing(false);
+                    onClose();
+                }, 100);
+            }
+        },
+        delta: 100,
+    });
 
-        const handleOutsideClick = useCallback(
-            (event: React.MouseEvent | React.TouchEvent) => {
-                const isTargetNotification = !!(event.target as Element).closest(
-                    notificationClassNameSelector,
-                );
+    const Wrapper = usePortal ? Portal : Fragment;
 
-                /*
-                 * проверка isTargetNotification нужна для предотвращения срабатывания handleOutsideClick
-                 * при клике на другие нотификации, если их несколько на странице
-                 */
-                if (onClickOutside && visible && !isTargetNotification) {
-                    onClickOutside(event as React.MouseEvent);
-                }
-            },
-            [onClickOutside, visible],
-        );
-
-        useClickOutside(notificationRef, handleOutsideClick);
-
-        const swipeableHandlers = useSwipeable({
-            onSwiped: ({ dir }) => {
-                if (onClose && ['Left', 'Right', 'Up'].includes(dir)) {
-                    setIsClosing(true);
-
-                    closeTimeoutRef.current = window.setTimeout(() => {
-                        setIsClosing(false);
-                        onClose();
-                    }, 100);
-                }
-            },
-            delta: 100,
-        });
-
-        const Wrapper = usePortal ? Portal : Fragment;
-
-        return (
-            <Stack value={zIndex}>
-                {(computedZIndex) => (
-                    <Wrapper>
-                        <div {...swipeableHandlers} ref={containerRef}>
-                            <ToastPlateDesktop
-                                className={cn(
-                                    styles.notificationComponent,
-                                    {
-                                        [styles.bottom]: position === 'bottom',
-                                        [styles.isVisible]: visible,
-                                        [styles.isClosing]: isClosing,
-                                        [styles.hasCloser]: hasCloser,
-                                    },
-                                    className,
-                                )}
-                                contentClassName={styles.toastContent}
-                                actionSectionClassName={cn(
-                                    actionSectionClassName,
-                                    styles.actionSection,
-                                )}
-                                style={{
-                                    [position]: offset,
-                                    zIndex: computedZIndex,
-                                    ...style,
-                                }}
-                                onMouseEnter={handleMouseEnter}
-                                onMouseLeave={handleMouseLeave}
-                                ref={mergeRefs([ref, notificationRef])}
-                                role={visible ? 'alert' : undefined}
-                                onClose={onClose}
-                                closerProps={{
-                                    divider: false,
-                                    view: 'secondary',
-                                    hasCloser,
-                                    ...restCloserParams,
-                                }}
-                                {...restProps}
-                            >
-                                {children}
-                            </ToastPlateDesktop>
-                        </div>
-                    </Wrapper>
-                )}
-            </Stack>
-        );
-    },
-);
+    return (
+        <Stack value={zIndex}>
+            {(computedZIndex) => (
+                <Wrapper>
+                    <div
+                        {...swipeableHandlers}
+                        ref={containerRef}
+                        data-test-id={dataTestId === directId ? undefined : dataTestId}
+                    >
+                        <ToastPlateDesktop
+                            dataTestId={dataTestId}
+                            data-test-id={directId}
+                            className={cn(
+                                styles.notificationComponent,
+                                {
+                                    [styles.bottom]: position === 'bottom',
+                                    [styles.isVisible]: visible,
+                                    [styles.isClosing]: isClosing,
+                                    [styles.hasCloser]: hasCloser,
+                                },
+                                className,
+                            )}
+                            contentClassName={styles.toastContent}
+                            actionSectionClassName={cn(
+                                actionSectionClassName,
+                                styles.actionSection,
+                            )}
+                            style={{
+                                [position]: offset,
+                                zIndex: computedZIndex,
+                                ...style,
+                            }}
+                            onMouseEnter={handleMouseEnter}
+                            onMouseLeave={handleMouseLeave}
+                            ref={mergeRefs([ref, notificationRef])}
+                            role={visible ? 'alert' : undefined}
+                            onClose={onClose}
+                            closerProps={{
+                                divider: false,
+                                view: 'secondary',
+                                hasCloser,
+                                ...restCloserParams,
+                            }}
+                            {...restProps}
+                        >
+                            {children}
+                        </ToastPlateDesktop>
+                    </div>
+                </Wrapper>
+            )}
+        </Stack>
+    );
+});
 
 Notification.displayName = 'Notification';

@@ -3,7 +3,7 @@ import cn from 'classnames';
 
 import { BaseModalContext } from '@alfalab/core-components-base-modal';
 import { ButtonMobile } from '@alfalab/core-components-button/mobile';
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, getDirectTestId, normalizeTestId } from '@alfalab/core-components-shared';
 
 import styles from './index.module.css';
 
@@ -16,14 +16,16 @@ export type FooterProps = {
     dataTestId?: string;
 };
 
-export const Footer = ({
-    handleApply,
-    handleClear,
-    showClear,
-    clearText = 'Сбросить',
-    applyText = 'Применить',
-    dataTestId,
-}: FooterProps) => {
+export const Footer = (props: FooterProps) => {
+    const directId = getDirectTestId(props);
+    const {
+        handleApply,
+        handleClear,
+        showClear,
+        clearText = 'Сбросить',
+        applyText = 'Применить',
+        dataTestId,
+    } = normalizeTestId(props);
     const { footerHighlighted, setHasFooter } = useContext(BaseModalContext);
 
     useEffect(() => {
@@ -34,6 +36,7 @@ export const Footer = ({
         <div
             // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
             tabIndex={0}
+            data-test-id={directId}
             className={cn(styles.footer, {
                 [styles.highlighted]: footerHighlighted,
             })}

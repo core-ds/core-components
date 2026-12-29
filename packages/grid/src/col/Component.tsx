@@ -1,6 +1,8 @@
 import React, { useMemo } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import { type ResponsivePropertyType } from '../typings';
 import { createClassNames } from '../utils';
 
@@ -64,16 +66,17 @@ export type ColProps = {
     dataTestId?: string;
 };
 
-export const Col: React.FC<ColProps> = ({
-    tag: Component = 'div',
-    className,
-    align,
-    order,
-    offset,
-    width,
-    children,
-    dataTestId,
-}) => {
+export const Col: React.FC<ColProps> = (props) => {
+    const {
+        tag: Component = 'div',
+        className,
+        align,
+        order,
+        offset,
+        width,
+        children,
+        dataTestId,
+    } = normalizeTestId(props);
     const classNames = useMemo(
         () => createClassNames({ order, offset, width }, styles),
         [order, offset, width],

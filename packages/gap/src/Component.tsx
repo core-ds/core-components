@@ -1,6 +1,8 @@
 import React, { type FC } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import styles from './index.module.css';
 
 type Size =
@@ -53,16 +55,20 @@ export type GapProps = {
     dataTestId?: string;
 };
 
-export const Gap: FC<GapProps> = ({
-    size,
-    direction = 'vertical',
-    tag: Component = 'div',
-    className,
-    dataTestId,
-}) => (
-    <Component
-        data-test-id={dataTestId}
-        data-gap-size={`size-${size}`}
-        className={cn(styles.gap, styles[direction], className)}
-    />
-);
+export const Gap: FC<GapProps> = (props) => {
+    const {
+        size,
+        direction = 'vertical',
+        tag: Component = 'div',
+        className,
+        dataTestId,
+    } = normalizeTestId(props);
+
+    return (
+        <Component
+            data-test-id={dataTestId}
+            data-gap-size={`size-${size}`}
+            className={cn(styles.gap, styles[direction], className)}
+        />
+    );
+};

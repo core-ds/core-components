@@ -12,7 +12,7 @@ import {
     parseDateString,
 } from '@alfalab/core-components-calendar-input/shared';
 import { isCompleteDateInput } from '@alfalab/core-components-date-input';
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 import {
     UniversalDateInput,
     type UniversalDateInputProps,
@@ -47,27 +47,28 @@ interface CalendarRangeStaticProps
 
 type CorrectionToggleRef = { handleCorrection: () => void };
 
-export const CalendarRangeStatic: FC<CalendarRangeStaticProps> = ({
-    className,
-    defaultMonth = startOfMonth(new Date()).getTime(),
-    defaultMonthPosition = 'left',
-    minDate,
-    maxDate,
-    valueFrom = '',
-    valueTo = '',
-    onDateFromChange = () => null,
-    onDateToChange = () => null,
-    onChange = () => null,
-    inputFromProps = {},
-    inputToProps = {},
-    offDays,
-    events,
-    returnInvalidDates = false,
-    dataTestId,
-    calendarContainerClassName,
-    autoSwap = false,
-    onError,
-}) => {
+export const CalendarRangeStatic: FC<CalendarRangeStaticProps> = (props) => {
+    const {
+        className,
+        defaultMonth = startOfMonth(new Date()).getTime(),
+        defaultMonthPosition = 'left',
+        minDate,
+        maxDate,
+        valueFrom = '',
+        valueTo = '',
+        onDateFromChange = () => null,
+        onDateToChange = () => null,
+        onChange = () => null,
+        inputFromProps = {},
+        inputToProps = {},
+        offDays,
+        events,
+        returnInvalidDates = false,
+        dataTestId,
+        calendarContainerClassName,
+        autoSwap = false,
+        onError,
+    } = normalizeTestId(props);
     const [inputFromValue, setInputFromValue] = useState<string>(valueFrom);
     const [inputToValue, setInputToValue] = useState<string>(valueTo);
 

@@ -8,7 +8,7 @@ import React, {
 import cn from 'classnames';
 
 import { IconButton, type IconButtonProps } from '@alfalab/core-components-icon-button';
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, getDirectTestId, normalizeTestId } from '@alfalab/core-components-shared';
 import {
     StatusBadge,
     type StatusBadgeCustomIcon,
@@ -150,159 +150,150 @@ export type BaseToastPlateProps = HTMLAttributes<HTMLDivElement> & {
     styles?: { [key: string]: string };
 };
 
-export const BaseToastPlate = forwardRef<HTMLDivElement, BaseToastPlateProps>(
-    (
-        {
-            dataTestId,
-            className,
-            titleClassName,
-            contentClassName,
-            actionSectionClassName,
-            hasCloser: legacyHasCloser,
-            leftAddons,
-            badge,
-            title,
-            children,
-            actionButton,
-            block,
-            onClose,
-            getBadgeIcons,
-            colors = 'default',
-            closerWrapperClassName: legacyCloserWrapperClassName,
-            closerClassName: legacyCloserClassName,
-            bottomButtonPosition = false,
-            styles = {},
-            closerProps = {
-                hasCloser: false,
-                closerWrapperClassName: undefined,
-                closerClassName: undefined,
-                divider: true,
-                view: 'primary',
-            },
-            // not used here
-            boldTitle,
-            ...restProps
+export const BaseToastPlate = forwardRef<HTMLDivElement, BaseToastPlateProps>((props, ref) => {
+    const directId = getDirectTestId(props);
+    const {
+        dataTestId,
+        className,
+        titleClassName,
+        contentClassName,
+        actionSectionClassName,
+        hasCloser: legacyHasCloser,
+        leftAddons,
+        badge,
+        title,
+        children,
+        actionButton,
+        block,
+        onClose,
+        getBadgeIcons,
+        colors = 'default',
+        closerWrapperClassName: legacyCloserWrapperClassName,
+        closerClassName: legacyCloserClassName,
+        bottomButtonPosition = false,
+        styles = {},
+        closerProps = {
+            hasCloser: false,
+            closerWrapperClassName: undefined,
+            closerClassName: undefined,
+            divider: true,
+            view: 'primary',
         },
-        ref,
-    ) => {
-        const needRenderLeftAddons = Boolean(leftAddons || badge);
-        const { divider, view } = closerProps;
-        const hasCloser = legacyHasCloser ?? closerProps.hasCloser;
-        const closerWrapperClassName =
-            legacyCloserWrapperClassName ?? closerProps.closerWrapperClassName;
-        const closerClassName = legacyCloserClassName ?? closerProps.closerClassName;
+        // not used here
+        boldTitle,
+        ...restProps
+    } = normalizeTestId(props);
+    const needRenderLeftAddons = Boolean(leftAddons || badge);
+    const { divider, view } = closerProps;
+    const hasCloser = legacyHasCloser ?? closerProps.hasCloser;
+    const closerWrapperClassName =
+        legacyCloserWrapperClassName ?? closerProps.closerWrapperClassName;
+    const closerClassName = legacyCloserClassName ?? closerProps.closerClassName;
 
-        const { getCustomIcons } = useCustomIcons();
+    const { getCustomIcons } = useCustomIcons();
 
-        const handleClose = useCallback(
-            (event: React.MouseEvent<HTMLButtonElement>) => {
-                if (onClose) {
-                    onClose(event);
-                }
-            },
-            [onClose],
-        );
+    const handleClose = useCallback(
+        (event: React.MouseEvent<HTMLButtonElement>) => {
+            if (onClose) {
+                onClose(event);
+            }
+        },
+        [onClose],
+    );
 
-        const customIcons = getCustomIcons(getBadgeIcons);
+    const customIcons = getCustomIcons(getBadgeIcons);
 
-        return (
-            <div
-                className={cn(
-                    commonStyles.component,
-                    colorStyles[colors].component,
-                    { [commonStyles.block]: block, [commonStyles.hasCloser]: hasCloser },
-                    className,
-                )}
-                ref={ref}
-                data-test-id={getDataTestId(dataTestId, 'component')}
-                role='alert'
-                aria-live='assertive'
-                aria-atomic='true'
-                {...restProps}
-            >
-                <div className={commonStyles.wrapper}>
-                    <div className={commonStyles.contentWrapper}>
-                        {needRenderLeftAddons && (
-                            <div className={commonStyles.leftAddons}>
-                                {leftAddons ||
-                                    (badge && (
-                                        <StatusBadge
-                                            view={badge}
-                                            dataTestId={getDataTestId(dataTestId, 'badge')}
-                                            {...(customIcons && { customIcons })}
-                                        />
-                                    ))}
-                            </div>
-                        )}
-                        <div
-                            className={cn(contentClassName, commonStyles.content, {
-                                [commonStyles.hasCloser]: hasCloser,
-                                [commonStyles.hasActionButton]: !!actionButton,
-                                [commonStyles.direction]: bottomButtonPosition,
-                            })}
-                        >
-                            <div className={commonStyles.contentTitle}>
-                                {title && (
-                                    <div
-                                        className={cn(
-                                            titleClassName,
-                                            commonStyles.title,
-                                            styles.title,
-                                        )}
-                                    >
-                                        {title}
-                                    </div>
-                                )}
-                                {children && (
-                                    <div className={commonStyles.children}>{children}</div>
-                                )}
-                            </div>
-
-                            {actionButton && (
-                                <div
-                                    className={cn(
-                                        actionSectionClassName,
-                                        commonStyles.actionSection,
-                                        styles.actionSection,
-                                        {
-                                            [commonStyles.hasCloser]: hasCloser,
-                                            [commonStyles.bottomButton]: bottomButtonPosition,
-                                        },
-                                    )}
-                                >
-                                    {actionButton}
-                                </div>
-                            )}
-                        </div>
-                    </div>
-                    {hasCloser && (
-                        <div
-                            className={cn(
-                                commonStyles.closeButtonWrapper,
-                                styles.closeButtonWrapper,
-                                colorStyles[colors].closeButtonWrapper,
-                                closerWrapperClassName,
-                                {
-                                    [styles.divider]: divider,
-                                },
-                            )}
-                        >
-                            <IconButton
-                                view={view}
-                                icon={CrossMIcon}
-                                colors={colors === 'default' ? 'inverted' : 'default'}
-                                className={cn(
-                                    commonStyles.closeButton,
-                                    styles.closeButton,
-                                    closerClassName,
-                                )}
-                                onClick={handleClose}
-                                aria-label='закрыть'
-                            />
+    return (
+        <div
+            className={cn(
+                commonStyles.component,
+                colorStyles[colors].component,
+                { [commonStyles.block]: block, [commonStyles.hasCloser]: hasCloser },
+                className,
+            )}
+            ref={ref}
+            data-test-id={directId ?? getDataTestId(dataTestId, 'component')}
+            role='alert'
+            aria-live='assertive'
+            aria-atomic='true'
+            {...restProps}
+        >
+            <div className={commonStyles.wrapper}>
+                <div className={commonStyles.contentWrapper}>
+                    {needRenderLeftAddons && (
+                        <div className={commonStyles.leftAddons}>
+                            {leftAddons ||
+                                (badge && (
+                                    <StatusBadge
+                                        view={badge}
+                                        dataTestId={getDataTestId(dataTestId, 'badge')}
+                                        {...(customIcons && { customIcons })}
+                                    />
+                                ))}
                         </div>
                     )}
+                    <div
+                        className={cn(contentClassName, commonStyles.content, {
+                            [commonStyles.hasCloser]: hasCloser,
+                            [commonStyles.hasActionButton]: !!actionButton,
+                            [commonStyles.direction]: bottomButtonPosition,
+                        })}
+                    >
+                        <div className={commonStyles.contentTitle}>
+                            {title && (
+                                <div
+                                    className={cn(titleClassName, commonStyles.title, styles.title)}
+                                >
+                                    {title}
+                                </div>
+                            )}
+                            {children && <div className={commonStyles.children}>{children}</div>}
+                        </div>
+
+                        {actionButton && (
+                            <div
+                                className={cn(
+                                    actionSectionClassName,
+                                    commonStyles.actionSection,
+                                    styles.actionSection,
+                                    {
+                                        [commonStyles.hasCloser]: hasCloser,
+                                        [commonStyles.bottomButton]: bottomButtonPosition,
+                                    },
+                                )}
+                            >
+                                {actionButton}
+                            </div>
+                        )}
+                    </div>
                 </div>
+                {hasCloser && (
+                    <div
+                        className={cn(
+                            commonStyles.closeButtonWrapper,
+                            styles.closeButtonWrapper,
+                            colorStyles[colors].closeButtonWrapper,
+                            closerWrapperClassName,
+                            {
+                                [styles.divider]: divider,
+                            },
+                        )}
+                    >
+                        <IconButton
+                            view={view}
+                            icon={CrossMIcon}
+                            colors={colors === 'default' ? 'inverted' : 'default'}
+                            className={cn(
+                                commonStyles.closeButton,
+                                styles.closeButton,
+                                closerClassName,
+                            )}
+                            onClick={handleClose}
+                            aria-label='закрыть'
+                        />
+                    </div>
+                )}
             </div>
-        );
-    },
-);
+        </div>
+    );
+});

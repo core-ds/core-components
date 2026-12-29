@@ -7,6 +7,7 @@ import {
     isNonNullable,
     isNullable,
     noop,
+    normalizeTestId,
 } from '@alfalab/core-components-shared';
 
 import { type PageIndicatorDynamicProps } from '../../types';
@@ -40,7 +41,8 @@ export const PageIndicatorDynamic: React.FC<PageIndicatorDynamicProps> = (props)
         cycle = false,
         colors = 'default',
         className,
-    } = props;
+        dataTestId,
+    } = normalizeTestId(props);
     const [activeIndex, setActiveIndex] = useState<number | undefined>(
         indexFromProps ?? defaultIndex,
     );
@@ -95,7 +97,11 @@ export const PageIndicatorDynamic: React.FC<PageIndicatorDynamicProps> = (props)
     }, [activeIndex, activeIndexInProps, count, cycle, inProgress, onActiveElementChange]);
 
     return (
-        <div className={cn(styles.pageIndicator, className)} style={{ height, gap }}>
+        <div
+            data-test-id={dataTestId}
+            className={cn(styles.pageIndicator, className)}
+            style={{ height, gap }}
+        >
             {Array.from({ length: count }, (_, index) => {
                 const isActive = index === activeIndex;
                 const style: React.CSSProperties = {

@@ -33,6 +33,12 @@ const ButtonWithLoader: FC<ButtonProps & { timeout: number }> = ({ timeout, ...r
     );
 };
 
+it('keeps the direct ID on the BUTTON element', () => {
+    const { getByTestId } = render(<Button data-test-id='Row-A' />);
+
+    expect(getByTestId('Row-A').tagName).toBe('BUTTON');
+});
+
 describe('Button', () => {
     describe('Snapshots tests', () => {
         it('should match snapshot', () => {

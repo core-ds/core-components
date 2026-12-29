@@ -4,6 +4,8 @@ import { type CSSTransitionClassNames } from 'react-transition-group/CSSTransiti
 import { type TransitionProps } from 'react-transition-group/Transition';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import styles from './index.module.css';
 
 export type BackdropProps = Partial<TransitionProps> & {
@@ -53,18 +55,19 @@ export type BackdropProps = Partial<TransitionProps> & {
     transparent?: boolean;
 };
 
-export const Backdrop: React.FC<BackdropProps> = ({
-    className,
-    open = false,
-    invisible = false,
-    timeout = { enter: 350, exit: 200 },
-    children,
-    onClose,
-    dataTestId,
-    transitionClassNames = styles,
-    transparent = false,
-    ...restProps
-}) => {
+export const Backdrop: React.FC<BackdropProps> = (props) => {
+    const {
+        className,
+        open = false,
+        invisible = false,
+        timeout = { enter: 350, exit: 200 },
+        children,
+        onClose,
+        dataTestId,
+        transitionClassNames = styles,
+        transparent = false,
+        ...restProps
+    } = normalizeTestId(props);
     const nodeRef = useRef(null);
 
     return (

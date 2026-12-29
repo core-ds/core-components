@@ -3,7 +3,7 @@ import mergeRefs from 'react-merge-refs';
 import cn from 'classnames';
 
 import { NoStyleButton, useButtonLoading } from '@alfalab/core-components-button/shared';
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 import { Spinner } from '@alfalab/core-components-spinner';
 import { useFocus } from '@alfalab/hooks';
 
@@ -39,7 +39,7 @@ export const BaseIconButton = forwardRef<HTMLButtonElement, IconButtonProps & Ba
         },
         ref,
     ) => {
-        const { dataTestId } = restProps;
+        const { dataTestId } = normalizeTestId(restProps);
         const loading = useButtonLoading(loadingFromProps);
         const disabled = disabledFromProps || loading;
         const buttonRef = useRef<HTMLElement>(null);

@@ -12,6 +12,7 @@ import cn from 'classnames';
 
 import { type BaseModalProps } from '@alfalab/core-components-base-modal';
 import { Drawer, type DrawerProps } from '@alfalab/core-components-drawer';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 
 import { ContentDesktop } from '../components/content/Component.desktop';
 import { Controls, type ControlsProps } from '../components/controls';
@@ -40,8 +41,8 @@ export type SidePanelDesktopProps = BaseModalProps &
     };
 
 const SidePanelDesktopComponent = forwardRef<HTMLDivElement, SidePanelDesktopProps>(
-    (
-        {
+    (props, ref) => {
+        const {
             size = 500,
             children,
             className,
@@ -51,9 +52,7 @@ const SidePanelDesktopComponent = forwardRef<HTMLDivElement, SidePanelDesktopPro
             placement = 'right',
             dataTestId,
             ...restProps
-        },
-        ref,
-    ) => {
+        } = normalizeTestId(props);
         const responsiveContext = useContext(ResponsiveContext);
         const modalRef = useRef<HTMLElement>(null);
 

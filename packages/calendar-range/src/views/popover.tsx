@@ -5,6 +5,7 @@ import { startOfMonth } from 'date-fns';
 import { CalendarInput, type CalendarInputProps } from '@alfalab/core-components-calendar-input';
 import { isValidInputValue, parseDateString } from '@alfalab/core-components-calendar-input/shared';
 import { isCompleteDateInput } from '@alfalab/core-components-date-input';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { useDidUpdateEffect } from '@alfalab/hooks';
 
 import { type CalendarRangeProps } from '../Component';
@@ -15,24 +16,25 @@ import styles from './index.module.css';
 
 export type CalendarRangePopoverProps = Omit<CalendarRangeProps, 'calendarPosition'>;
 
-export const CalendarRangePopover: FC<CalendarRangePopoverProps> = ({
-    className,
-    defaultMonth = startOfMonth(new Date()).getTime(),
-    minDate,
-    maxDate,
-    valueFrom = '',
-    valueTo = '',
-    onDateFromChange = () => null,
-    onDateToChange = () => null,
-    onChange = () => null,
-    onError,
-    inputFromProps = {},
-    inputToProps = {},
-    offDays,
-    events,
-    returnInvalidDates = false,
-    dataTestId,
-}) => {
+export const CalendarRangePopover: FC<CalendarRangePopoverProps> = (props) => {
+    const {
+        className,
+        defaultMonth = startOfMonth(new Date()).getTime(),
+        minDate,
+        maxDate,
+        valueFrom = '',
+        valueTo = '',
+        onDateFromChange = () => null,
+        onDateToChange = () => null,
+        onChange = () => null,
+        onError,
+        inputFromProps = {},
+        inputToProps = {},
+        offDays,
+        events,
+        returnInvalidDates = false,
+        dataTestId,
+    } = normalizeTestId(props);
     const [inputFromValue, setInputFromValue] = useState<string>(valueFrom);
     const [inputToValue, setInputToValue] = useState<string>(valueTo);
 

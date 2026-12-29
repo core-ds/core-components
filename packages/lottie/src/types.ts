@@ -10,6 +10,8 @@ import {
 export type LottieDataState = 'ok' | 'error' | 'loading';
 
 export interface LottieProps {
+    dataTestId?: string;
+
     /**
      * Воспроизведение анимации по-умолчанию
      * @default true

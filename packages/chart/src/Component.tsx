@@ -17,6 +17,8 @@ import {
     YAxis,
 } from 'recharts';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import { CustomizedLabel } from './components/CustomizedLabel';
 import { Dot } from './components/Dot';
 import { Legends } from './components/Legends';
@@ -376,6 +378,7 @@ export const Chart = (props: OptionsProps) => {
     return (
         <div
             className={styles.coreChart}
+            data-test-id={normalizeTestId(props).dataTestId}
             ref={svgRef}
             id={state?.id || ''}
             style={{ width: '100%', height: '100%' }}

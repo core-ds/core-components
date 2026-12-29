@@ -12,7 +12,12 @@ import cn from 'classnames';
 
 import { BaseModal, type BaseModalProps } from '@alfalab/core-components-base-modal';
 import { Closer, type CloserProps } from '@alfalab/core-components-navigation-bar-private/shared';
-import { createPaddingStyle, easingFns, getDataTestId } from '@alfalab/core-components-shared';
+import {
+    createPaddingStyle,
+    easingFns,
+    getDataTestId,
+    normalizeTestId,
+} from '@alfalab/core-components-shared';
 import { type PaddingType } from '@alfalab/core-components-types';
 
 import { PopupBackdrop } from './components/backdrop';
@@ -61,187 +66,183 @@ export type PopupSheetProps = Omit<BaseModalProps, 'onClose' | 'dataTestId'> & {
 
 const DEFAULT_PADDING = 32;
 
-export const PopupSheet = forwardRef<HTMLDivElement, PopupSheetProps>(
-    (
-        {
-            children,
-            hasCloser,
-            className,
-            onClose,
-            transitionProps,
-            contentProps,
-            swipeable,
-            dataTestId,
-            backdropProps,
-            padding = DEFAULT_PADDING,
-            closerProps = {},
-            ...restProps
-        },
-        ref,
-    ) => {
-        const [sheetOffset, setSheetOffset] = useState(0);
-        const [backdropOpacity, setBackdropOpacity] = useState(1);
+export const PopupSheet = forwardRef<HTMLDivElement, PopupSheetProps>((props, ref) => {
+    const {
+        children,
+        hasCloser,
+        className,
+        onClose,
+        transitionProps,
+        contentProps,
+        swipeable,
+        dataTestId,
+        backdropProps,
+        padding = DEFAULT_PADDING,
+        closerProps = {},
+        ...restProps
+    } = normalizeTestId(props);
+    const [sheetOffset, setSheetOffset] = useState(0);
+    const [backdropOpacity, setBackdropOpacity] = useState(1);
 
-        const sheetHeight = useRef(0);
-        const sheetRef = useRef<HTMLDivElement>(null);
-        const bySwipeCloseAnimation = useRef(false);
+    const sheetHeight = useRef(0);
+    const sheetRef = useRef<HTMLDivElement>(null);
+    const bySwipeCloseAnimation = useRef(false);
 
-        const getSheetOffset = (deltaY: number): number => Math.max(0, deltaY);
+    const getSheetOffset = (deltaY: number): number => Math.max(0, deltaY);
 
-        const getBackdropOpacity = (offset: number): number =>
-            Math.max(0, 1 - offset / sheetHeight.current);
+    const getBackdropOpacity = (offset: number): number =>
+        Math.max(0, 1 - offset / sheetHeight.current);
 
-        const getSwipeStyles = (): CSSProperties =>
-            sheetOffset ? { transform: `translateY(${sheetOffset}px)` } : {};
+    const getSwipeStyles = (): CSSProperties =>
+        sheetOffset ? { transform: `translateY(${sheetOffset}px)` } : {};
 
-        const handleSwiping: SwipeCallback = ({ deltaY }) => {
-            const offset = getSheetOffset(deltaY);
+    const handleSwiping: SwipeCallback = ({ deltaY }) => {
+        const offset = getSheetOffset(deltaY);
 
-            setSheetOffset(offset);
-            setBackdropOpacity(getBackdropOpacity(offset));
-        };
+        setSheetOffset(offset);
+        setBackdropOpacity(getBackdropOpacity(offset));
+    };
 
-        const handleSwiped: SwipeCallback = ({ deltaY, velocity, event }) => {
-            const shouldCloseByVelocity = deltaY >= 0 && velocity >= SWIPE_VELOCITY;
-            const shouldCloseByOffset = deltaY >= sheetHeight.current * CLOSE_OFFSET;
+    const handleSwiped: SwipeCallback = ({ deltaY, velocity, event }) => {
+        const shouldCloseByVelocity = deltaY >= 0 && velocity >= SWIPE_VELOCITY;
+        const shouldCloseByOffset = deltaY >= sheetHeight.current * CLOSE_OFFSET;
 
-            const offset = sheetOffset;
-            const animDuration = ANIMATION_DURATION / 2;
-            let start: number;
+        const offset = sheetOffset;
+        const animDuration = ANIMATION_DURATION / 2;
+        let start: number;
 
-            if (shouldCloseByVelocity || shouldCloseByOffset) {
-                bySwipeCloseAnimation.current = true;
-                onClose?.(event as MouseEvent<HTMLElement>, 'swipe');
+        if (shouldCloseByVelocity || shouldCloseByOffset) {
+            bySwipeCloseAnimation.current = true;
+            onClose?.(event as MouseEvent<HTMLElement>, 'swipe');
 
-                const runLoop = (timeStamp: number) => {
-                    if (!start) start = timeStamp;
-                    const elapsedTime = timeStamp - start;
+            const runLoop = (timeStamp: number) => {
+                if (!start) start = timeStamp;
+                const elapsedTime = timeStamp - start;
 
-                    if (elapsedTime <= animDuration) {
-                        const nextOffset =
-                            offset +
-                            (sheetHeight.current - offset) *
-                                easingFns.easeInOutQuad(elapsedTime / animDuration);
+                if (elapsedTime <= animDuration) {
+                    const nextOffset =
+                        offset +
+                        (sheetHeight.current - offset) *
+                            easingFns.easeInOutQuad(elapsedTime / animDuration);
 
-                        if (nextOffset > 0) {
-                            setSheetOffset(nextOffset);
-                        }
-                        requestAnimationFrame(runLoop);
-                    } else {
-                        setSheetOffset(0);
-                        bySwipeCloseAnimation.current = false;
+                    if (nextOffset > 0) {
+                        setSheetOffset(nextOffset);
                     }
-                };
+                    requestAnimationFrame(runLoop);
+                } else {
+                    setSheetOffset(0);
+                    bySwipeCloseAnimation.current = false;
+                }
+            };
 
-                requestAnimationFrame(runLoop);
-            } else {
-                const runLoop = (timeStamp: number) => {
-                    if (!start) start = timeStamp;
-                    const elapsedTime = timeStamp - start;
+            requestAnimationFrame(runLoop);
+        } else {
+            const runLoop = (timeStamp: number) => {
+                if (!start) start = timeStamp;
+                const elapsedTime = timeStamp - start;
 
-                    if (elapsedTime <= animDuration) {
-                        const nextOffset =
-                            offset - offset * easingFns.easeInOutQuad(elapsedTime / animDuration);
+                if (elapsedTime <= animDuration) {
+                    const nextOffset =
+                        offset - offset * easingFns.easeInOutQuad(elapsedTime / animDuration);
 
-                        if (nextOffset > 0) {
-                            setSheetOffset(nextOffset);
-                            setBackdropOpacity(getBackdropOpacity(nextOffset));
-                        }
-                        requestAnimationFrame(runLoop);
-                    } else {
-                        setSheetOffset(0);
-                        setBackdropOpacity(1);
+                    if (nextOffset > 0) {
+                        setSheetOffset(nextOffset);
+                        setBackdropOpacity(getBackdropOpacity(nextOffset));
                     }
-                };
+                    requestAnimationFrame(runLoop);
+                } else {
+                    setSheetOffset(0);
+                    setBackdropOpacity(1);
+                }
+            };
 
-                requestAnimationFrame(runLoop);
-            }
-        };
+            requestAnimationFrame(runLoop);
+        }
+    };
 
-        const handleEntered = (node: HTMLElement, isAppearing: boolean) => {
-            bySwipeCloseAnimation.current = false;
-            if (sheetRef.current) {
-                sheetHeight.current = sheetRef.current.offsetHeight;
-            }
+    const handleEntered = (node: HTMLElement, isAppearing: boolean) => {
+        bySwipeCloseAnimation.current = false;
+        if (sheetRef.current) {
+            sheetHeight.current = sheetRef.current.offsetHeight;
+        }
 
-            if (transitionProps?.onEntered) {
-                transitionProps.onEntered(node, isAppearing);
-            }
-        };
+        if (transitionProps?.onEntered) {
+            transitionProps.onEntered(node, isAppearing);
+        }
+    };
 
-        const handleExited = (node: HTMLElement) => {
-            bySwipeCloseAnimation.current = false;
-            setSheetOffset(0);
-            setBackdropOpacity(1);
+    const handleExited = (node: HTMLElement) => {
+        bySwipeCloseAnimation.current = false;
+        setSheetOffset(0);
+        setBackdropOpacity(1);
 
-            if (transitionProps?.onExited) {
-                transitionProps.onExited(node);
-            }
-        };
+        if (transitionProps?.onExited) {
+            transitionProps.onExited(node);
+        }
+    };
 
-        const sheetSwipeableHandlers = useSwipeable({
-            onSwiping: handleSwiping,
-            onSwiped: handleSwiped,
-            trackMouse: swipeable,
-            trackTouch: swipeable,
-            delta: 5,
-        });
+    const sheetSwipeableHandlers = useSwipeable({
+        onSwiping: handleSwiping,
+        onSwiped: handleSwiped,
+        trackMouse: swipeable,
+        trackTouch: swipeable,
+        delta: 5,
+    });
 
-        const { ref: swipeRef, ...swipeHandlers } = sheetSwipeableHandlers;
-        const componentRef = mergeRefs([sheetRef, swipeRef]);
+    const { ref: swipeRef, ...swipeHandlers } = sheetSwipeableHandlers;
+    const componentRef = mergeRefs([sheetRef, swipeRef]);
 
-        return (
-            <BaseModal
-                {...restProps}
-                onClose={onClose}
-                ref={ref}
-                className={cn(styles.component, className)}
-                dataTestId={dataTestId}
-                Backdrop={PopupBackdrop}
-                backdropProps={{
-                    ...backdropProps,
-                    opacity: backdropOpacity,
-                }}
-                transitionProps={{
-                    classNames: {
-                        enter: styles.enter,
-                        appear: styles.appear,
-                        enterActive: styles.enterActive,
-                        appearActive: styles.appearActive,
-                        exit: bySwipeCloseAnimation.current ? styles.exitBySwipe : styles.exit,
-                        exitActive: bySwipeCloseAnimation.current
-                            ? styles.exitActiveBySwipe
-                            : styles.exitActive,
-                    },
-                    timeout: ANIMATION_DURATION,
-                    ...transitionProps,
-                    onEntered: handleEntered,
-                    onExited: handleExited,
-                }}
-                componentDivProps={{
-                    ref: componentRef,
-                    style: getSwipeStyles(),
-                    ...(swipeable ? swipeHandlers : {}),
-                }}
-                contentProps={{
-                    style: createPaddingStyle(padding),
-                    ...contentProps,
-                    className: cn(styles.content, contentProps?.className),
-                }}
-            >
-                {hasCloser && (
-                    <Closer
-                        view='mobile'
-                        onClick={onClose}
-                        dataTestId={getDataTestId(dataTestId, 'closer')}
-                        {...closerProps}
-                        className={cn(styles.closer, closerProps?.className)}
-                    />
-                )}
-                {children}
-            </BaseModal>
-        );
-    },
-);
+    return (
+        <BaseModal
+            {...restProps}
+            onClose={onClose}
+            ref={ref}
+            className={cn(styles.component, className)}
+            dataTestId={dataTestId}
+            Backdrop={PopupBackdrop}
+            backdropProps={{
+                ...backdropProps,
+                opacity: backdropOpacity,
+            }}
+            transitionProps={{
+                classNames: {
+                    enter: styles.enter,
+                    appear: styles.appear,
+                    enterActive: styles.enterActive,
+                    appearActive: styles.appearActive,
+                    exit: bySwipeCloseAnimation.current ? styles.exitBySwipe : styles.exit,
+                    exitActive: bySwipeCloseAnimation.current
+                        ? styles.exitActiveBySwipe
+                        : styles.exitActive,
+                },
+                timeout: ANIMATION_DURATION,
+                ...transitionProps,
+                onEntered: handleEntered,
+                onExited: handleExited,
+            }}
+            componentDivProps={{
+                ref: componentRef,
+                style: getSwipeStyles(),
+                ...(swipeable ? swipeHandlers : {}),
+            }}
+            contentProps={{
+                style: createPaddingStyle(padding),
+                ...contentProps,
+                className: cn(styles.content, contentProps?.className),
+            }}
+        >
+            {hasCloser && (
+                <Closer
+                    view='mobile'
+                    onClick={onClose}
+                    dataTestId={getDataTestId(dataTestId, 'closer')}
+                    {...closerProps}
+                    className={cn(styles.closer, closerProps?.className)}
+                />
+            )}
+            {children}
+        </BaseModal>
+    );
+});
 
 PopupSheet.displayName = 'PopupSheet';

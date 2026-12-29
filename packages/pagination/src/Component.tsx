@@ -1,6 +1,7 @@
 import React, { type FC } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { ChevronBackMIcon } from '@alfalab/icons-glyph/ChevronBackMIcon';
 import { ChevronForwardMIcon } from '@alfalab/icons-glyph/ChevronForwardMIcon';
 
@@ -57,17 +58,18 @@ export type PaginationProps = {
     dataTestId?: string;
 };
 
-export const Pagination: FC<PaginationProps> = ({
-    currentPageIndex = 0,
-    pagesCount,
-    className,
-    sidePadding = 1,
-    activePadding = 2,
-    hideArrows = true,
-    view = 'default',
-    onPageChange = () => null,
-    dataTestId,
-}) => {
+export const Pagination: FC<PaginationProps> = (props) => {
+    const {
+        currentPageIndex = 0,
+        pagesCount,
+        className,
+        sidePadding = 1,
+        activePadding = 2,
+        hideArrows = true,
+        view = 'default',
+        onPageChange = () => null,
+        dataTestId,
+    } = normalizeTestId(props);
     const handlePageClick = (pageIndex: number) => {
         onPageChange(pageIndex);
     };

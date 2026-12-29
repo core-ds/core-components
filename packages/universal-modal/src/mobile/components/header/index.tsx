@@ -5,7 +5,7 @@ import {
     NavigationBarPrivate,
     type NavigationBarPrivateProps,
 } from '@alfalab/core-components-navigation-bar-private';
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 import ChevronLeftMIcon from '@alfalab/icons-glyph/ChevronLeftMIcon';
 
 import { useBaseHeader } from '../../../components/base-header/useBaseHeader';
@@ -30,7 +30,7 @@ export const HeaderMobile: FC<HeaderMobileProps> = (props) => {
         closerProps,
         onClose,
         ...restProps
-    } = props;
+    } = normalizeTestId(props);
 
     const { bottomAddons } = restProps;
 

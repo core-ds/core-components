@@ -2,7 +2,7 @@ import React, { forwardRef, type ReactNode } from 'react';
 import cn from 'classnames';
 
 import { Gap } from '@alfalab/core-components-gap';
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 
 import { InputProgress } from './components/InputProgress';
 import { KeyPad } from './components/KeyPad';
@@ -79,82 +79,78 @@ type PassCodeProps = BasePassCodeProps & (PropsWithLen | PropsWithUnknownLen);
  * @deprecated
  * Используйте PassCode
  */
-export const PassCodeV1 = forwardRef<HTMLDivElement, PassCodeProps>(
-    (
-        {
-            value = '',
-            dataTestId,
-            className,
-            leftAddons,
-            rightAddons,
-            error,
-            message,
-            onChange,
-            maxCodeLength = 10,
-            codeLength,
-        },
-        ref,
-    ) => {
-        const passwordLen = codeLength || maxCodeLength;
+export const PassCodeV1 = forwardRef<HTMLDivElement, PassCodeProps>((props, ref) => {
+    const {
+        value = '',
+        dataTestId,
+        className,
+        leftAddons,
+        rightAddons,
+        error,
+        message,
+        onChange,
+        maxCodeLength = 10,
+        codeLength,
+    } = normalizeTestId(props);
+    const passwordLen = codeLength || maxCodeLength;
 
-        const handleChange = (digit: number) => {
-            const newValue = value.concat(digit.toString());
+    const handleChange = (digit: number) => {
+        const newValue = value.concat(digit.toString());
 
-            if (newValue.length <= passwordLen) {
-                onChange?.(newValue);
-            }
-        };
+        if (newValue.length <= passwordLen) {
+            onChange?.(newValue);
+        }
+    };
 
-        const handleClear = () => {
-            if (value.length > 0) {
-                onChange?.(value?.slice(0, -1));
-            }
-        };
+    const handleClear = () => {
+        if (value.length > 0) {
+            onChange?.(value?.slice(0, -1));
+        }
+    };
 
-        const renderError = () => (
-            <div
-                className={cn(styles.message, styles.error)}
-                data-test-id={getDataTestId(dataTestId, 'error')}
-            >
-                {error}
-            </div>
-        );
+    const renderError = () => (
+        <div
+            className={cn(styles.message, styles.error)}
+            data-test-id={getDataTestId(dataTestId, 'error')}
+        >
+            {error}
+        </div>
+    );
 
-        const renderMessage = () => (
-            <div className={styles.message} data-test-id={getDataTestId(dataTestId, 'message')}>
-                {message}
-            </div>
-        );
+    const renderMessage = () => (
+        <div className={styles.message} data-test-id={getDataTestId(dataTestId, 'message')}>
+            {message}
+        </div>
+    );
 
-        return (
-            <div
-                className={cn(styles.component, className)}
-                ref={ref}
-                data-test-id={getDataTestId(dataTestId, 'wrapper')}
-            >
-                {error ? renderError() : renderMessage()}
+    return (
+        <div
+            className={cn(styles.component, className)}
+            ref={ref}
+            data-test-id={getDataTestId(dataTestId, 'wrapper')}
+        >
+            {error ? renderError() : renderMessage()}
 
-                <Gap size={16} />
+            <Gap size={16} />
 
-                <InputProgress
-                    dataTestId={dataTestId}
-                    value={value}
-                    maxCodeLength={maxCodeLength}
-                    codeLength={codeLength}
-                    error={Boolean(error)}
-                />
+            <InputProgress
+                dataTestId={dataTestId}
+                value={value}
+                maxCodeLength={maxCodeLength}
+                codeLength={codeLength}
+                error={Boolean(error)}
+            />
 
-                <Gap size={48} />
+            <Gap size={48} />
 
-                <KeyPad
-                    dataTestId={dataTestId}
-                    leftAddons={leftAddons}
-                    rightAddons={rightAddons}
-                    onClick={handleChange}
-                    onClear={handleClear}
-                    showClear={Boolean(value)}
-                />
-            </div>
-        );
-    },
-);
+            <KeyPad
+                dataTestId={dataTestId}
+                leftAddons={leftAddons}
+                rightAddons={rightAddons}
+                onClick={handleChange}
+                onClear={handleClear}
+                showClear={Boolean(value)}
+            />
+        </div>
+    );
+});

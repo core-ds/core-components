@@ -24,7 +24,7 @@ import cn from 'classnames';
 
 import { Backdrop as DefaultBackdrop, type BackdropProps } from '@alfalab/core-components-backdrop';
 import { Portal, type PortalProps } from '@alfalab/core-components-portal';
-import { getScrollbarSize, isIOS } from '@alfalab/core-components-shared';
+import { getScrollbarSize, isIOS, normalizeTestId } from '@alfalab/core-components-shared';
 import { Stack } from '@alfalab/core-components-stack';
 import { stackingOrder } from '@alfalab/core-components-stack-context';
 
@@ -272,450 +272,439 @@ export const BaseModalContext = React.createContext<BaseModalContext>({
     setFooterHighlighted: () => {},
 });
 
-export const BaseModal = forwardRef<HTMLDivElement, BaseModalProps>(
-    (
-        {
-            open,
-            container,
-            children,
-            scrollHandler = 'wrapper',
-            scrollContainerFillsViewport = true,
-            Backdrop = DefaultBackdrop,
-            backdropProps = {},
-            transitionProps = {},
-            disableBackdropClick,
-            disableAutoFocus = false,
-            disableFocusLock = false,
-            disableEscapeKeyDown = false,
-            disableRestoreFocus = false,
-            disableBlockingScroll = false,
-            scrollLock,
-            keepMounted = false,
-            className,
-            contentClassName,
-            wrapperProps,
-            contentProps,
-            componentDivProps,
-            wrapperClassName,
-            onBackdropClick,
-            onClose,
-            onEscapeKeyDown,
-            onMount,
-            onUnmount,
-            dataTestId,
-            zIndex = stackingOrder.MODAL,
-            componentRef = null,
-            contentElementRef = null,
-            usePortal = true,
-            iOSLock = false,
-            onWheel,
-        },
-        ref,
-    ) => {
-        const [exited, setExited] = useState<boolean | null>(null);
-        const [hasScroll, setHasScroll] = useState(false);
-        const [hasHeader, setHasHeader] = useState(false);
-        const [hasFooter, setHasFooter] = useState(false);
-        const [headerHighlighted, setHeaderHighlighted] = useState(false);
-        const [footerHighlighted, setFooterHighlighted] = useState(false);
-        const [headerOffset, setHeaderOffset] = useState(0);
+export const BaseModal = forwardRef<HTMLDivElement, BaseModalProps>((props, ref) => {
+    const {
+        open,
+        container,
+        children,
+        scrollHandler = 'wrapper',
+        scrollContainerFillsViewport = true,
+        Backdrop = DefaultBackdrop,
+        backdropProps = {},
+        transitionProps = {},
+        disableBackdropClick,
+        disableAutoFocus = false,
+        disableFocusLock = false,
+        disableEscapeKeyDown = false,
+        disableRestoreFocus = false,
+        disableBlockingScroll = false,
+        scrollLock,
+        keepMounted = false,
+        className,
+        contentClassName,
+        wrapperProps,
+        contentProps,
+        componentDivProps,
+        wrapperClassName,
+        onBackdropClick,
+        onClose,
+        onEscapeKeyDown,
+        onMount,
+        onUnmount,
+        dataTestId,
+        zIndex = stackingOrder.MODAL,
+        componentRef = null,
+        contentElementRef = null,
+        usePortal = true,
+        iOSLock = false,
+        onWheel,
+    } = normalizeTestId(props);
+    const [exited, setExited] = useState<boolean | null>(null);
+    const [hasScroll, setHasScroll] = useState(false);
+    const [hasHeader, setHasHeader] = useState(false);
+    const [hasFooter, setHasFooter] = useState(false);
+    const [headerHighlighted, setHeaderHighlighted] = useState(false);
+    const [footerHighlighted, setFooterHighlighted] = useState(false);
+    const [headerOffset, setHeaderOffset] = useState(0);
 
-        const componentNodeRef = useRef<HTMLDivElement>(null);
-        const wrapperRef = useRef<HTMLDivElement>(null);
-        const scrollableNodeRef = useRef<HTMLDivElement | null>(null);
-        const contentNodeRef = useRef<HTMLDivElement | null>(null);
-        const restoreContainerStylesRef = useRef<null | (() => void)>(null);
-        const mouseDownTarget = useRef<HTMLElement>();
-        const resizeObserverRef = useRef<ResizeObserver>();
+    const componentNodeRef = useRef<HTMLDivElement>(null);
+    const wrapperRef = useRef<HTMLDivElement>(null);
+    const scrollableNodeRef = useRef<HTMLDivElement | null>(null);
+    const contentNodeRef = useRef<HTMLDivElement | null>(null);
+    const restoreContainerStylesRef = useRef<null | (() => void)>(null);
+    const mouseDownTarget = useRef<HTMLElement>();
+    const resizeObserverRef = useRef<ResizeObserver>();
 
-        const checkToHasScrollBar = () => {
-            if (scrollableNodeRef.current) {
-                const scrollExists = hasScrollbar(scrollableNodeRef.current);
+    const checkToHasScrollBar = () => {
+        if (scrollableNodeRef.current) {
+            const scrollExists = hasScrollbar(scrollableNodeRef.current);
 
-                setFooterHighlighted(scrollExists);
-                setHasScroll(scrollExists);
+            setFooterHighlighted(scrollExists);
+            setHasScroll(scrollExists);
+        }
+    };
+
+    const isExited = exited || exited === null;
+    const shouldRender = keepMounted || open || !isExited;
+
+    const getContainer = useCallback(
+        () => (container ? container() : document.body) as HTMLElement,
+        [container],
+    );
+
+    const addResizeHandle = useCallback(() => {
+        if (!resizeObserverRef.current) return;
+
+        if (scrollableNodeRef.current) {
+            resizeObserverRef.current.observe(scrollableNodeRef.current);
+        }
+        if (contentNodeRef.current) {
+            resizeObserverRef.current.observe(contentNodeRef.current);
+        }
+    }, []);
+
+    const removeResizeHandle = useCallback(() => resizeObserverRef.current?.disconnect(), []);
+
+    const contentRef = useCallback((node: HTMLDivElement) => {
+        if (node !== null) {
+            contentNodeRef.current = node;
+            if (resizeObserverRef.current) {
+                resizeObserverRef.current.observe(node);
             }
-        };
+            checkToHasScrollBar();
+        }
+    }, []);
 
-        const isExited = exited || exited === null;
-        const shouldRender = keepMounted || open || !isExited;
+    const handleScroll = useCallback(() => {
+        if (!scrollableNodeRef.current || !componentNodeRef.current) return;
 
-        const getContainer = useCallback(
-            () => (container ? container() : document.body) as HTMLElement,
-            [container],
-        );
+        if (hasHeader) {
+            const touchesViewportTop =
+                !scrollContainerFillsViewport ||
+                componentNodeRef.current.getBoundingClientRect().top - headerOffset <= 1;
 
-        const addResizeHandle = useCallback(() => {
-            if (!resizeObserverRef.current) return;
+            setHeaderHighlighted(!isScrolledToTop(scrollableNodeRef.current) && touchesViewportTop);
+        }
 
-            if (scrollableNodeRef.current) {
-                resizeObserverRef.current.observe(scrollableNodeRef.current);
-            }
-            if (contentNodeRef.current) {
-                resizeObserverRef.current.observe(contentNodeRef.current);
-            }
-        }, []);
+        if (hasFooter) {
+            const touchesViewportBottom =
+                !scrollContainerFillsViewport ||
+                componentNodeRef.current.getBoundingClientRect().bottom >= window.innerHeight - 1;
 
-        const removeResizeHandle = useCallback(() => resizeObserverRef.current?.disconnect(), []);
+            setFooterHighlighted(
+                !isScrolledToBottom(scrollableNodeRef.current) && touchesViewportBottom,
+            );
+        }
+    }, [hasFooter, hasHeader, headerOffset, scrollContainerFillsViewport]);
 
-        const contentRef = useCallback((node: HTMLDivElement) => {
-            if (node !== null) {
-                contentNodeRef.current = node;
-                if (resizeObserverRef.current) {
-                    resizeObserverRef.current.observe(node);
-                }
-                checkToHasScrollBar();
-            }
-        }, []);
-
-        const handleScroll = useCallback(() => {
-            if (!scrollableNodeRef.current || !componentNodeRef.current) return;
-
-            if (hasHeader) {
-                const touchesViewportTop =
-                    !scrollContainerFillsViewport ||
-                    componentNodeRef.current.getBoundingClientRect().top - headerOffset <= 1;
-
-                setHeaderHighlighted(
-                    !isScrolledToTop(scrollableNodeRef.current) && touchesViewportTop,
-                );
-            }
-
-            if (hasFooter) {
-                const touchesViewportBottom =
-                    !scrollContainerFillsViewport ||
-                    componentNodeRef.current.getBoundingClientRect().bottom >=
-                        window.innerHeight - 1;
-
-                setFooterHighlighted(
-                    !isScrolledToBottom(scrollableNodeRef.current) && touchesViewportBottom,
-                );
-            }
-        }, [hasFooter, hasHeader, headerOffset, scrollContainerFillsViewport]);
-
-        const handleClose = useCallback<Required<BaseModalProps>['onClose']>(
-            (event, reason) => {
-                if (!scrollLock && iOSLock && isIOS()) {
-                    unlockScroll();
-                }
-
-                if (onClose) {
-                    onClose(event, reason);
-                }
-
-                if (reason === 'backdropClick' && onBackdropClick) {
-                    onBackdropClick(event as MouseEvent);
-                }
-
-                if (reason === 'escapeKeyDown' && onEscapeKeyDown) {
-                    onEscapeKeyDown(event as KeyboardEvent);
-                }
-
-                return null;
-            },
-            [onBackdropClick, onClose, onEscapeKeyDown, iOSLock, scrollLock],
-        );
-
-        const handleBackdropMouseDown = (event: MouseEvent<HTMLElement>) => {
-            let clickedOnScrollbar = false;
-            const clientWidth = (event.target as HTMLElement)?.clientWidth;
-
-            if (event.clientX && clientWidth) {
-                // Устанавливаем смещение для абсолютно спозиционированного скроллбара в OSX в 17px.
-                const offset = getScrollbarSize() === 0 ? 17 : 0;
-
-                clickedOnScrollbar = event.clientX + offset > clientWidth;
-            }
-
-            if (!disableBackdropClick && !clickedOnScrollbar) {
-                mouseDownTarget.current = event.target as HTMLElement;
-            }
-        };
-
-        const handleBackdropMouseUp = (event: MouseEvent<HTMLElement>) => {
-            if (
-                !disableBackdropClick &&
-                event.target === wrapperRef.current &&
-                mouseDownTarget.current === wrapperRef.current
-            ) {
-                handleClose(event, 'backdropClick');
-            }
-
-            mouseDownTarget.current = undefined;
-        };
-
-        const handleKeyDown = useCallback(
-            (event: KeyboardEvent<HTMLDivElement>) => {
-                /*
-                 * Чтобы сохранить дефолтное поведение элементов и событий форм,
-                 * обработчик не устанавливает event.preventDefault()
-                 */
-                if (event.key !== 'Escape') {
-                    return;
-                }
-
-                // Если есть обработчик escape на body
-                event.stopPropagation();
-
-                if (!disableEscapeKeyDown && handleClose) {
-                    handleClose(event, 'escapeKeyDown');
-                }
-            },
-            [disableEscapeKeyDown, handleClose],
-        );
-
-        const getScrollHandler = useCallback(() => {
-            if (scrollHandler === 'wrapper') return wrapperRef.current;
-            if (scrollHandler === 'content') return componentNodeRef.current;
-
-            return scrollHandler.current || wrapperRef.current;
-        }, [scrollHandler]);
-
-        const handleEntered: Required<CSSTransitionProps>['onEntered'] = useCallback(
-            (node, isAppearing) => {
-                scrollableNodeRef.current = getScrollHandler();
-
-                addResizeHandle();
-
-                if (scrollableNodeRef.current) {
-                    scrollableNodeRef.current.addEventListener('scroll', handleScroll);
-                    handleScroll();
-                }
-
-                if (transitionProps.onEntered) {
-                    transitionProps.onEntered(node, isAppearing);
-                }
-
-                if (onMount) onMount();
-            },
-            [addResizeHandle, getScrollHandler, handleScroll, onMount, transitionProps],
-        );
-
-        const handleExited: Required<CSSTransitionProps>['onExited'] = useCallback(
-            (node) => {
-                removeResizeHandle();
-
-                setExited(true);
-
-                if (scrollableNodeRef.current) {
-                    scrollableNodeRef.current.removeEventListener('scroll', handleScroll);
-                }
-
-                if (transitionProps.onExited) {
-                    transitionProps.onExited(node);
-                }
-
-                if (onUnmount) onUnmount();
-
-                if (restoreContainerStylesRef.current) {
-                    restoreContainerStylesRef.current();
-                }
-            },
-            [handleScroll, onUnmount, removeResizeHandle, transitionProps],
-        );
-
-        useEffect(() => {
-            if (open && isExited) {
-                /*
-                 * При scrollLock={true} блокировка обрабатывается через react-remove-scroll,
-                 * старая логика нужна только для обратной совместимости (deprecated пропсы)
-                 */
-                const shouldUseLegacyScrollLock =
-                    scrollLock === undefined && !disableBlockingScroll;
-
-                if (shouldUseLegacyScrollLock) {
-                    const el = getContainer();
-
-                    const shouldIOSLock = iOSLock && isIOS();
-
-                    handleContainer(el, shouldIOSLock);
-                    if (shouldIOSLock) {
-                        syncHeight();
-                        lockScroll();
-                    }
-
-                    restoreContainerStylesRef.current = () => {
-                        restoreContainerStylesRef.current = null;
-                        restoreContainerStyles(el);
-                    };
-                }
-
-                setExited(false);
-            }
-
-            if (!open) {
+    const handleClose = useCallback<Required<BaseModalProps>['onClose']>(
+        (event, reason) => {
+            if (!scrollLock && iOSLock && isIOS()) {
                 unlockScroll();
             }
-        }, [getContainer, open, disableBlockingScroll, scrollLock, isExited, iOSLock]);
 
-        useEffect(() => {
-            const ResizeObserver = window.ResizeObserver || ResizeObserverPolyfill;
+            if (onClose) {
+                onClose(event, reason);
+            }
 
-            resizeObserverRef.current = new ResizeObserver(checkToHasScrollBar);
+            if (reason === 'backdropClick' && onBackdropClick) {
+                onBackdropClick(event as MouseEvent);
+            }
 
-            return () => {
-                if (restoreContainerStylesRef.current) {
-                    restoreContainerStylesRef.current();
+            if (reason === 'escapeKeyDown' && onEscapeKeyDown) {
+                onEscapeKeyDown(event as KeyboardEvent);
+            }
+
+            return null;
+        },
+        [onBackdropClick, onClose, onEscapeKeyDown, iOSLock, scrollLock],
+    );
+
+    const handleBackdropMouseDown = (event: MouseEvent<HTMLElement>) => {
+        let clickedOnScrollbar = false;
+        const clientWidth = (event.target as HTMLElement)?.clientWidth;
+
+        if (event.clientX && clientWidth) {
+            // Устанавливаем смещение для абсолютно спозиционированного скроллбара в OSX в 17px.
+            const offset = getScrollbarSize() === 0 ? 17 : 0;
+
+            clickedOnScrollbar = event.clientX + offset > clientWidth;
+        }
+
+        if (!disableBackdropClick && !clickedOnScrollbar) {
+            mouseDownTarget.current = event.target as HTMLElement;
+        }
+    };
+
+    const handleBackdropMouseUp = (event: MouseEvent<HTMLElement>) => {
+        if (
+            !disableBackdropClick &&
+            event.target === wrapperRef.current &&
+            mouseDownTarget.current === wrapperRef.current
+        ) {
+            handleClose(event, 'backdropClick');
+        }
+
+        mouseDownTarget.current = undefined;
+    };
+
+    const handleKeyDown = useCallback(
+        (event: KeyboardEvent<HTMLDivElement>) => {
+            /*
+             * Чтобы сохранить дефолтное поведение элементов и событий форм,
+             * обработчик не устанавливает event.preventDefault()
+             */
+            if (event.key !== 'Escape') {
+                return;
+            }
+
+            // Если есть обработчик escape на body
+            event.stopPropagation();
+
+            if (!disableEscapeKeyDown && handleClose) {
+                handleClose(event, 'escapeKeyDown');
+            }
+        },
+        [disableEscapeKeyDown, handleClose],
+    );
+
+    const getScrollHandler = useCallback(() => {
+        if (scrollHandler === 'wrapper') return wrapperRef.current;
+        if (scrollHandler === 'content') return componentNodeRef.current;
+
+        return scrollHandler.current || wrapperRef.current;
+    }, [scrollHandler]);
+
+    const handleEntered: Required<CSSTransitionProps>['onEntered'] = useCallback(
+        (node, isAppearing) => {
+            scrollableNodeRef.current = getScrollHandler();
+
+            addResizeHandle();
+
+            if (scrollableNodeRef.current) {
+                scrollableNodeRef.current.addEventListener('scroll', handleScroll);
+                handleScroll();
+            }
+
+            if (transitionProps.onEntered) {
+                transitionProps.onEntered(node, isAppearing);
+            }
+
+            if (onMount) onMount();
+        },
+        [addResizeHandle, getScrollHandler, handleScroll, onMount, transitionProps],
+    );
+
+    const handleExited: Required<CSSTransitionProps>['onExited'] = useCallback(
+        (node) => {
+            removeResizeHandle();
+
+            setExited(true);
+
+            if (scrollableNodeRef.current) {
+                scrollableNodeRef.current.removeEventListener('scroll', handleScroll);
+            }
+
+            if (transitionProps.onExited) {
+                transitionProps.onExited(node);
+            }
+
+            if (onUnmount) onUnmount();
+
+            if (restoreContainerStylesRef.current) {
+                restoreContainerStylesRef.current();
+            }
+        },
+        [handleScroll, onUnmount, removeResizeHandle, transitionProps],
+    );
+
+    useEffect(() => {
+        if (open && isExited) {
+            /*
+             * При scrollLock={true} блокировка обрабатывается через react-remove-scroll,
+             * старая логика нужна только для обратной совместимости (deprecated пропсы)
+             */
+            const shouldUseLegacyScrollLock = scrollLock === undefined && !disableBlockingScroll;
+
+            if (shouldUseLegacyScrollLock) {
+                const el = getContainer();
+
+                const shouldIOSLock = iOSLock && isIOS();
+
+                handleContainer(el, shouldIOSLock);
+                if (shouldIOSLock) {
+                    syncHeight();
+                    lockScroll();
                 }
 
-                if (resizeObserverRef.current) {
-                    resizeObserverRef.current.disconnect();
-                }
-            };
-        }, []);
+                restoreContainerStylesRef.current = () => {
+                    restoreContainerStylesRef.current = null;
+                    restoreContainerStyles(el);
+                };
+            }
 
-        useEffect(() => {
-            if (disableAutoFocus || !open) return;
+            setExited(false);
+        }
 
-            wrapperRef.current?.focus();
-        }, [open, disableAutoFocus]);
+        if (!open) {
+            unlockScroll();
+        }
+    }, [getContainer, open, disableBlockingScroll, scrollLock, isExited, iOSLock]);
 
-        const contextValue = useMemo<BaseModalContext>(
-            () => ({
-                parentRef: wrapperRef,
-                componentRef: componentNodeRef,
-                hasHeader,
-                hasFooter,
-                hasScroll,
-                headerHighlighted,
-                footerHighlighted,
-                headerOffset,
-                setHeaderOffset,
-                contentRef,
-                setHasHeader,
-                setHasFooter,
-                onClose: handleClose,
-                setHeaderHighlighted,
-                setFooterHighlighted,
-            }),
-            [
-                contentRef,
-                hasHeader,
-                hasFooter,
-                hasScroll,
-                headerHighlighted,
-                footerHighlighted,
-                headerOffset,
-                setHeaderOffset,
-                handleClose,
-            ],
-        );
+    useEffect(() => {
+        const ResizeObserver = window.ResizeObserver || ResizeObserverPolyfill;
 
-        const {
-            className: backdropClassName,
-            shouldRender: backdropShouldRender = true,
-            ...restBackdropProps
-        } = backdropProps;
+        resizeObserverRef.current = new ResizeObserver(checkToHasScrollBar);
 
-        const renderContent = () => (
-            <Stack value={zIndex}>
-                {(computedZIndex) => (
-                    <BaseModalContext.Provider value={contextValue}>
-                        <FocusLock
-                            disabled={disableFocusLock || !open}
-                            returnFocus={!disableRestoreFocus}
-                        >
-                            <RemoveScroll
-                                enabled={open && Boolean(scrollLock)}
-                                removeScrollBar={false}
-                            >
-                                <React.Fragment>
-                                    {backdropShouldRender && Backdrop && (
-                                        <Backdrop
-                                            {...restBackdropProps}
-                                            className={cn(backdropClassName, styles.backdrop)}
-                                            open={open}
-                                            style={{
-                                                zIndex: computedZIndex,
-                                            }}
-                                        />
-                                    )}
-                                    <div
-                                        {...wrapperProps}
-                                        role='dialog'
-                                        className={cn(
-                                            styles.wrapper,
-                                            wrapperClassName,
-                                            wrapperProps?.className,
-                                            {
-                                                [styles.hidden]: !open && isExited,
-                                            },
-                                        )}
-                                        ref={mergeRefs([
-                                            ref,
-                                            wrapperRef,
-                                            wrapperProps?.ref as Ref<HTMLDivElement>,
-                                        ])}
-                                        onKeyDown={handleKeyDown}
-                                        onMouseDown={handleBackdropMouseDown}
-                                        onMouseUp={handleBackdropMouseUp}
-                                        onWheel={onWheel}
-                                        tabIndex={-1}
-                                        data-test-id={dataTestId}
+        return () => {
+            if (restoreContainerStylesRef.current) {
+                restoreContainerStylesRef.current();
+            }
+
+            if (resizeObserverRef.current) {
+                resizeObserverRef.current.disconnect();
+            }
+        };
+    }, []);
+
+    useEffect(() => {
+        if (disableAutoFocus || !open) return;
+
+        wrapperRef.current?.focus();
+    }, [open, disableAutoFocus]);
+
+    const contextValue = useMemo<BaseModalContext>(
+        () => ({
+            parentRef: wrapperRef,
+            componentRef: componentNodeRef,
+            hasHeader,
+            hasFooter,
+            hasScroll,
+            headerHighlighted,
+            footerHighlighted,
+            headerOffset,
+            setHeaderOffset,
+            contentRef,
+            setHasHeader,
+            setHasFooter,
+            onClose: handleClose,
+            setHeaderHighlighted,
+            setFooterHighlighted,
+        }),
+        [
+            contentRef,
+            hasHeader,
+            hasFooter,
+            hasScroll,
+            headerHighlighted,
+            footerHighlighted,
+            headerOffset,
+            setHeaderOffset,
+            handleClose,
+        ],
+    );
+
+    const {
+        className: backdropClassName,
+        shouldRender: backdropShouldRender = true,
+        ...restBackdropProps
+    } = backdropProps;
+
+    const renderContent = () => (
+        <Stack value={zIndex}>
+            {(computedZIndex) => (
+                <BaseModalContext.Provider value={contextValue}>
+                    <FocusLock
+                        disabled={disableFocusLock || !open}
+                        returnFocus={!disableRestoreFocus}
+                    >
+                        <RemoveScroll enabled={open && Boolean(scrollLock)} removeScrollBar={false}>
+                            <React.Fragment>
+                                {backdropShouldRender && Backdrop && (
+                                    <Backdrop
+                                        {...restBackdropProps}
+                                        className={cn(backdropClassName, styles.backdrop)}
+                                        open={open}
                                         style={{
                                             zIndex: computedZIndex,
                                         }}
+                                    />
+                                )}
+                                <div
+                                    {...wrapperProps}
+                                    role='dialog'
+                                    className={cn(
+                                        styles.wrapper,
+                                        wrapperClassName,
+                                        wrapperProps?.className,
+                                        {
+                                            [styles.hidden]: !open && isExited,
+                                        },
+                                    )}
+                                    ref={mergeRefs([
+                                        ref,
+                                        wrapperRef,
+                                        wrapperProps?.ref as Ref<HTMLDivElement>,
+                                    ])}
+                                    onKeyDown={handleKeyDown}
+                                    onMouseDown={handleBackdropMouseDown}
+                                    onMouseUp={handleBackdropMouseUp}
+                                    onWheel={onWheel}
+                                    tabIndex={-1}
+                                    data-test-id={dataTestId}
+                                    style={{
+                                        zIndex: computedZIndex,
+                                    }}
+                                >
+                                    <CSSTransition
+                                        appear={true}
+                                        timeout={200}
+                                        classNames={styles}
+                                        nodeRef={componentNodeRef}
+                                        {...transitionProps}
+                                        in={open}
+                                        onEntered={handleEntered}
+                                        onExited={handleExited}
                                     >
-                                        <CSSTransition
-                                            appear={true}
-                                            timeout={200}
-                                            classNames={styles}
-                                            nodeRef={componentNodeRef}
-                                            {...transitionProps}
-                                            in={open}
-                                            onEntered={handleEntered}
-                                            onExited={handleExited}
+                                        <div
+                                            {...componentDivProps}
+                                            className={cn(
+                                                styles.component,
+                                                className,
+                                                componentDivProps?.className,
+                                            )}
+                                            ref={mergeRefs([
+                                                componentRef,
+                                                componentNodeRef,
+                                                componentDivProps?.ref || null,
+                                            ])}
                                         >
                                             <div
-                                                {...componentDivProps}
+                                                {...contentProps}
                                                 className={cn(
-                                                    styles.component,
-                                                    className,
-                                                    componentDivProps?.className,
+                                                    styles.content,
+                                                    contentClassName,
+                                                    contentProps?.className,
+                                                    {
+                                                        [styles.hasFooter]: hasFooter,
+                                                        [styles.hasHeader]: hasHeader,
+                                                    },
                                                 )}
-                                                ref={mergeRefs([
-                                                    componentRef,
-                                                    componentNodeRef,
-                                                    componentDivProps?.ref || null,
-                                                ])}
+                                                ref={contentElementRef}
                                             >
-                                                <div
-                                                    {...contentProps}
-                                                    className={cn(
-                                                        styles.content,
-                                                        contentClassName,
-                                                        contentProps?.className,
-                                                        {
-                                                            [styles.hasFooter]: hasFooter,
-                                                            [styles.hasHeader]: hasHeader,
-                                                        },
-                                                    )}
-                                                    ref={contentElementRef}
-                                                >
-                                                    {children}
-                                                </div>
+                                                {children}
                                             </div>
-                                        </CSSTransition>
-                                    </div>
-                                </React.Fragment>
-                            </RemoveScroll>
-                        </FocusLock>
-                    </BaseModalContext.Provider>
-                )}
-            </Stack>
-        );
+                                        </div>
+                                    </CSSTransition>
+                                </div>
+                            </React.Fragment>
+                        </RemoveScroll>
+                    </FocusLock>
+                </BaseModalContext.Provider>
+            )}
+        </Stack>
+    );
 
-        if (!shouldRender) return null;
+    if (!shouldRender) return null;
 
-        return usePortal ? (
-            <Portal getPortalContainer={container} immediateMount={true}>
-                {renderContent()}
-            </Portal>
-        ) : (
-            renderContent()
-        );
-    },
-);
+    return usePortal ? (
+        <Portal getPortalContainer={container} immediateMount={true}>
+            {renderContent()}
+        </Portal>
+    ) : (
+        renderContent()
+    );
+});
 
 BaseModal.displayName = 'BaseModal';
 BaseModalContext.displayName = 'BaseModalContext';

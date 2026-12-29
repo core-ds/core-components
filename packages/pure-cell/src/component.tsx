@@ -11,6 +11,7 @@ import mergeRefs from 'react-merge-refs';
 import cn from 'classnames';
 
 import { Comment } from '@alfalab/core-components-comment';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { useFocus } from '@alfalab/hooks';
 
 import { Addon } from './components/addon';
@@ -108,134 +109,126 @@ export type PureCellProps = Partial<
     AnchorPureCellProps | ButtonPureCellProps | ElementPureCellProps
 >;
 
-const PureCellComponent = forwardRef<HTMLElement, PureCellProps>(
-    (
-        {
-            className,
-            dataTestId,
-            onClick,
-            href,
-            tag: Component = (href && 'a') || (onClick && 'button') || 'section',
-            children,
-            horizontalPadding = 'none',
-            verticalPadding = 'none',
-            direction = 'horizontal',
-            ...restProps
+const PureCellComponent = forwardRef<HTMLElement, PureCellProps>((props, ref) => {
+    const {
+        className,
+        dataTestId,
+        onClick,
+        href,
+        tag: Component = (href && 'a') || (onClick && 'button') || 'section',
+        children,
+        horizontalPadding = 'none',
+        verticalPadding = 'none',
+        direction = 'horizontal',
+        ...restProps
+    } = normalizeTestId(props);
+    const cellRef = useRef<HTMLDivElement>(null);
+    const [focused] = useFocus(cellRef, 'keyboard');
+    const [hoverState, setHoverState] = useState<boolean>(false);
+    const [activeState, setActiveState] = useState<boolean>(false);
+
+    const setHover = () => setHoverState(true);
+    const unsetHover = () => setHoverState(false);
+    const setActive = () => setActiveState(true);
+
+    const unsetActive = () => setActiveState(false);
+
+    const mouseEvents = {
+        onMouseEnter: setHover,
+        onMouseLeave: () => {
+            unsetHover();
+            // Убираем на случай, если уводим курсор за пределы компонента при сработавшем onMouseDown
+            unsetActive();
         },
-        ref,
-    ) => {
-        const cellRef = useRef<HTMLDivElement>(null);
-        const [focused] = useFocus(cellRef, 'keyboard');
-        const [hoverState, setHoverState] = useState<boolean>(false);
-        const [activeState, setActiveState] = useState<boolean>(false);
+        onMouseDown: setActive,
+        onMouseUp: unsetActive,
+    };
 
-        const setHover = () => setHoverState(true);
-        const unsetHover = () => setHoverState(false);
-        const setActive = () => setActiveState(true);
+    const addClasses = {
+        [styles.component]: true,
+        [styles.focused]: focused,
+        [styles[direction]]: true,
+        [styles.hover]: hoverState,
+        [styles.active]: activeState,
+    };
 
-        const unsetActive = () => setActiveState(false);
+    // eslint-disable-next-line react/jsx-no-constructed-context-values
+    const contextState: PureCellContextValue = {
+        direction,
+        dataTestId,
+        setMainHover: setHover,
+        unsetMainHover: unsetHover,
+    };
 
-        const mouseEvents = {
-            onMouseEnter: setHover,
-            onMouseLeave: () => {
-                unsetHover();
-                // Убираем на случай, если уводим курсор за пределы компонента при сработавшем onMouseDown
-                unsetActive();
-            },
-            onMouseDown: setActive,
-            onMouseUp: unsetActive,
-        };
+    if (typeof verticalPadding === 'string') {
+        addClasses[styles[verticalPadding as string]] = typeof verticalPadding === 'string';
+    }
 
-        const addClasses = {
-            [styles.component]: true,
-            [styles.focused]: focused,
-            [styles[direction]]: true,
-            [styles.hover]: hoverState,
-            [styles.active]: activeState,
-        };
+    if (typeof verticalPadding === 'object') {
+        addClasses[styles[`${verticalPadding.top}Top`]] = !!verticalPadding.top;
+        addClasses[styles[`${verticalPadding.bottom}Bottom`]] = !!verticalPadding.bottom;
+    }
 
-        // eslint-disable-next-line react/jsx-no-constructed-context-values
-        const contextState: PureCellContextValue = {
-            direction,
-            dataTestId,
-            setMainHover: setHover,
-            unsetMainHover: unsetHover,
-        };
+    if (typeof horizontalPadding === 'string') {
+        addClasses[styles[horizontalPadding]] = true;
+    }
 
-        if (typeof verticalPadding === 'string') {
-            addClasses[styles[verticalPadding as string]] = typeof verticalPadding === 'string';
-        }
+    if (typeof horizontalPadding === 'object') {
+        const { left, right } = horizontalPadding;
 
-        if (typeof verticalPadding === 'object') {
-            addClasses[styles[`${verticalPadding.top}Top`]] = !!verticalPadding.top;
-            addClasses[styles[`${verticalPadding.bottom}Bottom`]] = !!verticalPadding.bottom;
-        }
+        addClasses[styles[`left${left}`]] = left !== undefined;
+        addClasses[styles[`right${right}`]] = right !== undefined;
+    }
 
-        if (typeof horizontalPadding === 'string') {
-            addClasses[styles[horizontalPadding]] = true;
-        }
+    if (href) {
+        const { target } = restProps as AnchorHTMLAttributes<HTMLAnchorElement>;
 
-        if (typeof horizontalPadding === 'object') {
-            const { left, right } = horizontalPadding;
-
-            addClasses[styles[`left${left}`]] = left !== undefined;
-            addClasses[styles[`right${right}`]] = right !== undefined;
-        }
-
-        if (href) {
-            const { target } = restProps as AnchorHTMLAttributes<HTMLAnchorElement>;
-
-            // Для совместимости с react-router-dom, меняем href на to
-            const hrefProps = { [typeof Component === 'string' ? 'href' : 'to']: href };
-
-            return (
-                <Component
-                    rel={target === '_blank' ? 'noreferrer noopener' : undefined}
-                    {...(restProps as AnchorHTMLAttributes<HTMLAnchorElement>)}
-                    {...hrefProps}
-                    ref={mergeRefs([cellRef, ref])}
-                    className={cn(styles.link, addClasses, className)}
-                    data-test-id={dataTestId}
-                    onClick={onClick}
-                    {...mouseEvents}
-                >
-                    <PureCellContext.Provider value={contextState}>
-                        {children}
-                    </PureCellContext.Provider>
-                </Component>
-            );
-        }
-
-        if (onClick) {
-            return (
-                <Component
-                    {...(restProps as AnchorHTMLAttributes<HTMLAnchorElement>)}
-                    ref={mergeRefs([cellRef, ref])}
-                    className={cn(styles.button, addClasses, className)}
-                    data-test-id={dataTestId}
-                    onClick={onClick}
-                    {...mouseEvents}
-                >
-                    <PureCellContext.Provider value={contextState}>
-                        {children}
-                    </PureCellContext.Provider>
-                </Component>
-            );
-        }
+        // Для совместимости с react-router-dom, меняем href на to
+        const hrefProps = { [typeof Component === 'string' ? 'href' : 'to']: href };
 
         return (
             <Component
+                rel={target === '_blank' ? 'noreferrer noopener' : undefined}
                 {...(restProps as AnchorHTMLAttributes<HTMLAnchorElement>)}
-                ref={ref}
-                tabIndex={0}
-                className={cn(addClasses, className)}
+                {...hrefProps}
+                ref={mergeRefs([cellRef, ref])}
+                className={cn(styles.link, addClasses, className)}
                 data-test-id={dataTestId}
+                onClick={onClick}
+                {...mouseEvents}
             >
                 <PureCellContext.Provider value={contextState}>{children}</PureCellContext.Provider>
             </Component>
         );
-    },
-);
+    }
+
+    if (onClick) {
+        return (
+            <Component
+                {...(restProps as AnchorHTMLAttributes<HTMLAnchorElement>)}
+                ref={mergeRefs([cellRef, ref])}
+                className={cn(styles.button, addClasses, className)}
+                data-test-id={dataTestId}
+                onClick={onClick}
+                {...mouseEvents}
+            >
+                <PureCellContext.Provider value={contextState}>{children}</PureCellContext.Provider>
+            </Component>
+        );
+    }
+
+    return (
+        <Component
+            {...(restProps as AnchorHTMLAttributes<HTMLAnchorElement>)}
+            ref={ref}
+            tabIndex={0}
+            className={cn(addClasses, className)}
+            data-test-id={dataTestId}
+        >
+            <PureCellContext.Provider value={contextState}>{children}</PureCellContext.Provider>
+        </Component>
+    );
+});
 
 const ExtraSubtitle = FooterText;
 

@@ -1,6 +1,7 @@
 import React, { type FC, type ReactNode } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { type TypographyType } from '@alfalab/core-components-types';
 
 import styles from './index.module.css';
@@ -58,35 +59,39 @@ export interface TextProps {
      */
     dataTestId?: string;
 }
-export const Text: FC<TextProps> = ({
-    tag: Component = 'span',
-    align = 'left',
-    rowLimit,
-    view = 'paragraph-primary-medium',
-    monospaceNumbers = false,
-    color,
-    textBackgroundColor,
-    className,
-    children,
-    dataTestId,
-}) => (
-    <Component
-        className={cn(
-            styles.component,
-            styles[align],
-            mixin[view],
-            {
-                [styles[`row-limit-${rowLimit}`]]: rowLimit,
-                [styles.monospace]: monospaceNumbers,
-            },
-            className,
-        )}
-        style={{
-            ...(color && { color }),
-            ...(textBackgroundColor && { backgroundColor: textBackgroundColor }),
-        }}
-        data-test-id={dataTestId}
-    >
-        {children}
-    </Component>
-);
+export const Text: FC<TextProps> = (props) => {
+    const {
+        tag: Component = 'span',
+        align = 'left',
+        rowLimit,
+        view = 'paragraph-primary-medium',
+        monospaceNumbers = false,
+        color,
+        textBackgroundColor,
+        className,
+        children,
+        dataTestId,
+    } = normalizeTestId(props);
+
+    return (
+        <Component
+            className={cn(
+                styles.component,
+                styles[align],
+                mixin[view],
+                {
+                    [styles[`row-limit-${rowLimit}`]]: rowLimit,
+                    [styles.monospace]: monospaceNumbers,
+                },
+                className,
+            )}
+            style={{
+                ...(color && { color }),
+                ...(textBackgroundColor && { backgroundColor: textBackgroundColor }),
+            }}
+            data-test-id={dataTestId}
+        >
+            {children}
+        </Component>
+    );
+};

@@ -1,4 +1,4 @@
-import { type ClientRect, type Modifier } from '@dnd-kit/core';
+import { type ClientRect, type Modifier, type UniqueIdentifier } from '@dnd-kit/core';
 import { type Transform } from '@dnd-kit/utilities';
 
 import { getDataTestId } from '@alfalab/core-components-shared';
@@ -44,9 +44,9 @@ export const restrictToVerticalAxis: Modifier = ({ transform }) => ({
     x: 0,
 });
 
-export function getSortableListTestIds(dataTestId: string, index: number) {
+export function getSortableListTestIds(dataTestId: string, id: UniqueIdentifier) {
     return {
         sortableList: getDataTestId(dataTestId, 'container'),
-        item: getDataTestId(dataTestId, `item_${index}`),
+        item: getDataTestId(dataTestId, `item_${id}`),
     };
 }

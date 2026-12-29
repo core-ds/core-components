@@ -1,6 +1,7 @@
 import React, { type ReactNode, useContext } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { TypographyText } from '@alfalab/core-components-typography';
 
 import { ListContext } from '../../context';
@@ -34,13 +35,8 @@ export type ItemProps = {
     dataTestId?: string;
 };
 
-export const Item: React.FC<ItemProps> = ({
-    caption,
-    children,
-    className,
-    markerClassName,
-    dataTestId,
-}) => {
+export const Item: React.FC<ItemProps> = (props) => {
+    const { caption, children, className, markerClassName, dataTestId } = normalizeTestId(props);
     const {
         orderedList,
         markerType,

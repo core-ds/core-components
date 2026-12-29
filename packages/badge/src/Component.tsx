@@ -1,6 +1,7 @@
 import React from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { type BackgroundColorType, type GraphicColorType } from '@alfalab/core-components-types';
 
 import styles from './index.module.css';
@@ -82,19 +83,20 @@ function getSize(height: number): string {
  * @deprecated Используйте StatusBadge или Indicator
  */
 // eslint-disable-next-line complexity
-export const Badge = ({
-    className,
-    size = 'm',
-    view,
-    visibleIconOutline = false,
-    visibleColorOutline = false,
-    content,
-    height = 16,
-    iconColor,
-    color = 'accent',
-    iconUnderlayColor = 'static-light',
-    dataTestId,
-}: BadgeProps) => {
+export const Badge = (props: BadgeProps) => {
+    const {
+        className,
+        size = 'm',
+        view,
+        visibleIconOutline = false,
+        visibleColorOutline = false,
+        content,
+        height = 16,
+        iconColor,
+        color = 'accent',
+        iconUnderlayColor = 'static-light',
+        dataTestId,
+    } = normalizeTestId(props);
     const isCountView = view === 'count';
 
     const isHidden = isCountView && typeof content === 'number' && content <= 0;

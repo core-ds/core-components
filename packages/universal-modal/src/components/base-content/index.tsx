@@ -1,7 +1,7 @@
 import React, { type FC, type ReactNode, type Ref, useContext } from 'react';
 import cn from 'classnames';
 
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 
 import { ModalContext } from '../../Context';
 
@@ -24,7 +24,8 @@ export interface ContentProps {
     dataTestId?: string;
 }
 
-export const BaseContent: FC<ContentProps> = ({ children, className, dataTestId }) => {
+export const BaseContent: FC<ContentProps> = (props) => {
+    const { children, className, dataTestId } = normalizeTestId(props);
     const { contentRef } = useContext(ModalContext);
 
     return (

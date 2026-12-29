@@ -1,10 +1,38 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 
 import { Steps } from './index';
 import { getStepsTestIds } from './utils/getStepsTestIds';
 
 describe('Steps', () => {
+    it('keeps step IDs after insertion and reorder and selects the current step number', () => {
+        const onChange = jest.fn();
+        const steps = (ids: string[]) => (
+            <Steps
+                data-test-id='Flow'
+                getStepTestId={(step) =>
+                    React.isValidElement(step) ? `step-${step.key}` : undefined
+                }
+                onChange={onChange}
+            >
+                {ids.map((id) => (
+                    <span key={id}>{id}</span>
+                ))}
+                Финал
+            </Steps>
+        );
+        const { getByTestId, rerender } = render(steps(['A', 'B']));
+
+        expect(getByTestId('Flow')).toContainElement(getByTestId('step-A'));
+        expect(getByTestId('step-A')).toHaveTextContent('A');
+        rerender(steps(['B', 'C', 'A']));
+        expect(getByTestId('Flow-step')).toHaveTextContent('Финал');
+        expect(getByTestId('step-B')).toHaveTextContent('B');
+        expect(getByTestId('step-A')).toHaveAttribute('role', 'button');
+        fireEvent.click(getByTestId('step-A'));
+        expect(onChange).toHaveBeenCalledWith(3);
+    });
+
     describe('Snapshots tests', () => {
         it('should match snapshot', () => {
             expect(

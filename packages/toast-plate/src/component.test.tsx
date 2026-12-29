@@ -2,6 +2,8 @@ import React from 'react';
 import { fireEvent, render } from '@testing-library/react';
 
 import { ToastPlateDesktop as ToastPlate } from './desktop';
+import { ToastPlateMobile } from './mobile';
+import { ToastPlate as Responsive } from './index';
 import { getBaseToastPlateTestIds } from './utils/getBaseToastPlateTestIds';
 
 jest.useFakeTimers();
@@ -46,6 +48,23 @@ describe('Notification', () => {
             expect(baseElement).toMatchSnapshot();
         });
     });
+
+    it.each([ToastPlate, ToastPlateMobile, Responsive])(
+        'keeps direct alert and derived badge IDs',
+        (Component) => {
+            const { getByTestId, getByRole, rerender } = render(<Component dataTestId='Base' />);
+
+            expect(getByTestId('Base-component')).toBe(getByRole('alert'));
+            rerender(<Component data-test-id='Direct' badge='positive-checkmark' />);
+            expect(getByTestId('Direct')).toBe(getByRole('alert'));
+            expect(getByTestId('Direct-badge')).toBeInTheDocument();
+            rerender(
+                <Component dataTestId='Base' data-test-id='Direct' badge='positive-checkmark' />,
+            );
+            expect(getByTestId('Direct')).toBe(getByRole('alert'));
+            expect(getByTestId('Base-badge')).toBeInTheDocument();
+        },
+    );
 
     it('should set `data-test-id` attribute', () => {
         const testIds = getBaseToastPlateTestIds(dataTestId);

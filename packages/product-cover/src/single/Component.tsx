@@ -1,7 +1,7 @@
 import React, { type FC } from 'react';
 import cn from 'classnames';
 
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 
 import { ImageCard, Overlay, Text } from '../components';
 import { WIDTH_TO_SIZE } from '../consts';
@@ -9,33 +9,34 @@ import { type SingleCommonProps } from '../typings';
 
 import styles from './index.module.css';
 
-export const Single: FC<SingleCommonProps> = ({
-    size = 164,
-    icon: Icon,
-    cardId,
-    layers,
-    baseUrl,
-    imageProps,
-    shadow,
-    iconColor,
-    backgroundColor,
-    borderColor,
-    textColor,
-    overlayProps = { colors: 'default', visible: false },
-    eyeButton,
-    cardholderNameUppercase,
-    cardholderName,
-    numberOfСards,
-    numberOfCards = numberOfСards,
-    align,
-    cardNumber,
-    className,
-    contentAddons,
-    contentAddonsProps,
-    onEyeIconClick,
-    dataTestId,
-    stateType = false,
-}) => {
+export const Single: FC<SingleCommonProps> = (props) => {
+    const {
+        size = 164,
+        icon: Icon,
+        cardId,
+        layers,
+        baseUrl,
+        imageProps,
+        shadow,
+        iconColor,
+        backgroundColor,
+        borderColor,
+        textColor,
+        overlayProps = { colors: 'default', visible: false },
+        eyeButton,
+        cardholderNameUppercase,
+        cardholderName,
+        numberOfСards,
+        numberOfCards = numberOfСards,
+        align,
+        cardNumber,
+        className,
+        contentAddons,
+        contentAddonsProps,
+        onEyeIconClick,
+        dataTestId,
+        stateType = false,
+    } = normalizeTestId(props);
     const hasContent = Boolean(cardNumber || cardholderName || numberOfCards);
     const showContent = hasContent && size !== 16 && !contentAddons;
 

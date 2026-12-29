@@ -1,7 +1,7 @@
 import React, { isValidElement, useMemo } from 'react';
 import cn from 'classnames';
 
-import { createPaddingStyle } from '@alfalab/core-components-shared';
+import { createPaddingStyle, normalizeTestId } from '@alfalab/core-components-shared';
 
 import { SystemMessageContext } from './Context';
 import { type SystemMessageBaseProps } from './types';
@@ -15,14 +15,15 @@ const DEFAULT_DESKTOP_PADDING = { left: 40, right: 40, bottom: 24 };
 
 const DEFAULT_MOBILE_PADDING = undefined;
 
-export const SystemMessage: React.FC<SystemMessageBaseProps> = ({
-    view,
-    dataTestId,
-    children,
-    fullHeight,
-    padding: paddingProp,
-    className,
-}) => {
+export const SystemMessage: React.FC<SystemMessageBaseProps> = (props) => {
+    const {
+        view,
+        dataTestId,
+        children,
+        fullHeight,
+        padding: paddingProp,
+        className,
+    } = normalizeTestId(props);
     const contextValue = useMemo(
         () => ({ dataTestId, view, fullHeight }),
         [view, dataTestId, fullHeight],

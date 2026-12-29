@@ -1,6 +1,8 @@
 import React from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import defaultColors from './default.module.css';
 import styles from './index.module.css';
 import invertedColors from './inverted.module.css';
@@ -51,33 +53,39 @@ const colorStyles = {
     inverted: invertedColors,
 };
 
-export const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
-    ({ className, value, view = 'positive', size = 8, dataTestId, colors = 'default' }, ref) => {
-        const translateX = Math.max(-100, Math.min(0, value - 100));
+export const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>((props, ref) => {
+    const {
+        className,
+        value,
+        view = 'positive',
+        size = 8,
+        dataTestId,
+        colors = 'default',
+    } = normalizeTestId(props);
+    const translateX = Math.max(-100, Math.min(0, value - 100));
 
-        return (
-            // eslint-disable-next-line jsx-a11y/control-has-associated-label
+    return (
+        // eslint-disable-next-line jsx-a11y/control-has-associated-label
+        <div
+            role='progressbar'
+            aria-valuenow={Math.round(value)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className={cn(
+                styles.container,
+                colorStyles[colors].container,
+                styles[`size-${size}`],
+                className,
+            )}
+            data-test-id={dataTestId}
+            ref={ref}
+        >
             <div
-                role='progressbar'
-                aria-valuenow={Math.round(value)}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                className={cn(
-                    styles.container,
-                    colorStyles[colors].container,
-                    styles[`size-${size}`],
-                    className,
-                )}
-                data-test-id={dataTestId}
-                ref={ref}
-            >
-                <div
-                    className={cn(styles.filled, styles[view])}
-                    style={{ transform: `translateX(${translateX}%)` }}
-                />
-            </div>
-        );
-    },
-);
+                className={cn(styles.filled, styles[view])}
+                style={{ transform: `translateX(${translateX}%)` }}
+            />
+        </div>
+    );
+});
 
 ProgressBar.displayName = 'ProgressBar';

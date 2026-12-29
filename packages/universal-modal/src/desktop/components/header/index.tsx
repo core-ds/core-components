@@ -5,7 +5,7 @@ import {
     NavigationBarPrivate,
     type NavigationBarPrivateProps,
 } from '@alfalab/core-components-navigation-bar-private';
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 
 import { useBaseHeader } from '../../../components/base-header/useBaseHeader';
 
@@ -36,7 +36,7 @@ export const HeaderDesktop = forwardRef<HTMLDivElement, HeaderDesktopProps>((pro
         bottomAddonsClassName,
         onClose,
         ...restProps
-    } = props;
+    } = normalizeTestId(props);
 
     const { bottomAddons } = restProps;
 

@@ -12,12 +12,14 @@ import {
     PolymorphicA,
     PolymorphicButton,
 } from '@alfalab/core-components-polymorphic';
+import { getDirectTestId, normalizeTestId } from '@alfalab/core-components-shared';
 
 function isAnchorProps(props: NoStyleButtonProps): props is AnchorProps {
     return Boolean(props.href);
 }
 
 export const NoStyleButton = forwardRef<HTMLElement, NoStyleButtonProps>((props, ref) => {
+    const directId = getDirectTestId(props);
     const {
         customProps,
         as: PolymorphicComponent,
@@ -26,12 +28,12 @@ export const NoStyleButton = forwardRef<HTMLElement, NoStyleButtonProps>((props,
         disabled,
         PComponent,
         ...restProps
-    } = props;
+    } = normalizeTestId(props);
     const RenderComponent =
         PolymorphicComponent ??
         // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
         (Component as Extract<typeof Component, typeof PolymorphicComponent>);
-    const sharedProps = { 'data-test-id': dataTestId };
+    const sharedProps = { 'data-test-id': directId ?? dataTestId };
 
     if (isAnchorProps(restProps)) {
         const {

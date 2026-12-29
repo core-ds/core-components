@@ -28,6 +28,8 @@ import { type UseSelectWithApplyProps } from './presets/useSelectWithApply/hook'
 export type AnyObject = Record<string, any>;
 
 export type OptionShape = {
+    dataTestId?: string;
+
     /**
      * Текстовое представление пункта
      */

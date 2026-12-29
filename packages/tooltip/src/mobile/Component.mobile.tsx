@@ -3,28 +3,29 @@ import cn from 'classnames';
 
 import { BottomSheet } from '@alfalab/core-components-bottom-sheet';
 import { ButtonMobile } from '@alfalab/core-components-button/mobile';
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 
 import { type TooltipMobileProps } from '../types';
 
 import styles from './mobile.module.css';
 
-export const TooltipMobile: React.FC<TooltipMobileProps> = ({
-    onClose,
-    actionButtonTitle = 'Понятно',
-    content,
-    targetRef,
-    onOpen,
-    onTargetClick,
-    targetClassName,
-    children,
-    getPortalContainer,
-    targetTag: TargetTag = 'div',
-    open: openProp,
-    dataTestId,
-    colors = 'default',
-    ...restProps
-}) => {
+export const TooltipMobile: React.FC<TooltipMobileProps> = (props) => {
+    const {
+        onClose,
+        actionButtonTitle = 'Понятно',
+        content,
+        targetRef,
+        onOpen,
+        onTargetClick,
+        targetClassName,
+        children,
+        getPortalContainer,
+        targetTag: TargetTag = 'div',
+        open: openProp,
+        dataTestId,
+        colors = 'default',
+        ...restProps
+    } = normalizeTestId(props);
     const [visible, setVisible] = useState(!!openProp);
     const show = openProp === undefined ? visible : openProp;
 

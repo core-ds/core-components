@@ -3,7 +3,7 @@ import React, { useRef } from 'react';
 import { CSSTransition } from 'react-transition-group';
 import cn from 'classnames';
 
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 
 import styles from './index.module.css';
 import transitions from './transitions.module.css';
@@ -18,13 +18,8 @@ export type InputProgressProps = {
 
 const TRANSITION_DURATION = 150;
 
-export const InputProgress: React.FC<InputProgressProps> = ({
-    value = '',
-    maxCodeLength,
-    codeLength,
-    error,
-    dataTestId,
-}) => {
+export const InputProgress: React.FC<InputProgressProps> = (props) => {
+    const { value = '', maxCodeLength, codeLength, error, dataTestId } = normalizeTestId(props);
     const nodeRef = useRef<HTMLDivElement>(null);
 
     return (

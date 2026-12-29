@@ -1,6 +1,8 @@
 import React, { type ReactNode } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import defaultColors from './default.module.css';
 import styles from './index.module.css';
 import invertedColors from './inverted.module.css';
@@ -61,17 +63,19 @@ export type SkeletonProps = {
     borderRadius?: BorderRadiusSize;
 };
 
-export const Skeleton: React.FC<SkeletonProps> = ({
-    visible,
-    animate = true,
-    className,
-    dataTestId,
-    children,
-    style,
-    allowBackdropBlur,
-    colors = 'default',
-    borderRadius = 8,
-}) => {
+export const Skeleton: React.FC<SkeletonProps> = (props) => {
+    const {
+        visible,
+        animate = true,
+        className,
+        dataTestId,
+        children,
+        style,
+        allowBackdropBlur,
+        colors = 'default',
+        borderRadius = 8,
+    } = normalizeTestId(props);
+
     if (visible) {
         return (
             <div

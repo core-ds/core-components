@@ -11,6 +11,8 @@ import { type XAxisProps } from './xAxis.types';
 import { type YAxisProps } from './yAxis.types';
 
 export interface OptionsProps {
+    dataTestId?: string;
+
     /**
      * Индефикатор графика
      */

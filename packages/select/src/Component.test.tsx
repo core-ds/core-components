@@ -13,6 +13,7 @@ import {
     SelectProps,
 } from './shared';
 import { SelectDesktop as Select } from './desktop';
+import { Select as SelectResponsive } from './index';
 import { SelectMobile, SelectModalMobile } from './mobile';
 import { BaseOption } from './components';
 import { getSelectTestIds } from './utils';
@@ -96,6 +97,60 @@ const focusableOptions = options.map((o) => ({
     ),
 }));
 
+const testOptionIds = () => {
+    it.each([Select, SelectMobile, SelectModalMobile, SelectResponsive])(
+        'keeps explicit option IDs across reorder and insertion',
+        async (Component) => {
+            const first = { ...options[0], dataTestId: 'Item-A', 'data-test-id': 'ignored' };
+            const second = { ...options[1], 'data-test-id': 'Item-B' };
+            const onChange = jest.fn();
+            const props = { open: true, 'data-test-id': 'List', onChange };
+            const { rerender } = render(<Component {...props} options={[first, second]} />);
+
+            expect(screen.getByTestId('List')).toContainElement(screen.getByTestId('List-field'));
+            expect(await screen.findByTestId('Item-A')).toHaveTextContent('Neptunium');
+            expect(screen.getByTestId('Item-B')).toHaveTextContent('Plutonium');
+            rerender(
+                <Component {...props} dataTestId='New' options={[second, options[2], first]} />,
+            );
+            expect(screen.getByTestId('New')).toContainElement(screen.getByTestId('New-field'));
+            expect(screen.getByTestId('Item-A')).toHaveTextContent('Neptunium');
+            expect(screen.getByTestId('Item-B')).toHaveTextContent('Plutonium');
+            expect(screen.getByTestId('New-option')).toHaveTextContent('Americium');
+            fireEvent.click(screen.getByTestId('Item-A'));
+            expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ selected: first }));
+        },
+    );
+
+    it('keeps explicit IDs on native options in groups', () => {
+        const items = [
+            { ...options[0], dataTestId: 'A' },
+            { ...options[1], 'data-test-id': 'B' },
+        ];
+
+        render(<Select nativeSelect={true} options={[{ label: 'Group', options: items }]} />);
+        expect(screen.getByTestId('A')).toHaveValue('1');
+        expect(screen.getByTestId('B')).toHaveValue('2');
+    });
+
+    it('uses explicit field, list and shared option IDs before generated values', () => {
+        render(
+            <Select
+                dataTestId='List'
+                fieldProps={{ dataTestId: 'Field' }}
+                optionsListProps={{ 'data-test-id': 'Items' }}
+                optionProps={{ dataTestId: 'Common' }}
+                options={[{ ...options[0], dataTestId: 'Single' }, options[1], options[2]]}
+                open={true}
+            />,
+        );
+
+        expect(screen.getByTestId('List')).toContainElement(screen.getByTestId('Field'));
+        expect(screen.getByTestId('Items')).toContainElement(screen.getByTestId('Single'));
+        expect(screen.getAllByTestId('Common')).toHaveLength(2);
+    });
+};
+
 describe('Select', () => {
     const PLACEHOLDER = 'placeholder';
     const LABEL_TEXT = 'label text';
@@ -137,6 +192,7 @@ describe('Select', () => {
     });
 
     describe('test attributes', () => {
+        describe('option IDs', testOptionIds);
         it('should set `data-test-id` attribute in desktop component', () => {
             const testId = 'select-test-id';
 

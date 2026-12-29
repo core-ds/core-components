@@ -2,6 +2,7 @@ import React from 'react';
 import cn from 'classnames';
 
 import { Button } from '@alfalab/core-components-button';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { CrossCircleMIcon } from '@alfalab/icons-glyph/CrossCircleMIcon';
 import { CrossCircleSIcon } from '@alfalab/icons-glyph/CrossCircleSIcon';
 
@@ -26,13 +27,8 @@ interface ClearButtonProps {
 
 const preventDefault = (e: React.UIEvent<HTMLElement>) => e.preventDefault();
 
-export const ClearButton: React.FC<ClearButtonProps> = ({
-    colors,
-    disabled,
-    onClick,
-    dataTestId,
-    size,
-}) => {
+export const ClearButton: React.FC<ClearButtonProps> = (props) => {
+    const { colors, disabled, onClick, dataTestId, size } = normalizeTestId(props);
     const IconComponent = size === 40 ? CrossCircleSIcon : CrossCircleMIcon;
 
     return (

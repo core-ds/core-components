@@ -8,6 +8,7 @@ import React, {
 } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import {
     SpringHeadlessCollapse,
     SpringTransition,
@@ -97,23 +98,24 @@ export type AccordionProps = {
     dataTestId?: string;
 } & AnchorHTMLAttributes<HTMLDivElement>;
 
-export const Accordion: FC<AccordionProps> = ({
-    expanded: expandedFromProps,
-    defaultExpanded = false,
-    header,
-    control,
-    controlPosition = 'end',
-    children,
-    className,
-    containerClassName,
-    headerClassName,
-    controlClassName,
-    bodyClassName,
-    onExpandedChange,
-    dataTestId,
-    bodyContentClassName,
-    ...rest
-}) => {
+export const Accordion: FC<AccordionProps> = (props) => {
+    const {
+        expanded: expandedFromProps,
+        defaultExpanded = false,
+        header,
+        control,
+        controlPosition = 'end',
+        children,
+        className,
+        containerClassName,
+        headerClassName,
+        controlClassName,
+        bodyClassName,
+        onExpandedChange,
+        dataTestId,
+        bodyContentClassName,
+        ...rest
+    } = normalizeTestId(props);
     const expandedInProps = expandedFromProps !== undefined;
     const [expanded, setExpanded] = useState(expandedFromProps ?? defaultExpanded);
     const isStartPosition = controlPosition === 'start';

@@ -11,7 +11,19 @@ import { TabBar } from '@alfalab/core-components/tab-bar';
 
 ## Использование dataTestId
 
-В компоненте используется модификатор для `dataTestId`.  
+`dataTestId` задаёт ID элемента `nav`. Без собственного ID все вкладки получают общий суффикс `-tab`.
+Чтобы выбрать конкретную кнопку или ссылку после перестановки, задайте `dataTestId` на `TabBar.Tab`:
+
+```jsx
+<TabBar dataTestId='menu'>
+    {tabs.map(({ id, label, icon }) => (
+        <TabBar.Tab key={id} id={id} label={label} icon={icon} dataTestId={`menu-${id}`} />
+    ))}
+</TabBar>
+```
+
+Для `id='Cards'` селектор — `[data-test-id="menu-Cards"]`.
+
 Для удобного поиска элементов можно воспользоваться функцией `getTabBarTestIds`.  
 Импорт из `@alfalab/core-components/tab-bar/shared`.
 

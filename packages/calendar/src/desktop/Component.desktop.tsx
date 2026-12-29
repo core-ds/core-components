@@ -9,7 +9,7 @@ import React, {
 import cn from 'classnames';
 import { endOfDay, startOfDay, startOfMonth } from 'date-fns';
 
-import { getDataTestId, hooks } from '@alfalab/core-components-shared';
+import { getDataTestId, hooks, normalizeTestId } from '@alfalab/core-components-shared';
 import { useDidUpdateEffect, useLayoutEffect_SAFE_FOR_SSR } from '@alfalab/hooks';
 
 import { DaysTable } from '../components/days-table';
@@ -191,274 +191,268 @@ export type CalendarDesktopProps = {
     mobile?: boolean;
 };
 
-export const CalendarDesktop = forwardRef<HTMLDivElement, CalendarDesktopProps>(
-    (
-        {
-            className,
-            headerClassName,
-            contentClassName,
-            defaultView = 'days',
-            selectorView = 'full',
-            mode = 'single',
-            rangeBehavior,
-            value,
-            month: monthTimestamp,
-            minDate: minDateTimestamp,
-            maxDate: maxDateTimestamp,
-            defaultMonth: defaultMonthTimestamp = +new Date(),
-            selectedFrom,
-            selectedTo,
-            rangeComplete,
-            offDays,
-            events,
-            holidays,
-            onChange,
-            onMonthChange,
-            onMonthClick,
-            onYearClick,
-            onPeriodClick,
-            dataTestId,
-            hasHeader = true,
-            responsive,
-            dayAddons,
-            shape = 'rounded',
-            showCurrentYearSelector = false,
-            hideDisabledArrows = true,
-            mobile,
-        },
-        ref,
-    ) => {
-        const [view, setView] = useState<View>(defaultView);
-        const [scrolled, setScrolled] = useState(false);
+export const CalendarDesktop = forwardRef<HTMLDivElement, CalendarDesktopProps>((props, ref) => {
+    const {
+        className,
+        headerClassName,
+        contentClassName,
+        defaultView = 'days',
+        selectorView = 'full',
+        mode = 'single',
+        rangeBehavior,
+        value,
+        month: monthTimestamp,
+        minDate: minDateTimestamp,
+        maxDate: maxDateTimestamp,
+        defaultMonth: defaultMonthTimestamp = +new Date(),
+        selectedFrom,
+        selectedTo,
+        rangeComplete,
+        offDays,
+        events,
+        holidays,
+        onChange,
+        onMonthChange,
+        onMonthClick,
+        onYearClick,
+        onPeriodClick,
+        dataTestId,
+        hasHeader = true,
+        responsive,
+        dayAddons,
+        shape = 'rounded',
+        showCurrentYearSelector = false,
+        hideDisabledArrows = true,
+        mobile,
+    } = normalizeTestId(props);
+    const [view, setView] = useState<View>(defaultView);
+    const [scrolled, setScrolled] = useState(false);
 
-        const scrollableNodeRef = useRef<HTMLDivElement>(null);
-        const firstUpdate = useRef(true);
+    const scrollableNodeRef = useRef<HTMLDivElement>(null);
+    const firstUpdate = useRef(true);
 
-        const range = useRange({
-            mode,
-            value,
-            selectedFrom,
-            selectedTo,
-            rangeBehavior,
-            onChange,
-        });
+    const range = useRange({
+        mode,
+        value,
+        selectedFrom,
+        selectedTo,
+        rangeBehavior,
+        onChange,
+    });
 
-        const selected = useMemo(
-            () => (range.value ? new Date(range.value) : undefined),
-            [range.value],
-        );
+    const selected = useMemo(
+        () => (range.value ? new Date(range.value) : undefined),
+        [range.value],
+    );
 
-        const defaultMonth = useMemo(
-            () =>
-                startOfMonth(
-                    selected ||
-                        limitDate(defaultMonthTimestamp, minDateTimestamp, maxDateTimestamp),
-                ),
-            // eslint-disable-next-line react-hooks/exhaustive-deps
-            [],
-        );
+    const defaultMonth = useMemo(
+        () =>
+            startOfMonth(
+                selected || limitDate(defaultMonthTimestamp, minDateTimestamp, maxDateTimestamp),
+            ),
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [],
+    );
 
-        const month = useMemo(
-            () => (monthTimestamp ? new Date(monthTimestamp) : undefined),
-            [monthTimestamp],
-        );
+    const month = useMemo(
+        () => (monthTimestamp ? new Date(monthTimestamp) : undefined),
+        [monthTimestamp],
+    );
 
-        const minDate = useMemo(
-            () => (minDateTimestamp ? startOfDay(minDateTimestamp) : undefined),
-            [minDateTimestamp],
-        );
+    const minDate = useMemo(
+        () => (minDateTimestamp ? startOfDay(minDateTimestamp) : undefined),
+        [minDateTimestamp],
+    );
 
-        const maxDate = useMemo(
-            () => (maxDateTimestamp ? endOfDay(maxDateTimestamp) : undefined),
-            [maxDateTimestamp],
-        );
+    const maxDate = useMemo(
+        () => (maxDateTimestamp ? endOfDay(maxDateTimestamp) : undefined),
+        [maxDateTimestamp],
+    );
 
-        const {
-            activeMonth,
-            weeks,
-            months,
-            years,
-            canSetPrevMonth,
-            canSetNextMonth,
-            setMonthByDate,
-            setPrevMonth,
-            setNextMonth,
-            highlighted,
-            getDayProps,
-            getMonthProps,
-            getYearProps,
-            getRootProps,
-        } = useCalendar({
-            month,
-            defaultMonth,
-            view,
-            minDate,
-            maxDate,
-            selected,
-            offDays,
-            events,
-            holidays,
-            dayAddons,
-            onChange: range.onChange,
-            onMonthChange,
-        });
+    const {
+        activeMonth,
+        weeks,
+        months,
+        years,
+        canSetPrevMonth,
+        canSetNextMonth,
+        setMonthByDate,
+        setPrevMonth,
+        setNextMonth,
+        highlighted,
+        getDayProps,
+        getMonthProps,
+        getYearProps,
+        getRootProps,
+    } = useCalendar({
+        month,
+        defaultMonth,
+        view,
+        minDate,
+        maxDate,
+        selected,
+        offDays,
+        events,
+        holidays,
+        dayAddons,
+        onChange: range.onChange,
+        onMonthChange,
+    });
 
-        const toggleView = (newView: View) => {
-            if (scrollableNodeRef.current) scrollableNodeRef.current.scrollTop = 0;
+    const toggleView = (newView: View) => {
+        if (scrollableNodeRef.current) scrollableNodeRef.current.scrollTop = 0;
 
-            setView(view === newView ? 'days' : newView);
-        };
+        setView(view === newView ? 'days' : newView);
+    };
 
-        const handleScroll = (event: SyntheticEvent) =>
-            setScrolled(event.currentTarget.scrollTop > 0);
+    const handleScroll = (event: SyntheticEvent) => setScrolled(event.currentTarget.scrollTop > 0);
 
-        const handlePrevArrowClick = () => {
-            // TODO: Что должны делать стрелки при view !== days?
-            setPrevMonth();
-        };
+    const handlePrevArrowClick = () => {
+        // TODO: Что должны делать стрелки при view !== days?
+        setPrevMonth();
+    };
 
-        const handleNextArrowClick = () => setNextMonth();
+    const handleNextArrowClick = () => setNextMonth();
 
-        const handleMonthClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-            toggleView('months');
+    const handleMonthClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+        toggleView('months');
 
-            if (onMonthClick) {
-                onMonthClick(event);
+        if (onMonthClick) {
+            onMonthClick(event);
+        }
+    };
+
+    const handleYearClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+        toggleView('years');
+
+        if (onYearClick) {
+            onYearClick(event);
+        }
+    };
+
+    useLayoutEffect_SAFE_FOR_SSR(() => {
+        if (view === 'years') {
+            const listNode = scrollableNodeRef.current;
+            const selectedYearNode =
+                listNode?.querySelector<HTMLButtonElement>('button[tabIndex="0"]');
+
+            if (listNode && selectedYearNode) {
+                const topIndent = listNode.clientHeight / 2 - selectedYearNode.clientHeight / 2;
+
+                listNode.scrollTop = selectedYearNode.offsetTop - topIndent;
+
+                setScrolled(listNode.scrollTop > 0);
             }
-        };
+        }
+    }, [view]);
 
-        const handleYearClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-            toggleView('years');
+    useLayoutEffect_SAFE_FOR_SSR(() => {
+        if (firstUpdate.current) {
+            firstUpdate.current = false;
+        } else {
+            toggleView('days');
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [activeMonth]);
 
-            if (onYearClick) {
-                onYearClick(event);
-            }
-        };
+    useDidUpdateEffect(() => {
+        setScrolled(false);
+    }, [view]);
 
-        useLayoutEffect_SAFE_FOR_SSR(() => {
-            if (view === 'years') {
-                const listNode = scrollableNodeRef.current;
-                const selectedYearNode =
-                    listNode?.querySelector<HTMLButtonElement>('button[tabIndex="0"]');
+    useDidUpdateEffect(() => {
+        const newMonth = range.value && startOfMonth(range.value);
 
-                if (listNode && selectedYearNode) {
-                    const topIndent = listNode.clientHeight / 2 - selectedYearNode.clientHeight / 2;
+        if (newMonth && newMonth.getTime() !== activeMonth.getTime()) {
+            setMonthByDate(newMonth);
+        }
+    }, [range.value]);
 
-                    listNode.scrollTop = selectedYearNode.offsetTop - topIndent;
+    const shouldUseCustomScrollbar = useCustomWebkitScrollbar();
 
-                    setScrolled(listNode.scrollTop > 0);
-                }
-            }
-        }, [view]);
+    return (
+        <div
+            {...getRootProps({ ref })}
+            className={cn('cc-calendar', styles.component, className, {
+                [styles.sixWeeks]: weeks.length === 6,
+                [styles.monthOnly]: selectorView === 'month-only',
+                [styles.responsive]: responsive,
+            })}
+            data-test-id={dataTestId}
+        >
+            {hasHeader && (
+                <Header view={selectorView} withShadow={scrolled} className={headerClassName}>
+                    {selectorView === 'month-only' ? (
+                        <PeriodSlider
+                            className={styles.period}
+                            value={activeMonth}
+                            periodType='month'
+                            prevArrowDisabled={!canSetPrevMonth}
+                            nextArrowDisabled={!canSetNextMonth}
+                            hideDisabledArrows={hideDisabledArrows}
+                            showCurrentYearSelector={showCurrentYearSelector}
+                            onPrevArrowClick={handlePrevArrowClick}
+                            onNextArrowClick={handleNextArrowClick}
+                            onPeriodClick={onPeriodClick}
+                            dataTestId={getDataTestId(dataTestId, 'slider')}
+                        />
+                    ) : (
+                        <MonthYearHeader
+                            className={styles.monthYear}
+                            value={activeMonth}
+                            mobile={mobile}
+                            onMonthClick={handleMonthClick}
+                            onYearClick={handleYearClick}
+                        />
+                    )}
+                </Header>
+            )}
 
-        useLayoutEffect_SAFE_FOR_SSR(() => {
-            if (firstUpdate.current) {
-                firstUpdate.current = false;
-            } else {
-                toggleView('days');
-            }
-            // eslint-disable-next-line react-hooks/exhaustive-deps
-        }, [activeMonth]);
-
-        useDidUpdateEffect(() => {
-            setScrolled(false);
-        }, [view]);
-
-        useDidUpdateEffect(() => {
-            const newMonth = range.value && startOfMonth(range.value);
-
-            if (newMonth && newMonth.getTime() !== activeMonth.getTime()) {
-                setMonthByDate(newMonth);
-            }
-        }, [range.value]);
-
-        const shouldUseCustomScrollbar = useCustomWebkitScrollbar();
-
-        return (
             <div
-                {...getRootProps({ ref })}
-                className={cn('cc-calendar', styles.component, className, {
-                    [styles.sixWeeks]: weeks.length === 6,
-                    [styles.monthOnly]: selectorView === 'month-only',
-                    [styles.responsive]: responsive,
-                })}
-                data-test-id={dataTestId}
+                ref={scrollableNodeRef}
+                className={cn(
+                    styles.container,
+                    {
+                        [styles.customScrollbar]: view === 'years' && shouldUseCustomScrollbar,
+                        [styles.nativeScrollbar]: view === 'years' && !shouldUseCustomScrollbar,
+                    },
+                    styles[view],
+                    contentClassName,
+                )}
+                onScroll={handleScroll}
             >
-                {hasHeader && (
-                    <Header view={selectorView} withShadow={scrolled} className={headerClassName}>
-                        {selectorView === 'month-only' ? (
-                            <PeriodSlider
-                                className={styles.period}
-                                value={activeMonth}
-                                periodType='month'
-                                prevArrowDisabled={!canSetPrevMonth}
-                                nextArrowDisabled={!canSetNextMonth}
-                                hideDisabledArrows={hideDisabledArrows}
-                                showCurrentYearSelector={showCurrentYearSelector}
-                                onPrevArrowClick={handlePrevArrowClick}
-                                onNextArrowClick={handleNextArrowClick}
-                                onPeriodClick={onPeriodClick}
-                                dataTestId={getDataTestId(dataTestId, 'slider')}
-                            />
-                        ) : (
-                            <MonthYearHeader
-                                className={styles.monthYear}
-                                value={activeMonth}
-                                mobile={mobile}
-                                onMonthClick={handleMonthClick}
-                                onYearClick={handleYearClick}
-                            />
-                        )}
-                    </Header>
+                {view === 'days' && (
+                    <DaysTable
+                        weeks={weeks}
+                        activeMonth={activeMonth}
+                        selectedFrom={range.selectedFrom}
+                        selectedTo={range.selectedTo}
+                        getDayProps={getDayProps}
+                        highlighted={highlighted}
+                        rangeComplete={rangeComplete}
+                        responsive={responsive}
+                        shape={shape}
+                        withTransition={selectorView === 'month-only'}
+                    />
                 )}
 
-                <div
-                    ref={scrollableNodeRef}
-                    className={cn(
-                        styles.container,
-                        {
-                            [styles.customScrollbar]: view === 'years' && shouldUseCustomScrollbar,
-                            [styles.nativeScrollbar]: view === 'years' && !shouldUseCustomScrollbar,
-                        },
-                        styles[view],
-                        contentClassName,
-                    )}
-                    onScroll={handleScroll}
-                >
-                    {view === 'days' && (
-                        <DaysTable
-                            weeks={weeks}
-                            activeMonth={activeMonth}
-                            selectedFrom={range.selectedFrom}
-                            selectedTo={range.selectedTo}
-                            getDayProps={getDayProps}
-                            highlighted={highlighted}
-                            rangeComplete={rangeComplete}
-                            responsive={responsive}
-                            shape={shape}
-                            withTransition={selectorView === 'month-only'}
-                        />
-                    )}
+                {view === 'months' && (
+                    <MonthsTable
+                        selectedMonth={activeMonth}
+                        months={months}
+                        getMonthProps={getMonthProps}
+                        responsive={responsive}
+                    />
+                )}
 
-                    {view === 'months' && (
-                        <MonthsTable
-                            selectedMonth={activeMonth}
-                            months={months}
-                            getMonthProps={getMonthProps}
-                            responsive={responsive}
-                        />
-                    )}
-
-                    {view === 'years' && (
-                        <YearsTable
-                            selectedYear={activeMonth}
-                            years={years}
-                            getYearProps={getYearProps}
-                            responsive={responsive}
-                        />
-                    )}
-                </div>
+                {view === 'years' && (
+                    <YearsTable
+                        selectedYear={activeMonth}
+                        years={years}
+                        getYearProps={getYearProps}
+                        responsive={responsive}
+                    />
+                )}
             </div>
-        );
-    },
-);
+        </div>
+    );
+});

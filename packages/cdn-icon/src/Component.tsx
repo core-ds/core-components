@@ -1,6 +1,8 @@
 import React, { type ReactNode, useEffect } from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import { LoadingStatus, useIcon } from './hooks/use-icon';
 
 import styles from './index.module.css';
@@ -36,15 +38,16 @@ interface CDNIconProps {
     onError?: () => void;
 }
 
-export const CDNIcon: React.FC<CDNIconProps> = ({
-    name,
-    color,
-    dataTestId,
-    className,
-    baseUrl = process.env.CORE_COMPONENTS_CDN_ICON_BASE_URL,
-    fallback,
-    onError,
-}) => {
+export const CDNIcon: React.FC<CDNIconProps> = (props) => {
+    const {
+        name,
+        color,
+        dataTestId,
+        className,
+        baseUrl = process.env.CORE_COMPONENTS_CDN_ICON_BASE_URL,
+        fallback,
+        onError,
+    } = normalizeTestId(props);
     const [icon, status] = useIcon(name, baseUrl);
     const isMonoIcon = !name.includes('_color');
 

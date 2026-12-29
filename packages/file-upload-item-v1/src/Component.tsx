@@ -8,7 +8,7 @@ import cn from 'classnames';
 
 import { IconButton } from '@alfalab/core-components-icon-button';
 import { Link } from '@alfalab/core-components-link';
-import { humanFileSize } from '@alfalab/core-components-shared';
+import { humanFileSize, normalizeTestId } from '@alfalab/core-components-shared';
 import { Spinner } from '@alfalab/core-components-spinner';
 import { AlertCircleMIcon } from '@alfalab/icons-glyph/AlertCircleMIcon';
 import { CheckmarkCircleMIcon } from '@alfalab/icons-glyph/CheckmarkCircleMIcon';
@@ -130,29 +130,30 @@ export type FileUploadItemProps = {
     dataTestId?: string;
 };
 
-export const FileUploadItemV1: React.FC<FileUploadItemProps> = ({
-    className,
-    children,
-    id = '0',
-    name = '',
-    size,
-    icon: Icon = fileIcon(name),
-    uploadDate,
-    downloadLink,
-    download,
-    uploadStatus,
-    uploadPercent = 0,
-    error,
-    showDelete,
-    showRestore,
-    onDelete,
-    onDownload,
-    onRestore,
-    disableButtons,
-    multiline = false,
-    target,
-    dataTestId,
-}) => {
+export const FileUploadItemV1: React.FC<FileUploadItemProps> = (props) => {
+    const {
+        className,
+        children,
+        id = '0',
+        name = '',
+        size,
+        icon: Icon = fileIcon(name),
+        uploadDate,
+        downloadLink,
+        download,
+        uploadStatus,
+        uploadPercent = 0,
+        error,
+        showDelete,
+        showRestore,
+        onDelete,
+        onDownload,
+        onRestore,
+        disableButtons,
+        multiline = false,
+        target,
+        dataTestId,
+    } = normalizeTestId(props);
     const handleDownload = (event: MouseEvent<HTMLElement>) => {
         if (onDownload) {
             event.preventDefault();

@@ -3,7 +3,6 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import cn from 'classnames';
 
-import { getDataTestId } from '@alfalab/core-components-shared';
 import { DragMIcon } from '@alfalab/icons-glyph/DragMIcon';
 
 import { type SortableItemProps } from '../../types';
@@ -71,7 +70,7 @@ export const SortableItem: React.FC<SortableItemProps> = ({
                 [styles.dragOverlay]: isDragOverlay,
             })}
             ref={setNodeRef}
-            data-test-id={getDataTestId(dataTestId, `item_${id}`)}
+            data-test-id={dataTestId}
         >
             {controlPosition === 'left' && renderControl()}
 

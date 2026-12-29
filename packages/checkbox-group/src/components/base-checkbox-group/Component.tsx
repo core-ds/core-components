@@ -11,7 +11,7 @@ import React, {
 } from 'react';
 import cn from 'classnames';
 
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 
 import commonStyles from './index.module.css';
 
@@ -92,8 +92,8 @@ export type BaseCheckboxGroupProps = {
 };
 
 export const BaseCheckboxGroup = forwardRef<HTMLDivElement, BaseCheckboxGroupProps>(
-    (
-        {
+    (props, ref) => {
+        const {
             children,
             className,
             direction = 'vertical',
@@ -107,9 +107,7 @@ export const BaseCheckboxGroup = forwardRef<HTMLDivElement, BaseCheckboxGroupPro
             dataTestId,
             disabled = false,
             styles,
-        },
-        ref,
-    ) => {
+        } = normalizeTestId(props);
         const renderCheckbox = (child: ReactElement) => {
             const { name, checked, className: childClassName } = child.props;
 

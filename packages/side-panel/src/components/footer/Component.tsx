@@ -1,7 +1,7 @@
 import React, { type FC, type ReactNode, useContext, useEffect } from 'react';
 import cn from 'classnames';
 
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 
 import { ModalContext } from '../../Context';
 import { ResponsiveContext } from '../../ResponsiveContext';
@@ -41,14 +41,15 @@ export type FooterProps = {
     dataTestId?: string;
 };
 
-export const Footer: FC<FooterProps> = ({
-    children,
-    className,
-    sticky,
-    layout = 'start',
-    gap,
-    dataTestId,
-}) => {
+export const Footer: FC<FooterProps> = (props) => {
+    const {
+        children,
+        className,
+        sticky,
+        layout = 'start',
+        gap,
+        dataTestId,
+    } = normalizeTestId(props);
     const { footerHighlighted, setHasFooter } = useContext(ModalContext);
     const responsiveContext = useContext(ResponsiveContext);
 

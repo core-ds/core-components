@@ -17,7 +17,7 @@ import { arrayMove, SortableContext, verticalListSortingStrategy } from '@dnd-ki
 import cn from 'classnames';
 
 import { Portal } from '@alfalab/core-components-portal';
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 
 import { SortableItem } from './components/item/Components';
 import { type Items, type SortableItemProps, type SortableListProps } from './types';
@@ -53,154 +53,156 @@ const DEFAULT_ANNOUNCEMENTS = {
     },
 };
 
-export const SortableList = forwardRef<HTMLDivElement, SortableListProps>(
-    (
-        {
-            className,
-            itemClassName,
-            itemContentClassName,
-            controlPosition = 'right',
-            controlPadding,
-            items,
-            renderItem,
-            borderRadius,
-            activatorNode = 'cell',
-            view = 'primary',
-            padding,
-            dataTestId,
-            announcements = DEFAULT_ANNOUNCEMENTS,
-            screenReaderInstructions = DEFAULT_INSTRUCTION,
-            onDragStart,
-            onDragEnd,
-            portalProps,
-            dragOverlayProps,
-        },
-        ref,
-    ) => {
-        const [activeId, setActiveId] = React.useState<UniqueIdentifier | null>(null);
-        const sensors = useSensors(
-            useSensor(KeyboardSensor),
-            useSensor(TouchSensor),
-            useSensor(MouseSensor),
-        );
+export const SortableList = forwardRef<HTMLDivElement, SortableListProps>((props, ref) => {
+    const {
+        className,
+        itemClassName,
+        itemContentClassName,
+        controlPosition = 'right',
+        controlPadding,
+        items,
+        renderItem,
+        borderRadius,
+        activatorNode = 'cell',
+        view = 'primary',
+        padding,
+        dataTestId,
+        announcements = DEFAULT_ANNOUNCEMENTS,
+        screenReaderInstructions = DEFAULT_INSTRUCTION,
+        onDragStart,
+        onDragEnd,
+        portalProps,
+        dragOverlayProps,
+    } = normalizeTestId(props);
+    const [activeId, setActiveId] = React.useState<UniqueIdentifier | null>(null);
+    const sensors = useSensors(
+        useSensor(KeyboardSensor),
+        useSensor(TouchSensor),
+        useSensor(MouseSensor),
+    );
 
-        const getPaddingClassName = () => {
-            if (typeof padding === 'object') {
-                return cn(
-                    styles[`padding-top-${padding.top}`],
-                    styles[`padding-right-${padding.right}`],
-                    styles[`padding-bottom-${padding.bottom}`],
-                    styles[`padding-left-${padding.left}`],
-                );
-            }
+    const getPaddingClassName = () => {
+        if (typeof padding === 'object') {
+            return cn(
+                styles[`padding-top-${padding.top}`],
+                styles[`padding-right-${padding.right}`],
+                styles[`padding-bottom-${padding.bottom}`],
+                styles[`padding-left-${padding.left}`],
+            );
+        }
 
-            if (typeof padding === 'number') {
-                return cn(
-                    styles[`padding-top-${padding}`],
-                    styles[`padding-right-${padding}`],
-                    styles[`padding-bottom-${padding}`],
-                    styles[`padding-left-${padding}`],
-                );
-            }
+        if (typeof padding === 'number') {
+            return cn(
+                styles[`padding-top-${padding}`],
+                styles[`padding-right-${padding}`],
+                styles[`padding-bottom-${padding}`],
+                styles[`padding-left-${padding}`],
+            );
+        }
 
-            return undefined;
-        };
+        return undefined;
+    };
 
-        const commonClassName = cn(styles[view], {
-            [styles[`border-radius-${borderRadius}`]]: borderRadius,
-        });
+    const commonClassName = cn(styles[view], {
+        [styles[`border-radius-${borderRadius}`]]: borderRadius,
+    });
 
-        const sortableItemClassName = cn(commonClassName, itemClassName);
+    const sortableItemClassName = cn(commonClassName, itemClassName);
 
-        const handleDragStart = (event: DragStartEvent) => {
-            const { active } = event;
+    const handleDragStart = (event: DragStartEvent) => {
+        const { active } = event;
 
-            setActiveId(active.id);
+        setActiveId(active.id);
 
-            onDragStart?.(event);
-        };
+        onDragStart?.(event);
+    };
 
-        const handleDragEnd = (event: DragEndEvent) => {
-            const { active, over } = event;
+    const handleDragEnd = (event: DragEndEvent) => {
+        const { active, over } = event;
 
-            if (over?.id && active.id !== over.id) {
-                const oldIndex = items.findIndex((item) => item.id === active.id);
-                const newIndex = items.findIndex((item) => item.id === over.id);
+        if (over?.id && active.id !== over.id) {
+            const oldIndex = items.findIndex((item) => item.id === active.id);
+            const newIndex = items.findIndex((item) => item.id === over.id);
 
-                onDragEnd?.(event, arrayMove(items, oldIndex, newIndex));
+            onDragEnd?.(event, arrayMove(items, oldIndex, newIndex));
 
-                return;
-            }
+            return;
+        }
 
-            onDragEnd?.(event, items);
-            setActiveId(null);
-        };
+        onDragEnd?.(event, items);
+        setActiveId(null);
+    };
 
-        const renderSortableItem = (
-            item: Items[number],
-            { children, ...restProps }: Partial<SortableItemProps>,
-        ) => (
-            <SortableItem
-                controlPadding={controlPadding}
-                controlPosition={controlPosition}
-                key={item.id}
-                id={item.id}
-                className={sortableItemClassName}
-                contentClassName={itemContentClassName}
-                activatorNode={activatorNode}
-                disabled={item.disabled}
-                {...restProps}
-            >
-                {renderItem(item)}
-            </SortableItem>
-        );
+    const renderSortableItem = (
+        item: Items[number],
+        { children, ...restProps }: Partial<SortableItemProps>,
+    ) => (
+        <SortableItem
+            controlPadding={controlPadding}
+            controlPosition={controlPosition}
+            key={item.id}
+            id={item.id}
+            className={sortableItemClassName}
+            contentClassName={itemContentClassName}
+            activatorNode={activatorNode}
+            disabled={item.disabled}
+            {...restProps}
+        >
+            {renderItem(item)}
+        </SortableItem>
+    );
 
-        const renderDragOverlay = () => {
-            const activeItem = items.find((item) => item.id === activeId);
+    const renderDragOverlay = () => {
+        const activeItem = items.find((item) => item.id === activeId);
 
-            if (activeItem) {
-                return renderSortableItem(activeItem, { isDragOverlay: true });
-            }
+        if (activeItem) {
+            return renderSortableItem(activeItem, { isDragOverlay: true });
+        }
 
-            return null;
-        };
+        return null;
+    };
 
-        return (
-            <DndContext
-                sensors={sensors}
-                collisionDetection={closestCenter}
-                onDragStart={handleDragStart}
-                onDragEnd={handleDragEnd}
-                modifiers={[restrictToParentElement, restrictToVerticalAxis]}
-                accessibility={{
-                    announcements,
-                    screenReaderInstructions: { draggable: screenReaderInstructions },
-                }}
-            >
-                <SortableContext items={items} strategy={verticalListSortingStrategy}>
-                    <div
-                        ref={ref}
-                        className={cn(
-                            styles.component,
-                            getPaddingClassName(),
-                            commonClassName,
-                            className,
-                        )}
-                        data-test-id={getDataTestId(dataTestId, 'container')}
-                    >
-                        {items.map((item) => renderSortableItem(item, { dataTestId }))}
-                    </div>
-                </SortableContext>
+    return (
+        <DndContext
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragStart={handleDragStart}
+            onDragEnd={handleDragEnd}
+            modifiers={[restrictToParentElement, restrictToVerticalAxis]}
+            accessibility={{
+                announcements,
+                screenReaderInstructions: { draggable: screenReaderInstructions },
+            }}
+        >
+            <SortableContext items={items} strategy={verticalListSortingStrategy}>
+                <div
+                    ref={ref}
+                    className={cn(
+                        styles.component,
+                        getPaddingClassName(),
+                        commonClassName,
+                        className,
+                    )}
+                    data-test-id={getDataTestId(dataTestId, 'container')}
+                >
+                    {items.map((item) =>
+                        renderSortableItem(item, {
+                            dataTestId:
+                                normalizeTestId(item).dataTestId ??
+                                getDataTestId(dataTestId, `item_${item.id}`),
+                        }),
+                    )}
+                </div>
+            </SortableContext>
 
-                <Portal immediateMount={true} {...portalProps}>
-                    <DragOverlay {...dragOverlayProps}>
-                        {activeId ? renderDragOverlay() : null}
-                    </DragOverlay>
-                </Portal>
-            </DndContext>
-        );
-    },
-);
+            <Portal immediateMount={true} {...portalProps}>
+                <DragOverlay {...dragOverlayProps}>
+                    {activeId ? renderDragOverlay() : null}
+                </DragOverlay>
+            </Portal>
+        </DndContext>
+    );
+});
 
 SortableList.displayName = 'SortableList';
 DragOverlay.displayName = 'DragOverlay';

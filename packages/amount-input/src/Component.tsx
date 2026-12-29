@@ -14,7 +14,7 @@ import cn from 'classnames';
 import { Input } from '@alfalab/core-components-input';
 import { Steppers } from '@alfalab/core-components-number-input/shared';
 import { getMinMaxOrDefault } from '@alfalab/core-components-number-input/utils';
-import { isNonNullable } from '@alfalab/core-components-shared';
+import { isNonNullable, normalizeTestId } from '@alfalab/core-components-shared';
 import { SuffixInput } from '@alfalab/core-components-with-suffix';
 import { useLayoutEffect_SAFE_FOR_SSR } from '@alfalab/hooks';
 import { MMSP, THINSP } from '@alfalab/utils';
@@ -57,341 +57,335 @@ const colorsStyles = {
 /**
  * Компонент для ввода денежных значений
  */
-export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(
-    (
-        {
-            view = 'default',
-            defaultValue = null,
-            value: valueFromProps,
-            integerLength = 9,
-            minority = 100,
-            currency = 'RUR',
-            suffix = currency,
-            codeFormat = 'symbolic',
-            placeholder = `0${THINSP}${
-                suffix === currency
-                    ? getCurrencyCodeWithFormat(currency, codeFormat)
-                    : toValueAsString(suffix)
-            }`,
-            integersOnly = false,
-            positiveOnly = true,
-            bold = true,
-            colors = 'default',
-            className,
-            focusedClassName,
-            dataTestId,
-            clear = false,
-            onChange,
-            onClear,
-            onFocus,
-            onBlur,
-            breakpoint,
-            client,
-            transparentMinor = true,
-            inputClassName,
-            label,
-            labelView,
-            stepper,
-            rightAddons,
-            zeroValue,
-            // don't needed, used maskito
-            pattern,
-            ...restProps
-        },
-        ref,
-    ) => {
-        const colorStyles = colorsStyles[colors];
-        const { disabled, readOnly } = restProps;
-        const dispatchInputRejectRef = useRef(false);
-        const [inputRejectPhase, setInputRejectPhase] = useState<number>(2);
-        const inputRef = useRef<HTMLInputElement>(null);
-        const uncontrolled = valueFromProps === undefined;
-        const numberParams = useMemo<NumberParams>(() => {
-            const minusSign = COMPONENT_MINUS_SIGN;
-            const decimalSeparator = COMPONENT_DECIMAL_SEPARATOR;
-            const thousandSeparator = MMSP;
-            const decimalPseudoSeparators = DEFAULT_DECIMAL_SEPARATORS.filter(
-                (char) =>
-                    char !== decimalSeparator && char !== thousandSeparator && char !== minusSign,
-            );
-            const minusPseudoSigns = DEFAULT_MINUS_SIGNS.filter(
-                (char) =>
-                    char !== decimalSeparator && char !== thousandSeparator && char !== minusSign,
-            );
-
-            return {
-                minusSign,
-                decimalSeparator,
-                thousandSeparator,
-                maximumFractionDigits: integersOnly ? 0 : toFractionDigits(minority),
-                decimalPseudoSeparators,
-                minusPseudoSigns,
-            };
-        }, [integersOnly, minority]);
-        const maskitoOptions = useMemo(() => {
-            const handleInputReject = () => {
-                // switching between 0 and 1
-                setInputRejectPhase((prevInputRejectPhase) => Math.abs(prevInputRejectPhase - 1));
-            };
-
-            return maskitoOptionsGenerator(
-                numberParams,
-                positiveOnly,
-                view,
-                toIntegerDigits(integerLength, toFractionDigits(minority)),
-                handleInputReject,
-                zeroValue,
-            );
-        }, [integerLength, minority, numberParams, positiveOnly, view, zeroValue]);
-        const maskitoRef = useMaskito({ options: maskitoOptions });
-        const [numberValue, setNumberValue] = useState(valueFromProps ?? defaultValue);
-        const [inputValue, setInputValue] = useState(() =>
-            isCorrectValue(numberValue, { integerLength, integersOnly, minority })
-                ? stringifyNumber(toDecimalView(numberValue, minority), numberParams)
-                : '',
+export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>((props, ref) => {
+    const {
+        view = 'default',
+        defaultValue = null,
+        value: valueFromProps,
+        integerLength = 9,
+        minority = 100,
+        currency = 'RUR',
+        suffix = currency,
+        codeFormat = 'symbolic',
+        placeholder = `0${THINSP}${
+            suffix === currency
+                ? getCurrencyCodeWithFormat(currency, codeFormat)
+                : toValueAsString(suffix)
+        }`,
+        integersOnly = false,
+        positiveOnly = true,
+        bold = true,
+        colors = 'default',
+        className,
+        focusedClassName,
+        dataTestId,
+        clear = false,
+        onChange,
+        onClear,
+        onFocus,
+        onBlur,
+        breakpoint,
+        client,
+        transparentMinor = true,
+        inputClassName,
+        label,
+        labelView,
+        stepper,
+        rightAddons,
+        zeroValue,
+        // don't needed, used maskito
+        pattern,
+        ...restProps
+    } = normalizeTestId(props);
+    const colorStyles = colorsStyles[colors];
+    const { disabled, readOnly } = restProps;
+    const dispatchInputRejectRef = useRef(false);
+    const [inputRejectPhase, setInputRejectPhase] = useState<number>(2);
+    const inputRef = useRef<HTMLInputElement>(null);
+    const uncontrolled = valueFromProps === undefined;
+    const numberParams = useMemo<NumberParams>(() => {
+        const minusSign = COMPONENT_MINUS_SIGN;
+        const decimalSeparator = COMPONENT_DECIMAL_SEPARATOR;
+        const thousandSeparator = MMSP;
+        const decimalPseudoSeparators = DEFAULT_DECIMAL_SEPARATORS.filter(
+            (char) => char !== decimalSeparator && char !== thousandSeparator && char !== minusSign,
+        );
+        const minusPseudoSigns = DEFAULT_MINUS_SIGNS.filter(
+            (char) => char !== decimalSeparator && char !== thousandSeparator && char !== minusSign,
         );
 
-        // getDerivedStateFromProps
-        if (!uncontrolled) {
-            const valueFromPropsOrNull = valueFromProps ?? null;
+        return {
+            minusSign,
+            decimalSeparator,
+            thousandSeparator,
+            maximumFractionDigits: integersOnly ? 0 : toFractionDigits(minority),
+            decimalPseudoSeparators,
+            minusPseudoSigns,
+        };
+    }, [integersOnly, minority]);
+    const maskitoOptions = useMemo(() => {
+        const handleInputReject = () => {
+            // switching between 0 and 1
+            setInputRejectPhase((prevInputRejectPhase) => Math.abs(prevInputRejectPhase - 1));
+        };
 
-            if (numberValue !== valueFromPropsOrNull) {
-                setNumberValue(valueFromPropsOrNull);
-            }
+        return maskitoOptionsGenerator(
+            numberParams,
+            positiveOnly,
+            view,
+            toIntegerDigits(integerLength, toFractionDigits(minority)),
+            handleInputReject,
+            zeroValue,
+        );
+    }, [integerLength, minority, numberParams, positiveOnly, view, zeroValue]);
+    const maskitoRef = useMaskito({ options: maskitoOptions });
+    const [numberValue, setNumberValue] = useState(valueFromProps ?? defaultValue);
+    const [inputValue, setInputValue] = useState(() =>
+        isCorrectValue(numberValue, { integerLength, integersOnly, minority })
+            ? stringifyNumber(toDecimalView(numberValue, minority), numberParams)
+            : '',
+    );
+
+    // getDerivedStateFromProps
+    if (!uncontrolled) {
+        const valueFromPropsOrNull = valueFromProps ?? null;
+
+        if (numberValue !== valueFromPropsOrNull) {
+            setNumberValue(valueFromPropsOrNull);
         }
+    }
 
-        // this effect watches `inputValue` change
-        useLayoutEffect_SAFE_FOR_SSR(() => {
-            if (
-                isInputValueCorrect(inputValue, numberParams) &&
-                isCorrectValue(numberValue, { integerLength, integersOnly, minority })
-            ) {
-                const numberValueFromInput = fromDecimalView(
-                    parseNumber(inputValue, numberParams),
-                    minority,
+    // this effect watches `inputValue` change
+    useLayoutEffect_SAFE_FOR_SSR(() => {
+        if (
+            isInputValueCorrect(inputValue, numberParams) &&
+            isCorrectValue(numberValue, { integerLength, integersOnly, minority })
+        ) {
+            const numberValueFromInput = fromDecimalView(
+                parseNumber(inputValue, numberParams),
+                minority,
+            );
+
+            // compare strings
+            if (toValueAsString(numberValueFromInput) !== toValueAsString(numberValue)) {
+                const nextInputValue = stringifyNumber(
+                    toDecimalView(numberValue, minority),
+                    numberParams,
                 );
 
-                // compare strings
-                if (toValueAsString(numberValueFromInput) !== toValueAsString(numberValue)) {
-                    const nextInputValue = stringifyNumber(
-                        toDecimalView(numberValue, minority),
-                        numberParams,
-                    );
+                const dispatchInputReject = dispatchInputRejectRef.current;
 
-                    const dispatchInputReject = dispatchInputRejectRef.current;
+                setInputValue(nextInputValue);
 
-                    setInputValue(nextInputValue);
-
-                    if (dispatchInputReject) {
-                        dispatchInputRejectEvent(inputRef.current);
-                    }
+                if (dispatchInputReject) {
+                    dispatchInputRejectEvent(inputRef.current);
                 }
             }
-            dispatchInputRejectRef.current = false;
-        }, [inputValue, integerLength, integersOnly, minority, numberParams, numberValue]);
+        }
+        dispatchInputRejectRef.current = false;
+    }, [inputValue, integerLength, integersOnly, minority, numberParams, numberValue]);
 
-        // this effect watches `numberValue` change
-        useLayoutEffect_SAFE_FOR_SSR(() => {
-            const input = inputRef.current;
-            const isInputActive = !input?.readOnly && input?.matches(':focus');
+    // this effect watches `numberValue` change
+    useLayoutEffect_SAFE_FOR_SSR(() => {
+        const input = inputRef.current;
+        const isInputActive = !input?.readOnly && input?.matches(':focus');
 
-            setInputValue((prevInputValue) => {
-                if (isCorrectValue(numberValue, { integerLength, integersOnly, minority })) {
-                    const nextInputValue = stringifyNumber(
-                        toDecimalView(numberValue, minority),
-                        numberParams,
-                    );
+        setInputValue((prevInputValue) => {
+            if (isCorrectValue(numberValue, { integerLength, integersOnly, minority })) {
+                const nextInputValue = stringifyNumber(
+                    toDecimalView(numberValue, minority),
+                    numberParams,
+                );
 
-                    if (isInputActive) {
-                        if (
-                            isEquivalentInput(nextInputValue, prevInputValue, numberParams) ||
-                            isEquivalentInput(prevInputValue, nextInputValue, numberParams)
-                        ) {
-                            return prevInputValue;
-                        }
-
-                        return nextInputValue;
+                if (isInputActive) {
+                    if (
+                        isEquivalentInput(nextInputValue, prevInputValue, numberParams) ||
+                        isEquivalentInput(prevInputValue, nextInputValue, numberParams)
+                    ) {
+                        return prevInputValue;
                     }
 
-                    return processDecimalPart(nextInputValue, numberParams, view);
+                    return nextInputValue;
                 }
 
-                return '';
-            });
-        }, [integerLength, integersOnly, minority, numberParams, numberValue, view]);
+                return processDecimalPart(nextInputValue, numberParams, view);
+            }
 
-        const numberValueOrZero = useMemo(() => Number(`${numberValue ?? ''}`), [numberValue]);
-        const { min: minStepperValue, max: maxStepperValue } = getMinMaxOrDefault({
-            minProp: stepper?.min,
-            maxProp: stepper?.max,
+            return '';
         });
-        const withStepper = isNonNullable(stepper?.step);
-        const [isFocused, setIsFocused] = useState(false);
-        const { minus, integerPart, decimalSeparator, decimalPart } = toNumberParts(
-            inputValue,
-            numberParams,
-        );
-        const currencyCode = getCurrencyCodeWithFormat(currency, codeFormat);
+    }, [integerLength, integersOnly, minority, numberParams, numberValue, view]);
 
-        const handleChange: ChangeEventHandler<HTMLInputElement> = (event) => {
-            const { value } = event.target;
+    const numberValueOrZero = useMemo(() => Number(`${numberValue ?? ''}`), [numberValue]);
+    const { min: minStepperValue, max: maxStepperValue } = getMinMaxOrDefault({
+        minProp: stepper?.min,
+        maxProp: stepper?.max,
+    });
+    const withStepper = isNonNullable(stepper?.step);
+    const [isFocused, setIsFocused] = useState(false);
+    const { minus, integerPart, decimalSeparator, decimalPart } = toNumberParts(
+        inputValue,
+        numberParams,
+    );
+    const currencyCode = getCurrencyCodeWithFormat(currency, codeFormat);
 
-            dispatchInputRejectRef.current = true;
+    const handleChange: ChangeEventHandler<HTMLInputElement> = (event) => {
+        const { value } = event.target;
 
-            setInputValue(value);
+        dispatchInputRejectRef.current = true;
 
-            if (isInputValueCorrect(value, numberParams)) {
-                const numOrNull = fromDecimalView(parseNumber(value, numberParams), minority);
+        setInputValue(value);
 
-                onChange?.(event, {
-                    value: numOrNull,
-                    valueString: value,
-                });
+        if (isInputValueCorrect(value, numberParams)) {
+            const numOrNull = fromDecimalView(parseNumber(value, numberParams), minority);
 
-                if (uncontrolled) {
-                    setNumberValue(numOrNull);
-                }
-            }
-        };
-
-        const handleFocus: FocusEventHandler<HTMLInputElement> = (event) => {
-            setIsFocused(true);
-            onFocus?.(event);
-        };
-
-        const handleBlur: FocusEventHandler<HTMLInputElement> = (event) => {
-            setIsFocused(false);
-            onBlur?.(event);
-        };
-
-        const handleClear: MouseEventHandler<HTMLButtonElement> = (event) => {
-            onClear?.(event);
+            onChange?.(event, {
+                value: numOrNull,
+                valueString: value,
+            });
 
             if (uncontrolled) {
-                setNumberValue(null);
+                setNumberValue(numOrNull);
             }
-        };
+        }
+    };
 
-        const handleDecrement = () => {
-            if (stepper?.step) {
-                const value = numberValueOrZero - stepper.step;
-                const valueString = stringifyNumber(value, numberParams);
+    const handleFocus: FocusEventHandler<HTMLInputElement> = (event) => {
+        setIsFocused(true);
+        onFocus?.(event);
+    };
 
-                onChange?.(null, {
-                    value,
-                    valueString,
-                });
+    const handleBlur: FocusEventHandler<HTMLInputElement> = (event) => {
+        setIsFocused(false);
+        onBlur?.(event);
+    };
 
-                if (uncontrolled) {
-                    setNumberValue(value);
-                }
+    const handleClear: MouseEventHandler<HTMLButtonElement> = (event) => {
+        onClear?.(event);
+
+        if (uncontrolled) {
+            setNumberValue(null);
+        }
+    };
+
+    const handleDecrement = () => {
+        if (stepper?.step) {
+            const value = numberValueOrZero - stepper.step;
+            const valueString = stringifyNumber(value, numberParams);
+
+            onChange?.(null, {
+                value,
+                valueString,
+            });
+
+            if (uncontrolled) {
+                setNumberValue(value);
             }
-        };
+        }
+    };
 
-        const handleIncrement = () => {
-            if (stepper?.step) {
-                const value = numberValueOrZero + stepper.step;
-                const valueString = stringifyNumber(value, numberParams);
+    const handleIncrement = () => {
+        if (stepper?.step) {
+            const value = numberValueOrZero + stepper.step;
+            const valueString = stringifyNumber(value, numberParams);
 
-                onChange?.(null, {
-                    value,
-                    valueString,
-                });
+            onChange?.(null, {
+                value,
+                valueString,
+            });
 
-                if (uncontrolled) {
-                    setNumberValue(value);
-                }
+            if (uncontrolled) {
+                setNumberValue(value);
             }
-        };
+        }
+    };
 
-        /**
-         * Right addons priority [4] <= [3] <= [2] <= [1] or [0]
-         * [4] - Clear
-         * [3] - Status (error, success)
-         * [2] - Common (info, e.g.)
-         * [1] - Indicators (eye, calendar, chevron, stepper e.g.)
-         * [0] - Lock
-         */
-        const renderRightAddons = () => (
-            <Fragment>
-                {rightAddons}
-                {withStepper && !disabled && !readOnly && (
-                    <Steppers
-                        colors={colors}
-                        dataTestId={dataTestId}
-                        disabled={restProps.disabled}
-                        focused={isFocused && !restProps.disableUserInput}
-                        value={numberValueOrZero}
-                        min={minStepperValue}
-                        max={maxStepperValue}
-                        onIncrement={handleIncrement}
-                        onDecrement={handleDecrement}
-                        size={restProps.size}
-                    />
-                )}
-            </Fragment>
-        );
-
-        return (
-            <div
-                className={cn(styles.container, {
-                    [styles.filled]: Boolean(inputValue),
-                    [styles.focused]: isFocused,
-                })}
-            >
-                <SuffixInput
-                    {...restProps}
-                    Input={Input}
-                    rightAddons={renderRightAddons()}
-                    suffix={
-                        <Fragment>
-                            <span className={styles.suffixMajor}>
-                                {fromNumberParts({ minus, integerPart })}
-                            </span>
-                            <span
-                                className={cn({
-                                    [colorStyles.minorPartAndCurrency]: transparentMinor,
-                                    [colorStyles.disabled]: restProps.disabled,
-                                    [colorStyles.readOnly]: restProps.readOnly,
-                                })}
-                            >
-                                <span className={styles.suffixMinor}>
-                                    {fromNumberParts({ decimalSeparator, decimalPart })}
-                                </span>
-                                <span>
-                                    {`${THINSP}${suffix === currency ? currencyCode : toValueAsString(suffix)}`}
-                                </span>
-                            </span>
-                        </Fragment>
-                    }
-                    suffixContainerClassName={styles.suffixContainer}
-                    clear={clear}
-                    labelView={labelView}
-                    label={label}
-                    placeholder={getVisiblePlaceholder(placeholder, label, labelView)}
-                    value={inputValue}
+    /**
+     * Right addons priority [4] <= [3] <= [2] <= [1] or [0]
+     * [4] - Clear
+     * [3] - Status (error, success)
+     * [2] - Common (info, e.g.)
+     * [1] - Indicators (eye, calendar, chevron, stepper e.g.)
+     * [0] - Lock
+     */
+    const renderRightAddons = () => (
+        <Fragment>
+            {rightAddons}
+            {withStepper && !disabled && !readOnly && (
+                <Steppers
                     colors={colors}
-                    className={cn(styles.component, className)}
-                    focusedClassName={focusedClassName}
-                    inputClassName={cn(styles.input, inputClassName)}
-                    onInput={handleChange}
-                    onClear={handleClear}
-                    onFocus={handleFocus}
-                    onBlur={handleBlur}
-                    inputMode={numberParams.maximumFractionDigits ? 'decimal' : 'numeric'}
                     dataTestId={dataTestId}
-                    ref={mergeRefs([ref, inputRef, maskitoRef])}
-                    breakpoint={breakpoint}
-                    client={client}
-                    fieldClassName={cn(
-                        colorStyles[`inputReject${inputRejectPhase}`],
-                        restProps.fieldClassName,
-                    )}
-                    bold={bold}
+                    disabled={restProps.disabled}
+                    focused={isFocused && !restProps.disableUserInput}
+                    value={numberValueOrZero}
+                    min={minStepperValue}
+                    max={maxStepperValue}
+                    onIncrement={handleIncrement}
+                    onDecrement={handleDecrement}
+                    size={restProps.size}
                 />
-            </div>
-        );
-    },
-);
+            )}
+        </Fragment>
+    );
+
+    return (
+        <div
+            className={cn(styles.container, {
+                [styles.filled]: Boolean(inputValue),
+                [styles.focused]: isFocused,
+            })}
+        >
+            <SuffixInput
+                {...restProps}
+                Input={Input}
+                rightAddons={renderRightAddons()}
+                suffix={
+                    <Fragment>
+                        <span className={styles.suffixMajor}>
+                            {fromNumberParts({ minus, integerPart })}
+                        </span>
+                        <span
+                            className={cn({
+                                [colorStyles.minorPartAndCurrency]: transparentMinor,
+                                [colorStyles.disabled]: restProps.disabled,
+                                [colorStyles.readOnly]: restProps.readOnly,
+                            })}
+                        >
+                            <span className={styles.suffixMinor}>
+                                {fromNumberParts({ decimalSeparator, decimalPart })}
+                            </span>
+                            <span>
+                                {`${THINSP}${suffix === currency ? currencyCode : toValueAsString(suffix)}`}
+                            </span>
+                        </span>
+                    </Fragment>
+                }
+                suffixContainerClassName={styles.suffixContainer}
+                clear={clear}
+                labelView={labelView}
+                label={label}
+                placeholder={getVisiblePlaceholder(placeholder, label, labelView)}
+                value={inputValue}
+                colors={colors}
+                className={cn(styles.component, className)}
+                focusedClassName={focusedClassName}
+                inputClassName={cn(styles.input, inputClassName)}
+                onInput={handleChange}
+                onClear={handleClear}
+                onFocus={handleFocus}
+                onBlur={handleBlur}
+                inputMode={numberParams.maximumFractionDigits ? 'decimal' : 'numeric'}
+                dataTestId={dataTestId}
+                ref={mergeRefs([ref, inputRef, maskitoRef])}
+                breakpoint={breakpoint}
+                client={client}
+                fieldClassName={cn(
+                    colorStyles[`inputReject${inputRejectPhase}`],
+                    restProps.fieldClassName,
+                )}
+                bold={bold}
+            />
+        </div>
+    );
+});
 
 AmountInput.displayName = 'AmountInput';

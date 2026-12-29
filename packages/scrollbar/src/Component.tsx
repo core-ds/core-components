@@ -4,7 +4,11 @@ import cn from 'classnames';
 // eslint-disable-next-line no-restricted-imports
 import throttle from 'lodash.throttle';
 
-import { getElementWindow } from '@alfalab/core-components-shared';
+import {
+    getDirectTestId,
+    getElementWindow,
+    normalizeTestId,
+} from '@alfalab/core-components-shared';
 
 import SimpleBar from './simplebar/simplebar';
 
@@ -18,6 +22,8 @@ const colorStylesMap = {
 };
 
 export type ScrollbarProps = {
+    dataTestId?: string;
+
     /**
      * Оборачиваемый элемент.
      */
@@ -139,186 +145,180 @@ function elementHasAbsPosChild(element: Element) {
     return false;
 }
 
-export const Scrollbar = React.forwardRef<HTMLDivElement, ScrollbarProps>(
-    (
-        {
-            colors = 'default',
-            className,
-            children,
-            scrollableNodeProps = { ref: null },
-            contentNodeProps = { ref: null },
-            autoHide = true,
-            forceVisible = false,
-            autoHideTimeout = 1000,
-            clickOnTrack = true,
-            horizontalAutoStretch = false,
-            widthPropName = 'minWidth',
-            maskProps,
-            verticalBarClassName,
-            horizontalBarClassName,
-            onContentScroll,
-            verticalBarRef,
-            ...htmlAttributes
-        },
-        ref,
-    ) => {
-        const elRef = useRef<HTMLDivElement>(null);
-        const scrollableNodeRef = useRef<HTMLDivElement>(null);
-        const contentNodeRef = useRef<HTMLDivElement>(null);
-        const maskNodeRef = useRef<HTMLDivElement>(null);
-        const [width, setWidth] = useState<number>();
+export const Scrollbar = React.forwardRef<HTMLDivElement, ScrollbarProps>((props, ref) => {
+    const directId = getDirectTestId(props);
+    const {
+        colors = 'default',
+        className,
+        dataTestId,
+        children,
+        scrollableNodeProps = { ref: null },
+        contentNodeProps = { ref: null },
+        autoHide = true,
+        forceVisible = false,
+        autoHideTimeout = 1000,
+        clickOnTrack = true,
+        horizontalAutoStretch = false,
+        widthPropName = 'minWidth',
+        maskProps,
+        verticalBarClassName,
+        horizontalBarClassName,
+        onContentScroll,
+        verticalBarRef,
+        ...htmlAttributes
+    } = normalizeTestId(props);
+    const elRef = useRef<HTMLDivElement>(null);
+    const scrollableNodeRef = useRef<HTMLDivElement>(null);
+    const contentNodeRef = useRef<HTMLDivElement>(null);
+    const maskNodeRef = useRef<HTMLDivElement>(null);
+    const [width, setWidth] = useState<number>();
 
-        const colorStyles = colorStylesMap[colors];
+    const colorStyles = colorStylesMap[colors];
 
-        useEffect(() => {
-            let instance: SimpleBar | null;
+    useEffect(() => {
+        let instance: SimpleBar | null;
 
-            if (elRef.current) {
-                instance = new SimpleBar(elRef.current, {
-                    autoHide,
-                    forceVisible,
-                    clickOnTrack,
-                    classNames,
-                    timeout: autoHideTimeout,
-                    direction: 'ltr',
-                    scrollbarMinSize: 40,
-                    scrollableNode: scrollableNodeRef.current,
-                    contentNode: contentNodeRef.current,
-                });
+        if (elRef.current) {
+            instance = new SimpleBar(elRef.current, {
+                autoHide,
+                forceVisible,
+                clickOnTrack,
+                classNames,
+                timeout: autoHideTimeout,
+                direction: 'ltr',
+                scrollbarMinSize: 40,
+                scrollableNode: scrollableNodeRef.current,
+                contentNode: contentNodeRef.current,
+            });
 
+            if (onContentScroll) {
+                instance.getScrollElement().addEventListener('scroll', onContentScroll);
+            }
+        }
+
+        return () => {
+            if (instance) {
                 if (onContentScroll) {
-                    instance.getScrollElement().addEventListener('scroll', onContentScroll);
+                    instance.getScrollElement().removeEventListener('scroll', onContentScroll);
                 }
+                instance.unMount();
+                instance = null;
             }
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
-            return () => {
-                if (instance) {
-                    if (onContentScroll) {
-                        instance.getScrollElement().removeEventListener('scroll', onContentScroll);
-                    }
-                    instance.unMount();
-                    instance = null;
-                }
-            };
-            // eslint-disable-next-line react-hooks/exhaustive-deps
-        }, []);
+    useEffect(() => {
+        let mutationObserver: MutationObserver | null = null;
+        const contentNode = contentNodeRef.current;
+        const maskNode = maskNodeRef.current;
 
-        useEffect(() => {
-            let mutationObserver: MutationObserver | null = null;
-            const contentNode = contentNodeRef.current;
-            const maskNode = maskNodeRef.current;
+        const setMinWidth = throttle(() => {
+            if (!contentNode?.children.length) return;
 
-            const setMinWidth = throttle(() => {
-                if (!contentNode?.children.length) return;
-
-                if (elementHasAbsPosChild(contentNode)) {
-                    /*
-                     * Измеряем scrollWidth у contentNode, т.к. элементы внутри него позицинированы абсолютно
-                     */
-                    setWidth(Math.ceil(contentNode.scrollWidth));
-                } else {
-                    if (!maskNode) return;
-
-                    const prevMinWidth = maskNode.style.minWidth;
-                    const prevDisplay = contentNode.style.display;
-
-                    /*
-                     * Устанавливаем min-width, чтобы максимально растянуть абсолютно позиционированный элемент.
-                     * Затем контенту устанавливаем display: inline-block, чтобы его ширина была равна ширине содержимого.
-                     */
-                    maskNode.style.minWidth = '4000px';
-                    contentNode.style.display = 'inline-block';
-
-                    const contentRect = contentNode.getBoundingClientRect();
-
-                    setWidth(Math.ceil(contentRect.width));
-
-                    maskNode.style.minWidth = prevMinWidth;
-                    contentNode.style.display = prevDisplay;
-                }
-            }, 200);
-
-            if (horizontalAutoStretch && contentNode) {
-                setMinWidth();
-
-                mutationObserver = new MutationObserver(setMinWidth);
-
-                mutationObserver.observe(contentNode, {
-                    childList: true,
-                    subtree: true,
-                    characterData: true,
-                });
+            if (elementHasAbsPosChild(contentNode)) {
+                /*
+                 * Измеряем scrollWidth у contentNode, т.к. элементы внутри него позицинированы абсолютно
+                 */
+                setWidth(Math.ceil(contentNode.scrollWidth));
             } else {
-                setWidth(undefined);
+                if (!maskNode) return;
+
+                const prevMinWidth = maskNode.style.minWidth;
+                const prevDisplay = contentNode.style.display;
+
+                /*
+                 * Устанавливаем min-width, чтобы максимально растянуть абсолютно позиционированный элемент.
+                 * Затем контенту устанавливаем display: inline-block, чтобы его ширина была равна ширине содержимого.
+                 */
+                maskNode.style.minWidth = '4000px';
+                contentNode.style.display = 'inline-block';
+
+                const contentRect = contentNode.getBoundingClientRect();
+
+                setWidth(Math.ceil(contentRect.width));
+
+                maskNode.style.minWidth = prevMinWidth;
+                contentNode.style.display = prevDisplay;
             }
+        }, 200);
 
-            return () => {
-                setMinWidth.cancel();
-                mutationObserver?.disconnect();
-            };
-        }, [horizontalAutoStretch]);
+        if (horizontalAutoStretch && contentNode) {
+            setMinWidth();
 
-        return (
-            <div
-                {...htmlAttributes}
-                style={{ ...htmlAttributes.style, [widthPropName]: width }}
-                ref={mergeRefs([elRef, ref])}
-                data-simplebar={true}
-                className={cn(styles.component, colorStyles.component, className)}
-            >
-                <div className={classNames.wrapper}>
-                    <div className={classNames.heightAutoObserverWrapperEl}>
-                        <div className={classNames.heightAutoObserverEl} />
-                    </div>
-                    <div
-                        {...maskProps}
-                        className={cn(classNames.mask, maskProps?.className)}
-                        ref={mergeRefs([maskNodeRef, ...(maskProps?.ref ? [maskProps.ref] : [])])}
-                    >
-                        <div className={classNames.offset}>
+            mutationObserver = new MutationObserver(setMinWidth);
+
+            mutationObserver.observe(contentNode, {
+                childList: true,
+                subtree: true,
+                characterData: true,
+            });
+        } else {
+            setWidth(undefined);
+        }
+
+        return () => {
+            setMinWidth.cancel();
+            mutationObserver?.disconnect();
+        };
+    }, [horizontalAutoStretch]);
+
+    return (
+        <div
+            {...htmlAttributes}
+            data-test-id={directId ?? dataTestId}
+            style={{ ...htmlAttributes.style, [widthPropName]: width }}
+            ref={mergeRefs([elRef, ref])}
+            data-simplebar={true}
+            className={cn(styles.component, colorStyles.component, className)}
+        >
+            <div className={classNames.wrapper}>
+                <div className={classNames.heightAutoObserverWrapperEl}>
+                    <div className={classNames.heightAutoObserverEl} />
+                </div>
+                <div
+                    {...maskProps}
+                    className={cn(classNames.mask, maskProps?.className)}
+                    ref={mergeRefs([maskNodeRef, ...(maskProps?.ref ? [maskProps.ref] : [])])}
+                >
+                    <div className={classNames.offset}>
+                        <div
+                            {...scrollableNodeProps}
+                            ref={mergeRefs([
+                                scrollableNodeRef,
+                                ...(scrollableNodeProps.ref ? [scrollableNodeProps.ref] : []),
+                            ])}
+                            className={cn(
+                                classNames.contentWrapper,
+                                scrollableNodeProps?.className,
+                            )}
+                        >
                             <div
-                                {...scrollableNodeProps}
+                                {...contentNodeProps}
                                 ref={mergeRefs([
-                                    scrollableNodeRef,
-                                    ...(scrollableNodeProps.ref ? [scrollableNodeProps.ref] : []),
+                                    contentNodeRef,
+                                    ...(contentNodeProps.ref ? [contentNodeProps.ref] : []),
                                 ])}
-                                className={cn(
-                                    classNames.contentWrapper,
-                                    scrollableNodeProps?.className,
-                                )}
+                                className={cn(classNames.contentEl, contentNodeProps?.className)}
                             >
-                                <div
-                                    {...contentNodeProps}
-                                    ref={mergeRefs([
-                                        contentNodeRef,
-                                        ...(contentNodeProps.ref ? [contentNodeProps.ref] : []),
-                                    ])}
-                                    className={cn(
-                                        classNames.contentEl,
-                                        contentNodeProps?.className,
-                                    )}
-                                >
-                                    {children}
-                                </div>
+                                {children}
                             </div>
                         </div>
                     </div>
-                    <div className={classNames.placeholder} />
                 </div>
-                <div
-                    className={cn(classNames.track, classNames.horizontal, horizontalBarClassName)}
-                >
-                    <div className={classNames.scrollbar} />
-                </div>
-                <div
-                    ref={verticalBarRef}
-                    className={cn(classNames.track, classNames.vertical, verticalBarClassName)}
-                >
-                    <div className={classNames.scrollbar} />
-                </div>
+                <div className={classNames.placeholder} />
             </div>
-        );
-    },
-);
+            <div className={cn(classNames.track, classNames.horizontal, horizontalBarClassName)}>
+                <div className={classNames.scrollbar} />
+            </div>
+            <div
+                ref={verticalBarRef}
+                className={cn(classNames.track, classNames.vertical, verticalBarClassName)}
+            >
+                <div className={classNames.scrollbar} />
+            </div>
+        </div>
+    );
+});
 
 Scrollbar.displayName = 'Scrollbar';

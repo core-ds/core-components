@@ -13,6 +13,7 @@ import cn from 'classnames';
 import { Button, type ButtonProps } from '@alfalab/core-components-button';
 import { KeyboardFocusable } from '@alfalab/core-components-keyboard-focusable';
 import { ProgressBar } from '@alfalab/core-components-progress-bar';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { PaperclipMIcon } from '@alfalab/icons-glyph/PaperclipMIcon';
 import { PaperclipSIcon } from '@alfalab/icons-glyph/PaperclipSIcon';
 import { pluralize } from '@alfalab/utils';
@@ -119,172 +120,168 @@ const SIZE_TO_CLASSNAME_MAP = {
     64: 'size-64',
 };
 
-export const Attach = React.forwardRef<HTMLInputElement, AttachProps>(
-    (
-        {
-            size = 48,
-            accept,
-            buttonContent = 'Выберите файл',
-            buttonProps = {},
-            className,
-            fileClassName,
-            noFileClassName,
-            disabled,
-            dataTestId,
-            id,
-            maxFilenameLength,
-            multiple,
-            noFileText = 'Нет файла',
-            progressBarPercent,
-            defaultValue,
-            value,
-            onChange,
-            onClear,
-            ...restProps
-        },
-        ref,
-    ) => {
-        const uncontrolled = value === undefined;
+export const Attach = React.forwardRef<HTMLInputElement, AttachProps>((props, ref) => {
+    const {
+        size = 48,
+        accept,
+        buttonContent = 'Выберите файл',
+        buttonProps = {},
+        className,
+        fileClassName,
+        noFileClassName,
+        disabled,
+        dataTestId,
+        id,
+        maxFilenameLength,
+        multiple,
+        noFileText = 'Нет файла',
+        progressBarPercent,
+        defaultValue,
+        value,
+        onChange,
+        onClear,
+        ...restProps
+    } = normalizeTestId(props);
+    const uncontrolled = value === undefined;
 
-        const [files, setFiles] = useState(defaultValue || []);
+    const [files, setFiles] = useState(defaultValue || []);
 
-        const inputRef = useRef<HTMLInputElement>(null);
-        const labelRef = useRef<HTMLLabelElement>(null);
-        const buttonRef = useRef<HTMLButtonElement>(null);
+    const inputRef = useRef<HTMLInputElement>(null);
+    const labelRef = useRef<HTMLLabelElement>(null);
+    const buttonRef = useRef<HTMLButtonElement>(null);
 
-        const getDefaultLeftAddon = () => {
-            let IconComponent: React.FC<React.SVGProps<SVGSVGElement>>;
+    const getDefaultLeftAddon = () => {
+        let IconComponent: React.FC<React.SVGProps<SVGSVGElement>>;
 
-            if (['size-40', 'size-32'].includes(SIZE_TO_CLASSNAME_MAP[size])) {
-                IconComponent = PaperclipSIcon;
-            } else {
-                IconComponent = PaperclipMIcon;
-            }
+        if (['size-40', 'size-32'].includes(SIZE_TO_CLASSNAME_MAP[size])) {
+            IconComponent = PaperclipSIcon;
+        } else {
+            IconComponent = PaperclipMIcon;
+        }
 
-            return <IconComponent className={styles.icon} />;
-        };
+        return <IconComponent className={styles.icon} />;
+    };
 
-        const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-            const filesArray = event.target.files ? Array.from(event.target.files) : [];
+    const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const filesArray = event.target.files ? Array.from(event.target.files) : [];
 
-            if (onChange) {
-                onChange(event, { files: filesArray });
-            }
+        if (onChange) {
+            onChange(event, { files: filesArray });
+        }
 
-            if (uncontrolled && event.target.files) {
-                setFiles(filesArray);
-            }
+        if (uncontrolled && event.target.files) {
+            setFiles(filesArray);
+        }
 
-            if (inputRef.current) {
-                inputRef.current.value = '';
-            }
-        };
+        if (inputRef.current) {
+            inputRef.current.value = '';
+        }
+    };
 
-        const handleButtonClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-            if (labelRef.current) {
-                labelRef.current.click();
-            }
-            if (buttonRef.current) {
-                buttonRef.current.focus();
-            }
+    const handleButtonClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+        if (labelRef.current) {
+            labelRef.current.click();
+        }
+        if (buttonRef.current) {
+            buttonRef.current.focus();
+        }
 
-            if (buttonProps.onClick) {
-                buttonProps.onClick(event);
-            }
-        };
+        if (buttonProps.onClick) {
+            buttonProps.onClick(event);
+        }
+    };
 
-        const handleClearClick = (ev: React.MouseEvent<HTMLButtonElement>) => {
-            if (uncontrolled) {
-                setFiles([]);
-            }
+    const handleClearClick = (ev: React.MouseEvent<HTMLButtonElement>) => {
+        if (uncontrolled) {
+            setFiles([]);
+        }
 
-            if (onClear) {
-                onClear(ev);
-            }
-        };
+        if (onClear) {
+            onClear(ev);
+        }
+    };
 
-        const statusTextContent =
-            files.length === 1 ? (
-                truncateFilename(files[0].name, maxFilenameLength)
-            ) : (
-                <abbr className={styles.abbreviation} title={files.map((file) => file.name).join()}>
-                    {files.length} {pluralize(files.length, ...MULTIPLE_TEXTS)}
-                </abbr>
-            );
+    const statusTextContent =
+        files.length === 1 ? (
+            truncateFilename(files[0].name, maxFilenameLength)
+        ) : (
+            <abbr className={styles.abbreviation} title={files.map((file) => file.name).join()}>
+                {files.length} {pluralize(files.length, ...MULTIPLE_TEXTS)}
+            </abbr>
+        );
 
-        useEffect(() => {
-            if (!uncontrolled) {
-                setFiles(value || []);
-            }
-        }, [uncontrolled, value]);
+    useEffect(() => {
+        if (!uncontrolled) {
+            setFiles(value || []);
+        }
+    }, [uncontrolled, value]);
 
-        return (
-            <div
-                className={cn(
-                    styles.component,
-                    styles[SIZE_TO_CLASSNAME_MAP[size]],
-                    {
-                        [styles.disabled]: disabled,
-                    },
-                    className,
-                )}
+    return (
+        <div
+            className={cn(
+                styles.component,
+                styles[SIZE_TO_CLASSNAME_MAP[size]],
+                {
+                    [styles.disabled]: disabled,
+                },
+                className,
+            )}
+        >
+            <Button
+                {...buttonProps}
+                size={size}
+                disabled={disabled}
+                view={buttonProps?.view || 'secondary'}
+                leftAddons={buttonProps?.leftAddons || getDefaultLeftAddon()}
+                onClick={handleButtonClick}
+                ref={buttonRef}
             >
-                <Button
-                    {...buttonProps}
-                    size={size}
+                <span>{buttonContent}</span>
+            </Button>
+            <label className={styles.label} htmlFor={id} ref={labelRef}>
+                <input
+                    {...restProps}
+                    className={styles.control}
+                    accept={accept}
                     disabled={disabled}
-                    view={buttonProps?.view || 'secondary'}
-                    leftAddons={buttonProps?.leftAddons || getDefaultLeftAddon()}
-                    onClick={handleButtonClick}
-                    ref={buttonRef}
-                >
-                    <span>{buttonContent}</span>
-                </Button>
-                <label className={styles.label} htmlFor={id} ref={labelRef}>
-                    <input
-                        {...restProps}
-                        className={styles.control}
-                        accept={accept}
-                        disabled={disabled}
-                        id={id}
-                        multiple={multiple}
-                        tabIndex={-1}
-                        type='file'
-                        onChange={handleInputChange}
-                        ref={mergeRefs([ref, inputRef])}
-                        data-test-id={dataTestId}
-                    />
-                </label>
-                {files && files.length > 0 ? (
-                    <div className={cn(styles.file, fileClassName)}>
-                        <span>{statusTextContent}</span>
-                        <KeyboardFocusable>
-                            {(targetRef, focused) => (
-                                <button
-                                    aria-label='очистить'
-                                    type='button'
-                                    className={cn(styles.clear, {
-                                        [styles.focused]: focused,
-                                    })}
-                                    onClick={handleClearClick}
-                                    ref={targetRef}
-                                />
-                            )}
-                        </KeyboardFocusable>
-                        {progressBarPercent && (
-                            <ProgressBar
-                                className={styles.progressBar}
-                                value={progressBarPercent}
-                                view='positive'
+                    id={id}
+                    multiple={multiple}
+                    tabIndex={-1}
+                    type='file'
+                    onChange={handleInputChange}
+                    ref={mergeRefs([ref, inputRef])}
+                    data-test-id={dataTestId}
+                />
+            </label>
+            {files && files.length > 0 ? (
+                <div className={cn(styles.file, fileClassName)}>
+                    <span>{statusTextContent}</span>
+                    <KeyboardFocusable>
+                        {(targetRef, focused) => (
+                            <button
+                                aria-label='очистить'
+                                type='button'
+                                className={cn(styles.clear, {
+                                    [styles.focused]: focused,
+                                })}
+                                onClick={handleClearClick}
+                                ref={targetRef}
                             />
                         )}
-                    </div>
-                ) : (
-                    <div className={cn(styles.noFile, noFileClassName)}>{noFileText}</div>
-                )}
-            </div>
-        );
-    },
-);
+                    </KeyboardFocusable>
+                    {progressBarPercent && (
+                        <ProgressBar
+                            className={styles.progressBar}
+                            value={progressBarPercent}
+                            view='positive'
+                        />
+                    )}
+                </div>
+            ) : (
+                <div className={cn(styles.noFile, noFileClassName)}>{noFileText}</div>
+            )}
+        </div>
+    );
+});
 
 Attach.displayName = 'Attach';

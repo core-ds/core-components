@@ -1,6 +1,7 @@
 import React from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { AMOUNT_MAJOR_MINOR_PARTS_SEPARATOR, formatAmount } from '@alfalab/utils';
 
 import { trimTrailingZeros } from './utils/trimTrailingZeros';
@@ -11,22 +12,23 @@ import styles from './index.module.css';
 /**
  * Компонент для отображения суммы, согласно следующему гайдлайну:
  */
-export const Amount: React.FC<AmountProps> = ({
-    value,
-    minority,
-    currency,
-    codeFormat = 'symbolic',
-    view = 'default',
-    bold,
-    // eslint-disable-next-line no-nested-ternary
-    fontWeight = bold === 'full' ? 'bold' : bold === 'major' ? { major: 'bold' } : undefined,
-    transparentMinor,
-    rightAddons,
-    showPlus = false,
-    className,
-    trimZero = false,
-    dataTestId,
-}) => {
+export const Amount: React.FC<AmountProps> = (props) => {
+    const {
+        value,
+        minority,
+        currency,
+        codeFormat = 'symbolic',
+        view = 'default',
+        bold,
+        // eslint-disable-next-line no-nested-ternary
+        fontWeight = bold === 'full' ? 'bold' : bold === 'major' ? { major: 'bold' } : undefined,
+        transparentMinor,
+        rightAddons,
+        showPlus = false,
+        className,
+        trimZero = false,
+        dataTestId,
+    } = normalizeTestId(props);
     const { majorPart, minorPart, currencySymbol, currencySeparator } = formatAmount({
         value,
         currency,

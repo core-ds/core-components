@@ -1,7 +1,7 @@
 import React, { forwardRef, type ReactNode, useContext, useEffect } from 'react';
 import cn from 'classnames';
 
-import { getDataTestId } from '@alfalab/core-components-shared';
+import { getDataTestId, normalizeTestId } from '@alfalab/core-components-shared';
 
 import { ModalContext } from '../../Context';
 
@@ -40,7 +40,7 @@ export interface FooterProps {
 }
 
 export const BaseFooter = forwardRef<HTMLDivElement, FooterProps>((props, ref) => {
-    const { children, className, sticky, dataTestId, isHighlighted } = props;
+    const { children, className, sticky, dataTestId, isHighlighted } = normalizeTestId(props);
     const { setHasFooter } = useContext(ModalContext);
 
     useEffect(() => {

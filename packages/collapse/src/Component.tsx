@@ -2,6 +2,7 @@ import React, { forwardRef, useRef, useState } from 'react';
 import cn from 'classnames';
 
 import { Link } from '@alfalab/core-components-link';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import {
     collapseSpring,
     expandSpring,
@@ -80,92 +81,83 @@ export type CollapseProps = {
 
 const spring = { enter: expandSpring, exit: collapseSpring };
 
-export const Collapse = forwardRef<HTMLDivElement, CollapseProps>(
-    (
-        {
-            expanded: expandedFromProps,
-            collapsedLabel,
-            expandedLabel,
-            children,
-            className,
-            expandedContentClassName,
-            id,
-            onTransitionEnd,
-            onExpandedChange,
-            defaultExpanded = false,
-            dataTestId,
-            colors = 'default',
-        },
-        ref,
-    ) => {
-        const expandedInProps = expandedFromProps !== undefined;
-        const contentRef = useRef<HTMLDivElement>(null);
-        const [expanded, setExpanded] = useState(expandedFromProps ?? defaultExpanded);
+export const Collapse = forwardRef<HTMLDivElement, CollapseProps>((props, ref) => {
+    const {
+        expanded: expandedFromProps,
+        collapsedLabel,
+        expandedLabel,
+        children,
+        className,
+        expandedContentClassName,
+        id,
+        onTransitionEnd,
+        onExpandedChange,
+        defaultExpanded = false,
+        dataTestId,
+        colors = 'default',
+    } = normalizeTestId(props);
+    const expandedInProps = expandedFromProps !== undefined;
+    const contentRef = useRef<HTMLDivElement>(null);
+    const [expanded, setExpanded] = useState(expandedFromProps ?? defaultExpanded);
 
-        // getDerivedStateFromProps
-        if (expandedInProps && expanded !== expandedFromProps) {
-            setExpanded(expandedFromProps);
+    // getDerivedStateFromProps
+    if (expandedInProps && expanded !== expandedFromProps) {
+        setExpanded(expandedFromProps);
+    }
+
+    const handleTransitionEnd = () => {
+        if (onTransitionEnd) onTransitionEnd(expanded);
+    };
+
+    const handleExpandedChange = () => {
+        onExpandedChange?.(!expanded);
+
+        if (!expandedInProps) {
+            setExpanded(!expanded);
         }
+    };
 
-        const handleTransitionEnd = () => {
-            if (onTransitionEnd) onTransitionEnd(expanded);
-        };
-
-        const handleExpandedChange = () => {
-            onExpandedChange?.(!expanded);
-
-            if (!expandedInProps) {
-                setExpanded(!expanded);
-            }
-        };
-
-        return (
-            <div
-                ref={ref}
-                className={cn(className, styles.collapse)}
-                id={id}
-                data-test-id={dataTestId}
+    return (
+        <div ref={ref} className={cn(className, styles.collapse)} id={id} data-test-id={dataTestId}>
+            <SpringHeadlessCollapse
+                in={expanded}
+                nodeRef={contentRef}
+                transition={spring}
+                onEntered={handleTransitionEnd}
+                onExited={handleTransitionEnd}
             >
-                <SpringHeadlessCollapse
-                    in={expanded}
-                    nodeRef={contentRef}
-                    transition={spring}
-                    onEntered={handleTransitionEnd}
-                    onExited={handleTransitionEnd}
-                >
-                    {(state) => (
-                        <div
-                            ref={contentRef}
-                            className={cn(expandedContentClassName, {
-                                [styles.expanded]: state === 'entered',
-                                [styles.collapsing]: state === 'exiting' || state === 'entering',
-                                [styles.collapsed]: state === 'exited' || state === 'entered',
-                            })}
-                        >
-                            <div>{children}</div>
-                        </div>
-                    )}
-                </SpringHeadlessCollapse>
-                {(expandedLabel || collapsedLabel) && (
-                    <Link
-                        className={cn({ [styles.expandedLabel]: expanded })}
-                        pseudo={true}
-                        onClick={handleExpandedChange}
-                        colors={colors}
-                        rightAddons={
-                            <ChevronDownSIcon
-                                className={cn(styles.toggleIcon, {
-                                    [styles.rotated]: expanded,
-                                })}
-                            />
-                        }
+                {(state) => (
+                    <div
+                        ref={contentRef}
+                        className={cn(expandedContentClassName, {
+                            [styles.expanded]: state === 'entered',
+                            [styles.collapsing]: state === 'exiting' || state === 'entering',
+                            [styles.collapsed]: state === 'exited' || state === 'entered',
+                        })}
                     >
-                        {expanded ? expandedLabel : collapsedLabel}
-                    </Link>
+                        <div>{children}</div>
+                    </div>
                 )}
-            </div>
-        );
-    },
-);
+            </SpringHeadlessCollapse>
+            {(expandedLabel || collapsedLabel) && (
+                <Link
+                    className={cn({ [styles.expandedLabel]: expanded })}
+                    pseudo={true}
+                    onClick={handleExpandedChange}
+                    colors={colors}
+                    rightAddons={
+                        <ChevronDownSIcon
+                            className={cn(styles.toggleIcon, {
+                                [styles.rotated]: expanded,
+                            })}
+                        />
+                    }
+                >
+                    {expanded ? expandedLabel : collapsedLabel}
+                </Link>
+            )}
+        </div>
+    );
+});
 
 Collapse.displayName = 'Collapse';

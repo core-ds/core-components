@@ -2,6 +2,8 @@ import React, { type FC, useEffect, useMemo, useRef } from 'react';
 import cn from 'classnames';
 import noUiSlider, { type API } from 'nouislider';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
+
 import { useSliderMarkers } from './hooks';
 import { type SliderProps } from './types';
 import { createPipsConfig, updateMarkerClasses } from './utils';
@@ -15,29 +17,30 @@ const SIZE_TO_CLASSNAME_MAP = {
     4: 'size-4',
 };
 
-export const Slider: FC<SliderProps> = ({
-    min = 0,
-    max = 100,
-    step = 1,
-    value = 0,
-    valueTo,
-    disabled,
-    pips,
-    pipsLabel = 'all',
-    behaviour = 'tap',
-    range = { min, max },
-    size = 2,
-    dots = false,
-    dotsSlider = 'step',
-    showPipsDots = false,
-    customDots = [],
-    className,
-    onChange,
-    onStart,
-    onEnd,
-    dataTestId,
-    snap = false,
-}) => {
+export const Slider: FC<SliderProps> = (props) => {
+    const {
+        min = 0,
+        max = 100,
+        step = 1,
+        value = 0,
+        valueTo,
+        disabled,
+        pips,
+        pipsLabel = 'all',
+        behaviour = 'tap',
+        range = { min, max },
+        size = 2,
+        dots = false,
+        dotsSlider = 'step',
+        showPipsDots = false,
+        customDots = [],
+        className,
+        onChange,
+        onStart,
+        onEnd,
+        dataTestId,
+        snap = false,
+    } = normalizeTestId(props);
     const sliderRef = useRef<(HTMLDivElement & { noUiSlider: API }) | null>(null);
     const busyRef = useRef<boolean>(false);
     const hasValueTo = valueTo !== undefined;

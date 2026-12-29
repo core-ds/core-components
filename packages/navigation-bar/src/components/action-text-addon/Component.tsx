@@ -2,6 +2,7 @@ import React from 'react';
 import cn from 'classnames';
 
 import { ButtonMobile } from '@alfalab/core-components-button/mobile';
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { TypographyText } from '@alfalab/core-components-typography';
 
 import styles from './index.module.css';
@@ -33,29 +34,33 @@ export interface ActionTextAddonProps extends React.HTMLAttributes<HTMLButtonEle
     dataTestId?: string;
 }
 
-export const ActionTextAddon: React.FC<ActionTextAddonProps> = ({
-    text = 'Назад',
-    onClick,
-    className,
-    action,
-    dataTestId,
-    ...htmlAttributes
-}) => (
-    <ButtonMobile
-        view='text'
-        size={48}
-        onClick={onClick}
-        aria-label={text}
-        className={cn(styles.component, className)}
-        dataTestId={dataTestId}
-        {...htmlAttributes}
-    >
-        <TypographyText
-            className={styles.text}
-            view='component-primary'
-            weight={action === 'primary' ? 'medium' : 'regular'}
+export const ActionTextAddon: React.FC<ActionTextAddonProps> = (props) => {
+    const {
+        text = 'Назад',
+        onClick,
+        className,
+        action,
+        dataTestId,
+        ...htmlAttributes
+    } = normalizeTestId(props);
+
+    return (
+        <ButtonMobile
+            view='text'
+            size={48}
+            onClick={onClick}
+            aria-label={text}
+            className={cn(styles.component, className)}
+            dataTestId={dataTestId}
+            {...htmlAttributes}
         >
-            {text}
-        </TypographyText>
-    </ButtonMobile>
-);
+            <TypographyText
+                className={styles.text}
+                view='component-primary'
+                weight={action === 'primary' ? 'medium' : 'regular'}
+            >
+                {text}
+            </TypographyText>
+        </ButtonMobile>
+    );
+};

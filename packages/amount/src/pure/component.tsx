@@ -1,6 +1,7 @@
 import React from 'react';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { formatAmount, THINSP } from '@alfalab/utils';
 
 import { type AmountProps } from '../types';
@@ -13,17 +14,18 @@ import styles from './index.module.css';
  *
  * @deprecated Используйте основной компонент. Стилизацию можно настроить через пропсы
  */
-export const PureAmount: React.FC<AmountProps> = ({
-    value,
-    minority,
-    currency,
-    rightAddons,
-    view = 'default',
-    showPlus = false,
-    className,
-    dataTestId,
-    codeFormat = 'symbolic',
-}) => {
+export const PureAmount: React.FC<AmountProps> = (props) => {
+    const {
+        value,
+        minority,
+        currency,
+        rightAddons,
+        view = 'default',
+        showPlus = false,
+        className,
+        dataTestId,
+        codeFormat = 'symbolic',
+    } = normalizeTestId(props);
     const { formatted, currencySymbol } = formatAmount({
         value,
         currency,

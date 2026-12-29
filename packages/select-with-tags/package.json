@@ -19,6 +19,7 @@
         "@alfalab/core-components-mq": "^6.0.10",
         "@alfalab/core-components-popover": "^8.1.7",
         "@alfalab/core-components-select": "^19.2.21",
+        "@alfalab/core-components-shared": "^2.4.0",
         "@alfalab/core-components-tag": "^10.3.3",
         "@alfalab/hooks": "^1.17.0",
         "@alfalab/icons-glyph": "^2.294.0",

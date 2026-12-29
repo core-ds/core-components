@@ -10,6 +10,7 @@ import React, {
 import { ResizeObserver as ResizeObserverPolyfill } from '@juggle/resize-observer';
 import cn from 'classnames';
 
+import { normalizeTestId } from '@alfalab/core-components-shared';
 import { Skeleton } from '@alfalab/core-components-skeleton';
 
 import { type ContextType, SegmentedControlContext } from './context';
@@ -26,21 +27,22 @@ const colorStyles = {
 
 const MAX_SEGMENTS = 5;
 
-export const SegmentedControl: FC<SegmentedControlProps> = ({
-    className,
-    selectedId,
-    onChange,
-    shape = 'rectangular',
-    size = 32,
-    children: defaultChildren,
-    colors = 'default',
-    dataTestId,
-    style,
-    disabled = false,
-    skeleton,
-    view = 'default',
-    segmentWidth = 'equal',
-}) => {
+export const SegmentedControl: FC<SegmentedControlProps> = (props) => {
+    const {
+        className,
+        selectedId,
+        onChange,
+        shape = 'rectangular',
+        size = 32,
+        children: defaultChildren,
+        colors = 'default',
+        dataTestId,
+        style,
+        disabled = false,
+        skeleton,
+        view = 'default',
+        segmentWidth = 'equal',
+    } = normalizeTestId(props);
     const wrapperRef = useRef<HTMLDivElement>(null);
     const innerRef = useRef<HTMLDivElement>(null);
     const selectedBoxRef = useRef<HTMLDivElement>(null);
