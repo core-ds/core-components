@@ -1,4 +1,4 @@
-import React, { type FC, type ReactNode, useCallback, useContext } from 'react';
+import React, { type FC, type ReactNode, useCallback, useContext, useEffect, useRef } from 'react';
 import cn from 'classnames';
 
 import { Spinner } from '@alfalab/core-components-spinner';
@@ -64,10 +64,7 @@ type SlideProps = {
     isActive: boolean;
     image: GalleryImage;
     meta?: ImageMeta;
-    containerAspectRatio: number;
-    imageAspectRatio: number;
     index: number;
-    containerHeight: number;
     slideVisible: boolean;
     fullScreen?: boolean;
 };
@@ -75,23 +72,17 @@ type SlideProps = {
 export const Slide: FC<SlideProps> = ({
     isActive,
     meta,
-    containerAspectRatio,
-    imageAspectRatio,
     image,
     index,
-    containerHeight,
     slideVisible,
     fullScreen,
 }) => {
-    const { view } = useContext(GalleryContext);
+    const { view, setHideNavigation, hideNavigation, getSwiper, singleSlide } =
+        useContext(GalleryContext);
     const { handleLoad, handleLoadError } = useHandleImageViewer();
 
     const broken = Boolean(meta?.broken);
     const small = isSmallImage(meta);
-    const verticalImageFit = !small && containerAspectRatio > imageAspectRatio;
-    const horizontalImageFit = !small && containerAspectRatio <= imageAspectRatio;
-    const imageStyle =
-        fullScreen || !containerHeight ? undefined : { maxHeight: `${containerHeight}px` };
 
     const handleImageRef = useCallback(
         (node: HTMLImageElement | null) => {
@@ -104,6 +95,38 @@ export const Slide: FC<SlideProps> = ({
         },
         [handleLoad, index, meta],
     );
+
+    const swiper = view === 'mobile' && !singleSlide ? getSwiper() : undefined;
+    const tapTimer = useRef<number>();
+
+    const cancelTap = useCallback(() => {
+        window.clearTimeout(tapTimer.current);
+        tapTimer.current = undefined;
+    }, []);
+
+    const handleTap = useCallback(() => {
+        if (tapTimer.current !== undefined) {
+            cancelTap();
+
+            return;
+        }
+
+        tapTimer.current = window.setTimeout(() => {
+            tapTimer.current = undefined;
+            setHideNavigation(!hideNavigation);
+        }, 300);
+    }, [cancelTap, hideNavigation, setHideNavigation]);
+
+    useEffect(() => {
+        if (!slideVisible || broken || isVideo(image.src)) return undefined;
+
+        swiper?.on('tap', handleTap);
+
+        return () => {
+            swiper?.off('tap', handleTap);
+            cancelTap();
+        };
+    }, [swiper, slideVisible, broken, image.src, handleTap, cancelTap]);
 
     if (isVideo(image.src)) {
         return (
@@ -120,24 +143,27 @@ export const Slide: FC<SlideProps> = ({
 
     return (
         <SlideInner active={isActive} broken={broken} loading={!meta}>
-            <img
-                ref={handleImageRef}
-                src={image.src}
-                alt={getImageAlt(image, index)}
-                className={cn({
-                    [styles.smallImage]: small,
-                    [styles.image]: !small && meta,
-                    [styles.mobile]: view === 'mobile',
-                    [styles.fullScreenMedia]: fullScreen,
-                    [styles.verticalImageFit]: verticalImageFit,
-                    [styles.horizontalImageFit]: horizontalImageFit,
-                })}
-                onLoad={(event) => handleLoad(event, index)}
-                onError={() => handleLoadError(index)}
-                style={imageStyle}
-                data-content-area='true'
-                data-test-id={slideVisible ? TestIds.ACTIVE_IMAGE : undefined}
-            />
+            <div
+                aria-hidden={true}
+                onClick={swiper ? undefined : handleTap}
+                className={styles.zoomContainer}
+            >
+                <img
+                    ref={handleImageRef}
+                    src={image.src}
+                    alt={getImageAlt(image, index)}
+                    className={cn('zoomed-slide', {
+                        [styles.smallImage]: small,
+                        [styles.image]: !small && meta,
+                        [styles.mobile]: view === 'mobile',
+                        [styles.fullScreenMedia]: fullScreen,
+                    })}
+                    onLoad={(event) => handleLoad(event, index)}
+                    onError={() => handleLoadError(index)}
+                    data-content-area='true'
+                    data-test-id={slideVisible ? TestIds.ACTIVE_IMAGE : undefined}
+                />
+            </div>
         </SlideInner>
     );
 };

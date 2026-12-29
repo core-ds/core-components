@@ -1,6 +1,6 @@
 import React, { type FC, type KeyboardEventHandler, useCallback, useContext, useMemo } from 'react';
 import cn from 'classnames';
-import { A11y, Controller } from 'swiper/modules';
+import { A11y, Controller, Zoom } from 'swiper/modules';
 import { Swiper, type SwiperProps, SwiperSlide } from 'swiper/react';
 
 import { useFocus } from '@alfalab/hooks';
@@ -28,6 +28,7 @@ export const ImageViewer: FC = () => {
         slidePrev,
         slideNext,
         getCurrentImage,
+        hideNavigation,
     } = useContext(GalleryContext);
 
     const { handleWrapperClick, isMobile, rightArrowRef, leftArrowRef } = useHandleImageViewer();
@@ -65,24 +66,32 @@ export const ImageViewer: FC = () => {
     const swiperProps = useMemo<SwiperProps>(
         () => ({
             slidesPerView: 1,
+            resizeObserver: true,
             effect: 'slide',
             className: cn(styles.swiper, {
                 [styles.hidden]: fullScreen && !isVideo(currentImage?.src),
                 [styles.fullScreenVideo]: fullScreen && isVideo(currentImage?.src),
                 [styles.mobile]: isMobile,
                 [styles.mobileVideo]: isMobile && isVideo(currentImage?.src),
+                [styles.hiddenNavigation]: hideNavigation,
             }),
-            modules: [A11y, Controller],
+            modules: [A11y, Controller, Zoom],
             controller: { control: swiper },
             a11y: {
                 slideRole: 'img',
             },
             initialSlide,
             simulateTouch: false,
-            zoom: { maxRatio: 4, minRatio: 1, toggle: true },
+            zoom: {
+                maxRatio: 4,
+                minRatio: 1,
+                toggle: true,
+                containerClass: styles.zoomContainer,
+                zoomedSlideClass: 'zoomed-slide',
+            },
             onSwiper: setSwiper,
             onSlideChange: handleSlideChange,
-            lazy: { loadPrevNext: true },
+            lazyPreloadPrevNext: 1,
         }),
         [
             fullScreen,
@@ -92,21 +101,18 @@ export const ImageViewer: FC = () => {
             initialSlide,
             setSwiper,
             handleSlideChange,
+            hideNavigation,
         ],
     );
 
     const showControls = !fullScreen && !isMobile && !!images.length;
-
-    const swiperWidth = swiper?.width || 1;
-    const swiperHeight = swiper?.height || swiper?.width || 1;
-
-    const swiperAspectRatio = swiperWidth / swiperHeight;
 
     return (
         <div
             className={cn(styles.component, {
                 [styles.mobile]: isMobile,
                 [styles.mobileVideo]: isMobile && isVideo(currentImage?.src),
+                [styles.hiddenNavigation]: hideNavigation,
             })}
             aria-hidden={true}
             onClick={handleWrapperClick}
@@ -132,15 +138,9 @@ export const ImageViewer: FC = () => {
                 <div className={styles.fullScreenFrame}>
                     <Slide
                         isActive={true}
-                        containerAspectRatio={swiperAspectRatio}
                         image={currentImage}
-                        containerHeight={swiperHeight}
                         meta={imagesMeta[currentSlideIndex]}
                         index={currentSlideIndex}
-                        imageAspectRatio={
-                            (imagesMeta[currentSlideIndex]?.width || 1) /
-                            (imagesMeta[currentSlideIndex]?.height || 1)
-                        }
                         slideVisible={false}
                         fullScreen={true}
                     />
@@ -159,11 +159,6 @@ export const ImageViewer: FC = () => {
                     {images.map((image, index) => {
                         const meta = imagesMeta[index];
 
-                        const imageWidth = meta?.width || 1;
-                        const imageHeight = meta?.height || 1;
-
-                        const imageAspectRatio = imageWidth / imageHeight;
-
                         const slideVisible = index === currentSlideIndex;
 
                         return (
@@ -177,12 +172,9 @@ export const ImageViewer: FC = () => {
                                 {({ isActive }) => (
                                     <Slide
                                         isActive={isActive}
-                                        containerAspectRatio={swiperAspectRatio}
                                         image={image}
-                                        containerHeight={swiperHeight}
                                         meta={meta}
                                         index={index}
-                                        imageAspectRatio={imageAspectRatio}
                                         slideVisible={slideVisible}
                                         fullScreen={fullScreen && isVideo(image.src)}
                                     />
