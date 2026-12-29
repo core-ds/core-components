@@ -1,5 +1,72 @@
 # @alfalab/core-components
 
+## 50.49.0
+
+### Minor Changes
+
+<sup><time>29.12.2026</time></sup>
+
+#### [#2509](https://github.com/core-ds/core-components/pull/2509)
+
+##### Select
+
+- Обновлена анимация появления и скрытия списка опций десктопной версии
+
+<sup><time>29.12.2026</time></sup>
+
+#### [#2507](https://github.com/core-ds/core-components/pull/2507)
+
+##### Switch
+
+- Обновлена анимация переключения
+
+### Patch Changes
+
+<sup><time>29.12.2026</time></sup>
+
+#### [#2513](https://github.com/core-ds/core-components/pull/2513)
+
+##### StatusBadge
+
+- Обновлены иконки StatusBadge в размерах 20, 24, 32 и 40 px. В размере 16 px сохранены прежние иконки.
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-select@19.3.0
+- @alfalab/core-components-switch@6.4.0
+- @alfalab/core-components-status-badge@3.0.4
+- @alfalab/core-components-account-select@1.0.1
+- @alfalab/core-components-custom-picker-button@4.1.35
+- @alfalab/core-components-input-autocomplete@14.0.40
+- @alfalab/core-components-international-phone-input@4.0.40
+- @alfalab/core-components-intl-phone-input@11.0.40
+- @alfalab/core-components-picker-button@13.1.18
+- @alfalab/core-components-select-with-tags@10.1.35
+- @alfalab/core-components-table@4.0.41
+- @alfalab/core-components-input@17.3.2
+- @alfalab/core-components-steps@3.1.5
+- @alfalab/core-components-toast-plate@9.1.14
+- @alfalab/core-components-tabs@10.1.15
+- @alfalab/core-components-amount-input@9.4.8
+- @alfalab/core-components-date-input@6.0.21
+- @alfalab/core-components-date-range-input@5.0.32
+- @alfalab/core-components-date-time-input@6.0.32
+- @alfalab/core-components-masked-input@8.0.22
+- @alfalab/core-components-number-input@4.0.22
+- @alfalab/core-components-password-input@7.0.22
+- @alfalab/core-components-slider-input@11.1.16
+- @alfalab/core-components-textarea@10.2.4
+- @alfalab/core-components-time-input@4.0.21
+- @alfalab/core-components-universal-date-input@4.0.32
+- @alfalab/core-components-with-suffix@6.1.2
+- @alfalab/core-components-notification@9.0.20
+- @alfalab/core-components-toast@8.0.22
+- @alfalab/core-components-calendar-input@12.0.32
+- @alfalab/core-components-calendar-range@9.1.18
+- @alfalab/core-components-bank-card@7.0.23
+- @alfalab/core-components-phone-input@9.0.23
+- @alfalab/core-components-notification-manager@7.0.20
+
 ## 50.48.0
 
 ### Minor Changes

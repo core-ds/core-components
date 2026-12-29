@@ -1,5 +1,13 @@
 # @alfalab/core-components-textarea
 
+## 10.2.4
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.3.2
+
 ## 10.2.3
 
 ### Patch Changes

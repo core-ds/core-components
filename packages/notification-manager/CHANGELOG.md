@@ -1,5 +1,13 @@
 # @alfalab/core-components-notification-manager
 
+## 7.0.20
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-notification@9.0.20
+
 ## 7.0.19
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @alfalab/core-components-input
 
+## 17.3.2
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-status-badge@3.0.4
+
 ## 17.3.1
 
 ### Patch Changes

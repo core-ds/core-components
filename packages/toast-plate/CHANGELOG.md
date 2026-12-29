@@ -1,5 +1,13 @@
 # @alfalab/core-components-toast-plate
 
+## 9.1.14
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-status-badge@3.0.4
+
 ## 9.1.13
 
 ### Patch Changes

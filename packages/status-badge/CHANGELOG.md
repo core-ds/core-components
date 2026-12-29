@@ -1,5 +1,17 @@
 # @alfalab/core-components-status-badge
 
+## 3.0.4
+
+### Patch Changes
+
+<sup><time>29.12.2026</time></sup>
+
+#### [#2513](https://github.com/core-ds/core-components/pull/2513)
+
+##### StatusBadge
+
+- Обновлены иконки StatusBadge в размерах 20, 24, 32 и 40 px. В размере 16 px сохранены прежние иконки.
+
 ## 3.0.3
 
 ### Patch Changes

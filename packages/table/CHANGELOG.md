@@ -1,5 +1,13 @@
 # @alfalab/core-components-table
 
+## 4.0.41
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-select@19.3.0
+
 ## 4.0.40
 
 ### Patch Changes

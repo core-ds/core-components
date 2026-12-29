@@ -1,5 +1,13 @@
 # @alfalab/core-components-masked-input
 
+## 8.0.22
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.3.2
+
 ## 8.0.21
 
 ### Patch Changes
