@@ -1,5 +1,13 @@
 # @alfalab/core-components-bank-card
 
+## 7.0.23
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-masked-input@8.0.22
+
 ## 7.0.22
 
 ### Patch Changes

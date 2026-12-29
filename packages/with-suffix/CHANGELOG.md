@@ -1,5 +1,13 @@
 # @alfalab/core-components-with-suffix
 
+## 6.1.2
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.3.2
+
 ## 6.1.1
 
 ### Patch Changes

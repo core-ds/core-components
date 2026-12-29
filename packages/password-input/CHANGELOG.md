@@ -1,5 +1,13 @@
 # @alfalab/core-components-password-input
 
+## 7.0.22
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-input@17.3.2
+
 ## 7.0.21
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
     "name": "@alfalab/core-components-select",
-    "version": "19.2.21",
+    "version": "19.3.0",
     "description": "Select component",
     "keywords": [],
     "license": "MIT",
@@ -18,7 +18,7 @@
         "@alfalab/core-components-button": "^13.4.0",
         "@alfalab/core-components-checkbox": "^6.5.0",
         "@alfalab/core-components-form-control": "^14.0.13",
-        "@alfalab/core-components-input": "^17.3.1",
+        "@alfalab/core-components-input": "^17.3.2",
         "@alfalab/core-components-modal": "^11.0.26",
         "@alfalab/core-components-mq": "^6.0.10",
         "@alfalab/core-components-popover": "^8.1.7",

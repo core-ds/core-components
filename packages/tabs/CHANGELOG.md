@@ -1,5 +1,13 @@
 # @alfalab/core-components-tabs
 
+## 10.1.15
+
+### Patch Changes
+
+#### Обновлены зависимости
+
+- @alfalab/core-components-picker-button@13.1.18
+
 ## 10.1.14
 
 ### Patch Changes
