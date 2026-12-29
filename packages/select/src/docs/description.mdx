@@ -401,43 +401,37 @@ render(() => {
 Подобное поведение является рекомендуемым и может потребовать кастомизации элементов выпадающего списка и самого поля селекта.
 
 ```jsx live mobileHeight={640}
-const renderOptionWithAmountOnTop = ({ amount, padding, text }) => {
-    return (
-        <GenericWrapper alignItems='center' padding={padding}>
-            <GenericWrapper column>
-                <Typography.Text view='component-primary'>
-                    <Amount
-                        value={amount}
-                        minority={100}
-                        currency='RUR'
-                        view='withZeroMinorPart'
-                        transparentMinor={false}
-                    />
-                </Typography.Text>
-                <Typography.Text color='secondary' view='primary-small'>
-                    {text}
-                </Typography.Text>
-            </GenericWrapper>
-        </GenericWrapper>
-    );
-};
+const renderAmount = (amount) => (
+    <Typography.Text view='component-primary' style={{ display: 'flex' }}>
+        <AmountComponent
+            value={amount}
+            minority={100}
+            currency='RUR'
+            view='withZeroMinorPart'
+            transparentMinor={false}
+        />
+    </Typography.Text>
+);
 
-const renderOption = ({ amount, padding, text }) => (
-    <GenericWrapper alignItems='center' padding={padding}>
-        <GenericWrapper column>
-            <Typography.Text color='secondary' view='primary-small'>
-                {text}
-            </Typography.Text>
-            <Typography.Text view='component-primary'>
-                <Amount
-                    value={amount}
-                    minority={100}
-                    currency='RUR'
-                    view='withZeroMinorPart'
-                    transparentMinor={false}
-                />
-            </Typography.Text>
+const renderCaption = (text) => (
+    <Typography.Text color='secondary' view='primary-small'>
+        {text}
+    </Typography.Text>
+);
+
+const renderOption = ({ amount, text, captionOnTop = false }) => (
+    <GenericWrapper padding={{ top: 12, bottom: 12, left: 12 }}>
+        <GenericWrapper column grow gap={4} padding={{ top: 2, bottom: 2 }}>
+            {captionOnTop && renderCaption(text)}
+            {renderAmount(amount)}
+            {!captionOnTop && renderCaption(text)}
         </GenericWrapper>
+    </GenericWrapper>
+);
+
+const renderFieldAmount = (amount) => (
+    <GenericWrapper column padding={{ top: 2, bottom: 2 }}>
+        {renderAmount(amount)}
     </GenericWrapper>
 );
 
@@ -452,18 +446,14 @@ const DATA = [
     },
 ];
 
-const OPTIONS = DATA.map(({ amount, text }, idx) => ({
+const OPTIONS = DATA.map((item, idx) => ({
     key: idx,
-    content: renderOption({ text, amount, padding: { top: 8, bottom: 8, left: 12 } }),
+    content: renderOption({ ...item, captionOnTop: true }),
 }));
 
-const OPTIONS_WITH_AMOUNT_ON_TOP = DATA.map(({ amount, text }, idx) => ({
+const OPTIONS_WITH_AMOUNT_ON_TOP = DATA.map((item, idx) => ({
     key: idx,
-    content: renderOptionWithAmountOnTop({
-        text,
-        amount,
-        padding: { top: 8, bottom: 8, left: 12 },
-    }),
+    content: renderOption(item),
 }));
 
 render(() => {
@@ -486,15 +476,7 @@ render(() => {
 
                     const { amount } = DATA[selected.key];
 
-                    return (
-                        <Amount
-                            value={amount}
-                            minority={100}
-                            currency='RUR'
-                            view='withZeroMinorPart'
-                            transparentMinor={false}
-                        />
-                    );
+                    return renderFieldAmount(amount);
                 }}
                 onChange={({ selected }) => setSelectedFirst(selected)}
             />
@@ -512,11 +494,12 @@ render(() => {
 
                     const { text, amount } = DATA[selected.key];
 
-                    return renderOption({
-                        text,
-                        amount,
-                        padding: { top: 8, bottom: 8 },
-                    });
+                    return (
+                        <GenericWrapper column padding={{ top: 8, bottom: 8 }}>
+                            {renderCaption(text)}
+                            {renderFieldAmount(amount)}
+                        </GenericWrapper>
+                    );
                 }}
                 onChange={({ selected }) => {
                     setSelectedSecond(selected);
@@ -526,43 +509,37 @@ render(() => {
     );
 });
 //MOBILE
-const renderOptionWithAmountOnTop = ({ amount, padding, text }) => {
-    return (
-        <GenericWrapper alignItems='center' padding={padding}>
-            <GenericWrapper column>
-                <Typography.Text view='component-primary'>
-                    <Amount
-                        value={amount}
-                        minority={100}
-                        currency='RUR'
-                        view='withZeroMinorPart'
-                        transparentMinor={false}
-                    />
-                </Typography.Text>
-                <Typography.Text color='secondary' view='primary-small'>
-                    {text}
-                </Typography.Text>
-            </GenericWrapper>
-        </GenericWrapper>
-    );
-};
+const renderAmount = (amount) => (
+    <Typography.Text view='component-primary' style={{ display: 'flex' }}>
+        <AmountComponent
+            value={amount}
+            minority={100}
+            currency='RUR'
+            view='withZeroMinorPart'
+            transparentMinor={false}
+        />
+    </Typography.Text>
+);
 
-const renderOption = ({ amount, padding, text }) => (
-    <GenericWrapper alignItems='center' padding={padding}>
-        <GenericWrapper column>
-            <Typography.Text color='secondary' view='primary-small'>
-                {text}
-            </Typography.Text>
-            <Typography.Text view='component-primary'>
-                <Amount
-                    value={amount}
-                    minority={100}
-                    currency='RUR'
-                    view='withZeroMinorPart'
-                    transparentMinor={false}
-                />
-            </Typography.Text>
+const renderCaption = (text) => (
+    <Typography.Text color='secondary' view='primary-small'>
+        {text}
+    </Typography.Text>
+);
+
+const renderOption = ({ amount, text, captionOnTop = false }) => (
+    <GenericWrapper padding={{ top: 16, bottom: 16, left: 20 }}>
+        <GenericWrapper column grow gap={4} padding={{ top: 2, bottom: 2 }}>
+            {captionOnTop && renderCaption(text)}
+            {renderAmount(amount)}
+            {!captionOnTop && renderCaption(text)}
         </GenericWrapper>
+    </GenericWrapper>
+);
+
+const renderFieldAmount = (amount) => (
+    <GenericWrapper column padding={{ top: 2, bottom: 2 }}>
+        {renderAmount(amount)}
     </GenericWrapper>
 );
 
@@ -577,18 +554,14 @@ const DATA = [
     },
 ];
 
-const OPTIONS = DATA.map(({ amount, text }, idx) => ({
+const OPTIONS = DATA.map((item, idx) => ({
     key: idx,
-    content: renderOption({ text, amount, padding: { top: 12, bottom: 12, left: 16 } }),
+    content: renderOption({ ...item, captionOnTop: true }),
 }));
 
-const OPTIONS_WITH_AMOUNT_ON_TOP = DATA.map(({ amount, text }, idx) => ({
+const OPTIONS_WITH_AMOUNT_ON_TOP = DATA.map((item, idx) => ({
     key: idx,
-    content: renderOptionWithAmountOnTop({
-        text,
-        amount,
-        padding: { top: 12, bottom: 12, left: 16 },
-    }),
+    content: renderOption(item),
 }));
 
 render(() => {
@@ -611,15 +584,7 @@ render(() => {
 
                     const { amount } = DATA[selected.key];
 
-                    return (
-                        <Amount
-                            value={amount}
-                            minority={100}
-                            currency='RUR'
-                            view='withZeroMinorPart'
-                            transparentMinor={false}
-                        />
-                    );
+                    return renderFieldAmount(amount);
                 }}
             />
             <div style={{ height: 'var(--gap-16)' }} />
@@ -636,11 +601,12 @@ render(() => {
 
                     const { text, amount } = DATA[selected.key];
 
-                    return renderOption({
-                        text,
-                        amount,
-                        padding: { top: 8, bottom: 8 },
-                    });
+                    return (
+                        <GenericWrapper column padding={{ top: 8, bottom: 8 }}>
+                            {renderCaption(text)}
+                            {renderFieldAmount(amount)}
+                        </GenericWrapper>
+                    );
                 }}
             />
         </div>
@@ -692,43 +658,32 @@ render(() => {
         />
     );
 
-    const renderOption = ({ text, amount, icon, iconSize = 48, padding }) => {
-        return (
-            <GenericWrapper alignItems='center' padding={padding}>
-                <GenericWrapper>
-                    <SuperEllipse size={iconSize}>{icon}</SuperEllipse>
-                </GenericWrapper>
-                <Gap size={16} direction='horizontal' />
-                <GenericWrapper>
-                    <GenericWrapper column>
-                        <Typography.Text color='secondary' view='primary-small'>
-                            {text}
-                        </Typography.Text>
-                        <Gap size={2} />
-                        <Typography.Text>
-                            <Amount
-                                value={amount}
-                                minority={100}
-                                currency='RUR'
-                                view='withZeroMinorPart'
-                                transparentMinor={true}
-                            />
-                        </Typography.Text>
-                    </GenericWrapper>
-                </GenericWrapper>
+    const renderAccount = ({ text, amount, icon, inField = false }) => (
+        <GenericWrapper
+            alignItems='center'
+            gap={inField ? 16 : 12}
+            padding={inField ? undefined : { top: 12, bottom: 12, left: 12 }}
+        >
+            <SuperEllipse size={inField ? 40 : 48}>{icon}</SuperEllipse>
+            <GenericWrapper column grow gap={4} padding={{ top: inField ? 0 : 2, bottom: 2 }}>
+                <Typography.Text color='secondary' view='primary-small'>
+                    {text}
+                </Typography.Text>
+                <Typography.Text view='component-primary' style={{ display: 'flex' }}>
+                    <AmountComponent
+                        value={amount}
+                        minority={100}
+                        currency='RUR'
+                        view='withZeroMinorPart'
+                        transparentMinor={true}
+                    />
+                </Typography.Text>
             </GenericWrapper>
-        );
-    };
+        </GenericWrapper>
+    );
 
-    const renderSelected = ({ selected }) => {
-        return selected
-            ? renderOption({
-                  ...selected.value,
-                  padding: undefined,
-                  iconSize: 40,
-              })
-            : undefined;
-    };
+    const renderSelected = ({ selected }) =>
+        selected ? renderAccount({ ...selected.value, inField: true }) : undefined;
 
     const data = [
         {
@@ -737,7 +692,6 @@ render(() => {
                 text: 'Зарплатный счёт',
                 amount: 3405161,
                 icon: <StarMIcon />,
-                padding: { top: 12, bottom: 12, left: 16 },
             },
         },
         {
@@ -746,21 +700,20 @@ render(() => {
                 text: 'Накопительный счёт',
                 amount: 6000024,
                 icon: <SafeBoxMIcon />,
-                padding: { top: 12, bottom: 12, left: 16 },
             },
         },
     ];
 
-    const pureCellOptions = data.map((item) => ({
+    const accountOptions = data.map((item) => ({
         ...item,
-        content: renderOption(item.value),
+        content: renderAccount(item.value),
     }));
 
-    const selectWithPureCell = (
+    const accountSelect = (
         <SelectDesktop
             allowUnselect={true}
             placeholder='Выберите счёт'
-            options={pureCellOptions}
+            options={accountOptions}
             Option={BaseOption}
             size={56}
             valueRenderer={renderSelected}
@@ -772,7 +725,7 @@ render(() => {
         <div style={{ width: document.body.clientWidth < 450 ? '100%' : 320 }}>
             {selectWithHeader}
             <div style={{ height: 'var(--gap-16)' }} />
-            {selectWithPureCell}
+            {accountSelect}
         </div>
     );
 });
@@ -796,43 +749,32 @@ render(() => {
         setSelected(selected);
     };
 
-    const renderOption = ({ text, amount, icon, iconSize = 48, padding }) => {
-        return (
-            <GenericWrapper alignItems='center' padding={padding}>
-                <GenericWrapper>
-                    <SuperEllipse size={iconSize}>{icon}</SuperEllipse>
-                </GenericWrapper>
-                <Gap size={16} direction='horizontal' />
-                <GenericWrapper>
-                    <GenericWrapper column>
-                        <Typography.Text color='secondary' view='primary-small'>
-                            {text}
-                        </Typography.Text>
-                        <Gap size={2} />
-                        <Typography.Text>
-                            <Amount
-                                value={amount}
-                                minority={100}
-                                currency='RUR'
-                                view='withZeroMinorPart'
-                                transparentMinor={true}
-                            />
-                        </Typography.Text>
-                    </GenericWrapper>
-                </GenericWrapper>
+    const renderAccount = ({ text, amount, icon, inField = false }) => (
+        <GenericWrapper
+            alignItems='center'
+            gap={inField ? 16 : 12}
+            padding={inField ? undefined : { top: 16, bottom: 16, left: 20 }}
+        >
+            <SuperEllipse size={inField ? 40 : 48}>{icon}</SuperEllipse>
+            <GenericWrapper column grow gap={4} padding={{ top: inField ? 0 : 2, bottom: 2 }}>
+                <Typography.Text color='secondary' view='primary-small'>
+                    {text}
+                </Typography.Text>
+                <Typography.Text view='component-primary' style={{ display: 'flex' }}>
+                    <AmountComponent
+                        value={amount}
+                        minority={100}
+                        currency='RUR'
+                        view='withZeroMinorPart'
+                        transparentMinor={true}
+                    />
+                </Typography.Text>
             </GenericWrapper>
-        );
-    };
+        </GenericWrapper>
+    );
 
-    const renderSelected = ({ selected }) => {
-        return selected
-            ? renderOption({
-                  ...selected.value,
-                  padding: undefined,
-                  iconSize: 40,
-              })
-            : undefined;
-    };
+    const renderSelected = ({ selected }) =>
+        selected ? renderAccount({ ...selected.value, inField: true }) : undefined;
 
     const data = [
         {
@@ -841,7 +783,6 @@ render(() => {
                 text: 'Зарплатный счёт',
                 amount: 3405161,
                 icon: <StarMIcon />,
-                padding: { top: 12, bottom: 12, left: 16 },
             },
         },
         {
@@ -850,14 +791,13 @@ render(() => {
                 text: 'Накопительный счёт',
                 amount: 6000024,
                 icon: <SafeBoxMIcon />,
-                padding: { top: 12, bottom: 12, left: 16 },
             },
         },
     ];
 
-    const pureCellOptions = data.map((item) => ({
+    const accountOptions = data.map((item) => ({
         ...item,
-        content: renderOption(item.value),
+        content: renderAccount(item.value),
     }));
 
     return (
@@ -882,7 +822,7 @@ render(() => {
             <SelectMobile
                 allowUnselect={true}
                 placeholder='Выберите счёт'
-                options={pureCellOptions}
+                options={accountOptions}
                 Option={BaseOption}
                 size={56}
                 valueRenderer={renderSelected}
