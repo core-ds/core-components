@@ -1986,6 +1986,7 @@ __metadata:
   resolution: "@alfalab/core-components-status-badge@workspace:packages/status-badge"
   dependencies:
     "@alfalab/icons-glyph": "npm:^2.294.0"
+    "@alfalab/icons-glyph-26": "npm:^1.43.1"
     classnames: "npm:^2.5.1"
     tslib: "npm:^2.4.0"
   peerDependencies:
@@ -2537,13 +2538,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@alfalab/icons-glyph-26@npm:^1.33.0":
-  version: 1.33.0
-  resolution: "@alfalab/icons-glyph-26@npm:1.33.0"
+"@alfalab/icons-glyph-26@npm:^1.33.0, @alfalab/icons-glyph-26@npm:^1.43.1":
+  version: 1.43.1
+  resolution: "@alfalab/icons-glyph-26@npm:1.43.1"
   peerDependencies:
     react: ^16.9.0 || ^17.0.1 || ^18.0.0 || ^19.0.0
     react-dom: ^16.9.0 || ^17.0.1 || ^18.0.0 || ^19.0.0
-  checksum: 10c0/0b1808be3d29023adc312d4d8dff37effa22af8f6f2d9e31d4d83703014831d2c840d49b34fd434319b336ff3d27fce70629652b0dc3d9b59678acf114a0ac10
+  checksum: 10c0/9701016220aaaff1b87e13def44f4fc979b50b34b43cb859486b0fe0ee2b1758b3443eedfb67fd67c7a6511ea3ac01803e14873d2c3b33d69ac37b87a4859be5
   languageName: node
   linkType: hard
 

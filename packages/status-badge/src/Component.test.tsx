@@ -27,6 +27,18 @@ describe('Badge', () => {
         }
     });
 
+    it.each([
+        [16, 16],
+        [20, 20],
+        [24, 24],
+        [32, 24],
+        [40, 24],
+    ] as const)('should use the correct SVG viewBox for size %i', (size, iconSize) => {
+        render(<StatusBadge view='negative-block' size={size} />);
+
+        expect(screen.getByRole('img')).toHaveAttribute('viewBox', `0 0 ${iconSize} ${iconSize}`);
+    });
+
     it('should set `data-test-id` attribute', () => {
         const dataTestId = 'test-id';
         const { getByTestId } = render(
