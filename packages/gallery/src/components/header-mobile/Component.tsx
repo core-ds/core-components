@@ -18,6 +18,8 @@ export const HeaderMobile = () => {
         getCurrentImageMeta,
         hideNavigation,
         customButton,
+        showCounter,
+        inverted,
     } = useContext(GalleryContext);
 
     const currentImage = getCurrentImage();
@@ -91,15 +93,19 @@ export const HeaderMobile = () => {
                 [styles.hide]: hideNavigation,
             })}
         >
-            <Buttons.BackArrow onClick={onClose} />
-            <TypographyText
-                className={styles.description}
-                tag='div'
-                view='component-primary'
-                color='static-primary-light'
-            >
-                {description}
-            </TypographyText>
+            <div className={styles.leftControls}>
+                <Buttons.BackArrow onClick={onClose} />
+                {showCounter && description && (
+                    <TypographyText
+                        className={styles.description}
+                        tag='div'
+                        view='component-primary'
+                        color={inverted ? 'static-primary-dark' : 'static-primary-light'}
+                    >
+                        {description}
+                    </TypographyText>
+                )}
+            </div>
             <div className={styles.rightButtons}>
                 {customButton && (
                     <Buttons.CustomButton {...customButton} dataTestId={TestIds.CUSTOM_BUTTON} />

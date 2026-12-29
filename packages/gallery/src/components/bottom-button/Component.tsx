@@ -19,7 +19,7 @@ export const BottomButton = ({ onClick, className, bottomButton }: Props) => {
     const timer = useRef<ReturnType<typeof setTimeout>>();
 
     const [visible, setVisible] = useState<boolean>(false);
-    const { currentSlideIndex, getSwiper, singleSlide } = useContext(GalleryContext);
+    const { currentSlideIndex, getSwiper, singleSlide, inverted } = useContext(GalleryContext);
 
     useEffect(() => {
         const swiper = getSwiper();
@@ -44,7 +44,9 @@ export const BottomButton = ({ onClick, className, bottomButton }: Props) => {
             )}
             onClick={onClick}
         >
-            <Typography.Text color='static-primary-light'>{bottomButton.text}</Typography.Text>
+            <Typography.Text color={inverted ? 'static-primary-dark' : 'static-primary-light'}>
+                {bottomButton.text}
+            </Typography.Text>
         </Button>
     );
 };

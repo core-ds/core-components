@@ -4,7 +4,6 @@ import {
     useCallback,
     useContext,
     useEffect,
-    useRef,
 } from 'react';
 import elementClosest from 'element-closest';
 
@@ -14,9 +13,6 @@ import styles from './index.module.css';
 
 export const useHandleImageViewer = () => {
     const { view, onClose, setImageMeta } = useContext(GalleryContext);
-
-    const leftArrowRef = useRef<HTMLDivElement>(null);
-    const rightArrowRef = useRef<HTMLDivElement>(null);
 
     const isMobile = view === 'mobile';
 
@@ -36,16 +32,12 @@ export const useHandleImageViewer = () => {
         (event) => {
             const eventTarget = event.target as HTMLElement;
 
-            const isArrow =
-                leftArrowRef.current?.contains(eventTarget) ||
-                rightArrowRef.current?.contains(eventTarget);
-
             const isPlaceholder = Boolean(eventTarget.closest(`.${styles.placeholder}`));
 
             const isContentArea = Boolean(eventTarget.closest('[data-content-area]'));
 
             // Закрываем галерею только при клике вне элементов контента и только на desktop
-            if (!isPlaceholder && !isArrow && !isContentArea && !isMobile) {
+            if (!isPlaceholder && !isContentArea && !isMobile) {
                 onClose();
             }
         },
@@ -61,7 +53,5 @@ export const useHandleImageViewer = () => {
         handleLoadError,
         handleWrapperClick,
         isMobile,
-        leftArrowRef,
-        rightArrowRef,
     };
 };

@@ -1,4 +1,5 @@
 @import '@alfalab/core-components-vars/src/index.css';
+@import '@alfalab/core-components-vars/src/colors-monochrome.css';
 @import '@alfalab/core-components-vars/src/safe-area.css';
 
 .container {
@@ -11,7 +12,7 @@
     height: 100%;
     height: 100dvh;
     width: 100%;
-    background-color: var(--color-static-neutral-0-inverted);
+    background-color: var(--color-light-neutral-0-inverted);
     padding-top: var(--sat);
     padding-bottom: var(--sab);
 
@@ -20,11 +21,34 @@
     }
 }
 
+.container[data-gallery-inverted] {
+    background-color: var(--color-static-neutral-0);
+}
+
+.container[data-gallery-transparent='true'] {
+    background-color: transparent;
+}
+
+.transparentBackdrop {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-color: var(--color-light-monochrome-black-72);
+    backdrop-filter: blur(40px);
+
+    &.invertedBackdrop {
+        background-color: var(--color-light-monochrome-white-64);
+    }
+}
+
 .modal {
     flex-grow: 1;
     width: 100vw;
     height: 100vh;
     height: 100dvh;
+}
+
+.modal.modal {
     background: transparent;
 }
 
@@ -49,7 +73,6 @@
 .bottomButton {
     width: calc(100% - var(--gap-32));
     margin: var(--gap-16);
-    background-color: var(--color-static-neutral-translucent-500-inverted);
 }
 
 .subtitles {

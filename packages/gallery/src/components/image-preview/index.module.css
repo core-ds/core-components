@@ -91,3 +91,15 @@
         border-radius: var(--border-radius-8);
     }
 }
+
+[data-gallery-inverted] .loading {
+    background-color: var(--color-static-neutral-100);
+}
+
+[data-gallery-inverted] .loading .active {
+    background-color: var(--color-static-neutral-translucent-100);
+}
+
+[data-gallery-inverted] .brokenImageWrapper {
+    background-color: var(--color-static-neutral-translucent-100);
+}

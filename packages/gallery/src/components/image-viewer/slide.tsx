@@ -38,13 +38,13 @@ const SlideInner: FC<SlideInnerProps> = ({ children, broken, loading, isVideoVie
                         fillRule='evenodd'
                         clipRule='evenodd'
                         d={NoImagePaths.baseImage}
-                        fill='#89898A'
+                        fill='currentColor'
                     />
-                    <path d={NoImagePaths.triangleImage} fill='#89898A' />
+                    <path d={NoImagePaths.triangleImage} fill='currentColor' />
                 </svg>
             </div>
 
-            <TypographyText view='primary-small' color='static-secondary-light'>
+            <TypographyText className={styles.brokenImgText} view='primary-small'>
                 Не удалось загрузить {isVideoView ? 'видео' : 'изображение'}
             </TypographyText>
         </div>

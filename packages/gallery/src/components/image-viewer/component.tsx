@@ -1,22 +1,22 @@
-import React, { type FC, type KeyboardEventHandler, useCallback, useContext, useMemo } from 'react';
+import React, { type FC, useCallback, useContext, useMemo } from 'react';
 import cn from 'classnames';
 import { A11y, Controller } from 'swiper/modules';
 import { Swiper, type SwiperProps, SwiperSlide } from 'swiper/react';
 
-import { useFocus } from '@alfalab/hooks';
-import { ChevronBackHeavyMIcon } from '@alfalab/icons-glyph/ChevronBackHeavyMIcon';
-import { ChevronForwardHeavyMIcon } from '@alfalab/icons-glyph/ChevronForwardHeavyMIcon';
+import { ArrowLeftLine24Icon } from '@alfalab/icons-glyph-26/ArrowLeftLine24Icon';
+import { ArrowRightLine24Icon } from '@alfalab/icons-glyph-26/ArrowRightLine24Icon';
 
 import { GalleryContext } from '../../context';
 import { getImageKey, isVideo, TestIds } from '../../utils';
+import { GalleryIconButton } from '../buttons';
 
-import { useHandleImageViewer } from './hooks';
 import { Slide } from './slide';
 
 import styles from './index.module.css';
 
 export const ImageViewer: FC = () => {
     const {
+        view,
         images,
         imagesMeta,
         fullScreen,
@@ -30,10 +30,7 @@ export const ImageViewer: FC = () => {
         getCurrentImage,
     } = useContext(GalleryContext);
 
-    const { handleWrapperClick, isMobile, rightArrowRef, leftArrowRef } = useHandleImageViewer();
-
-    const [leftArrowFocused] = useFocus(leftArrowRef, 'keyboard');
-    const [rightArrowFocused] = useFocus(rightArrowRef, 'keyboard');
+    const isMobile = view === 'mobile';
 
     const swiper = getSwiper();
     const currentImage = getCurrentImage();
@@ -42,29 +39,10 @@ export const ImageViewer: FC = () => {
         setCurrentSlideIndex?.(swiper?.activeIndex ?? initialSlide);
     }, [setCurrentSlideIndex, swiper, initialSlide]);
 
-    const handlePrevClick = () => {
-        slidePrev();
-    };
-
-    const handleNextClick = () => {
-        slideNext();
-    };
-
-    const handleArrowLeftKeyDown: KeyboardEventHandler = (event) => {
-        if (event.key === 'Enter') {
-            slidePrev();
-        }
-    };
-
-    const handleArrowRightKeyDown: KeyboardEventHandler = (event) => {
-        if (event.key === 'Enter') {
-            slideNext();
-        }
-    };
-
     const swiperProps = useMemo<SwiperProps>(
         () => ({
             slidesPerView: 1,
+            spaceBetween: 1,
             effect: 'slide',
             className: cn(styles.swiper, {
                 [styles.hidden]: fullScreen && !isVideo(currentImage?.src),
@@ -108,28 +86,19 @@ export const ImageViewer: FC = () => {
                 [styles.mobile]: isMobile,
                 [styles.mobileVideo]: isMobile && isVideo(currentImage?.src),
             })}
-            aria-hidden={true}
-            onClick={handleWrapperClick}
         >
             {showControls && (
-                <div
-                    className={cn(styles.arrow, {
-                        [styles.focused]: leftArrowFocused,
-                    })}
-                    onClick={handlePrevClick}
-                    role='button'
-                    onKeyDown={handleArrowLeftKeyDown}
-                    tabIndex={0}
-                    ref={leftArrowRef}
+                <GalleryIconButton
+                    navigation={true}
+                    icon={ArrowLeftLine24Icon}
+                    onClick={slidePrev}
                     aria-label='Предыдущее изображение'
-                    data-test-id={TestIds.PREV_SLIDE_BUTTON}
-                >
-                    <ChevronBackHeavyMIcon />
-                </div>
+                    dataTestId={TestIds.PREV_SLIDE_BUTTON}
+                />
             )}
 
             {fullScreen && currentImage && !isVideo(currentImage.src) && (
-                <div className={styles.fullScreenFrame}>
+                <div aria-hidden={true} className={styles.fullScreenFrame}>
                     <Slide
                         isActive={true}
                         containerAspectRatio={swiperAspectRatio}
@@ -148,6 +117,7 @@ export const ImageViewer: FC = () => {
             )}
 
             <div
+                aria-hidden={true}
                 className={cn(styles.swiperFrame, {
                     [styles.mobile]: isMobile,
                     [styles.mobileVideo]: isMobile && isVideo(currentImage?.src),
@@ -194,20 +164,13 @@ export const ImageViewer: FC = () => {
             </div>
 
             {showControls && (
-                <div
-                    className={cn(styles.arrow, {
-                        [styles.focused]: rightArrowFocused,
-                    })}
-                    onClick={handleNextClick}
-                    role='button'
-                    onKeyDown={handleArrowRightKeyDown}
-                    tabIndex={0}
-                    ref={rightArrowRef}
+                <GalleryIconButton
+                    navigation={true}
+                    icon={ArrowRightLine24Icon}
+                    onClick={slideNext}
                     aria-label='Следующее изображение'
-                    data-test-id={TestIds.NEXT_SLIDE_BUTTON}
-                >
-                    <ChevronForwardHeavyMIcon />
-                </div>
+                    dataTestId={TestIds.NEXT_SLIDE_BUTTON}
+                />
             )}
         </div>
     );

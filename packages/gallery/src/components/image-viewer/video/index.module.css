@@ -41,7 +41,8 @@
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 1;
-    color: green;
+    border-radius: var(--border-radius-circle);
+    backdrop-filter: blur(80px);
 }
 
 .icon {
@@ -57,4 +58,8 @@
     bottom: 48px;
     left: 32px;
     right: 32px;
+}
+
+[data-gallery-inverted] .videoWrapper.loading {
+    background-color: var(--color-static-neutral-translucent-100);
 }

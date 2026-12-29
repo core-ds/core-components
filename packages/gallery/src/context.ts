@@ -5,6 +5,9 @@ import { type GalleryCustomButton, type GalleryImage, type ImageMeta } from './t
 
 export type GalleryContext = {
     view: 'desktop' | 'mobile';
+    inverted: boolean;
+    showTitle: boolean;
+    showCounter: boolean;
     singleSlide: boolean;
     currentSlideIndex: number;
     images: GalleryImage[];
@@ -36,6 +39,9 @@ const mockFn = () => undefined;
 // eslint-disable-next-line @typescript-eslint/no-redeclare
 export const GalleryContext = createContext<GalleryContext>({
     view: 'desktop',
+    inverted: false,
+    showTitle: true,
+    showCounter: true,
     singleSlide: false,
     currentSlideIndex: 0,
     images: [],

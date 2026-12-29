@@ -10,8 +10,15 @@ import * as Buttons from '../buttons';
 import styles from './index.module.css';
 
 export const InfoBar = () => {
-    const { getCurrentImage, mutedVideo, setMutedVideo, playingVideo, setPlayingVideo } =
-        useContext(GalleryContext);
+    const {
+        getCurrentImage,
+        mutedVideo,
+        setMutedVideo,
+        playingVideo,
+        setPlayingVideo,
+        showTitle,
+        inverted,
+    } = useContext(GalleryContext);
 
     const image = getCurrentImage();
 
@@ -30,6 +37,17 @@ export const InfoBar = () => {
         setPlayingVideo(!playingVideo);
     }, [playingVideo, setPlayingVideo]);
 
+    const title = showTitle && (
+        <TypographyText
+            className={styles.description}
+            tag='div'
+            view='component-primary'
+            color={inverted ? 'static-primary-dark' : 'static-primary-light'}
+        >
+            {image?.name}
+        </TypographyText>
+    );
+
     return isVideo(image?.src) ? (
         <section className={cn(styles.infoWrapper, styles.video)}>
             {playingVideo ? (
@@ -37,14 +55,7 @@ export const InfoBar = () => {
             ) : (
                 <Buttons.Play onClick={handlePlayVideo} />
             )}
-            <TypographyText
-                className={styles.description}
-                tag='div'
-                view='component-primary'
-                color='static-primary-light'
-            >
-                {image?.name}
-            </TypographyText>
+            {title}
             {mutedVideo ? (
                 <Buttons.UnmuteVideo onClick={handleMuteVideo} />
             ) : (
@@ -52,15 +63,6 @@ export const InfoBar = () => {
             )}
         </section>
     ) : (
-        <section className={styles.infoWrapper}>
-            <TypographyText
-                className={styles.description}
-                tag='div'
-                view='component-primary'
-                color='static-primary-light'
-            >
-                {image?.name}
-            </TypographyText>
-        </section>
+        <section className={styles.infoWrapper}>{title}</section>
     );
 };

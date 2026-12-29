@@ -20,6 +20,11 @@
     display: inline-flex;
 }
 
+.filenameTail {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
 .description {
     display: inline;
     text-overflow: ellipsis;

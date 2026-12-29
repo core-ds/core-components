@@ -20,6 +20,8 @@ export const Header: FC = () => {
         mutedVideo,
         setMutedVideo,
         customButton,
+        showTitle,
+        showCounter,
     } = useContext(GalleryContext);
 
     const currentImage = getCurrentImage();
@@ -53,9 +55,11 @@ export const Header: FC = () => {
     }, [fullScreen]);
 
     const canDownload = currentImage?.canDownload ?? true;
-    const filename = currentImage?.name || '';
+    const filename = showTitle ? currentImage?.name || '' : undefined;
     const description =
-        singleSlide || !images.length ? '' : `${currentSlideIndex + 1} из ${images.length}`;
+        showCounter && !singleSlide && images.length
+            ? `${currentSlideIndex + 1} из ${images.length}`
+            : undefined;
 
     const showFullScreenButton = !isSmallImage(meta) && !meta?.broken;
     const showDownloadButton = !meta?.broken && canDownload;
