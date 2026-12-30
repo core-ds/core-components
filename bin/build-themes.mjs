@@ -1,3 +1,4 @@
+import { toPlatformPath } from '@actions/core';
 import handlebars from 'handlebars';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -8,7 +9,10 @@ import postcssImport from 'postcss-import';
 import postcssMixins from 'postcss-mixins';
 import { glob } from 'tinyglobby';
 
+import postcssMixinToRoot from '../tools/postcss/postcss-mixin-to-root.cjs';
 import { resolveInternal } from '../tools/resolve-internal.cjs';
+
+import { buildExtendedDark } from './build-extended-dark.cjs';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -18,25 +22,9 @@ const renderStyles = handlebars.compile(
 );
 
 /**
- * @returns {import('postcss').AcceptedPlugin}
+ * @type {import('postcss').PluginCreator<{ files?: string[] }>}
  */
-const postcssMixinToRoot = () => ({
-    postcssPlugin: 'postcss-mixin-to-root',
-    Once(root, { Rule }) {
-        root.walkAtRules('define-mixin', (atRule) => {
-            atRule.replaceWith(
-                new Rule({ selector: ':root', raws: atRule.raws, nodes: atRule.nodes }),
-            );
-        });
-    },
-});
-
-/**
- * @param {Object} options
- * @param {string[]} options.files
- * @returns {import('postcss').AcceptedPlugin}
- */
-const postcssAddImports = ({ files }) => ({
+const postcssAddImports = ({ files = [] } = {}) => ({
     postcssPlugin: 'postcss-add-imports',
     Once(root, { AtRule }) {
         root.prepend(
@@ -44,6 +32,8 @@ const postcssAddImports = ({ files }) => ({
         );
     },
 });
+
+postcssAddImports.postcss = true;
 
 /**
  * @param {string} cssFile
@@ -95,11 +85,9 @@ const processRootTheme = async (cssFile) => {
         postcssAddImports({ files: getImports() }),
         // меняем миксин на :root
         postcssMixinToRoot(),
-        postcssImport({}),
-        postcssMixins({}),
-        postcssColorMod({
-            unresolved: 'throw',
-        }),
+        postcssImport(),
+        postcssMixins(),
+        postcssColorMod({ unresolved: 'throw' }),
     ]).process(content, { from: cssFile });
 
     return result.css;
@@ -117,22 +105,28 @@ async function main() {
         for (const cssFile of cssFiles) {
             const componentName = path.basename(path.dirname(cssFile));
 
-            await fs.mkdir(`dist/${componentName}`, { recursive: true });
+            await fs.mkdir(toPlatformPath(`dist/${componentName}`), { recursive: true });
 
             const content = await processComponentTheme(cssFile);
 
-            await fs.writeFile(`dist/${componentName}/${themeName}.css`, content, {
+            await fs.writeFile(toPlatformPath(`dist/${componentName}/${themeName}.css`), content, {
                 encoding: 'utf8',
             });
         }
 
         const content = await processRootTheme(themeFile);
 
-        await fs.writeFile(`dist/${themeName}.css`, content, { encoding: 'utf8' });
-        await fs.writeFile(`src/${themeName}.ts`, renderStyles({ styles: content }), {
-            encoding: 'utf8',
-        });
+        await fs.writeFile(toPlatformPath(`dist/${themeName}.css`), content, { encoding: 'utf8' });
+        await fs.writeFile(
+            toPlatformPath(`src/${themeName}.ts`),
+            renderStyles({ styles: content }),
+            { encoding: 'utf8' },
+        );
     }
+
+    const result = await buildExtendedDark(toPlatformPath('src/extended-dark.css'));
+
+    await fs.writeFile(toPlatformPath('dist/extended-dark.css'), result.css, { encoding: 'utf8' });
 }
 
 await main();

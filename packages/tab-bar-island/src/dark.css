@@ -1,9 +1,6 @@
-:root {
-    /* vars */
-    --color-static-monochrome-white-2: rgba(255, 255, 255, 0.02);
-    --color-static-monochrome-white-8: rgba(255, 255, 255, 0.08);
-    --color-static-monochrome-white-10: rgba(255, 255, 255, 0.1);
+@import '@alfalab/core-components-vars/src/colors-monochrome.css';
 
+@define-mixin tab-bar-island-dark {
     /* default */
     --tab-bar-island-tab-color: var(--color-static-neutral-translucent-700-inverted);
     --tab-bar-island-tab-active-color: var(--color-static-neutral-1300-inverted);

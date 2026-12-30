@@ -21,7 +21,14 @@ const CSS_REGEXP = /\.css$/;
 
 const { packages } = getPackages();
 
-const indexCss = resolveInternal('@alfalab/core-components-vars/src/index.css', false);
+// imported in `./preview.js` once
+const CSS_VARS_ENRTYPOINTS = [
+    '@alfalab/core-components-vars/src/index.css',
+    '@alfalab/core-components-vars/src/colors-decorative.css',
+    '@alfalab/core-components-vars/src/colors-monochrome.css',
+];
+
+const cssFiles = CSS_VARS_ENRTYPOINTS.map((p) => resolveInternal(p, false));
 
 const storybookAddonLiveExamples = resolveInternal('storybook-addon-live-examples');
 
@@ -95,7 +102,9 @@ function modifyCssRules(config) {
                                 ? postcssImport({
                                       warnOnEmpty: false,
                                       load: (filename) =>
-                                          isSamePath(indexCss, filename) ? '' : loadCss(filename),
+                                          cssFiles.some((file) => isSamePath(file, filename))
+                                              ? ''
+                                              : loadCss(filename),
                                   })
                                 : plugin,
                         ),
@@ -243,7 +252,7 @@ module.exports = {
 
                 if (
                     resource.request === '@alfalab/core-components/package.json' ||
-                    resource.request === '@alfalab/core-components-vars/src/index.css'
+                    CSS_VARS_ENRTYPOINTS.includes(resource.request)
                 ) {
                     return;
                 }

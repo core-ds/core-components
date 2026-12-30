@@ -1,5 +1,5 @@
 /**
- * @returns {import('postcss').Plugin}
+ * @type {import('postcss').PluginCreator}
  */
 const postcssRemoveComment = () => ({
     postcssPlugin: 'postcss-remove-comment',
@@ -9,5 +9,7 @@ const postcssRemoveComment = () => ({
         });
     },
 });
+
+postcssRemoveComment.postcss = true;
 
 module.exports = postcssRemoveComment;

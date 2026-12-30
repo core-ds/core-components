@@ -1,10 +1,10 @@
 const { getPackagesSync } = require('@manypkg/get-packages');
 const path = require('node:path');
 
-const root = path.resolve(__dirname, '..');
+const monorepoRoot = path.resolve(__dirname, '..');
 
 function getPackages() {
-    return getPackagesSync(root);
+    return getPackagesSync(monorepoRoot);
 }
 
-module.exports = { getPackages };
+module.exports = { getPackages, monorepoRoot };
