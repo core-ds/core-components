@@ -1,11 +1,20 @@
 import { createContext } from 'react';
 import type SwiperCore from 'swiper';
 
-import { type GalleryCustomButton, type GalleryImage, type ImageMeta } from './types';
+import { type GalleryProps } from './Component';
+import { type GalleryImage, type ImageMeta, type PaginationDirection } from './types';
 
 export type GalleryContext = {
     view: 'desktop' | 'mobile';
     singleSlide: boolean;
+    pagination: {
+        enabled: boolean;
+        canSlideNext: boolean;
+        canSlidePrev: boolean;
+        loadingDirection?: PaginationDirection;
+        error: boolean;
+        retry: () => void;
+    };
     currentSlideIndex: number;
     images: GalleryImage[];
     imagesMeta: ImageMeta[];
@@ -28,7 +37,7 @@ export type GalleryContext = {
     setCurrentSlideIndex?: (index: number) => void;
     getCurrentImage: () => GalleryImage | undefined;
     getCurrentImageMeta: () => ImageMeta | undefined;
-    customButton?: GalleryCustomButton;
+    customButtons?: GalleryProps['customButtons'];
 };
 
 const mockFn = () => undefined;
@@ -37,6 +46,14 @@ const mockFn = () => undefined;
 export const GalleryContext = createContext<GalleryContext>({
     view: 'desktop',
     singleSlide: false,
+    pagination: {
+        enabled: false,
+        canSlideNext: true,
+        canSlidePrev: true,
+        loadingDirection: undefined,
+        error: false,
+        retry: mockFn,
+    },
     currentSlideIndex: 0,
     images: [],
     imagesMeta: [],

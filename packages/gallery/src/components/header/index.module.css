@@ -8,3 +8,11 @@
     padding: var(--gap-16) var(--gap-24) var(--gap-16) var(--gap-32);
     box-sizing: border-box;
 }
+
+.buttons {
+    margin-left: auto;
+}
+
+.hide {
+    visibility: hidden;
+}

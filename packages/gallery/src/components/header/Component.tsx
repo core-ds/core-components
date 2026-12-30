@@ -1,4 +1,5 @@
 import React, { type FC, useContext, useEffect, useRef } from 'react';
+import cn from 'classnames';
 
 import { GalleryContext } from '../../context';
 import { isSmallImage, isVideo, TestIds } from '../../utils';
@@ -19,7 +20,8 @@ export const Header: FC = () => {
         onClose,
         mutedVideo,
         setMutedVideo,
-        customButton,
+        customButtons,
+        pagination,
     } = useContext(GalleryContext);
 
     const currentImage = getCurrentImage();
@@ -57,6 +59,7 @@ export const Header: FC = () => {
     const description =
         singleSlide || !images.length ? '' : `${currentSlideIndex + 1} из ${images.length}`;
 
+    const showContent = !pagination.error;
     const showFullScreenButton = !isSmallImage(meta) && !meta?.broken;
     const showDownloadButton = !meta?.broken && canDownload;
 
@@ -83,23 +86,33 @@ export const Header: FC = () => {
         );
 
     return (
-        <div className={styles.header}>
-            <HeaderInfoBlock filename={filename} description={description} />
+        <div
+            className={cn(styles.header, {
+                [styles.hide]: !!pagination.loadingDirection,
+            })}
+        >
+            {showContent && <HeaderInfoBlock filename={filename} description={description} />}
 
             <div className={styles.buttons}>
-                {isVideo(currentImage?.src) && renderToggleMuteVideo()}
-                {showFullScreenButton && renderToggleFullScreenButton()}
-
-                {showDownloadButton && (
-                    <Buttons.Download
-                        href={currentImage?.src}
-                        download={currentImage?.name}
-                        dataTestId={TestIds.DOWNLOAD_BUTTON}
-                    />
-                )}
-
-                {customButton && (
-                    <Buttons.CustomButton {...customButton} dataTestId={TestIds.CUSTOM_BUTTON} />
+                {showContent && (
+                    <React.Fragment>
+                        {isVideo(currentImage?.src) && renderToggleMuteVideo()}
+                        {showFullScreenButton && renderToggleFullScreenButton()}
+                        {showDownloadButton && (
+                            <Buttons.Download
+                                href={currentImage?.src}
+                                download={currentImage?.name}
+                                dataTestId={TestIds.DOWNLOAD_BUTTON}
+                            />
+                        )}
+                        {customButtons?.map((customButton) => (
+                            <Buttons.CustomButton
+                                key={customButton.text}
+                                {...customButton}
+                                dataTestId={TestIds.CUSTOM_BUTTON}
+                            />
+                        ))}
+                    </React.Fragment>
                 )}
 
                 <Buttons.Exit onClick={onClose} dataTestId={TestIds.CLOSE_BUTTON} />

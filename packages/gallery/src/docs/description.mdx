@@ -63,11 +63,13 @@ render(() => {
                     setOpen(false);
                 }}
                 images={imagesQuantityMapper[imagesQuantity]}
-                customButton={{
-                    text: 'Custom action',
-                    icon: DiamondsMIcon,
-                    onClick: () => setToastOpen(true),
-                }}
+                customButtons={[
+                    {
+                        text: 'Custom action',
+                        icon: DiamondsMIcon,
+                        onClick: () => setToastOpen(true),
+                    },
+                ]}
             />
             <Toast
                 open={toastOpen}
@@ -201,6 +203,138 @@ render(() => {
                     setOpen(false);
                 }}
                 images={images}
+            />
+        </div>
+    );
+});
+```
+
+## Несколько галерей
+
+Галереи идут друг за другом. После того как закончились слайды одной, начинаются слайды другой.
+
+```jsx live mobileHeight={500}
+const galleries = [
+    [
+        {
+            name: 'Изображение 1',
+            src: './images/gallery_1.jpg',
+            canDownload: false,
+            canShare: false,
+        },
+        {
+            name: 'Изображение 2',
+            src: './images/gallery_2.jpg',
+            canDownload: false,
+            canShare: false,
+        },
+    ],
+    [
+        {
+            name: 'Изображение 3',
+            src: './images/gallery_3.jpg',
+            canDownload: false,
+            canShare: false,
+        },
+        {
+            name: 'Изображение 4',
+            src: './images/gallery_4.jpg',
+            canDownload: false,
+            canShare: false,
+        },
+    ],
+    [
+        {
+            name: 'Изображение 5',
+            src: './images/gallery_1.jpg',
+            canDownload: false,
+            canShare: false,
+        },
+        {
+            name: 'Видик',
+            src: 'https://alfavideo.servicecdn.ru/videos/101064_31s0hnwZaamhbwE/master.m3u8',
+            canDownload: false,
+            canShare: false,
+        },
+    ],
+];
+
+const REQUEST_DELAY = 1000;
+
+render(() => {
+    const [open, setOpen] = React.useState(false);
+    const [toastTitle, setToastTitle] = React.useState('');
+    const [toastAnchor, setToastAnchor] = React.useState(null);
+    const [galleryIndex, setGalleryIndex] = React.useState(0);
+    const [slideIndex, setSlideIndex] = React.useState(0);
+    const [shouldFailRequest, setShouldFailRequest] = React.useState(false);
+
+    const openGallery = (withError = false) => {
+        setGalleryIndex(0);
+        setSlideIndex(0);
+        setShouldFailRequest(withError);
+        setOpen(true);
+    };
+
+    const handleEdgeReached = (direction) =>
+        new Promise((resolve, reject) => {
+            setTimeout(() => {
+                if (shouldFailRequest) {
+                    setShouldFailRequest(false);
+                    reject(new Error());
+
+                    return;
+                }
+
+                const nextGalleryIndex = direction === 'next' ? galleryIndex + 1 : galleryIndex - 1;
+
+                setGalleryIndex(nextGalleryIndex);
+                setSlideIndex(direction === 'next' ? 0 : galleries[nextGalleryIndex].length - 1);
+
+                resolve();
+            }, REQUEST_DELAY);
+        });
+
+    return (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, maxWidth: 656 }}>
+            <div ref={setToastAnchor} style={{ position: 'fixed', top: 0, left: '50%' }} />
+            <Button view='secondary' onClick={() => openGallery()}>
+                Открыть галерею
+            </Button>
+            <Button view='secondary' onClick={() => openGallery(true)}>
+                Открыть галерею с ошибкой
+            </Button>
+
+            <Gallery
+                open={open}
+                onClose={() => setOpen(false)}
+                images={galleries[galleryIndex]}
+                slideIndex={slideIndex}
+                initialSlide={slideIndex}
+                onSlideIndexChange={setSlideIndex}
+                paginationConfig={{
+                    onEdgeReached: handleEdgeReached,
+                    hasPrevPage: galleryIndex > 0,
+                    hasNextPage: galleryIndex < galleries.length - 1,
+                }}
+                customButtons={[
+                    ...['Custom action 1', 'Custom action 2', 'Custom action 3'].map((text) => ({
+                        text,
+                        icon: DiamondsMIcon,
+                        onClick: () => setToastTitle(text),
+                    })),
+                ]}
+            />
+            <Toast
+                open={Boolean(toastTitle)}
+                title={toastTitle}
+                colors='inverted'
+                hasCloser={false}
+                autoCloseDelay={2000}
+                onClose={() => setToastTitle('')}
+                anchorElement={toastAnchor}
+                position='bottom'
+                offset={[0, 32]}
             />
         </div>
     );

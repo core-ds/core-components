@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { boolean, number } from '@storybook/addon-knobs';
 import { Button } from '@alfalab/core-components-button';
 import { Gallery } from '@alfalab/core-components-gallery';
-import { BubbleArrowRightMIcon } from '@alfalab/icons-glyph/BubbleArrowRightMIcon';
+import { DiamondsMIcon } from '@alfalab/icons-glyph/DiamondsMIcon';
 import {
     stylesStringToObj,
     getQueryParam,
@@ -38,6 +38,7 @@ export const gallery: Story = {
         ];
         const previewStyles = stylesStringToObj(getQueryParam('wrapperStyles'));
         const isPreview = Object.keys(previewStyles).length > 0;
+
         return isPreview ? (
             <div style={previewStyles}>
                 {images.map((image, index) => (
@@ -48,7 +49,7 @@ export const gallery: Story = {
                             height: '190px',
                             backgroundSize: 'cover',
                             backgroundImage: `url(${image.src})`,
-                            marginRight: index !== 2 && '8px',
+                            marginRight: index !== 2 ? '8px' : undefined,
                             borderRadius: '12px',
                         }}
                     />
@@ -78,13 +79,16 @@ export const gallery: Story = {
                         Открыть галерею с одним изображением
                     </Button>
                 </div>
+
                 <Gallery
                     open={openMultiple}
-                    customButton={{
-                        text: 'Показать сообщение',
-                        icon: BubbleArrowRightMIcon,
-                        onClick: () => {},
-                    }}
+                    customButtons={[
+                        {
+                            text: 'Custom action',
+                            icon: DiamondsMIcon,
+                            onClick: () => {},
+                        },
+                    ]}
                     onClose={() => {
                         setOpenMultiple(false);
                     }}
