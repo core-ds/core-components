@@ -1,0 +1,465 @@
+import { Meta } from '@storybook/addon-docs';
+import { ComponentHeader } from 'storybook/blocks';
+import * as Stories from './Component.stories';
+
+export function MobileHeaderNextPresetContent() {
+    return (
+        <>
+            {Array.from({ length: 12 }, (_, index) => (
+                <div
+                    key={index}
+                    style={{
+                        height: 80,
+                        textAlign: 'center',
+                        lineHeight: '80px',
+                        fontSize: 40,
+                        fontWeight: 700,
+                        color: 'var(--color-light-text-tertiary)',
+                        background:
+                            index % 2 === 0
+                                ? 'var(--color-light-neutral-200)'
+                                : 'var(--color-light-base-bg-secondary)',
+                    }}
+                >
+                    {index + 1}
+                </div>
+            ))}
+        </>
+    );
+}
+
+<Meta of={Stories} name='MobileHeaderNextPresets' />
+
+<ComponentHeader name='MobileHeaderNextPresets' children='Пресеты next шапки' />
+
+## Пресеты шапки
+
+### 1
+
+```jsx live scope={{ MobileHeaderNextPresetContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <UniversalModal.Content>
+                    <MobileHeaderNextPresetContent />
+                </UniversalModal.Content>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+## 2
+
+```jsx live scope={{ MobileHeaderNextPresetContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    const headerProps = {
+        hasCloser: true,
+        hasBackButton: false,
+        headerMode: 'left',
+        title: null,
+    };
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext {...headerProps} onBack={() => setOpen(false)} />
+                <UniversalModal.Content>
+                    <MobileHeaderNextPresetContent />
+                </UniversalModal.Content>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+## 3
+
+```jsx live scope={{ MobileHeaderNextPresetContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    const headerProps = {
+        hasCloser: false,
+        hasBackButton: true,
+        headerMode: 'left',
+        title: null,
+    };
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext {...headerProps} onBack={() => setOpen(false)} />
+                <UniversalModal.Content>
+                    <MobileHeaderNextPresetContent />
+                </UniversalModal.Content>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+## 4
+
+```jsx live scope={{ MobileHeaderNextPresetContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    const headerProps = {
+        hasCloser: true,
+        hasBackButton: true,
+        headerMode: 'left',
+        title: null,
+    };
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext {...headerProps} onBack={() => setOpen(false)} />
+                <UniversalModal.Content>
+                    <MobileHeaderNextPresetContent />
+                </UniversalModal.Content>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+## 5
+
+```jsx live scope={{ MobileHeaderNextPresetContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    const headerProps = {
+        hasCloser: true,
+        hasBackButton: false,
+        headerMode: 'left',
+        title: 'Title',
+    };
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext {...headerProps} onBack={() => setOpen(false)} />
+                <UniversalModal.Content>
+                    <MobileHeaderNextPresetContent />
+                </UniversalModal.Content>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+## 6
+
+```jsx live scope={{ MobileHeaderNextPresetContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    const headerProps = {
+        hasCloser: true,
+        hasBackButton: false,
+        headerMode: 'left',
+        title: 'Title',
+        subtitle: 'Subtitle',
+    };
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext {...headerProps} onBack={() => setOpen(false)} />
+                <UniversalModal.Content>
+                    <MobileHeaderNextPresetContent />
+                </UniversalModal.Content>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+## 7
+
+```jsx live scope={{ MobileHeaderNextPresetContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    const headerProps = {
+        hasCloser: false,
+        hasBackButton: true,
+        headerMode: 'left',
+        title: 'Title',
+    };
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext {...headerProps} onBack={() => setOpen(false)} />
+                <UniversalModal.Content>
+                    <MobileHeaderNextPresetContent />
+                </UniversalModal.Content>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+## 8
+
+```jsx live scope={{ MobileHeaderNextPresetContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    const headerProps = {
+        hasCloser: false,
+        hasBackButton: true,
+        headerMode: 'left',
+        title: 'Title',
+        subtitle: 'Subtitle',
+    };
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext {...headerProps} onBack={() => setOpen(false)} />
+                <UniversalModal.Content>
+                    <MobileHeaderNextPresetContent />
+                </UniversalModal.Content>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+## 9
+
+```jsx live scope={{ MobileHeaderNextPresetContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    const headerProps = {
+        hasCloser: true,
+        hasBackButton: true,
+        headerMode: 'left',
+        title: 'Title',
+    };
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext {...headerProps} onBack={() => setOpen(false)} />
+                <UniversalModal.Content>
+                    <MobileHeaderNextPresetContent />
+                </UniversalModal.Content>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+## 10
+
+```jsx live scope={{ MobileHeaderNextPresetContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    const headerProps = {
+        hasCloser: true,
+        hasBackButton: true,
+        headerMode: 'left',
+        title: 'Title',
+        subtitle: 'Subtitle',
+    };
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext {...headerProps} onBack={() => setOpen(false)} />
+                <UniversalModal.Content>
+                    <MobileHeaderNextPresetContent />
+                </UniversalModal.Content>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+## 11
+
+```jsx live scope={{ MobileHeaderNextPresetContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    const headerProps = {
+        hasCloser: true,
+        hasBackButton: false,
+        headerMode: 'relative',
+        title: 'Title',
+    };
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext {...headerProps} onBack={() => setOpen(false)} />
+                <UniversalModal.Content>
+                    <MobileHeaderNextPresetContent />
+                </UniversalModal.Content>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+## 12
+
+```jsx live scope={{ MobileHeaderNextPresetContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    const headerProps = {
+        hasCloser: true,
+        hasBackButton: false,
+        headerMode: 'relative',
+        title: 'Title',
+        subtitle: 'Subtitle',
+    };
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext {...headerProps} onBack={() => setOpen(false)} />
+                <UniversalModal.Content>
+                    <MobileHeaderNextPresetContent />
+                </UniversalModal.Content>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+## 13
+
+```jsx live scope={{ MobileHeaderNextPresetContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    const headerProps = {
+        hasCloser: false,
+        hasBackButton: true,
+        headerMode: 'relative',
+        title: 'Title',
+    };
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext {...headerProps} onBack={() => setOpen(false)} />
+                <UniversalModal.Content>
+                    <MobileHeaderNextPresetContent />
+                </UniversalModal.Content>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+## 14
+
+```jsx live scope={{ MobileHeaderNextPresetContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    const headerProps = {
+        hasCloser: false,
+        hasBackButton: true,
+        headerMode: 'relative',
+        title: 'Title',
+        subtitle: 'Subtitle',
+    };
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext {...headerProps} onBack={() => setOpen(false)} />
+                <UniversalModal.Content>
+                    <MobileHeaderNextPresetContent />
+                </UniversalModal.Content>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+## 15
+
+```jsx live scope={{ MobileHeaderNextPresetContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    const headerProps = {
+        hasCloser: true,
+        hasBackButton: true,
+        headerMode: 'relative',
+        title: 'Title',
+    };
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext {...headerProps} onBack={() => setOpen(false)} />
+                <UniversalModal.Content>
+                    <MobileHeaderNextPresetContent />
+                </UniversalModal.Content>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
+
+## 16
+
+```jsx live scope={{ MobileHeaderNextPresetContent }}
+render(() => {
+    const [open, setOpen] = React.useState(false);
+
+    const headerProps = {
+        hasCloser: true,
+        hasBackButton: true,
+        headerMode: 'relative',
+        title: 'Title',
+        subtitle: 'Subtitle',
+    };
+
+    return (
+        <React.Fragment>
+            <Button onClick={() => setOpen((prev) => !prev)}>Показать модалку</Button>
+            <UniversalModalMobile open={open} onClose={() => setOpen(false)}>
+                <HeaderMobileNext {...headerProps} onBack={() => setOpen(false)} />
+                <UniversalModal.Content>
+                    <MobileHeaderNextPresetContent />
+                </UniversalModal.Content>
+            </UniversalModalMobile>
+        </React.Fragment>
+    );
+});
+```
