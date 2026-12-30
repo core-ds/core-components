@@ -1,2 +1,2 @@
 export { Video } from './component';
-export { VideoErrorIcon } from './icons/video-error-icon';
+export type { VideoProps } from './types';

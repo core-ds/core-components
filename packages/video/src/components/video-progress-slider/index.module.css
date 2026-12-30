@@ -5,7 +5,7 @@
     width: 100%;
     background: var(--color-static-monochrome-white-44);
     border-radius: var(--border-radius-2);
-    margin: var(--gap-6) var(--gap-2xs);
+    margin: var(--gap-6) 0;
 }
 
 .buffer {

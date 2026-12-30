@@ -3,7 +3,7 @@
 
 :root {
     --video-player-controls-color: var(--color-static-monochrome-white-100);
-    --video-player-background-color: var(--color-static-monochrome-black-100);
+    --video-player-background-color: var(--color-static-neutral-200-inverted);
     --video-player-border-radius: var(--border-radius-20);
     --video-player-title-background: linear-gradient(
         var(--color-static-monochrome-black-56),
@@ -13,4 +13,11 @@
         transparent,
         var(--color-static-monochrome-black-56)
     );
+    --video-player-padding: var(--gap-12);
+    --video-player-transition-duration: 200ms;
+    --video-player-backdrop-blur: 40px;
+    --video-player-slider-height: 4px;
+    --video-player-slider-track-height: 6px;
+    --video-player-slider-track-offset: -2px;
+    --video-player-slider-thumb-size: 8px;
 }

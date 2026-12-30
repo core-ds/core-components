@@ -1,0 +1,40 @@
+@import '../../../vars.css';
+
+.rewindIndicator {
+    display: flex;
+    padding: 8px 12px 8px 8px;
+    justify-content: center;
+    align-items: center;
+    gap: var(--gap-4);
+    border-radius: 100px;
+    background: var(--color-static-monochrome-black-24);
+    backdrop-filter: blur(var(--video-player-backdrop-blur));
+    flex-wrap: nowrap;
+    width: 115px;
+
+    &.backward {
+        flex-direction: row-reverse;
+
+        .narrowGroup {
+            transform: rotate(180deg);
+        }
+    }
+
+    .narrowGroup {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        & > svg:nth-child(1) {
+            color: var(--color-static-monochrome-white-80);
+        }
+
+        & > svg:nth-child(2) {
+            color: var(--color-static-monochrome-white-40);
+        }
+
+        & > svg:nth-child(3) {
+            color: var(--color-static-monochrome-white-10);
+        }
+    }
+}

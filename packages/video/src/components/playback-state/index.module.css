@@ -1,0 +1,16 @@
+@import '../../vars.css';
+
+.playbackState {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--border-radius-circle);
+    background-color: var(--color-static-monochrome-black-24);
+    color: var(--color-static-monochrome-white-100);
+}
+
+.loader {
+    color: var(--video-player-controls-color);
+}

@@ -1867,7 +1867,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@alfalab/core-components-spinner@npm:^6.0.10, @alfalab/core-components-spinner@workspace:packages/spinner":
+"@alfalab/core-components-spinner@npm:^6.0.10, @alfalab/core-components-spinner@workspace:^, @alfalab/core-components-spinner@workspace:packages/spinner":
   version: 0.0.0-use.local
   resolution: "@alfalab/core-components-spinner@workspace:packages/spinner"
   dependencies:
@@ -2302,11 +2302,13 @@ __metadata:
   resolution: "@alfalab/core-components-video@workspace:packages/video"
   dependencies:
     "@alfalab/core-components-icon-button": "npm:8.0.15"
+    "@alfalab/core-components-spinner": "workspace:^"
     "@alfalab/core-components-typography": "npm:6.0.15"
-    "@alfalab/hooks": "npm:^1.17.0"
+    "@alfalab/hooks": "npm:^1.18.1"
     "@alfalab/icons-glyph": "npm:^2.294.0"
     "@alfalab/icons-glyph-26": "npm:^1.33.0"
     classnames: "npm:^2.5.1"
+    downshift: "npm:8.4.0"
     hls.js: "npm:^1.7.4"
     react-merge-refs: "npm:^3.0.2"
     tslib: "npm:^2.4.0"
@@ -2494,6 +2496,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@alfalab/hooks@npm:^1.18.1":
+  version: 1.18.1
+  resolution: "@alfalab/hooks@npm:1.18.1"
+  dependencies:
+    "@alfalab/utils": "npm:^1.22.0"
+    uuid: "npm:^14.0.0"
+  peerDependencies:
+    react: ">=16.14.0 || >= 17.0.2 || >= 18.0.0"
+  checksum: 10c0/0187b7d9574415bd7227b7b5a64325f6127a7ec19f3343790b8f48840189edc5191306f1040daf39a22ec4f35a4f68d7c0934831f70d71e5c55d556e9de6433c
+  languageName: node
+  linkType: hard
+
 "@alfalab/icons-glyph-26@npm:^1.33.0":
   version: 1.33.0
   resolution: "@alfalab/icons-glyph-26@npm:1.33.0"
@@ -2618,6 +2632,16 @@ __metadata:
     "@alfalab/data": "npm:^1.10.2"
     lodash: "npm:^4.17.21"
   checksum: 10c0/3f603f97cf564ff55bbd17f46e85b87365ae69069e95f5a933109a5587c37d647c7edf770ca6569b478f2ab9f92cc58cd75e1251ae59808366bdee989063ad70
+  languageName: node
+  linkType: hard
+
+"@alfalab/utils@npm:^1.22.0":
+  version: 1.22.0
+  resolution: "@alfalab/utils@npm:1.22.0"
+  dependencies:
+    "@alfalab/data": "npm:^1.10.2"
+    lodash: "npm:^4.17.21"
+  checksum: 10c0/aba9437d2b079e4d274fca701d22e4a736d6ba5045c1ff52fd29ce6ff2110853a8ee6e0d2eb954b09d69cc0f9ad017576ecf4e601c0c8527a4aa89ce1946a28b
   languageName: node
   linkType: hard
 

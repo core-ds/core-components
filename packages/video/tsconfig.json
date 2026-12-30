@@ -10,6 +10,8 @@
             "@alfalab/core-components-icon-button/*": ["../icon-button/src/*"],
             "@alfalab/core-components-screenshot-utils": ["../screenshot-utils/src"],
             "@alfalab/core-components-screenshot-utils/*": ["../screenshot-utils/src/*"],
+            "@alfalab/core-components-spinner": ["../spinner/src"],
+            "@alfalab/core-components-spinner/*": ["../spinner/src/*"],
             "@alfalab/core-components-typography": ["../typography/src"],
             "@alfalab/core-components-typography/*": ["../typography/src/*"],
             "@alfalab/core-components-video": ["./src"],
@@ -19,6 +21,7 @@
     "references": [
         { "path": "../icon-button/tsconfig.build.json" },
         { "path": "../screenshot-utils/tsconfig.build.json" },
+        { "path": "../spinner/tsconfig.build.json" },
         { "path": "../typography/tsconfig.build.json" }
     ]
 }

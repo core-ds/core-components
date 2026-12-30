@@ -6,7 +6,7 @@ button.button {
     flex-shrink: 0;
     border-radius: var(--border-radius-circle);
     background-color: var(--color-static-monochrome-black-24);
-    backdrop-filter: blur(40px);
+    backdrop-filter: blur(var(--video-player-backdrop-blur));
     color: var(--color-static-monochrome-white-100);
 
     &.large {

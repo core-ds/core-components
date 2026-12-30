@@ -1,52 +1,55 @@
 @import '../../vars.css';
 
 .controls {
-    width: 100%;
-    height: 100%;
-    display: grid;
-    cursor: pointer;
+    isolation: isolate;
+    padding: var(--video-player-padding);
+    pointer-events: auto;
 
-    .title,
-    .playButton,
-    .bottom {
-        grid-area: 1 / 1;
-    }
-
-    .title {
-        align-self: start;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--video-player-title-background);
-        height: 64px;
-    }
-
-    .bottom {
-        align-self: end;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        background: var(--video-player-bottom-controls-background);
-        padding: var(--gap-12);
+    &:before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
         height: 160px;
+        background: var(--video-player-bottom-controls-background);
+        pointer-events: none;
+        z-index: -1;
+    }
 
-        .controlsRow {
+    &.vertical {
+        .videoTime {
             display: flex;
             justify-content: space-between;
-
-            .left,
-            .right {
-                display: flex;
-                gap: var(--gap-4);
-            }
         }
     }
 
-    .playButton {
-        place-self: center;
-    }
-}
+    .controlsRow {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
 
-.controls svg {
-    color: var(--video-player-controls-color);
+        .left,
+        .right {
+            display: flex;
+            gap: var(--gap-4);
+        }
+
+        .left {
+            justify-self: start;
+        }
+
+        .right {
+            grid-column: -2 / -1;
+            justify-self: end;
+        }
+
+        .videoTime {
+            margin: 0 8px;
+        }
+    }
+
+    svg {
+        color: var(--video-player-controls-color);
+    }
 }

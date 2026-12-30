@@ -14,11 +14,13 @@
     },
     "dependencies": {
         "@alfalab/core-components-icon-button": "8.0.15",
+        "@alfalab/core-components-spinner": "workspace:^",
         "@alfalab/core-components-typography": "6.0.15",
-        "@alfalab/hooks": "^1.17.0",
+        "@alfalab/hooks": "^1.18.1",
         "@alfalab/icons-glyph": "^2.294.0",
         "@alfalab/icons-glyph-26": "^1.33.0",
         "classnames": "^2.5.1",
+        "downshift": "8.4.0",
         "hls.js": "^1.7.4",
         "react-merge-refs": "^3.0.2",
         "tslib": "^2.4.0"

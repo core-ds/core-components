@@ -1,15 +1,17 @@
-import { type RefObject, type SyntheticEvent, useEffect, useRef, useState } from 'react';
+import { type SyntheticEvent, useEffect, useRef, useState } from 'react';
 
-import { type VideoProps } from '@alfalab/core-components-video/component';
+import { type VideoProps, type VideoRefProps } from '@alfalab/core-components-video/types';
 
-export const useVideoVolume = ({
-    videoRef,
-    defaultMuted,
-}: {
-    videoRef: RefObject<HTMLVideoElement>;
-    defaultMuted?: VideoProps['defaultMuted'];
-}) => {
-    const [volume, setVolume] = useState(1);
+const DEFAULT_VOLUME = 1;
+const UNMUTE_FALLBACK_VOLUME = 0.5;
+
+const VOLUME_STORAGE_KEY = 'volumeLevel';
+const MUTED_STORAGE_KEY = 'muted';
+
+type UseVideoVolumeProps = VideoRefProps & Pick<VideoProps, 'defaultMuted'>;
+
+export const useVideoVolume = ({ videoRef, defaultMuted }: UseVideoVolumeProps) => {
+    const [volume, setVolume] = useState(DEFAULT_VOLUME);
     const [isMuted, setIsMuted] = useState(defaultMuted ?? false);
     const initialMutedRef = useRef(defaultMuted);
 
@@ -20,21 +22,23 @@ export const useVideoVolume = ({
         setIsMuted(newMuted);
 
         try {
-            localStorage.setItem('volumeLevel', String(newVolume));
-            localStorage.setItem('muted', String(newMuted));
+            localStorage.setItem(VOLUME_STORAGE_KEY, String(newVolume));
+            localStorage.setItem(MUTED_STORAGE_KEY, String(newMuted));
         } catch {
             // Управление звуком работает и без сохранения настроек.
         }
     };
 
     const handleMuteChange = (value: boolean) => {
-        setIsMuted(value);
+        const video = videoRef.current;
 
-        try {
-            localStorage.setItem('muted', String(value));
-        } catch {
-            // Управление звуком работает и без сохранения настроек.
+        if (!video) return;
+
+        if (!value && video.volume === 0) {
+            video.volume = UNMUTE_FALLBACK_VOLUME;
         }
+
+        video.muted = value;
     };
 
     const handleVolumeControlChange = (value: number) => {
@@ -52,11 +56,11 @@ export const useVideoVolume = ({
         if (!video) return;
 
         let restoredMuted = initialMutedRef.current ?? false;
-        let restoredVolume = 1;
+        let restoredVolume = DEFAULT_VOLUME;
 
         try {
-            const storedVolume = Number(localStorage.getItem('volumeLevel') ?? 1);
-            const storedMuted = localStorage.getItem('muted') === 'true';
+            const storedVolume = Number(localStorage.getItem(VOLUME_STORAGE_KEY) ?? 1);
+            const storedMuted = localStorage.getItem(MUTED_STORAGE_KEY) === 'true';
 
             restoredVolume = storedVolume >= 0 && storedVolume <= 1 ? storedVolume : 1;
 

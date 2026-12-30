@@ -1,4 +1,4 @@
-@import 'vars.css';
+@import './vars.css';
 
 .player {
     position: relative;
@@ -6,6 +6,43 @@
     background: var(--video-player-background-color);
     border-radius: var(--video-player-border-radius);
     overflow: hidden;
+    isolation: isolate;
+
+    &.cursorIdle {
+        cursor: none;
+    }
+
+    .overlay {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+        pointer-events: none;
+
+        & > * {
+            grid-area: 1 / 1;
+        }
+    }
+
+    .title {
+        padding: var(--video-player-padding);
+        align-self: start;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--video-player-title-background);
+        transform: translateY(-100%);
+        transition: transform 200ms ease;
+    }
+
+    .playbackState {
+        place-self: center;
+    }
+
+    &:focus:not(.focused) {
+        outline: none;
+    }
 
     &.horizontal {
         aspect-ratio: 16 / 9;
@@ -16,11 +53,6 @@
     }
 
     .preview {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        z-index: 1;
-        object-fit: contain;
         background: var(--video-player-background-color);
 
         img {
@@ -35,20 +67,33 @@
     }
 
     .unloadWrapper {
-        position: absolute;
-        z-index: 100;
-        inset: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+        display: grid;
+        place-items: center;
+        pointer-events: auto;
     }
 
     &:fullscreen {
-        height: 100%;
-        background: var(--video-player-background-color);
+        border-radius: var(--border-radius-0);
 
-        .video {
-            height: 100%;
+        .video,
+        .overlay {
+            position: absolute;
+            inset: 0;
+            margin: auto;
+            border-radius: var(--video-player-border-radius);
+            overflow: hidden;
+        }
+
+        &.horizontal .video,
+        &.horizontal .overlay {
+            width: min(100%, 100vh * 16 / 9);
+            height: min(100%, 100vw * 9 / 16);
+        }
+
+        &.vertical .video,
+        &.vertical .overlay {
+            width: min(100%, 100vh * 9 / 16);
+            height: min(100%, 100vw * 16 / 9);
         }
     }
 
@@ -58,20 +103,39 @@
         height: auto;
     }
 
-    .controls {
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        z-index: 100;
-        top: 0;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 200ms ease;
+    .bottom {
+        align-self: end;
+        transform: translateY(100%);
+        transition: transform var(--video-player-transition-duration) ease;
+
+        .rewindIndicators {
+            position: relative;
+            z-index: 1;
+
+            &.forward {
+                margin-left: auto;
+                margin-right: var(--gap-12);
+            }
+
+            &.backward {
+                margin-left: var(--gap-12);
+            }
+        }
     }
 
-    &:hover .controls,
-    &:focus-within .controls {
-        opacity: 1;
-        pointer-events: auto;
+    .controls:before {
+        opacity: 0;
+        transition: opacity var(--video-player-transition-duration) ease;
+    }
+
+    &.controlsVisible {
+        .title,
+        .bottom {
+            transform: none;
+        }
+
+        .controls:before {
+            opacity: 1;
+        }
     }
 }

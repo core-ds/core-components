@@ -7,13 +7,6 @@ import {
     VideoSettings,
     type VideoSettingsProps,
 } from '@alfalab/core-components-video/components/controls/settings';
-import { VideoPlaybackRate05Icon } from '@alfalab/core-components-video/icons/video_playback_rate05_icon';
-import { VideoPlaybackRate15Icon } from '@alfalab/core-components-video/icons/video_playback_rate15_icon';
-import { VideoPlaybackRate1Icon } from '@alfalab/core-components-video/icons/video-playback-rate-1-icon';
-import { VideoPlaybackRate2Icon } from '@alfalab/core-components-video/icons/video-playback-rate-2-icon';
-import { VideoPlaybackRate08Icon } from '@alfalab/core-components-video/icons/video-playback-rate-08-icon';
-import { VideoPlaybackRate12Icon } from '@alfalab/core-components-video/icons/video-playback-rate-12-icon';
-import { type PlaybackRate } from '@alfalab/core-components-video/types';
 import { useClickOutside } from '@alfalab/hooks';
 import { SettingsLineMIcon } from '@alfalab/icons-glyph/SettingsLineMIcon';
 
@@ -21,17 +14,9 @@ import styles from './index.module.css';
 
 type Menu = 'speed' | 'settings';
 
-const PLAYBACK_RATE_ICONS: Record<PlaybackRate, React.FC<React.SVGProps<SVGSVGElement>>> = {
-    0.5: VideoPlaybackRate05Icon,
-    0.8: VideoPlaybackRate08Icon,
-    1: VideoPlaybackRate1Icon,
-    1.2: VideoPlaybackRate12Icon,
-    1.5: VideoPlaybackRate15Icon,
-    2: VideoPlaybackRate2Icon,
-};
-
 export const VideoMenu = (settings: VideoSettingsProps) => {
     const menuRef = useRef<HTMLDivElement>(null);
+    const settingsButtonRef = useRef<HTMLButtonElement>(null);
     const menuButtonsRef = useRef<HTMLDivElement>(null);
 
     const [activeMenu, setActiveMenu] = useState<Menu | null>(null);
@@ -40,8 +25,25 @@ export const VideoMenu = (settings: VideoSettingsProps) => {
 
     const handleMenuClose = useCallback(() => setActiveMenu(null), []);
 
-    const handleMenuToggle = (menu: Menu) => {
-        setActiveMenu((current) => (current === menu ? null : menu));
+    const handleSpeedOpenChange = (open: boolean) => {
+        setActiveMenu((current) => {
+            if (open) return 'speed';
+
+            return current === 'speed' ? null : current;
+        });
+    };
+
+    const handleSettingsToggle = () => {
+        setActiveMenu((current) => (current === 'settings' ? null : 'settings'));
+    };
+
+    const handleSettingsKeyDown = (event: React.KeyboardEvent) => {
+        if (event.key !== 'Escape' || activeMenu !== 'settings') return;
+
+        event.preventDefault();
+        event.stopPropagation();
+        handleMenuClose();
+        settingsButtonRef.current?.focus();
     };
 
     useClickOutside(menuRefs, handleMenuClose);
@@ -49,35 +51,31 @@ export const VideoMenu = (settings: VideoSettingsProps) => {
     return (
         <React.Fragment>
             <div ref={menuButtonsRef} className={styles.menuButtons}>
-                <IconButton
-                    size={40}
-                    aria-label='Скорость воспроизведения'
-                    aria-expanded={activeMenu === 'speed'}
-                    icon={PLAYBACK_RATE_ICONS[settings.playbackRate]}
-                    onClick={() => handleMenuToggle('speed')}
+                <PlaybackRateSelector
+                    playbackRate={settings.playbackRate}
+                    onPlaybackRateChange={settings.onPlaybackRateChange}
+                    open={activeMenu === 'speed'}
+                    onOpenChange={handleSpeedOpenChange}
+                    className={styles.options}
                 />
                 <IconButton
+                    ref={settingsButtonRef}
                     size={40}
                     aria-label='Настройки видео'
                     aria-expanded={activeMenu === 'settings'}
                     icon={SettingsLineMIcon}
-                    onClick={() => handleMenuToggle('settings')}
+                    onClick={handleSettingsToggle}
+                    onKeyDown={handleSettingsKeyDown}
                 />
             </div>
 
-            {activeMenu && (
+            {activeMenu === 'settings' && (
                 <div
                     ref={menuRef}
-                    className={cn(styles.options, activeMenu === 'settings' && styles.settings)}
+                    className={cn(styles.options, styles.settings)}
+                    onKeyDownCapture={handleSettingsKeyDown}
                 >
-                    {activeMenu === 'speed' ? (
-                        <PlaybackRateSelector
-                            playbackRate={settings.playbackRate}
-                            onPlaybackRateChange={settings.onPlaybackRateChange}
-                        />
-                    ) : (
-                        <VideoSettings {...settings} />
-                    )}
+                    <VideoSettings {...settings} />
                 </div>
             )}
         </React.Fragment>

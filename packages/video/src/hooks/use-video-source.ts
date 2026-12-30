@@ -1,26 +1,26 @@
-import { type RefObject, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import HLS from 'hls.js';
 
-import { type VideoProps } from '@alfalab/core-components-video/component';
+import { AUTO_QUALITY_LEVEL } from '@alfalab/core-components-video/constants';
+import { type VideoProps, type VideoRefProps } from '@alfalab/core-components-video/types';
 
 const HLS_MIME_TYPES = ['application/vnd.apple.mpegURL', 'audio/mpegurl'];
+const BACK_BUFFER_LENGTH_SECONDS = 30;
 
 type VideoSourceStatus = 'loading' | 'ready' | 'error';
 
-interface UseVideoSourceProps extends Pick<VideoProps, 'src' | 'sourceType'> {
-    videoRef: RefObject<HTMLVideoElement>;
-}
+type UseVideoSourceProps = VideoRefProps & Pick<VideoProps, 'src' | 'sourceType'>;
 
 export const useVideoSource = ({ src, videoRef, sourceType }: UseVideoSourceProps) => {
     const [status, setStatus] = useState<VideoSourceStatus>('loading');
     const [levels, setLevels] = useState<HLS['levels']>([]);
-    const [selectedLevel, setSelectedLevel] = useState(-1);
+    const [selectedLevel, setSelectedLevel] = useState(AUTO_QUALITY_LEVEL);
     const hlsRef = useRef<HLS | null>(null);
 
     const handleQualityChange = (index: number) => {
         const hls = hlsRef.current;
 
-        if (!hls || (index !== -1 && !levels[index])) return;
+        if (!hls || (index !== AUTO_QUALITY_LEVEL && !levels[index])) return;
 
         hls.nextLevel = index;
         setSelectedLevel(index);
@@ -39,7 +39,7 @@ export const useVideoSource = ({ src, videoRef, sourceType }: UseVideoSourceProp
 
         setStatus('loading');
         setLevels([]);
-        setSelectedLevel(-1);
+        setSelectedLevel(AUTO_QUALITY_LEVEL);
 
         const isHls = sourceType ? sourceType === 'hls' : /\.m3u8(?:[?#]|$)/i.test(src);
 
@@ -49,9 +49,8 @@ export const useVideoSource = ({ src, videoRef, sourceType }: UseVideoSourceProp
             const hls = new HLS({
                 enableWorker: true,
                 lowLatencyMode: true,
-                backBufferLength: 30,
-                startLevel: -1,
-                preserveManualLevelOnError: true,
+                backBufferLength: BACK_BUFFER_LENGTH_SECONDS,
+                startLevel: AUTO_QUALITY_LEVEL,
             });
 
             hlsRef.current = hls;
@@ -64,10 +63,15 @@ export const useVideoSource = ({ src, videoRef, sourceType }: UseVideoSourceProp
             hls.on(HLS.Events.MANIFEST_PARSED, syncLevels);
             hls.on(HLS.Events.LEVELS_UPDATED, syncLevels);
 
-            hls.on(HLS.Events.ERROR, (_event, data) => {
+            hls.on(HLS.Events.ERROR, (_, data) => {
+                /** TODO: Добавить обработку разных состояний ошибок */
                 if (data.fatal) {
                     handleError();
                 }
+            });
+
+            hls.on(HLS.Events.LEVEL_SWITCHED, () => {
+                setSelectedLevel(hls.manualLevel);
             });
 
             hls.loadSource(src);

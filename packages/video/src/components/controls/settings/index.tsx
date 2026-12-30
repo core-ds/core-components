@@ -3,12 +3,12 @@ import type HLS from 'hls.js';
 
 import { OptionList } from '@alfalab/core-components-video/components/controls/option-list';
 import { SettingRow } from '@alfalab/core-components-video/components/controls/option-list/setting-row';
-import { type PlaybackRateSelectorProps } from '@alfalab/core-components-video/components/controls/playback-rate-selector';
-import { PLAYBACK_RATES } from '@alfalab/core-components-video/constants';
+import { type PlaybackRateProps } from '@alfalab/core-components-video/components/controls/playback-rate-selector';
+import { AUTO_QUALITY_LEVEL, PLAYBACK_RATES } from '@alfalab/core-components-video/constants';
 import { SettingsLineMIcon } from '@alfalab/icons-glyph/SettingsLineMIcon';
 import { SpeedMIcon } from '@alfalab/icons-glyph/SpeedMIcon';
 
-export interface VideoSettingsProps extends PlaybackRateSelectorProps {
+export interface VideoSettingsProps extends PlaybackRateProps {
     levels: HLS['levels'];
     selectedLevel: number;
     onQualityChange: (index: number) => void;
@@ -22,6 +22,8 @@ const getQualityLabel = (levels: HLS['levels'], selectedLevel: number) => {
 
     return level.height ? `${level.height}p` : level.name || `№ ${index + 1}`;
 };
+
+/** TODO: не скрывать контролы по таймеру, если открыто меню настроек */
 
 export const VideoSettings = ({
     playbackRate,
@@ -42,7 +44,7 @@ export const VideoSettings = ({
     const getQualityChangeHandler = (step: -1 | 1) => {
         const level = selectedLevel + step;
 
-        if (isQualityDisabled || level < -1 || level >= levels.length) {
+        if (isQualityDisabled || level < AUTO_QUALITY_LEVEL || level >= levels.length) {
             return undefined;
         }
 

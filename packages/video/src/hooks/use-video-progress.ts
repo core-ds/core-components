@@ -1,17 +1,21 @@
-import { type RefObject, type SyntheticEvent, useState } from 'react';
+import { type SyntheticEvent, useState } from 'react';
 
-import { type VideoProps } from '@alfalab/core-components-video/component';
+import {
+    type SkipDirection,
+    type SkipSeconds,
+    type VideoProps,
+    type VideoRefProps,
+} from '@alfalab/core-components-video/types';
 
-export const useVideoProgress = ({
-    videoRef,
-    startFromTime = 0,
-}: {
-    videoRef: RefObject<HTMLVideoElement>;
-    startFromTime?: VideoProps['startFromTime'];
-}) => {
+type UseVideoProgressProps = VideoRefProps & Partial<Pick<VideoProps, 'startTime'>>;
+
+const SKIP_INDICATOR_DURATION_MS = 500;
+
+export const useVideoProgress = ({ videoRef, startTime = 0 }: UseVideoProgressProps) => {
     const [buffer, setBuffer] = useState(0);
     const [duration, setDuration] = useState(0);
     const [currentTime, setCurrentTime] = useState(0);
+    const [currentDirection, setCurrentDirection] = useState<SkipDirection | null>(null);
 
     const handleProgress = () => {
         const video = videoRef.current;
@@ -57,7 +61,7 @@ export const useVideoProgress = ({
             return;
         }
 
-        const initialTime = Number.isFinite(startFromTime) ? startFromTime : 0;
+        const initialTime = Number.isFinite(startTime) ? startTime : 0;
 
         video.currentTime = Math.max(0, Math.min(initialTime, videoDuration));
         setCurrentTime(video.currentTime);
@@ -71,7 +75,7 @@ export const useVideoProgress = ({
         setBuffer(0);
     };
 
-    const handleSkip = (direction: 'forward' | 'backward', value: number) => {
+    const handleSkip = (direction: SkipDirection, value: SkipSeconds) => {
         const video = videoRef.current;
 
         if (!video || !Number.isFinite(duration) || duration <= 0 || !Number.isFinite(value))
@@ -84,6 +88,21 @@ export const useVideoProgress = ({
 
         video.currentTime = nextTime;
         setCurrentTime(nextTime);
+
+        switch (direction) {
+            case 'forward':
+                setCurrentDirection(direction);
+                break;
+            case 'backward':
+                setCurrentDirection(direction);
+                break;
+            default:
+                break;
+        }
+
+        setTimeout(() => {
+            setCurrentDirection(null);
+        }, SKIP_INDICATOR_DURATION_MS);
     };
 
     return {
@@ -97,5 +116,6 @@ export const useVideoProgress = ({
         handleLoadedMetadata,
         handleEmptied,
         handleSkip,
+        currentDirection,
     };
 };

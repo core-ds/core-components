@@ -18,16 +18,17 @@
 .input {
     @mixin visually-hidden;
 
-    &:focus-visible + .content {
-        @mixin focus-outline;
-
-        outline-offset: -2px;
-    }
-
     &:disabled + .content {
         opacity: 0.4;
         cursor: default;
     }
+}
+
+.input:focus-visible + .content,
+.highlighted {
+    @mixin focus-outline;
+
+    outline-offset: -2px;
 }
 
 .content {

@@ -1,15 +1,17 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import cn from 'classnames';
+
+import { useFocus } from '@alfalab/hooks';
 
 import styles from './index.module.css';
 
-interface MediaSliderProps {
+interface MediaSliderProps
+    extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'type'> {
     min?: number;
     max: number;
     value: number;
     step?: number;
-    disabled?: boolean;
-    className?: string;
+    focusedClassName?: string;
     'aria-label': string;
     onChange?: (value: number) => void;
 }
@@ -18,12 +20,15 @@ export const MediaSlider: React.FC<MediaSliderProps> = ({
     min = 0,
     max,
     value,
-    step = 0.01,
+    step = 0.1,
     disabled,
     className,
-    'aria-label': ariaLabel,
+    focusedClassName,
     onChange,
+    ...restProps
 }) => {
+    const inputRef = useRef<HTMLInputElement>(null);
+    const [focused] = useFocus(inputRef, 'keyboard');
     const range = max - min;
     const isValidRange = Number.isFinite(range) && range > 0;
     const valuePercent = isValidRange
@@ -31,17 +36,18 @@ export const MediaSlider: React.FC<MediaSliderProps> = ({
         : 0;
 
     return (
-        <div className={cn(styles.wrapper, className)}>
+        <div className={cn(styles.wrapper, className, focused && focusedClassName)}>
             <div className={styles.progress} style={{ width: `${valuePercent}%` }} />
             <input
+                {...restProps}
+                ref={inputRef}
                 type='range'
                 step={step}
                 min={min}
                 max={isValidRange ? max : min}
                 value={value}
                 disabled={disabled || !isValidRange}
-                aria-label={ariaLabel}
-                className={styles.slider}
+                className={cn(styles.slider, { [styles.focused]: focused })}
                 onChange={(event) => {
                     onChange?.(event.currentTarget.valueAsNumber);
                 }}
